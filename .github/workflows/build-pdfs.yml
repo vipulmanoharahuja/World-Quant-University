@@ -67,5 +67,6 @@ jobs:
             echo "No PDF changes"
           else
             git commit -m "Build module PDFs"
+            git pull --rebase origin main
             git push
           fi
