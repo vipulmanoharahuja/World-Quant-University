@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 3 — Correlation | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">Lesson 1</a>
+  <a href="#l2">Lesson 2</a>
+  <a href="#l3">Lesson 3</a>
+  <a href="#l4">Lesson 4</a>
+  <a href="#r1">Reading 1</a>
+  <a href="#r2">Reading 2</a>
+  <a href="#r3">Reading 3</a>
+  <a href="#r4">Reading 4</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<!-- ================= COVER ================= -->
+<div class="cover" id="top">
+  <div class="sub">MScFE — Financial Markets ✦ Register Notes</div>
+  <h1>🔗 MODULE 3 🔗</h1>
+  <div class="sub">Correlation</div>
+  <div>
+    <span class="badge">Lesson 1: Portfolio Return &amp; SD</span><span class="badge">Lesson 2: Correlation</span>
+    <span class="badge">Lesson 3: ETFs</span><span class="badge">Lesson 4: Volatility &amp; Correlations</span>
+    <span class="badge">+ Required Readings 📚</span>
+  </div>
+  <p class="doodle">"Returns add up in a straight line... risk doesn't. Correlation decides how much." ✍️</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Portfolio Returns &amp; Standard Deviations</a></li>
+    <li><a href="#l2">Lesson 2 — Correlation (Diversification, Pearson / Spearman / Kendall)</a></li>
+    <li><a href="#l3">Lesson 3 — Exchange-Traded Funds</a></li>
+    <li><a href="#l4">Lesson 4 — Volatility &amp; Correlations</a></li>
+    <li><a href="#r1">📖 Reading 1 — Robison et al., <em>Managing Risk</em> (Ch. 4)</a></li>
+    <li><a href="#r2">📖 Reading 2 — OpenIntro Statistics, Ch. 2 &amp; Ch. 8</a></li>
+    <li><a href="#r3">📖 Reading 3 — Amirtahmasebi, <em>Can Cities Be Publicly Traded?</em> + Khan Academy ETFs</a></li>
+    <li><a href="#r4">📖 Reading 4 — Loretan &amp; English, <em>Correlations in High Volatility</em> (BIS 2000)</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Portfolio Returns &amp; Standard Deviations</h2>
+  <div class="kw">🔑 Keywords: Portfolio Weights • Leverage • Dollar-Neutral • Mark-to-Market • Mark-to-Model • Linearity • Non-linearity</div>
+</div>
+
+<p>Module 2 measured return &amp; volatility of <b>one</b> security. Now we upgrade to a <mark class="b">portfolio</mark> = a collection of securities (here: just 2, A and B, to keep the algebra clean). Teaser: some <em>single</em> securities are themselves baskets — <b>ETFs</b> (Lesson 3) and <b>MBS</b> (Module 5).</p>
+
+<h3>1. Portfolio Return — weighted, not simple average</h3>
+<div class="alert"><span class="tag">⚠️ Trap</span>
+r<sub>A</sub> = 5%, r<sub>B</sub> = 11% ⟹ simple average 8% is <b>wrong</b> unless you hold them 50/50. If you hold 99% A, the portfolio behaves almost like A.</div>
+<div class="formula"><span class="tag">🧮 Portfolio expected return</span>
+<div class="eq">r<sub>P</sub> = w<sub>A</sub>·r<sub>A</sub> + w<sub>B</sub>·r<sub>B</sub>, &nbsp;&nbsp; w<sub>A</sub> + w<sub>B</sub> = 1</div></div>
+<div class="example"><span class="tag">✏️ Solved</span>
+<ul>
+<li>60% A / 40% B: 0.6×5% + 0.4×11% = <mark>7.4%</mark> (below 8% — overweight the low-return asset)</li>
+<li>40% A / 60% B: 0.4×5% + 0.6×11% = <mark>8.6%</mark> (above 8%)</li>
+<li>w<sub>A</sub> = −0.2, w<sub>B</sub> = 1.2: −0.2×5% + 1.2×11% = <mark class="g">12.2%</mark> — higher than <em>both</em> assets!</li>
+</ul></div>
+
+<div class="split">
+<div class="def"><span class="tag">📘 Negative weight = short = leverage</span>
+Weights still sum to 1, but one is negative: short A, use the cash to buy extra B. This <b>levers</b> the portfolio — it magnifies gains <em>and</em> losses. Many clients/mandates forbid shorting.</div>
+<div class="def"><span class="tag">📘 Dollar-neutral portfolio</span>
+Weights sum to <b>0</b>: long $X of one asset, short $X of the other ⟹ "investing without using your own money". Some hedge funds get close to this; not used further in this course.</div>
+</div>
+
+<div class="formula"><span class="tag">🧮 Weights = share of MARKET VALUE (not share count!)</span>
+<div class="eq">w<sub>A</sub> = MV<sub>A</sub>/(MV<sub>A</sub> + MV<sub>B</sub>) = q<sub>A</sub>p<sub>A</sub>/(q<sub>A</sub>p<sub>A</sub> + q<sub>B</sub>p<sub>B</sub>)</div>
+<div class="eq">r<sub>P</sub> = (q<sub>A</sub>p<sub>A</sub>r<sub>A</sub> + q<sub>B</sub>p<sub>B</sub>r<sub>B</sub>)/(q<sub>A</sub>p<sub>A</sub> + q<sub>B</sub>p<sub>B</sub>)</div>
+q = number of shares, p = price per share, MV = q × p.</div>
+
+<h3>2. Portfolio Variance &amp; Standard Deviation</h3>
+<div class="formula"><span class="tag">🧮 Two-asset variance — MEMORIZE</span>
+<div class="eq">σ<sub>P</sub>² = w<sub>A</sub>²σ<sub>A</sub>² + w<sub>B</sub>²σ<sub>B</sub>² + <mark class="p">2ρ<sub>A,B</sub>w<sub>A</sub>w<sub>B</sub>σ<sub>A</sub>σ<sub>B</sub></mark></div>
+<div class="eq">σ<sub>P</sub> = √(σ<sub>P</sub>²)</div></div>
+<ul>
+<li>Terms 1 &amp; 2: <b>squared</b> weights × variances ⟹ always ≥ 0.</li>
+<li>Term 3: the <mark>interaction term</mark> — 5 inputs (ρ, two weights, two σ's). For a long-only portfolio, <b>ρ is the only input that can be negative</b> ⟹ correlation decides whether diversification helps a little or a lot.</li>
+</ul>
+
+<div class="example"><span class="tag">✏️ Solved — the running example (used all module)</span>
+50/50, r<sub>A</sub>=5%, r<sub>B</sub>=11%, σ<sub>A</sub>=3%, σ<sub>B</sub>=8%, ρ=0.7:
+<div class="eq">σ<sub>P</sub> = √(0.5²·0.03² + 0.5²·0.08² + 2·0.7·0.5·0.5·0.03·0.08) = <b>5.162%</b></div>
+r<sub>P</sub> = 8%. Looks like σ<sub>P</sub> just sits "between" 3% and 8% like the return does — <mark class="p">that interpretation is WRONG</mark> (see §6).</div>
+
+<h3>3. Coefficient of Variation &amp; 4. Sharpe Ratio for a portfolio</h3>
+<div class="split">
+<div class="formula"><span class="tag">🧮 CV (lower = better)</span>
+<div class="eq">CV<sub>P</sub> = σ<sub>P</sub>/r<sub>P</sub></div>
+Portfolio: 5.162/8 = <b>0.645</b><br>B alone: 8/11 = <b>0.727</b><br>⟹ adding A gave less vol per unit of return than B alone.</div>
+<div class="formula"><span class="tag">🧮 Sharpe (higher = better)</span>
+<div class="eq">SR<sub>P</sub> = (r<sub>P</sub> − r<sub>f</sub>)/σ<sub>P</sub></div>
+r<sub>f</sub>=1%: Portfolio (8−1)/5.162 = <b>1.356</b><br>A: (5−1)/3 = 1.333 &nbsp;•&nbsp; B: (11−1)/8 = 1.25<br>⟹ portfolio beats <mark class="g">both</mark> assets.</div>
+</div>
+<div class="sticky"><b>💡 The "magic":</b> combining two assets gave a better risk/return trade-off than either one alone. The hidden hero is ρ &lt; 1.</div>
+
+<h3>5. Getting the weights right in practice</h3>
+<div class="split">
+<div class="def"><span class="tag">📘 Mark-to-market</span>
+Value a position at the market's official close. Easy for exchange-traded stocks.</div>
+<div class="def"><span class="tag">📘 Mark-to-model</span>
+For rarely traded assets (e.g., real estate) there is no close ⟹ value from a model (firm's own or regulator-prescribed), ideally daily — otherwise you can't compute returns, let alone volatility.</div>
+</div>
+<p>Global portfolios also need <b>one agreed snapshot time</b> for all prices (e.g., London close / GMT), since exchanges close at different hours.</p>
+
+<h3>6. Linearity vs Non-linearity ⭐ (core idea of the module)</h3>
+<table>
+<tr><th>Return</th><th>Standard deviation</th></tr>
+<tr><td><mark class="g">LINEAR</mark> in the asset returns. Long-only ⟹ r<sub>P</sub> always lies between r<sub>A</sub> and r<sub>B</sub>; set a weight to 0 ⟹ r<sub>P</sub> = the other asset's return. Shorting can push it outside the range, but it stays linear.</td>
+<td><mark class="p">NON-LINEAR</mark>: (i) the sum sits under a square root, (ii) the cross term appears whenever ρ ≠ 0.</td></tr>
+</table>
+<div class="example"><span class="tag">✏️ Solved — same portfolio, ρ = −0.8</span>
+<div class="eq">σ<sub>P</sub> = √(0.5²·0.03² + 0.5²·0.08² + 2·(−0.8)·0.5·0.5·0.03·0.08) = <b>2.94%</b></div>
+Lower than <mark>both</mark> σ<sub>A</sub> = 3% and σ<sub>B</sub> = 8%!</div>
+<div class="keypt"><span class="tag">⭐ Hedging</span>
+Strong negative correlation ⟹ one asset <b>hedges</b> the other. For a long-only portfolio, <mark class="p">negative correlation is the ONLY way</mark> to get portfolio variance below every individual asset's variance. Price: you usually give up some return too.</div>
+
+<div class="formula"><span class="tag">🧮 Generalising to N assets (needed in Portfolio Management course)</span>
+<div class="eq">r<sub>P</sub> = Σ<sub>i=1..N</sub> w<sub>i</sub>r<sub>i</sub></div>
+<div class="eq">σ<sub>P</sub> = √( Σ<sub>i=1..N</sub> Σ<sub>j=1..N</sub> w<sub>i</sub>w<sub>j</sub>σ<sub>i</sub>σ<sub>j</sub>ρ<sub>i,j</sub> ) &nbsp;&nbsp;(ρ<sub>i,i</sub> = 1)</div>
+Later written with vectors &amp; matrices: σ<sub>P</sub>² = wᵀΣw.</div>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Correlation</h2>
+  <div class="kw">🔑 Keywords: Diversification • Hedging • Perfect Hedge • Variance Reduction • Pearson • Spearman • Kendall</div>
+</div>
+
+<h3>1. Diversification = absence of perfect correlation</h3>
+<div class="def"><span class="tag">📘 Diversification</span>
+A <b>risk-management</b> strategy: spread money across companies, industries, sectors and asset classes that <mark>don't move in lockstep</mark>. It is <b>not</b> a return-maximising strategy — a concentrated bet can win over a short window, but over time a diversified portfolio usually beats most concentrated ones. Classic pair: when stocks rise, bond yields tend to fall (negative correlation).</div>
+<div class="sticky blue"><b>🎬 10 movie critics analogy:</b> if all 10 always agree (ρ = 1), you only need one of them. Perfect correlation = zero diversity of opinion = zero diversification.</div>
+<div class="keypt"><span class="tag">⭐ The rule</span>
+ρ ranges −1 … +1. <b>ρ = 1 ⟹ no benefit.</b> <mark class="g">Any ρ &lt; 1 — even 0.99 — gives some benefit</mark>. The lower ρ goes, the bigger the benefit; maximum at ρ = −1.</div>
+
+<h3>2. Same portfolio, five correlations</h3>
+<p>50/50 A &amp; B, σ<sub>A</sub>=3%, σ<sub>B</sub>=8% (r<sub>A</sub>=5%, r<sub>B</sub>=11%):</p>
+<table>
+<tr><th>ρ<sub>A,B</sub></th><th>σ<sub>P</sub></th><th>Comment</th></tr>
+<tr><td>+1.0</td><td><b>5.50%</b></td><td>Exactly the midpoint of 3% &amp; 8% — the only case where σ behaves linearly</td></tr>
+<tr><td>+0.5</td><td>4.92%</td><td></td></tr>
+<tr><td>0</td><td>4.27%</td><td>Between 3% and 8% but <mark>below</mark> the 5.5% midpoint ⟹ σ is non-linear. Knowing one return's sign tells you nothing about the other's</td></tr>
+<tr><td>−0.5</td><td>3.50%</td><td></td></tr>
+<tr><td>−0.77</td><td>3.00%</td><td>Same risk as A alone, but <b>higher return</b> (B adds return) ⟹ higher Sharpe than A</td></tr>
+<tr><td>−1.0</td><td><b>2.50%</b></td><td><mark class="p">Perfect hedge</mark> — minimum-variance mix for these weights (long-only)</td></tr>
+</table>
+<ul>
+<li>σ<sub>P</sub> vs ρ is a <b>curve, not a straight line</b>. (Optimal portfolios trace a curve called the <em>Efficient Frontier</em> — Portfolio Management course.)</li>
+<li>Long-only: σ<sub>P</sub> can fall <em>below</em> the lower σ, but can never exceed the higher σ.</li>
+<li>Perfect hedges (ρ = −1) basically don't exist in real data — but they appear <b>in theory</b> when we derive option prices (a derivative hedged by its underlying ⟹ a risk-free combination).</li>
+</ul>
+<div class="keypt"><span class="tag">⭐ Takeaway</span>
+Adding a security with <b>low correlation and higher expected return</b> can improve a portfolio: more return for the same (or less) risk.</div>
+
+<h3>3. Quantifying the diversification benefit</h3>
+<div class="formula"><span class="tag">🧮 Variance reduction vs the ρ = 1 case</span>
+<div class="eq">Reduction = σ<sub>P</sub>²(ρ=1) − σ<sub>P</sub>²(ρ) = <mark>(1 − ρ) · 2w<sub>A</sub>w<sub>B</sub>σ<sub>A</sub>σ<sub>B</sub></mark></div>
+ρ = 1 ⟹ reduction 0. ρ = 0 ⟹ large. ρ &lt; 0 ⟹ largest. Lower σ<sub>P</sub> ⟹ better Sharpe.</div>
+
+<div class="formula"><span class="tag">🧮 When does adding asset B to a portfolio of only A help?</span>
+Need σ<sub>Q</sub>² &lt; σ<sub>A</sub>² with w<sub>B</sub> = 1 − w<sub>A</sub>:
+<div class="eq">ρ<sub>A,B</sub> &lt; [ (1 − w<sub>A</sub>²)σ<sub>A</sub>² − (1 − w<sub>A</sub>)²σ<sub>B</sub>² ] / [ 2w<sub>A</sub>(1 − w<sub>A</sub>)σ<sub>A</sub>σ<sub>B</sub> ]</div>
+Only works for 2 assets — with 3+ assets just compute the portfolio σ and compare.</div>
+<p class="doodle">Figure in lesson: 3-D surface of σ<sub>P</sub> against weight and ρ for σ<sub>A</sub>=0.15, σ<sub>B</sub>=0.20 — the valley deepens as ρ → −1.</p>
+
+<h3>4. Three ways to measure correlation</h3>
+<h4>4.1 Pearson — linear association</h4>
+<div class="formula"><span class="tag">🧮 Pearson</span>
+<div class="eq">ρ<sub>AB</sub> = σ<sub>AB</sub> / (σ<sub>A</sub>σ<sub>B</sub>) &nbsp;&nbsp; (σ<sub>AB</sub> = covariance)</div></div>
+<ul>
+<li>Picture: fit the best straight line through the X–Y scatter; ρ measures <b>how tightly the points hug that line</b>. All on an upward line ⟹ +1; downward ⟹ −1; shapeless cloud ⟹ ≈ 0.</li>
+<li>Assumptions: pairs independent, <mark>(bivariate) normal</mark>, no outliers ⟹ a <b>parametric</b> measure.</li>
+<li>Why normality matters (optional): the full −1…+1 range is only reachable for bivariate normal data. Bivariate lognormal ⟹ range ≈ [−0.37, 1]; one normal + one lognormal ⟹ ≈ [−0.76, 0.76].</li>
+</ul>
+
+<h4>4.2 Spearman ρ<sup>S</sup> — monotonic association (ranks)</h4>
+<div class="example"><span class="tag">✏️ Why we need it</span>
+X = 0…10, Y = X³. Perfect relationship, yet Pearson = <b>0.9095</b> (penalised for not being a line). Spearman on ranks = <mark class="g">1</mark>.</div>
+<div class="formula"><span class="tag">🧮 Spearman</span>
+Replace each value with its rank (ties get the average rank), then apply Pearson to the ranks. Shortcut:
+<div class="eq">d<sub>i</sub> = rank(X<sub>i</sub>) − rank(Y<sub>i</sub>), &nbsp;&nbsp; ρ<sup>S</sup> = 1 − 6Σd<sub>i</sub>² / [ n(n² − 1) ]</div></div>
+<p>Good for traders asking "does B go up when A goes up?" — cares only about <b>order</b>, robust to outliers &amp; skew (non-parametric).</p>
+<div class="alert"><span class="tag">⚠️ Neither is magic</span>
+X = −3…3, Y = X² (perfect relationship): <b>Pearson = 0 AND Spearman = 0</b>. Quadratic isn't linear (Pearson blind) and isn't monotonic over this range (Spearman blind).</div>
+
+<h4>4.3 Kendall τ — concordant vs discordant pairs</h4>
+<ol>
+<li>Rank X and Y; sort rows by rank of X.</li>
+<li>For each Y-rank, count later Y-ranks that are higher (concordant, c<sub>i</sub>) and lower (discordant, d<sub>i</sub>).</li>
+<li>C = Σc<sub>i</sub>, D = Σd<sub>i</sub>.</li>
+</ol>
+<div class="formula"><span class="tag">🧮 Kendall</span><div class="eq">τ = (C − D)/(C + D)</div></div>
+<div class="example"><span class="tag">✏️ Two analysts ranking 15 stocks (A…O)</span>
+Analyst 1: A B C D E F G H I J K L M N O<br>Analyst 2: A C D B E F G J M H I K L N O<br>
+τ = <b>0.8476</b> ⟹ strong agreement. (Data are letters ⟹ Pearson impossible; ranks work fine.)</div>
+<table>
+<tr><th>Measure</th><th>Detects</th><th>Data</th><th>Notes</th></tr>
+<tr><td>Pearson ρ</td><td>Linear</td><td>Quantitative, normal</td><td>Parametric; outlier-sensitive</td></tr>
+<tr><td>Spearman ρ<sup>S</sup></td><td>Monotonic</td><td>Quantitative or ordinal</td><td>Usually larger than τ</td></tr>
+<tr><td>Kendall τ</td><td>Monotonic</td><td>Quantitative or ordinal</td><td><mark>Preferred</mark>: more efficient, more robust to outliers &amp; <b>tied ranks</b></td></tr>
+</table>
+<div class="alert"><span class="tag">⚠️ Sample caution</span>
+Computed from a <b>sample</b>, ρ, ρ<sup>S</sup> and τ are random variables — you need a formal significance test before trusting them (beyond this course).</div>
+
+<div class="back-to-top"><a href="#l1">← Lesson 1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Exchange-Traded Funds (ETFs)</h2>
+  <div class="kw">🔑 Keywords: ETF • NAV • Benchmark • Select SPDRs • Expense Ratio • Tracking Error • Passive vs Active Management • Robo-advisors</div>
+</div>
+
+<h3>1–2. What an ETF is</h3>
+<div class="def"><span class="tag">📘 ETF</span>
+A <b>basket of securities</b> that trades on an <b>exchange</b> (not OTC) like a stock. It holds a whole portfolio, yet counts as <mark>one single security</mark> ⟹ diversification in one click.</div>
+<ul>
+<li><b>First ETF: SPY</b> (~30 years ago), tracks the S&amp;P 500 (500 largest US stocks by market cap). Still trading.</li>
+<li>Early ETFs tracked benchmarks: NASDAQ-100 (QQQQ), Dow Jones Industrial Average (DIA).</li>
+<li>Why they caught on: with only $10,000 and no fractional shares, a small investor couldn't buy the whole index — an ETF lets them own "the market" without picking stocks.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Net Asset Value</span>
+<div class="eq">NAV = (Assets − Liabilities) / ETF shares outstanding</div>
+Computed once a day after the tracked markets close (US equity ETF: after 4:00 pm ET).</div>
+<div class="alert"><span class="tag">⚠️ Stale NAV</span>
+A US-listed ETF tracking the FTSE 100: London closes ~11:30 am ET, so the NAV is fixed then, but the ETF keeps trading in the US until 4:00 pm ⟹ its traded price can drift away from the (stale) NAV for those hours.</div>
+
+<h3>Sector ETFs — the 11 Select SPDRs</h3>
+<table>
+<tr><th>Ticker</th><th>Sector</th><th>Ticker</th><th>Sector</th></tr>
+<tr><td>XLC</td><td>Communication Services</td><td>XLI</td><td>Industrials</td></tr>
+<tr><td>XLY</td><td>Consumer Discretionary</td><td>XLK</td><td>Information Technology</td></tr>
+<tr><td>XLP</td><td>Consumer Staples</td><td>XLB</td><td>Materials</td></tr>
+<tr><td>XLE</td><td>Energy</td><td>XLRE</td><td>Real Estate</td></tr>
+<tr><td>XLF</td><td>Financials</td><td>XLU</td><td>Utilities</td></tr>
+<tr><td>XLV</td><td>Health Care</td><td></td><td></td></tr>
+</table>
+<div class="keypt"><span class="tag">⭐ Correlation matrix of the 11 sectors (2021)</span>
+<ul>
+<li>Diagonal = 1 (self-correlation); off-diagonals −1…+1.</li>
+<li><b>Lowest:</b> <mark class="g">Utilities (XLU) vs Energy (XLE) ≈ 0.56%</mark> — utilities' prices are regulated by governments, so they don't follow the market much; XLU also has the lowest correlation with the whole market.</li>
+<li><b>Highest:</b> <mark class="p">≈ 86%</mark> for Industrials–Financials and Industrials–Materials.</li>
+<li>Every other pair is positively correlated.</li>
+</ul></div>
+<p>Other issuers (Invesco, Vanguard, Fidelity, State Street, iShares) offer their own sector ETFs, e.g., XSW, RYT, VGT, XSD, IGM, FTXL, QTEC.</p>
+<div class="example"><span class="tag">✏️ Inside XLK (tech) — top holdings, June 2024</span>
+MSFT 22.58% • AAPL 21.05% • NVDA 5.87% • AVGO 4.76% • AMD 2.64% • CRM 2.39% • QCOM 2.38% • ADBE 2.12% • ORCL 2.03% • AMAT 1.94%<br>
+⟹ ~44% in just two stocks! A "diversified" ETF can still be top-heavy.</div>
+
+<h3>3. Benefits ✅ vs 4. Disadvantages ❌</h3>
+<div class="split">
+<div>
+<ul class="chk">
+<li><b>Broad diversification</b> with one purchase (incl. crypto ETFs: BITW, BLOK, BLCN, LEGR, KOIN).</li>
+<li><b>Professional management</b> — active pickers or passive index trackers; handles rebalancing for you.</li>
+<li><b>Trading flexibility</b> — trades all day like a stock and <mark>can be shorted</mark>. An open-ended mutual fund only trades once a day at the close.</li>
+<li><b>Low fees / low transaction costs</b> (commission + market impact). Note: the top ~50 S&amp;P names are far cheaper to trade than the bottom 100.</li>
+</ul></div>
+<div>
+<ul class="cross">
+<li><b>Broker commissions</b> (mutual-fund buyers usually buy direct from the fund). Thinly traded ETFs ⟹ wide <b>bid–ask spread</b>.</li>
+<li><b>Expense ratio</b> is charged regardless of performance: flat year ⟹ negative net return.</li>
+<li><mark class="p">Tracking error</mark> — the fund can deviate from its benchmark ⟹ extra cost + underperformance.</li>
+<li><b>Limited diversification</b> — sector ETFs remove company (idiosyncratic) risk but keep <b>industry risk</b>.</li>
+<li><b>Index-inclusion effects</b> — a stock in many ETFs enjoys extra demand; dropped from an index / downgraded ⟹ demand falls ⟹ volatility around rebalancing dates.</li>
+</ul></div>
+</div>
+
+<h3>5. Passive vs 6. Active management</h3>
+<table>
+<tr><th></th><th>Passive ETF</th><th>Active ETF</th></tr>
+<tr><td>Goal</td><td><b>Track</b> an index</td><td><b>Beat</b> a benchmark / peers</td></tr>
+<tr><td>Transparency</td><td>High — holdings mirror the index</td><td>Lower; manager may deviate</td></tr>
+<tr><td>Turnover &amp; costs</td><td>Low turnover ⟹ low transaction costs, low fee, few capital gains</td><td>Specialist teams, infrastructure, analytics ⟹ <mark class="p">higher fees</mark></td></tr>
+<tr><td>Depends on</td><td>Index</td><td>Manager skill</td></tr>
+<tr><td>Who buys</td><td>Small investors wanting market exposure; <b>robo-advisors</b></td><td>Investors betting on manager skill</td></tr>
+</table>
+<div class="alert"><span class="tag">⚠️ Reality check</span>
+Only about <mark>1% of active ETF managers outperformed the S&amp;P 500</mark> (Chen, 2022). An underperforming active manager = higher cost <b>and</b> lower return. (Lesson chart: active ETFs' expense ratios sit well above passive ones.)</div>
+<div class="def"><span class="tag">📘 Robo-advisors (FinTech)</span>
+AI/algorithmic platforms, among the <b>largest ETF investors</b>. Mostly use cheap passive ETFs; their added value is <b>timing</b> — <mark class="b">sector rotation</mark> (when to enter, hold, exit a sector), tailored to the client's risk, cash flow and taxes.</div>
+
+<h3>7. Sector selection vs stock selection</h3>
+<div class="split">
+<div class="def"><span class="tag">📘 Sector selection</span>
+Top-down / macro: business cycles, monetary policy, employment, housing, FX. Rotate across sectors &amp; regions, then pick an ETF. No single-company risk.</div>
+<div class="def"><span class="tag">📘 Stock selection</span>
+Far more choices; compare with peers (relative analysis) or the industry. Carries <b>idiosyncratic risk</b>. Tools: fundamental, technical, behavioral, sentiment, statistical analysis. Harder — but the right stock (or crypto) can return thousands of %, impossible for a sector ETF.</div>
+</div>
+<div class="sticky"><b>📌 Asset classes so far:</b> bonds, equities, cryptocurrencies, and now ETFs (treated as a separate class in this program, even though they hold the other three).</div>
+
+<div class="back-to-top"><a href="#l2">← Lesson 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — Volatility &amp; Correlations</h2>
+  <div class="kw">🔑 Keywords: Asset Allocation ETF • Fund-of-Funds • "Taking a hit" • VIX • Correlation breakdown in stress</div>
+</div>
+
+<h3>1. Asset allocation ETFs</h3>
+<div class="def"><span class="tag">📘 Fund-of-funds</span>
+An ETF holding <b>different asset classes</b> by owning other ETFs. Example: <b>AOR</b> — iShares Core Growth Allocation ETF (equities + fixed income, via other iShares ETFs, tracking a proprietary index). One security = a portfolio of portfolios.</div>
+<p><b>Trade-off:</b> an extra layer of diversification, but also an <mark class="p">extra layer of management fees</mark>. DIY asset allocation avoids that fee but needs skill to select and manage.</p>
+
+<h3>Early 2022 — everything "took a hit" 📉</h3>
+<table>
+<tr><th>Asset class</th><th>What happened</th></tr>
+<tr><td><b>Bonds</b> (UK gilts)</td><td>18 Jan 2022: gilt yields hit their highest since COVID began, on expected Bank of England rate hikes. Rates ↑ ⟹ cash flows discounted more ⟹ <b>bond prices ↓</b>.</td></tr>
+<tr><td><b>Bitcoin</b></td><td>18 Jan close $42,390 → 22 Jan $35,103: return = 35,103/42,390 − 1 = <mark class="p">−17.2%</mark> in 4 days. Then 22 Jan → 6 Feb ($42,423): <mark class="g">+20.9%</mark> in ~2 weeks. (Lesson's text says "lost 18.9%", but its own numbers give −17.2%. Also note: to recover from −17.2% you need +20.9% — losses and gains aren't symmetric.)</td></tr>
+<tr><td><b>Tech sector</b></td><td>3 Feb 2022: tech ETFs (Invesco, SMH, ARKW) −2.4% in a day, NASDAQ −3%, XLK fell. Many stocks, one sector ⟹ <b>industry risk</b> remains.</td></tr>
+<tr><td><b>Meta</b></td><td>3 Feb 2022: −26%, ≈ <b>$251 bn</b> of market cap wiped out (≈ Finland's annual GDP) — the largest one-day market-cap loss ever at that time.</td></tr>
+</table>
+
+<h3>2. Correlations — within and across asset classes</h3>
+<ul>
+<li><b>Within an asset class:</b> high. E.g., bonds of nearby maturities move together — later exploited by <mark class="b">PCA</mark> (principal component analysis) in Financial Econometrics.</li>
+<li><b>Within a sector:</b> high when a common factor hits — the March 2020 pandemic shock hammered all travel stocks at once.</li>
+<li><b>Across asset classes:</b> less obvious, but in early 2022 three different classes fell within weeks — during a period of high volatility.</li>
+</ul>
+
+<h3>2.2–2.3 Volatility and correlation are linked</h3>
+<ul>
+<li>Volatility <b>changes over time</b>; the <b>VIX</b> index tracks expected volatility (lesson: of S&amp;P 100 members). Excess kurtosis reminds us that σ alone is a poor summary for non-normal returns.</li>
+<li>Variance belongs to <b>one</b> distribution; correlation needs <b>two</b>. Covariance = correlation × σ × σ ⟹ scale depends on the assets (Bitcoin vs bonds); correlation is scale-free (−1…+1).</li>
+<li>Correlations also <b>change over time</b>, and (Loretan &amp; English) are typically <mark>higher when volatility is high</mark>.</li>
+</ul>
+<div class="alert"><span class="tag">⚠️ The sobering lesson of the module</span>
+Diversification — the whole promise of low correlation — can be <mark class="p">taken away exactly when you need it most</mark>: in highly volatile, falling markets.</div>
+<p class="doodle">Lesson exercise: two sector-correlation heatmaps (2021 vs 2022). The "hotter" (higher-correlation) matrix should be 2022, the more volatile year.</p>
+<div class="sticky blue"><b>➡️ Next module:</b> another source of volatile returns — <b>leverage</b> — plus a new asset class: <b>options</b>.</div>
+
+<div class="back-to-top"><a href="#l3">← Lesson 3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READING 1 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading 1 — Robison et al., <em>Financial Management for Small Businesses</em>, Ch. 4 "Managing Risk"</h2>
+  <div class="kw">Lindon Robison • MSU Open Textbook, 2nd OER ed. (2021) • Lesson 1: Intro → Sharing Risky Outcomes • Lesson 2: Insurance, Diversification, Risk-Reducing Investments</div>
+</div>
+
+<h3>Risk vs uncertainty</h3>
+<p>Old distinction: a coin toss (known probabilities) is "risky"; a thumbtack toss (unknown probabilities) is "uncertain". Today the words are used interchangeably because <b>all probabilities are subjective</b>. Useful modern reading: an event is <em>uncertain</em> if outcomes are unknown, and <mark>risky</mark> if it is uncertain <b>and</b> it changes the decision maker's well-being.</p>
+
+<h3>Statistical toolkit</h3>
+<ul>
+<li><b>pdf</b> assigns probabilities to outcomes (discrete if finitely many outcomes, continuous otherwise). A <b>random variable</b> attaches numbers to outcomes.</li>
+<li><b>Expected value</b> E(y) = Σ p<sub>j</sub>y<sub>j</sub> (the "first moment", the fulcrum of the pdf). The <b>mean</b> is the special case of equally likely observations.</li>
+<li><b>Variance</b> σ² = Σ p<sub>j</sub>(y<sub>j</sub> − E(y))²; we square because raw deviations always sum to 0. Sample variance divides by <mark>n − 1</mark>; population by n.</li>
+</ul>
+<div class="example"><span class="tag">✏️ Table 4.1 — same mean, different risk</span>
+Economy: recession 20% / stable 60% / growth 20%.<br>
+A: −20%, 20%, 40% ⟹ E = 16%, σ² = 0.039 (σ = 19.6%)<br>
+B: −40%, 20%, 60% ⟹ E = 16%, σ² = 0.103 (σ = 32.0%) ⟹ B is riskier.</div>
+
+<div class="formula"><span class="tag">🧮 Risk premium &amp; certainty equivalent</span>
+<div class="eq">y<sub>CE</sub> = E(y) − (λ/2)·σ²<sub>y</sub> &nbsp;&nbsp;|&nbsp;&nbsp; risk premium = (λ/2)·σ²<sub>y</sub></div>
+Will you pay to swap the gamble for its expected value for sure? Pay &gt; 0 ⟹ <b>risk averse</b>; pay 0 ⟹ <b>risk neutral</b>; pay to <em>keep</em> the gamble ⟹ <b>risk preferring</b>. λ/2 = how much CE income falls per extra unit of variance.</div>
+<div class="def"><span class="tag">📘 EV (expected value–variance) efficient set</span>
+Risk-averse investors: same mean ⟹ prefer smaller variance; same variance ⟹ prefer larger mean. Can't rank "higher mean AND higher variance" without knowing λ. The efficient investments form the <b>EV frontier</b>; the tangent slope at a point = that investor's risk coefficient, and its vertical intercept = the certainty equivalent.</div>
+
+<h3>Normal pdf</h3>
+<p>Symmetric, fully described by mean &amp; variance. ±1σ ≈ 68%, ±2σ ≈ 95%, ±3σ ≈ 99.74%. Example: stocks with r = 18.92%, σ = 16.18% ⟹ 68.26% chance next year's return is between 2.74% and 35.1%. <b>Sampling error:</b> small samples look gappy and non-normal even when the true pdf is normal.</p>
+
+<h3>Direct vs indirect outcome variables</h3>
+<p>ε = direct outcome (e.g., prices), y(ε) = indirect outcome the firm cares about (e.g., income). Usually monotonic, but not always. A distressed firm that only survives if income ≥ survival level y<sub>d</sub> may rationally <b>increase</b> variance to maximise survival odds ⟹ <mark class="b">Roy's safety-first rule: minimise Pr(y &lt; y<sub>d</sub>)</mark>. Lesson: judge risk attitude on the <b>direct</b> variable — what looks risk-loving on y may be risk-averse on survival.</p>
+
+<h3>Firm responses to risk</h3>
+<p>Goal: move the firm onto its EV frontier, at the point matching its risk preference. External responses (pay others to absorb risk) vs internal (change the mix of safe and risky investments): ① share risk, ② insure, ③ diversify, ④ buy risk-reducing inputs, ⑤ choose a capital structure (leverage).</p>
+
+<h4>① Sharing risky outcomes</h4>
+<div class="formula"><span class="tag">🧮 Pooling independent risks</span>
+<div class="eq">Var(a + bx) = b²σ²<sub>x</sub> &nbsp;&nbsp;|&nbsp;&nbsp; n identical independent partners share the average ⟹ σ = σ<sub>x</sub>/√n, mean unchanged</div></div>
+<div class="example"><span class="tag">✏️ Coin-toss business</span>
+Win $8,000 or lose $5,000 (50/50): mean $1,500, σ = $6,500. Two partners averaging ⟹ σ ≈ $4,596 (≈ −30%). Ten partners ⟹ σ ≈ $2,055 (≈ −70%). Partnership 30/70 with (10%, 5%) and (12%, 6%), independent ⟹ E = 11.4%, σ ≈ 4.5% — below both partners' solo risk.</div>
+
+<h4>② Insurance</h4>
+<p>An insurer pools many independent, geographically and type-diverse risks so its own risk becomes small.</p>
+<div class="example"><span class="tag">✏️ Discrete disaster (fire) insurance</span>
+Property W = $100,000, p(fire) = 1% ⟹ risk-neutral break-even premium = pW = <b>$1,000</b>. A risk-averse owner may pay a bit more (e.g., +$150) for peace of mind.</div>
+<div class="example"><span class="tag">✏️ Revenue insurance</span>
+Normal y = 100 (60%), partial 50 (30%), failure 0 (10%); policy covers δ = 80% (moral hazard ⟹ never 100%). Insured outcomes 100 − π, 80 − π, 80 − π. Equating expected values ⟹ break-even premium π ≈ <b>17% of normal income</b>.</div>
+
+<h4>③ Diversification</h4>
+<div class="example"><span class="tag">✏️ Umbrellas &amp; sunglasses ☂️🕶️</span>
+Rain / mixed / sunny (⅓ each). Sunglasses 0, 10, 20%; umbrellas 20, 10, 0%. Each: E = 10%, σ = 8.16%. 50/50 portfolio: <mark class="g">10% in every state ⟹ σ = 0</mark>, because ρ = −1.</div>
+<ul>
+<li><b>Covariance</b> multiplies the two deviations in the same state (not squared) ⟹ can be negative. ρ = Cov/(σ<sub>1</sub>σ<sub>2</sub>).</li>
+<li>Portfolio variance = w<sub>1</sub>²σ<sub>1</sub>² + w<sub>2</sub>²σ<sub>2</sub>² + 2w<sub>1</sub>w<sub>2</sub>Cov ⟹ same formula as Lesson 1.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Beta of a new investment vs the firm's portfolio</span>
+<div class="eq">β = Cov(r<sub>j</sub>, r<sub>p</sub>) / Var(r<sub>p</sub>) &nbsp;&nbsp; (slope of the least-squares line r<sub>j</sub> = α + βr<sub>p</sub> + ε)</div>
+Book example (2012–16 data): β ≈ 0.48 ⟹ a 10% move in the firm's portfolio comes with ≈ 4.8% in the new investment ⟹ diversifies about half the risk. <b>β = −1</b> ⟹ all risk can be diversified; <b>β = +1</b> ⟹ adds no diversification, only accentuates risk.</div>
+
+<h4>④ Risk-reducing investments</h4>
+<div class="example"><span class="tag">✏️ Irrigation</span>
+Five equally likely moisture states. Without irrigation: E = $89.60, σ = $26.43. With irrigation: E = $87.60 per acre in the book's table, before the annualised irrigation cost π (≈ $15/acre), σ = $16.28. Lower mean <b>and</b> lower risk ⟹ a risk-neutral manager skips irrigation; a risk-averse one compares certainty equivalents E − (λ/2)σ². The book's break-even is λ ≈ 0.009: managers more risk-averse than that prefer irrigation.</div>
+<div class="sticky blue"><b>🔗 Lesson link:</b> Robison's partnership, umbrellas/sunglasses and β examples are the "small-business" version of Lessons 1–2: correlation (or independence) is what cuts risk without cutting the mean.</div>
+
+<!-- ================= READING 2 ================= -->
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading 2 — Diez, Barr &amp; Çetinkaya-Rundel, <em>OpenIntro Statistics</em> (4th ed.)</h2>
+  <div class="kw">Lesson 1: Ch. 2, pp. 39–48 (summarising numerical data) • Lesson 2: Ch. 8, pp. 310–316 (fitting a line, residuals, correlation)</div>
+</div>
+<p class="doodle">The PDF sits behind a $0 checkout on openintro.org, so these are concept notes for the assigned sections; cross-check page details in your copy.</p>
+<div class="split">
+<div class="reading"><span class="tag">📗 Ch. 2 — Numerical data</span>
+<ul>
+<li><b>Scatterplots</b> show the relationship between two numerical variables (direction, form, strength, outliers).</li>
+<li><b>Dot plots, mean</b> x̄ = Σx<sub>i</sub>/n; a <b>weighted mean</b> when observations count unequally (same idea as portfolio weights).</li>
+<li><b>Histograms</b> show shape: symmetric vs right/left-skewed (tail side), uni/bi/multimodal.</li>
+<li><b>Variance</b> s² = Σ(x<sub>i</sub> − x̄)²/(n − 1), <b>SD</b> s = √s² — "typical distance from the mean".</li>
+</ul></div>
+<div class="reading"><span class="tag">📗 Ch. 8 — Lines &amp; correlation</span>
+<ul>
+<li>Linear model ŷ = b<sub>0</sub> + b<sub>1</sub>x; <b>residual</b> e = y − ŷ (observed − predicted). Residual plots should show no pattern.</li>
+<li><b>Correlation R</b>: strength of the <mark>linear</mark> relationship, always between −1 and 1; 0 ⟹ no linear relationship (a strong curved one can still exist).</li>
+<li>Correlation is unitless and unaffected by shifting/rescaling the variables; it is sensitive to outliers.</li>
+</ul></div>
+</div>
+<div class="sticky"><b>🔗 Lesson link:</b> this is exactly Lesson 2's warning — Pearson only sees straight lines (Y = X³ ⟹ 0.91; Y = X² ⟹ 0).</div>
+
+<!-- ================= READING 3 ================= -->
+<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading 3 — Amirtahmasebi, "Can Cities Be Publicly Traded?" (World Bank Blogs, 2013) + Khan Academy, "ETFs"</h2>
+  <div class="kw">Lesson 3 • Blog: entire post (~20 min) • Video: entire (~10 min)</div>
+</div>
+<div class="reading"><span class="tag">🧭 Blog in brief</span>
+<ul>
+<li>1 Aug 2013: the <b>Nashville Area ETF (ticker NASH)</b> started trading on the NYSE at ≈ $25 — called the first <mark>city-based ETF</mark>.</li>
+<li>Holdings: <b>24 companies</b> headquartered in/around Nashville, each with market cap &gt; $100 m and average daily volume &gt; 50,000 shares.</li>
+<li>Pitch for Nashville: 23 states within 500 miles, 3 interstates, low taxes, diverse economy, skilled workers, universities, low cost of living.</li>
+<li>Earlier state-focused ETFs (Oklahoma, Texas) failed to attract investors despite good performance.</li>
+<li>Caveat: you're buying a fund of <b>local companies</b>, not "the city". Reactions split — "bad idea to index a local economy" vs "investing locally builds resilience".</li>
+<li>Author's open questions: could such tools fund municipal finance / local economic development? Should mayors act like CEOs competing for firms? How could growth spillovers pay for public services?</li>
+</ul></div>
+<div class="sticky blue"><b>🔗 Lesson link:</b> a geographic ETF is the ultimate <b>concentration</b> example — many stocks, but one shared regional factor ⟹ high internal correlation, limited diversification (like sector ETFs and industry risk).</div>
+<div class="reading"><span class="tag">🎥 Khan Academy video — key ideas to know</span>
+An ETF is a pooled fund like a mutual fund, but its shares trade on an exchange <b>all day</b> at market prices (mutual funds price once a day at NAV). Typically index-tracking ⟹ <b>low expense ratios</b>; buying/selling goes through a broker.</div>
+
+<!-- ================= READING 4 ================= -->
+<div class="lesson-hd" id="r4" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading 4 — Loretan &amp; English, "Evaluating Changes in Correlations during Periods of High Market Volatility"</h2>
+  <div class="kw">BIS Quarterly Review, June 2000, pp. 29–36 • Federal Reserve Board economists • Lesson 4 • Entire paper (~1 hr)</div>
+</div>
+<div class="reading"><span class="tag">❓ Question</span>
+Correlations jump in turbulent times (e.g., avg correlation of selected fixed-income yield spreads went from <b>0.11</b> in H1 1998 to <b>0.37</b> after the Aug 1998 Russian crisis). Is that a <b>real change</b> in how markets are linked (contagion, structural breaks)… or just a <mark>statistical by-product of high volatility</mark>?</div>
+
+<div class="example"><span class="tag">✏️ Simulation intuition</span>
+1,000 draws of bivariate normal x, y with ρ = 0.5. Split on |x|: <b>|x| &lt; 1.96</b> ("low vol", 95% of data) ⟹ sample ρ = <b>0.45</b>; <b>|x| ≥ 1.96</b> ("high vol") ⟹ sample ρ = <mark class="p">0.81</mark>. Same true correlation, very different measured ones.</div>
+
+<div class="formula"><span class="tag">🧮 The theorem (Boyer, Gibson &amp; Loretan, 1999) — KNOW THIS</span>
+For bivariate normal x, y with unconditional correlation ρ, the correlation conditional on x ∈ A is
+<div class="eq">ρ<sub>A</sub> = ρ · [ ρ² + (1 − ρ²) · σ<sub>x</sub>² / Var(x | x ∈ A) ]<sup>−1/2</sup></div>
+⟹ if the conditional variance of x is <b>larger</b> than its unconditional variance, |ρ<sub>A</sub>| &gt; |ρ|; if smaller, |ρ<sub>A</sub>| &lt; |ρ|. Proof idea: write x = μ<sub>x</sub> + σ<sub>x</sub>u and y = μ<sub>y</sub> + ρσ<sub>y</sub>u + √(1−ρ²)σ<sub>y</sub>v with u, v independent N(0,1).</div>
+
+<table>
+<tr><th>Quarter's variance of x ÷ true variance</th><th>Median sampled ρ (true ρ = 0.5)</th><th>90% band</th></tr>
+<tr><td>0.3–0.5</td><td>0.36</td><td>0.17–0.53</td></tr>
+<tr><td>0.9–1.1</td><td><b>0.50</b></td><td>0.34–0.64</td></tr>
+<tr><td>1.7–1.9</td><td><mark>0.61</mark></td><td>0.48–0.72</td></tr>
+</table>
+<p class="doodle">Simulated "quarters" of 60 daily pairs, 2.5 million draws. Even with nothing changing, high-vol quarters show higher correlation.</p>
+
+<div class="reading"><span class="tag">📊 Empirical test — FTSE vs DAX</span>
+<ul>
+<li>Daily % returns, start-1991 to mid-1999, quarterly windows (34 quarters). Both markets are large, liquid and close at roughly the same time (no non-synchronous data issue).</li>
+<li>Autumn 1998: high variance <b>and</b> high correlation, as theory predicts.</li>
+<li>Bootstrap (2 million random quarters of 60 pairs from the actual data) ⟹ median ρ and 90% bands as a function of volatility.</li>
+<li>Result: data fit the constant-correlation theory <mark class="g">"surprisingly well"</mark> — only a few of the 34 points fall outside the 90% band.</li>
+<li>So 1998's jump in correlation may be <b>no true change</b> — just low-probability draws from an unchanged distribution. "Contagion" defined as higher measured correlation can be a natural by-product of high volatility.</li>
+</ul></div>
+
+<div class="keypt"><span class="tag">⭐ Implications for risk managers &amp; supervisors</span>
+<ol>
+<li><b>Short estimation windows are dangerous.</b> A calm window ⟹ volatility <em>and</em> correlation too low ⟹ overstate diversification ⟹ <mark class="p">excessive risk-taking</mark>. A turbulent window ⟹ correlations too high ⟹ overly risk-averse positions.</li>
+<li>Recent data still has value (markets change, volatility varies over time) — but don't drop high- or low-volatility periods when choosing the window.</li>
+<li><b>Stress tests / worst-case scenarios</b> must pair high volatility with the <b>higher correlations</b> that come with it — e.g., use conditional correlations from past high-vol episodes (Chase Manhattan used the 1994 bond sell-off, 1994 Mexican peso crisis, 1997 Asian crisis).</li>
+<li>Supervisors reviewing internal models should watch for short data windows and require conditional correlations in stress tests.</li>
+</ol></div>
+<div class="sticky blue"><b>🔗 Lesson link:</b> this paper is the formal backing for Lesson 4's "diversification disappears when you need it most" — and it shows part of that effect is pure statistics, not markets changing.</div>
+
+<div class="back-to-top"><a href="#l4">← Lesson 4</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#f57c00);">
+  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+</div>
+<div class="formula"><span class="tag">🧮 Formulas</span>
+<div class="eq">r<sub>P</sub> = w<sub>A</sub>r<sub>A</sub> + w<sub>B</sub>r<sub>B</sub> &nbsp;|&nbsp; w<sub>A</sub> = MV<sub>A</sub>/(MV<sub>A</sub>+MV<sub>B</sub>), MV = q·p</div>
+<div class="eq">σ<sub>P</sub>² = w<sub>A</sub>²σ<sub>A</sub>² + w<sub>B</sub>²σ<sub>B</sub>² + 2ρw<sub>A</sub>w<sub>B</sub>σ<sub>A</sub>σ<sub>B</sub></div>
+<div class="eq">N assets: σ<sub>P</sub>² = ΣΣ w<sub>i</sub>w<sub>j</sub>σ<sub>i</sub>σ<sub>j</sub>ρ<sub>ij</sub></div>
+<div class="eq">CV<sub>P</sub> = σ<sub>P</sub>/r<sub>P</sub> (lower better) &nbsp;|&nbsp; SR<sub>P</sub> = (r<sub>P</sub> − r<sub>f</sub>)/σ<sub>P</sub> (higher better)</div>
+<div class="eq">Variance reduction vs ρ=1: (1 − ρ)·2w<sub>A</sub>w<sub>B</sub>σ<sub>A</sub>σ<sub>B</sub></div>
+<div class="eq">Pearson ρ = σ<sub>AB</sub>/(σ<sub>A</sub>σ<sub>B</sub>) &nbsp;|&nbsp; Spearman ρ<sup>S</sup> = 1 − 6Σd²/[n(n²−1)] &nbsp;|&nbsp; Kendall τ = (C−D)/(C+D)</div>
+<div class="eq">NAV = (Assets − Liabilities)/shares outstanding</div>
+<div class="eq">Loretan–English: ρ<sub>A</sub> = ρ[ρ² + (1−ρ²)σ<sub>x</sub>²/Var(x|A)]<sup>−1/2</sup></div>
+<div class="eq">Pooling n independent risks: σ → σ/√n &nbsp;|&nbsp; β = Cov(r<sub>j</sub>,r<sub>p</sub>)/Var(r<sub>p</sub>)</div>
+</div>
+<div class="keypt"><span class="tag">⭐ One-liners</span>
+<ol>
+<li>Running example (σ 3% &amp; 8%, 50/50): ρ = 1 → 5.50%, 0.7 → 5.16%, 0.5 → 4.92%, 0 → 4.27%, −0.5 → 3.50%, −0.77 → 3.00%, −0.8 → 2.94%, −1 → 2.50%.</li>
+<li>Return is LINEAR in weights; σ is NON-LINEAR (square root + cross term).</li>
+<li>Any ρ &lt; 1 diversifies; ρ = −1 = perfect hedge (theory only — e.g., option-pricing hedge).</li>
+<li>Long-only: only negative ρ can push σ<sub>P</sub> below every asset's σ.</li>
+<li>Negative weight = short = leverage; weights summing to 0 = dollar-neutral.</li>
+<li>Mark-to-market (exchange close) vs mark-to-model (illiquid assets); agree one snapshot time (e.g., London close/GMT).</li>
+<li>Pearson needs normality &amp; no outliers; Spearman/Kendall use ranks (ordinal OK); Kendall preferred with ties/outliers.</li>
+<li>Y = X³: Pearson 0.91, Spearman 1. Y = X² on −3…3: both 0.</li>
+<li>First ETF: SPY (S&amp;P 500). 11 Select SPDRs (XLK, XLF, XLU…). Lowest sector ρ: XLU–XLE; highest ≈ 86% (XLI–XLF, XLI–XLB).</li>
+<li>ETF vs mutual fund: ETF trades intraday and can be shorted; mutual fund once a day at the close.</li>
+<li>ETF cons: commissions, bid–ask spread, expense ratio, tracking error, industry risk, index-rebalancing effects.</li>
+<li>Only ~1% of active ETF managers beat the S&amp;P 500; robo-advisors favour passive ETFs + sector rotation.</li>
+<li>Fund-of-funds (AOR) = extra diversification + extra fee layer.</li>
+<li>High volatility ⟹ higher measured correlation ⟹ diversification vanishes when needed; stress tests must use conditional (higher) correlations.</li>
+<li>Roy's safety-first: minimise Pr(income &lt; survival level).</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r4">← Reading 4</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 3 register • All the best! 🍀 Next up: leverage &amp; options —</p>
+</div>
+</body>
+</html>
+
