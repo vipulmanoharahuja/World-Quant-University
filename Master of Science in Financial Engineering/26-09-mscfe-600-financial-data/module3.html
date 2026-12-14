@@ -1,0 +1,828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 600 — Module 3: Working with Portfolios and Tick Data | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">L1</a>
+  <a href="#l2">L2</a>
+  <a href="#l3">L3</a>
+  <a href="#l4">L4</a>
+  <a href="#r1">📖 Readings</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE — Financial Data ✦ Register Notes</div>
+  <h1>📊 MODULE 3 ⏱️</h1>
+  <div class="sub">Working with Portfolios &amp; Tick Data</div>
+  <div><span class="badge">Lesson 1: Portfolio Returns</span><span class="badge">Lesson 2: Sharpe &amp; VaR</span><span class="badge">Lesson 3: Tick Data</span><span class="badge">Lesson 4: SVD</span><span class="badge">+ Required Readings 📚</span></div>
+  <p class="doodle">“Diversify across assets, compound across time, and clean before you count.” 🧹</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Portfolio Returns &amp; Variance</a></li>
+    <li><a href="#l2">Lesson 2 — Efficient Frontier, Sharpe Ratio &amp; Downside Risk</a></li>
+    <li><a href="#l3">Lesson 3 — Tick Data</a></li>
+    <li><a href="#l4">Lesson 4 — Singular Value Decomposition</a></li>
+    <li><a href="#r1">📖 Readings L1 — Risk &amp; Return (OpenStax 15.1–15.2)</a></li>
+    <li><a href="#r2">📖 Readings L2 — CAPM, Performance Ratios, After VaR</a></li>
+    <li><a href="#r3">📖 Readings L3 — Cleaning High-Frequency Data</a></li>
+    <li><a href="#r4">📖 Readings L4 — SVD Basics (Murphy 7.5)</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Portfolio Returns &amp; Variance</h2>
+  <div class="kw">🔑 Keywords: Matrix Notation • Percent vs Log Returns • Taylor Link • Arithmetic vs Geometric Mean • Annualising • Portfolio Variance wᵀΣw • Σ = DRD • Correlation &amp; Diversification • Efficient Frontier</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; data = daily adjusted closes of AAPL, AMZN, GOOGL, MSFT, TSLA, Jan 2018 – Dec 2022, 1,258 daily returns.)</p>
+
+<h3>1. Portfolio returns in matrix form</h3>
+<ul>
+<li>Put each asset's return series in a <b>column</b>: <b>r</b> is an m×n matrix (m dates, n assets). Weights <b>w</b> are an n×1 column vector.</li>
+<li>Portfolio return series: <b>r<sub>p</sub> = r · w</b> (in pandas: <code>r @ w</code>). It is a <b>linear combination</b> of the asset columns, so it lives in their span — the chosen assets act as the "basis" of the portfolio.</li>
+<li>If no asset is a perfect linear combination of the others (no perfect multicollinearity), the span has dimension n.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Constraints used in this lesson</span>
+<div class="eq">r<sub>p</sub> = Σ w<sub>i</sub> r<sub>i</sub> &nbsp;|&nbsp; Σ w<sub>i</sub> = 1 (fully invested) &nbsp;|&nbsp; w<sub>i</sub> ≥ 0 (no short selling)</div></div>
+<div class="sticky blue"><b>My note — what if Σw ≠ 1?</b> Σw = 2 means you invested twice your capital ⟹ <b>leverage</b> (borrowed money), so gains and losses are doubled. Σw = 0 means long positions are fully funded by short positions ⟹ a <b>dollar-neutral / long–short</b> portfolio (no net capital; return is measured on the gross exposure).</div>
+
+<h3>2. Percentage (simple) returns</h3>
+<div class="formula"><span class="tag">🧮 Simple return</span>
+<div class="eq">r<sub>t</sub> = (p<sub>t</sub> − p<sub>t−1</sub>) / p<sub>t−1</sub></div></div>
+<ul>
+<li><b>Pro:</b> intuitive — the actual % change in value. <b>Additive across assets</b> ⟹ the right choice for portfolio returns at one date.</li>
+<li><b>Con 1 — not additive over time:</b> +20% then −18% is <b>not</b> +2%; it is 1.2 × 0.82 − 1 = <b>−1.6%</b>.</li>
+<li><b>Con 2 — not symmetric:</b> bounded below at −100% but unbounded above. 100 → 120 is +20%, but 120 → 100 is only −16.7%.</li>
+</ul>
+
+<h3>3. Logarithmic (continuously compounded) returns</h3>
+<div class="formula"><span class="tag">🧮 Log return</span>
+<div class="eq">r<sub>log</sub> = ln(p<sub>t</sub> / p<sub>t−1</sub>) = ln(1 + r<sub>pct</sub>)</div>
+<div class="eq">Multi-period: r<sub>log</sub>(t<sub>i</sub>→t<sub>j</sub>) = Σ single-period log returns (the sum telescopes to ln(p<sub>j</sub>/p<sub>i</sub>))</div></div>
+<ul>
+<li><b>Additive over time</b> for one asset — this is why they're called continuously compounded.</li>
+<li><b>Symmetric:</b> ln(120/100) = +0.182 and ln(100/120) = −0.182.</li>
+<li>Often <b>assumed normal</b> (not always true — see Module 2's fat tails).</li>
+<li><b>Not additive across assets.</b> The weighted average of log returns ≠ the portfolio's log return, because ln(Σ w<sub>i</sub>(1 + R<sub>i</sub>)) ≠ Σ w<sub>i</sub> ln(1 + R<sub>i</sub>) (log is concave ⟹ by Jensen, the weighted average of logs is ≤ the log of the portfolio).</li>
+</ul>
+<div class="keypt"><span class="tag">🎯 Rule of thumb</span>
+<b>Across assets (one date) ⟹ simple returns.</b> &nbsp; <b>Across time (one asset) ⟹ log returns.</b> To get a portfolio's log return series: first build the portfolio value (or simple-return) series, then take logs.</div>
+
+<h3>4. How close are the two? (Taylor expansion)</h3>
+<div class="formula"><span class="tag">🧮 Link</span>
+<div class="eq">ln(1 + R) = R − R²/2 + R³/3 − … ≈ R − R²/2 &nbsp;(for small R)</div>
+<div class="eq">E[r<sub>log</sub>] ≈ E[r<sub>pct</sub>] − σ²/2 &nbsp;&nbsp;(σ² = variance of the percent returns)</div></div>
+<ul>
+<li>Daily returns are mostly about ±1% (MSFT: 25th percentile −0.83%, 75th +1.09%), so the two are very close day to day.</li>
+<li>They <b>diverge when volatility is high</b> (e.g., March 2020) and at lower sampling frequencies (monthly/yearly returns are bigger).</li>
+<li>Check with MSFT: arithmetic daily mean × 252 = 26.6%, log mean × 252 = 21.8%. Gap/252 = 0.000191, and σ²/2 = 0.01955²/2 = 0.000191 ✔ — the formula works.</li>
+</ul>
+<div class="alert"><span class="tag">⚠️ Lesson slip</span>
+The notebook says "σ is the variance of the percent returns". σ is the <b>standard deviation</b>; σ² is the variance (the formula itself is correct).</div>
+
+<h3>5. Arithmetic vs geometric mean</h3>
+<div class="example"><span class="tag">✏️ Example: +20% then −18% on 100 units</span>
+<ul>
+<li>Arithmetic mean = (0.20 − 0.18)/2 = <b>+1%</b> ⟹ predicts 100 × 1.01² = 102.01. <b>Wrong.</b></li>
+<li>Actual path: 100 → 120 → 98.4.</li>
+<li>Geometric mean = √(1.2 × 0.82) − 1 = √0.984 − 1 ≈ <b>−0.8%</b> ⟹ 100 × 0.992² ≈ 98.4 ✔.</li>
+<li>Arithmetic mean of the <b>log</b> returns = ½(ln 1.2 + ln 0.82) = ln √0.984 ⟹ exponentiate ⟹ 0.992 ✔. Same answer as the geometric mean.</li>
+</ul></div>
+<div class="formula"><span class="tag">🧮 Key identity (Exercise 8 idea)</span>
+<div class="eq">R<sub>geo</sub> = [Π(1 + r<sub>i</sub>)]<sup>1/n</sup> − 1 &nbsp;⟹&nbsp; ln(1 + R<sub>geo</sub>) = (1/n) Σ r<sub>log,i</sub></div>
+Proof sketch: take ln of both sides; ln of a product = sum of lns; each ln(1 + r<sub>i</sub>) is a log return. Verified on TSLA, Jun–Sep 2020: both sides ≈ 0.0102 per day.</div>
+<ul>
+<li><b>Geometric mean</b> ⟹ the actual compounded growth rate; use it for <b>historical performance</b>.</li>
+<li><b>Arithmetic mean</b> ⟹ the unbiased estimate of a <b>single future period's expected return</b>; use it in statistical models and <b>portfolio optimisation</b> (this is why the frontier code uses <code>r.mean() * 252</code>).</li>
+</ul>
+
+<h3>6. Annualising</h3>
+<div class="formula"><span class="tag">🧮 Annualisation (N = 252 trading days, 12 months, or 365 for 24/7 assets)</span>
+<div class="eq">Percent returns: R<sub>annual</sub> = (1 + R<sub>geo</sub>)<sup>N</sup> − 1</div>
+<div class="eq">Log returns: R<sub>annual, log</sub> = N · mean(r<sub>log</sub>) &nbsp;⟹&nbsp; back to simple: e<sup>N·mean(r<sub>log</sub>)</sup> − 1</div></div>
+<table>
+<tr><th>Stock (2018–22)</th><th>Daily σ</th><th>Annual (geometric %)</th><th>Annual (log)</th><th>Arithmetic × 252</th><th>Total return</th></tr>
+<tr><td>AAPL</td><td>2.11%</td><td>26.0%</td><td>0.231</td><td>28.8%</td><td>+217%</td></tr>
+<tr><td>AMZN</td><td>2.26%</td><td>7.2%</td><td>0.069</td><td>13.3%</td><td>+41%</td></tr>
+<tr><td>GOOGL</td><td>1.98%</td><td>10.5%</td><td>0.100</td><td>14.9%</td><td>+64%</td></tr>
+<tr><td>MSFT</td><td>1.96%</td><td>24.3%</td><td>0.218</td><td>26.6%</td><td>+196%</td></tr>
+<tr><td>TSLA</td><td>4.13%</td><td>42.0%</td><td>0.351</td><td>56.5%</td><td>+477%</td></tr>
+</table>
+<p class="doodle">(My own recomputation from the lesson's CSV.)</p>
+<ul>
+<li>The notebook prints MSFT's "annualised pct" (0.243) next to "annualised log" (0.218) as if they disagree. They're <b>the same growth in different units</b>: e<sup>0.218</sup> − 1 = 0.243 ✔.</li>
+<li>Arithmetic × 252 is always the biggest; the gap grows with volatility (TSLA: 56.5% vs 42.0%).</li>
+</ul>
+
+<h3>7. Portfolio variance</h3>
+<div class="formula"><span class="tag">🧮 Three equivalent forms</span>
+<div class="eq">σ<sub>p</sub>² = Σ<sub>i</sub> Σ<sub>j</sub> w<sub>i</sub> w<sub>j</sub> Cov(r<sub>i</sub>, r<sub>j</sub>) = <b>wᵀ Σ w</b></div>
+<div class="eq">Σ = D R D &nbsp;(D = diag of standard deviations, R = correlation matrix)</div>
+<div class="eq">σ<sub>p</sub>² = Σ w<sub>i</sub>²σ<sub>i</sub>² + Σ<sub>i≠j</sub> w<sub>i</sub>w<sub>j</sub> ρ<sub>ij</sub> σ<sub>i</sub>σ<sub>j</sub></div></div>
+<ul>
+<li><code>w.T @ r.cov() @ w</code> gives exactly the same number as <code>r_port.var()</code> — the matrix form just <b>decomposes</b> the risk into weights, individual variances, and pairwise co-movement.</li>
+<li>With the lesson's weights: portfolio daily σ ≈ <b>2.03%</b>.</li>
+<li><b>Sensitivity to correlation:</b> ∂σ<sub>p</sub>²/∂ρ<sub>ij</sub> = 2 w<sub>i</sub> w<sub>j</sub> σ<sub>i</sub> σ<sub>j</sub> &gt; 0 for long-only weights ⟹ higher correlation ⟹ higher portfolio risk. If many correlations rise together, risk jumps — a sign of <b>systemic risk</b>.</li>
+<li>Scaling one asset's returns by k multiplies its variance by k² ⟹ portfolio variance is a <b>quadratic</b> function of k (correlations stay unchanged).</li>
+</ul>
+<div class="alert"><span class="tag">⚠️ My fact-checks on the notebook</span>
+<ul>
+<li>The derivative shown as w<sub>i</sub>w<sub>j</sub>σ<sub>i</sub>σ<sub>j</sub> misses a factor of <b>2</b>: ρ<sub>ij</sub> appears twice in the double sum (as (i,j) and (j,i)), since the matrix is symmetric. The sign conclusion is unchanged.</li>
+<li><b>Weights don't match the tickers.</b> The code lists assets as MSFT, AAPL, AMZN, TSLA, GOOGL with w = [0.1, 0.2, 0.1, 0.4, 0.2], but the CSV columns are in alphabetical order (AAPL, AMZN, GOOGL, MSFT, TSLA). <code>r @ w</code> applies weights by <b>position</b>, so MSFT actually gets 40% (not TSLA). Always align weights to column names, e.g. <code>pd.Series(w, index=assets)[r.columns]</code>.</li>
+<li>Exercise 13 refers to a "Section 2.4 Annualizing Returns" — the annualising material is in Sections 4 and 5 of the notebook.</li>
+<li>The constraint is written w<sub>i</sub> &gt; 0, but the optimiser's bounds allow w<sub>i</sub> = 0. "No shorting" really means w<sub>i</sub> ≥ 0.</li>
+</ul></div>
+
+<h3>8. Correlation drives diversification</h3>
+<ul>
+<li>Experiment: 100 assets, fixed random weights and variances, every pair given the same correlation ρ from 0 to 0.8.</li>
+<li>With uniform ρ, σ<sub>p</sub>² is <b>linear</b> in ρ; at ρ = 0.8 the variance was ~36× the ρ = 0 level (the exact multiple depends on the random draw — the notebook sets no seed).</li>
+<li>A uniform correlation matrix of size n is only valid (PSD) if ρ ≥ −1/(n − 1) ⟹ for n = 100, ρ ≥ −0.0101. You can't make 100 assets all strongly negatively correlated with each other.</li>
+<li>In crises, correlations spike toward 1 ⟹ "diversified" portfolios suddenly behave like one asset.</li>
+</ul>
+
+<h3>9. Choosing weights — the efficient frontier</h3>
+<ul>
+<li>Weights are subjective (risk appetite), but some choices are simply <b>worse</b> than others.</li>
+<li>Monte Carlo: draw 20,000 weight vectors from a <b>Dirichlet</b> distribution (always non-negative, always sum to 1), compute annual return = <code>mean × 252</code> and annual σ = √(wᵀ(252Σ)w), and scatter-plot.</li>
+<li>Exact frontier: <code>scipy.optimize.minimize</code> (SLSQP) minimises σ<sub>p</sub> subject to Σw = 1, 0 ≤ w ≤ 1, and a target return; sweep targets from the minimum-variance portfolio up to the highest-return asset.</li>
+<li><b>Efficient frontier</b> = upper-left edge of the cloud: the highest return for each risk level (or lowest risk for each return).</li>
+<li>Below the frontier? Move <b>up</b> (same risk, more return) or <b>left</b> (same return, less risk).</li>
+<li>Its curved (concave) shape shows the benefit of diversification — frontier portfolios beat most single assets.</li>
+</ul>
+<div class="sticky blue"><b>My note — redundant assets:</b> if an asset is an exact linear combination of the others, it adds no new direction to the span and gives no new diversification. It can still be convenient (one ETF instead of many stocks, lower costs, easier rebalancing), but it also makes Σ singular, which breaks methods that invert the covariance matrix.</div>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Efficient Frontier, Sharpe Ratio &amp; Downside Risk</h2>
+  <div class="kw">🔑 Keywords: Total &amp; Dividend-Adjusted Returns • Adjusted Close • Time-Weighted vs Money-Weighted Return • Excess Return • CAPM / APT / Fama–French • Jensen's Alpha • Tangency Portfolio • Capital Market Line • VaR (Historical, Parametric, Monte Carlo) • CVaR / Expected Shortfall</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; same five tech stocks 2018–22, 3-month T-bill yield ^IRX, BTC-USD daily Sep 2014 – Dec 2022, TSLA close prices.)</p>
+
+<h3>1. Total and dividend-adjusted returns</h3>
+<div class="formula"><span class="tag">🧮 Returns with income</span>
+<div class="eq">Total return = [(p<sub>T</sub> − p<sub>0</sub>) + D + I] / p<sub>0</sub> &nbsp;(D = dividends, I = any other income)</div>
+<div class="eq">Dividend-adjusted return = [(p<sub>T</sub> − p<sub>0</sub>) + D] / p<sub>0</sub></div></div>
+<div class="example"><span class="tag">✏️ Example</span>
+Price 118 → 116, dividend 2.30: price-only return = −2/118 = <b>−1.7%</b>, dividend-adjusted = 0.30/118 = <b>+0.25%</b>. Small numbers, but the <b>sign flips</b> — ignoring dividends can turn a gain into a "loss".</div>
+
+<h3>2. Adjusted close — what it really is</h3>
+<ul>
+<li>A <b>theoretical</b> price series that folds in dividends and splits as if everything were reinvested. It never traded in the market.</li>
+<li><b>Changes retroactively</b>: every new dividend or split rescales all older prices, so today's download ≠ last month's for the same date.</li>
+<li><b>Use it</b> for returns, volatility and backtests (no fake jumps at splits). <b>Don't use it</b> for actual trade prices or reconciling real P&amp;L.</li>
+<li>Split adjustment: divide every price <b>before</b> the split date by the split ratio; splits stack. TSLA had 5:1 (Aug 2020) and 3:1 (Aug 2022), so pre-2020 prices are divided by 15.</li>
+<li>On the split day, the raw close drops sharply but the market cap doesn't change ⟹ raw-close returns show a fake −67% or −80% day; adjusted returns don't.</li>
+<li>Yahoo's method: build cumulative <b>multipliers</b> for splits and for dividends (1 − dividend/previous close), then multiply them into historical closes.</li>
+</ul>
+
+<h3>3. Time-weighted return (TWR)</h3>
+<div class="formula"><span class="tag">🧮 TWR — chain sub-period returns between cash flows</span>
+<div class="eq">TWR = Π (1 + r<sub>i</sub>) − 1</div>
+<div class="eq">Cash flow at the <b>end</b> of a sub-period: r<sub>i</sub> = (V<sub>i</sub> − V<sub>i−1</sub> − CF<sub>i</sub>) / V<sub>i−1</sub> &nbsp;(the usual convention)</div>
+<div class="eq">Cash flow at the <b>start</b>: r<sub>i</sub> = V<sub>i</sub> / (V<sub>i−1</sub> + CF<sub>i</sub>) − 1 &nbsp;(deposits +, withdrawals −)</div></div>
+<ul>
+<li>Clients decide when to deposit or withdraw — the manager doesn't. TWR <b>removes the effect of cash-flow timing</b>, so it measures the manager's skill. GIPS requires it.</li>
+<li><b>Money-weighted return (MWR) = IRR</b>: the rate r solving Σ CF<sub>t</sub>/(1 + r)<sup>t</sup> = 0. It reflects the investor's actual dollar experience, including their timing luck, so it's right for the <b>investor</b> but wrong for judging the <b>manager</b>.</li>
+<li>2020 demo: two investors in the same equal-weight tech portfolio; A adds $50k on 23 Mar (the COVID bottom), B adds $50k on 15 Jun. The naive "simple return" shows A far ahead; the TWRs are essentially identical, because the strategy was identical.</li>
+<li>TWR needs a valuation at <b>every</b> cash-flow date — hard for illiquid assets.</li>
+</ul>
+
+<h3>4. Excess returns and expected-return models</h3>
+<ul>
+<li>Excess return = r<sub>portfolio</sub> − r<sub>benchmark</sub>, using <b>total</b> returns (or adjusted-close returns plus any missing cash flows).</li>
+<li><b>Benchmark choice:</b> match the strategy (S&amp;P 500 broad, NASDAQ tech/growth, Russell 2000 small caps) and the region (FTSE 100/250, EURO STOXX 50, DAX, CAC 40, NIFTY 50, BSE 500).</li>
+<li><b>Risk-free benchmark:</b> match the horizon — 3-month T-bill for short horizons and most academic models; 10-year Treasury for long horizons (it also embeds inflation and growth expectations).</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Expected-return models</span>
+<div class="eq">CAPM: E(r) = r<sub>f</sub> + β(r<sub>m</sub> − r<sub>f</sub>)</div>
+<div class="eq">APT: E(r) = r<sub>f</sub> + β<sub>1</sub>f<sub>1</sub> + … + β<sub>n</sub>f<sub>n</sub> &nbsp;(f = factor risk premiums: inflation, rates, growth…)</div>
+<div class="eq">Fama–French 3: E(r) = r<sub>f</sub> + β<sub>mkt</sub>(r<sub>m</sub> − r<sub>f</sub>) + β<sub>size</sub>·SMB + β<sub>value</sub>·HML</div>
+<div class="eq">Jensen's α: estimate r<sub>it</sub> − r<sub>ft</sub> = α + β(r<sub>mt</sub> − r<sub>ft</sub>) + ε<sub>t</sub> by regression</div></div>
+<ul>
+<li>SMB = small minus big (size premium); HML = high minus low book-to-market (value minus growth).</li>
+<li>A positive α estimate is <b>not enough</b>: you must test that α ≠ 0 with a t-test on the regression coefficient. Otherwise the "outperformance" may be noise.</li>
+</ul>
+
+<h3>5. Sharpe ratio, tangency portfolio, Capital Market Line</h3>
+<ul>
+<li>Same Dirichlet simulation as Lesson 1, now with Sharpe = (r<sub>p</sub> − r<sub>f</sub>)/σ<sub>p</sub>. r<sub>f</sub> = average 3-month T-bill yield (^IRX/100 ≈ <b>1.26%</b> for 2018–22; ^IRX is already annualised).</li>
+<li>The best-Sharpe portfolios sit <b>on or near the efficient frontier</b>, but only around one region of it. For a given σ, the frontier has the highest return, so the highest ratio must be on it.</li>
+<li><b>Flat optimum:</b> the top portfolios have almost identical Sharpe ratios but very different weights (one asset at 44.8% in one, 18.7% in another). Optimal weights are therefore <b>unstable</b>: small changes in inputs can swing allocations a lot.</li>
+<li><b>Tangency portfolio</b> = the maximum-Sharpe risky portfolio — the best risk–return trade-off among risky portfolios.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Capital Market Line</span>
+<div class="eq">r<sub>CML</sub> = r<sub>f</sub> + [(r<sub>T</sub> − r<sub>f</sub>)/σ<sub>T</sub>] · σ<sub>P</sub> &nbsp;⟹&nbsp; slope = Sharpe ratio of the tangency portfolio</div>
+<div class="eq">= r<sub>f</sub>(1 − σ<sub>P</sub>/σ<sub>T</sub>) + r<sub>T</sub>(σ<sub>P</sub>/σ<sub>T</sub>) &nbsp;⟹&nbsp; w<sub>T</sub> = σ<sub>P</sub>/σ<sub>T</sub>, w<sub>f</sub> = 1 − w<sub>T</sub></div></div>
+<ul>
+<li>Mixing T-bills with the tangency portfolio gives a straight line that lies <b>above</b> the curved frontier (it touches only at T) ⟹ better than any frontier portfolio except T itself.</li>
+<li>Left of T: lend at r<sub>f</sub> (w<sub>T</sub> &lt; 1). Right of T: w<sub>T</sub> &gt; 1 ⟹ <b>borrow</b> at r<sub>f</sub> to buy more of T (leverage).</li>
+</ul>
+
+<h3>6. Value at Risk (VaR)</h3>
+<div class="def"><span class="tag">📌 Definition</span>
+VaR answers: <b>"With X% confidence, what is the most I can lose over horizon H?"</b> It always needs a <b>horizon</b> and a <b>confidence level</b>. E.g., 1-year 99% VaR = $1m ⟹ a 1% chance of losing more than $1m in a year. VaR is a cut-off on the left tail of the return distribution.</div>
+<table>
+<tr><th>Method</th><th>How</th><th>Pros</th><th>Cons</th></tr>
+<tr><td><b>Historical</b></td><td>Sort past returns; take the (1 − c) quantile (95% with 1,000 days ⟹ 50th worst)</td><td>No distribution assumption</td><td>Equal weight on all days (misses volatility trends); the future ≠ the past; few data points in the tail</td></tr>
+<tr><td><b>Parametric (normal)</b></td><td>VaR = μ + σ·z<sub>α</sub> (z<sub>0.05</sub> = −1.645)</td><td>Fast; easy for portfolios (wᵀΣw)</td><td>Fat tails ⟹ understates extreme losses; needs good Σ estimates; fails for options (non-linear payoffs)</td></tr>
+<tr><td><b>Parametric (Student's t)</b></td><td>VaR = μ + σ·√((ν − 2)/ν)·t<sub>α,ν</sub></td><td>Heavier tails (lower ν ⟹ fatter)</td><td>ν must be chosen or fitted (the notebook just picks ν = 5)</td></tr>
+<tr><td><b>Monte Carlo</b></td><td>Simulate many paths from an assumed model; read off the quantile</td><td>Any distribution; handles options</td><td>Only as good as the assumed model; computationally heavy</td></tr>
+</table>
+<ul>
+<li>The √((ν − 2)/ν) factor rescales the t distribution to unit variance (a raw t has variance ν/(ν − 2)), so σ keeps its meaning.</li>
+<li>Time-varying volatility (ARCH/GARCH, Engle) usually gives better VaR than a constant σ.</li>
+</ul>
+
+<h3>7. CVaR / Expected Shortfall</h3>
+<div class="formula"><span class="tag">🧮 Expected shortfall</span>
+<div class="eq">CVaR<sub>α</sub> = E[L | L &gt; VaR<sub>α</sub>] &nbsp;— the <b>average</b> loss on the days that are worse than VaR</div>
+Historical: <code>returns[returns &lt;= var].mean()</code>.</div>
+
+<div class="example"><span class="tag">✏️ BTC-USD daily (3,025 returns, 2014–22) — my recomputation</span>
+<table>
+<tr><th>Confidence</th><th>Historical VaR</th><th>Historical CVaR</th><th>Normal VaR</th><th>t (ν = 5) VaR</th></tr>
+<tr><td>90%</td><td>−3.72%</td><td>−6.89%</td><td>−4.72%</td><td>−4.19%</td></tr>
+<tr><td>95%</td><td>−6.00%</td><td>−9.02%</td><td>−6.11%</td><td>−5.79%</td></tr>
+<tr><td>99%</td><td>−10.57%</td><td>−14.28%</td><td>−8.72%</td><td>−9.79%</td></tr>
+</table>
+μ = 0.195%/day, σ = 3.83%/day, excess kurtosis ≈ 7.2; worst day −37.2% (12 Mar 2020).</div>
+<ul>
+<li>CVaR is always further out than VaR — it tells you <b>how bad</b> the bad days are.</li>
+<li>The normal VaR <b>understates</b> the loss only in the far tail (99%: −8.7% vs −10.6% historical). At 90% it actually <b>overstates</b> it, because a fat-tailed distribution has a taller, narrower middle. The t distribution sits in between.</li>
+<li>The left tail has big <b>gaps</b> between the worst returns (−37%, −21%, −19%…) ⟹ few data points ⟹ tail estimates are noisy.</li>
+</ul>
+<div class="example"><span class="tag">✏️ Monte Carlo demo</span>
+$100,000, daily μ = 0.05%, σ = 2%, 10,000 normal draws (seed 2024) ⟹ 95% one-day VaR ≈ <b>$3,240</b>. Analytic check: 100,000 × (0.0005 − 1.645 × 0.02) = −$3,240 ✔ — with a normal model, Monte Carlo just reproduces the parametric answer.</div>
+
+<div class="alert"><span class="tag">⚠️ My fact-checks on the notebook</span>
+<ul>
+<li>"The greater the confidence level, the lower the VaR" — the VaR <b>return</b> becomes more negative, i.e. the potential <b>loss gets bigger</b>. Read "lower" as "further into the left tail".</li>
+<li>Exercise 6 implies the normal VaR is generally below the historical one. On this BTC sample that is only true at 99%; at 90% and 95% the normal VaR is as large or larger (see the table).</li>
+<li>Same weights-vs-columns issue as Lesson 1 (the asset list isn't in CSV column order). The equal-weight TWR demo is unaffected because it selects columns by name.</li>
+<li>The CML chart plots the risk-free asset at x = std(^IRX/252) — the variability of the quoted <b>yield</b>, not the risk of holding a T-bill. The risk-free point should sit at σ ≈ 0.</li>
+<li>Convention 2's TWR example compares two different scenarios (different ending values), so "both give 2%" is true only by construction.</li>
+<li>Two charts are labelled "Figure 1" (the TSLA split chart and the BTC histogram).</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Tick Data</h2>
+  <div class="kw">🔑 Keywords: Tick Size • Tick-by-Tick Trades • UNIX Time • Split Transactions &amp; VWAP • Taker Side (is_buyer_maker) • Level 1 / Top-of-Book • Serial Dates • Cleaning Filters • Order Flow Imbalance • Resampling to Time Bars • Aggregational Gaussianity</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; samples: BTC/USDT trades from Kraken, RVN/USDT trades from Binance (Apr–Jul 2023), AGLJ.J (Anglo American, JSE) Level 1 quotes + trades, 5 days in 2016.)</p>
+
+<h3>1. What is a "tick"?</h3>
+<ul>
+<li>Prices look continuous but are <b>discrete</b>: they move in multiples of the minimum increment, the <b>tick size</b>. With a $0.01 tick, a $100 stock can trade at 100 + λ·0.01 (λ an integer) — $100.15 yes, $100.005 no. The tick size can differ across exchanges and brokers.</li>
+<li>The name comes from the ticking sound of 19th-century <b>stock ticker</b> machines printing prices on paper tape.</li>
+<li><b>Tick data</b> = the most granular record: every trade (timestamp, price, volume, sometimes direction). Also called tick-by-tick, (ultra-)high-frequency, trades/transactions, or real-time data.</li>
+<li>It can also include <b>quotes</b> (limit order book updates: new bids/asks, size changes, cancellations). Intentions (quotes) change much <b>faster</b> than actions (trades).</li>
+<li>Candles and time bars on TradingView/Yahoo are <b>built from</b> tick data. This lesson goes from raw "production" data to "consumption-ready" bars.</li>
+<li>Under the EMH, outside news is priced in immediately, so tick data should contain that information first — but the hard part is separating <b>signal from noise</b>.</li>
+</ul>
+<div class="keypt"><span class="tag">🎯 What tick data is used for</span>
+Intraday volatility • price formation • backtesting HF strategies • market impact (can a strategy scale?) • transaction-cost analysis • execution strategies • detecting manipulation (regulators) • building time or volume bars.</div>
+
+<h3>2. Timestamps</h3>
+<table>
+<tr><th>Format</th><th>What it counts</th><th>Convert in pandas</th></tr>
+<tr><td>UNIX time, 10 digits</td><td>Seconds since 1970-01-01 00:00 UTC</td><td><code>pd.to_datetime(x, unit='s')</code></td></tr>
+<tr><td>13 / 16 / 19 digits</td><td>milli / micro / nanoseconds</td><td><code>unit='ms'</code> / <code>'us'</code> / <code>'ns'</code></td></tr>
+<tr><td>Serial date (MATLAB datenum)</td><td>Days since "1 Jan year 0000" + fraction of a day</td><td>Python's calendar starts at 0001-01-01 ⟹ subtract 367 days from datetime(1, 1, 1), or 366 from the ordinal</td></tr>
+</table>
+<ul>
+<li>Check: 736333.382013 ⟹ 4 Jan 2016; 0.382013 × 86,400 s = 33,006 s ⟹ <b>09:10:05</b>.</li>
+<li>UNIX time: a single integer, universal and fast to compute with. Always check the <b>number of digits</b> before choosing the unit.</li>
+</ul>
+
+<h3>3. Exploring tick trades (BTC/USDT, Kraken)</h3>
+<ul>
+<li>Plotting millions of points: tiny scatter markers, plus volume (raw and a rolling sum) on extra y-axes via <code>twinx()</code>, with an outward-shifted third spine.</li>
+<li>Durations between trades (<code>UNIX_time.diff()</code>): some long gaps ⟹ this sample looks illiquid, but liquidity varies over time, so one sample isn't conclusive.</li>
+<li>Three stylised facts from the histograms: (1) many trades share the <b>same second</b> (duration 0); (2) many trades <b>don't change the price</b> (return 0); (3) many trades have <b>tiny volume</b>.</li>
+<li><b>Split transactions:</b> one large market order eats through several resting orders and is reported as several trades with the same timestamp.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Aggregating trades that share a timestamp</span>
+<div class="eq">Volume = Σ v<sub>j</sub> &nbsp;|&nbsp; Price = VWAP = Σ p<sub>j</sub>v<sub>j</sub> / Σ v<sub>j</sub></div>
+<code>df.groupby('UNIX_time')</code> → <code>first()</code> time, <code>sum()</code> volume, VWAP price. After aggregation, the histograms of durations and returns look very different.</div>
+<div class="alert"><span class="tag">⚠️ Assumption to keep in mind</span>
+Kraken's timestamps here are in whole <b>seconds</b>, so "same second" ≠ "same order". Several independent traders can trade within one second. Treating all of them as one split transaction is an assumption, not a fact; with micro- or nanosecond stamps you can separate them better.</div>
+
+<h3>4. Trade direction (RVN/USDT, Binance)</h3>
+<ul>
+<li>Binance columns: id, price, qty, quote quantity, time (ms), <code>is_buyer_maker</code>, <code>is_best_match</code>. Load several daily/monthly files with <code>glob.glob('RVNUSDT*')</code> + <code>pd.concat</code>, then sort by time.</li>
+<li>Before dropping columns, <b>check</b> them: no duplicate ids; every trade is a best match; the quantity column equals qty × price ⟹ all three are redundant.</li>
+<li><code>is_buyer_maker = True</code> ⟹ the buyer's limit order was resting in the book and a <b>seller hit it</b> ⟹ seller-initiated ("sell" volume).<br>
+<code>is_buyer_maker = False</code> ⟹ a <b>buyer lifted</b> a resting ask ⟹ buyer-initiated ("buy" volume).</li>
+<li>Buy volume = <code>qty * ~is_buyer_maker</code>; sell volume = <code>qty * is_buyer_maker</code>.</li>
+<li>Volumes are extremely skewed ⟹ use a <b>log-scaled y-axis</b> (<code>hist(log=True)</code>) to see the tail. That only changes the axis; <code>np.log(volume)</code> changes the <b>data</b> itself (and needs v &gt; 0).</li>
+<li>Don't zoom out on tick data. Zoom into short windows (e.g., one minute) or use interactive plots (plotly, bokeh/holoviews).</li>
+</ul>
+<div class="alert"><span class="tag">⚠️ Terminology slip in the notebook</span>
+The notebook says <code>base_qty</code> is "the volume of the base currency (the currency the asset is traded against)". In the pair RVN/USDT, <b>RVN is the base</b> and <b>USDT is the quote</b> currency. qty × price is measured in USDT ⟹ it's the <b>quote</b> quantity (Binance calls the column <code>quote_qty</code>). Also, "the UNIX_time column, which does resemble time" should read "does <b>not</b> resemble".</div>
+
+<h3>5. Level 1 data (AGLJ.J)</h3>
+<div class="def"><span class="tag">📌 Level 1 = top of book (TOB)</span>
+Symbol, timestamp, best <b>bid</b> (highest price a buyer will pay), best <b>ask</b> (lowest price a seller will accept), and the sizes at those two prices. Level 2 / market depth would add the deeper price levels.</div>
+<p>The file mixes rows of <code>Type</code> = Quote and Trade, with a <code>Trade Sign</code> (+1 buyer-initiated, −1 seller-initiated).</p>
+<div class="keypt"><span class="tag">🧹 Cleaning filters used in the lesson</span>
+<ol>
+<li>Drop zero or negative prices, quotes and volumes (data errors).</li>
+<li>Drop <b>negative spreads</b> (bid &gt; ask, a "crossed" market — impossible in normal conditions).</li>
+<li><b>Split trades</b>: group by timestamp ⟹ sum volume, VWAP price, keep the last trade sign.</li>
+<li><b>Intra-second quotes</b>: keep only the <b>last</b> quote per timestamp (the most recent is the most relevant).</li>
+<li>Concatenate trades and quotes back together, sort by time ⟹ far fewer rows.</li>
+</ol></div>
+<div class="alert"><span class="tag">⚠️ Pandas pitfall in the cleaning code</span>
+The frame is indexed by timestamp, and timestamps are <b>not unique</b> (trades and quotes share them). <code>aglj.drop(index=bad_timestamps)</code> therefore deletes <b>every</b> row with that timestamp, including valid trades. Use a boolean mask on the rows instead, e.g. <code>aglj = aglj[~bad_mask]</code>.</div>
+
+<h3>6. Order flow imbalance (simple version)</h3>
+<div class="formula"><span class="tag">🧮 Signed volume</span>
+<div class="eq">signed volume<sub>t</sub> = sign<sub>t</sub> × volume<sub>t</sub> &nbsp;⟹&nbsp; OFI<sub>t</sub> = Σ<sub>s≤t</sub> signed volume<sub>s</sub></div>
+OFI &gt; 0 ⟹ net buying pressure (more taker buys); OFI &lt; 0 ⟹ net selling pressure.</div>
+<ul>
+<li>AGLJ over 5 days: price <b>trends down</b> while cumulative OFI <b>rises</b> — the opposite of the textbook story.</li>
+<li>Possible reasons: large players providing liquidity into the fall (buying via limit orders); a few huge sells outweighing many small buys; how big orders get filled (microstructure); the relationship depends on the time scale.</li>
+<li>Lesson: <b>check theory against data</b>, and compare Pearson with rank correlations (Spearman, Kendall).</li>
+<li>Taker volume ≠ intention: a patient buyer uses <b>limit</b> orders, so they appear as the <b>maker</b>, not as "buying volume".</li>
+</ul>
+<p class="doodle">(Note: the research literature's "OFI" (Cont, Kukanov &amp; Stoikov, 2014) is built from changes in best bid/ask <b>quotes and sizes</b>. What the lesson computes is more precisely <b>cumulative signed trade volume</b> (trade imbalance).)</p>
+<ul>
+<li>Plotting quotes vs trades: draw bid/ask with <code>ax.step(..., where='post')</code> (a quote holds its value <b>until</b> the next update), and trades as scatter points coloured by sign. Marker size can scale with trade size.</li>
+</ul>
+
+<h3>7. Resampling ticks into time bars</h3>
+<ul>
+<li><code>df['price'].resample('5min', label='right').last()</code> ⟹ close of each bar, labelled with the bar's <b>end</b> time (that's when the close is actually known — avoids look-ahead). OHLC: <code>.resample(f).ohlc()</code>; volume: <code>.sum()</code>.</li>
+<li>Frequencies tested: 1 min → 5 days. Statistics of the log returns as the bar size grows:</li>
+</ul>
+<table>
+<tr><th>Statistic</th><th>As bars get longer</th><th>Why</th></tr>
+<tr><td>Mean</td><td>≈ 0 at short bars, grows in size</td><td>Microstructure noise (bid–ask bounce); short-run prices ≈ martingale</td></tr>
+<tr><td>Std dev</td><td>Increases ~ √Δt</td><td>Brownian-motion scaling: variance ∝ time</td></tr>
+<tr><td>Skewness</td><td>Drifts slightly up</td><td>Positive moves a bit larger over longer horizons (in this sample)</td></tr>
+<tr><td>Kurtosis</td><td>Very high at short bars, falls</td><td>Fat tails at high frequency; summing more returns ⟹ closer to normal (CLT), but never fully normal</td></tr>
+</table>
+<div class="sticky blue"><b>My note — "aggregational Gaussianity".</b> The log return of a bar built from closing prices <b>is</b> the sum of all tick log returns inside that bar (log returns telescope), so using closes vs summing log returns gives the same numbers, except for empty bars (missing values). Strictly, the CLT needs roughly independent returns with finite variance; volatility clustering slows the convergence, which is why long bars still aren't normal.</div>
+
+<div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — Singular Value Decomposition (SVD)</h2>
+  <div class="kw">🔑 Keywords: A = UΣVᵀ • Singular Values • Left &amp; Right Singular Vectors • Rotate–Scale–Rotate • Rank • Full vs Economy SVD • Rank-k Approximation (Eckart–Young) • SVD ↔ Eigen-decomposition • SVD-based PCA</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; daily adjusted closes of AAPL, F, WMT, PFE, 2018–2023 ⟹ 1,508 daily returns × 4 stocks.)</p>
+
+<h3>1. Why SVD?</h3>
+<ul>
+<li>Eigen-decomposition A = VΛVᵀ needs a <b>square</b> (and, for orthogonal V, <b>symmetric</b>) matrix. Real data matrices (dates × assets) are rectangular.</li>
+<li><b>SVD works for every real m×n matrix.</b> Uses: least squares with non-square matrices (pseudo-inverse), dimension reduction, PCA, image compression, recommender systems, and as a core routine in ML.</li>
+</ul>
+
+<h3>2. Definition</h3>
+<div class="formula"><span class="tag">🧮 SVD</span>
+<div class="eq">A<sub>m×n</sub> = U<sub>m×m</sub> Σ<sub>m×n</sub> V<sup>T</sup><sub>n×n</sub></div>
+<div class="eq">UᵀU = UUᵀ = I<sub>m</sub> &nbsp;|&nbsp; VᵀV = VVᵀ = I<sub>n</sub> &nbsp;|&nbsp; Σ = diag(σ<sub>1</sub> ≥ σ<sub>2</sub> ≥ … ≥ σ<sub>min(m,n)</sub> ≥ 0)</div></div>
+<ul>
+<li><b>σ<sub>i</sub></b> = singular values (always real and <b>non-negative</b>, sorted in descending order).</li>
+<li>Columns of U = <b>left</b> singular vectors (live in ℝ<sup>m</sup>); columns of V = <b>right</b> singular vectors (live in ℝ<sup>n</sup>). Both sets are orthonormal.</li>
+<li>If m ≥ n there are at most n singular values; the bottom m − n rows of Σ are all zero.</li>
+</ul>
+<div class="def"><span class="tag">📌 Geometry — rotate, scale, rotate</span>
+Applied to a vector, Ax = U(Σ(Vᵀx)): first <b>Vᵀ</b> rotates/reflects the input, then <b>Σ</b> stretches along the axes, then <b>U</b> rotates/reflects into the output space. A circle becomes an ellipse whose semi-axis lengths are the σ<sub>i</sub>.</div>
+
+<h3>3. Properties</h3>
+<ol>
+<li><b>Orthogonality:</b> UᵀU = I, VᵀV = I.</li>
+<li><b>Rank:</b> rank(A) = the number of <b>non-zero</b> singular values.</li>
+<li><b>Importance ordering:</b> σ<sub>1</sub> with u<sub>1</sub>, v<sub>1</sub> carries the most information about A, then σ<sub>2</sub>, and so on. Very small σ's add little and can be dropped together with their columns.</li>
+<li><b>Economy (reduced) SVD:</b> the zero rows of Σ multiply columns of U that therefore contribute nothing. Drop them: A = Û<sub>m×n</sub> Σ̂<sub>n×n</sub> Vᵀ (for m ≥ n) — the same A with much smaller matrices.</li>
+</ol>
+<div class="formula"><span class="tag">🧮 Outer-product form and low-rank approximation</span>
+<div class="eq">A = Σ<sub>k=1</sub><sup>r</sup> σ<sub>k</sub> u<sub>k</sub> v<sub>k</sub><sup>T</sup> &nbsp;(r = rank) — a sum of rank-1 matrices</div>
+<div class="eq">Ã = Σ<sub>k=1</sub><sup>r̂</sup> σ<sub>k</sub> u<sub>k</sub> v<sub>k</sub><sup>T</sup> &nbsp;(r̂ &lt; r) — keep only the largest r̂ terms</div>
+<div class="eq">Error: ‖A − Ã‖<sub>F</sub><sup>2</sup> = σ<sub>r̂+1</sub><sup>2</sup> + … + σ<sub>r</sub><sup>2</sup> &nbsp;|&nbsp; ‖A − Ã‖<sub>2</sub> = σ<sub>r̂+1</sub></div></div>
+<ul>
+<li>Storage: Ã needs only r̂(m + n + 1) numbers instead of m·n ⟹ compression and dimension reduction.</li>
+</ul>
+<div class="alert"><span class="tag">⚠️ My fact-checks on the notebook</span>
+<ul>
+<li>"Σ has <b>non-zero</b> real numbers on the diagonal" ⟹ should be <b>non-negative</b>. Zeros are allowed, and the number of non-zero ones is the rank (its own Property 2).</li>
+<li>Property 4 says "the number of non-zero singular values is the minimum of m and n". The number of singular values is min(m, n); the number of <b>non-zero</b> ones is the rank, which can be smaller.</li>
+<li>The geometric list orders the steps U → Σ → Vᵀ. Acting on a vector, the order is the reverse: <b>Vᵀ first, then Σ, then U</b>.</li>
+<li>The expansion A = Σσ<sub>k</sub>u<sub>k</sub>v<sub>k</sub>ᵀ is just the outer-product form of the SVD. The <b>Eckart–Young theorem</b> is the stronger claim that the truncated sum Ã is the <b>best</b> rank-r̂ approximation of A (in Frobenius and spectral norm).</li>
+<li>Bᵀ = (UΣVᵀ)ᵀ = VΣ<b>ᵀ</b>Uᵀ (Σ is rectangular), so BᵀB = V(ΣᵀΣ)Vᵀ, where ΣᵀΣ is the n×n diagonal matrix of σ<sup>2</sup>.</li>
+<li>It says to prefer the eigen method for least squares. In practice it's the other way round: SVD (the pseudo-inverse) is the numerically stable way to solve least squares, especially when XᵀX is near-singular — as the lesson's own introduction says.</li>
+<li>A stale code comment says "Get Amazon, Ford and Bitcoin data", but the tickers are AAPL, F, WMT, PFE.</li>
+</ul></div>
+
+<h3>4. SVD on stock returns</h3>
+<ul>
+<li><code>U, s, VT = np.linalg.svd(returns)</code> on the 1,508 × 4 matrix ⟹ U is <b>1,508 × 1,508</b> (full SVD, mostly wasted), s = [1.117, 0.725, 0.558, 0.472], Vᵀ is 4 × 4.</li>
+<li>Use <code>np.linalg.svd(X, full_matrices=False)</code> for the economy SVD ⟹ U is 1,508 × 4.</li>
+<li><code>s</code> comes back as a 1-D array, not a matrix; rebuild with <code>U[:, :k] @ np.diag(s[:k]) @ VT[:k]</code>.</li>
+</ul>
+
+<h3>5. SVD ⟺ PCA</h3>
+<div class="formula"><span class="tag">🧮 The key link</span>
+<div class="eq">B = Z / √(n − 1) &nbsp;(Z = standardised returns) ⟹ BᵀB = sample correlation matrix</div>
+<div class="eq">B = UΣVᵀ ⟹ BᵀB = VΣ²Vᵀ ⟹ BᵀB·V = V·Σ²</div>
+<div class="eq">⟹ <b>columns of V = eigenvectors</b> (PC loadings) &nbsp;|&nbsp; <b>σ<sub>i</sub><sup>2</sup> = eigenvalues</b> (variance of each PC)</div></div>
+<ul>
+<li>PC scores: Bv<sub>i</sub> (= σ<sub>i</sub>u<sub>i</sub>). Similarly, BBᵀ = UΣ²Uᵀ, so U holds the eigenvectors of BBᵀ.</li>
+<li>Correlations: AAPL–F 0.38, AAPL–WMT 0.37, AAPL–PFE 0.32, WMT–PFE 0.30, F–PFE 0.22, F–WMT 0.19.</li>
+<li>Eigenvalues by both routes: <b>1.895, 0.836, 0.711, 0.559</b> (they sum to 4 = number of standardised variables). PC1 explains 1.895/4 ≈ <b>47%</b>.</li>
+<li>PC1 loadings ≈ (0.57, 0.46, 0.49, 0.48) — all the same sign ⟹ a <b>"market" factor</b>: all four stocks move together.</li>
+<li>The eigen route gave PC1 with the <b>opposite sign</b>. That's not a disagreement: if v is an eigenvector, so is −v (same line, same variance). Fix a sign convention (e.g., make the largest loading positive) before comparing.</li>
+<li><code>LA.eig</code> doesn't sort its output ⟹ sort with <code>argsort()[::-1]</code>. For symmetric matrices, prefer <code>np.linalg.eigh</code> (real output, sorted ascending, more stable).</li>
+</ul>
+<div class="keypt"><span class="tag">🎯 PCA vs SVD — what's really different</span>
+<ul>
+<li>SVD is a <b>matrix factorisation</b> that works on any matrix. PCA is a <b>statistical method</b> that can be computed via SVD (most libraries, e.g. scikit-learn, do exactly that) or via eigen-decomposition of the covariance matrix.</li>
+<li>PCA must <b>centre</b> the data (subtract column means). <b>Standardising</b> (also dividing by σ) is optional: standardised data ⟹ correlation-matrix PCA; only centred data ⟹ covariance-matrix PCA. SVD of raw, uncentred returns gives different numbers from either.</li>
+<li>SVD on the data matrix avoids forming XᵀX, which <b>squares the condition number</b> ⟹ SVD is the more accurate route numerically.</li>
+</ul></div>
+<p class="doodle">(Correction to the notebook wording "PCA also standardizes the data": centring is required; standardising is a choice.)</p>
+
+<div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READINGS L1 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 1: Risk &amp; Return (Single &amp; Multiple Assets)</h2>
+  <div class="kw">Dahlquist &amp; Knight, <i>Principles of Finance</i> (OpenStax, 2022), §15.1 Risk and Return to an Individual Asset; §15.2 Risk and Return to Multiple Assets</div>
+</div>
+
+<div class="reading"><span class="tag">📘 §15.1 — One asset</span>
+<ul>
+<li>The "two Rs" of finance: <b>return</b> (what you gain) and <b>risk</b> (uncertainty about that gain). Risk is measured by the <b>volatility</b> of returns.</li>
+<li><b>Realised return</b> = dividend yield + capital-gain yield. Target example: buy $128.74, sell $176.53, dividends $2.68 ⟹ 2.08% + 37.12% = <b>39.20%</b>. A stock can have a positive total return even with a price loss if the dividend is large enough (3M: −3.02% + 3.38% = +0.36%).</li>
+<li><b>Holding-period return</b> → <b>effective annual rate</b>: EAR = (1 + HPR)<sup>m</sup> − 1, where m = holding periods per year (m can be a fraction, e.g. 1/5 for a 5-year hold).
+  <ul><li>3 months, +14.62% ⟹ 1.1462<sup>4</sup> − 1 = 72.6% a year.</li>
+  <li>10 years, $11.19 → $40.21 ⟹ 3.5934<sup>1/10</sup> − 1 = 13.65% — the same as solving FV = PV(1 + i)<sup>n</sup>.</li></ul></li>
+<li><b>Arithmetic average</b> = "a typical year"; <b>geometric average</b> = the actual compounded growth rate. The geometric one is always lower unless every return is identical.</li>
+<li>Classic trap: +50% then −50% ⟹ arithmetic 0%, but $100 → $75 ⟹ geometric −13.4%. Order doesn't matter for the geometric mean.</li>
+<li>Delta (2011–20): arithmetic 22.4% vs geometric 13.64%; σ = 51.9%. CVS: 11.11% vs 9.29%; σ = 21.56%.</li>
+<li><b>Sample variance</b> uses n − 1; σ = √variance. CVS: 0.4185/9 = 0.0465 ⟹ σ ≈ 21.6%.</li>
+<li>Reading σ like a normal curve: about 2/3 of years fall within mean ± 1σ; each tail beyond ±1σ is about 1 year in 6.</li>
+<li><b>Firm-specific risk:</b> prices move as expectations about the firm's revenues and costs change (new routes, rent cuts, wage deals, product recalls — Peloton fell ~15% in one day after a recall).</li>
+</ul></div>
+
+<div class="reading"><span class="tag">📘 §15.2 — Many assets</span>
+<ul>
+<li><b>Diversification:</b> don't keep all your eggs in one basket. Weights come from dollar shares ($5,000 of $50,000 = 10%).</li>
+<li>Delta paired 50/50 with another stock (2011–20):</li>
+</ul>
+<table>
+<tr><th>Portfolio</th><th>Avg return</th><th>σ</th><th>ρ with DAL</th></tr>
+<tr><td>DAL alone</td><td>22.40%</td><td>51.90%</td><td>—</td></tr>
+<tr><td>DAL + LUV (airline)</td><td>22.49%</td><td>49.11%</td><td>0.87</td></tr>
+<tr><td>DAL + CVS</td><td>16.75%</td><td>35.10%</td><td>0.79</td></tr>
+<tr><td>DAL + XOM</td><td>11.03%</td><td>30.43%</td><td>0.35</td></tr>
+</table>
+<ul>
+<li>The portfolio's <b>return is the weighted average</b> of returns ((22.40 + 11.11)/2 = 16.75 ✔), but its <b>σ is not</b> the weighted average of the σs — correlation decides how much risk "washes out". Lower ρ ⟹ more risk reduction.</li>
+<li>Same-industry stocks are highly correlated ⟹ little benefit (six airline stocks ≠ diversified).</li>
+<li><b>Unsystematic (firm-specific) risk</b>: lawsuits, inventions, accounting problems ⟹ diversifiable.</li>
+<li><b>Systematic (market) risk</b>: Fed policy, rates, geopolitics, storms, pandemics ⟹ <b>cannot</b> be diversified away.</li>
+<li>Adding stocks cuts σ fast at first (1 → 2 → 3 stocks), then each extra stock helps less, down to the systematic floor (Statman, 1987). Roughly a dozen well-chosen stocks gives reasonable diversification; low correlation matters more than the count.</li>
+</ul>
+<div class="sticky blue"><b>My check — the chapter's numbers obey wᵀΣw.</b> DAL + CVS, w = ½ each:
+σ<sub>p</sub>² = ¼(0.519)² + ¼(0.2156)² + 2·¼·0.79·0.519·0.2156 = 0.0673 + 0.0116 + 0.0442 = 0.1232 ⟹ σ<sub>p</sub> = <b>35.1%</b> ✔. The chapter gives no formula, but this is exactly Lesson 1's portfolio-variance formula.</div>
+</div>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r2">Next: Readings L2 →</a></div>
+<!-- ================= READINGS L2 ================= -->
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 2: CAPM, Performance Ratios, Beyond VaR</h2>
+  <div class="kw">Dahlquist &amp; Knight, <i>Principles of Finance</i> (OpenStax), §15.3 The Capital Asset Pricing Model, §15.4 Applications in Performance Measurement • Dowd &amp; Blake, "After VaR: The Theory, Estimation, and Insurance Applications of Quantile-Based Risk Measures", <i>Journal of Risk and Insurance</i> 73(2), 2006</div>
+</div>
+
+<div class="reading"><span class="tag">📘 §15.3 — CAPM</span>
+<ul>
+<li>Idea: only <b>systematic</b> risk is rewarded, because firm-specific risk can be diversified away for free.</li>
+<li><b>Risk-free rate:</b> 3-month T-bills averaged 3.36% a year over 1928–2020 (σ 3.0%).</li>
+<li><b>Market risk premium:</b> S&amp;P 500 average 11.64% (σ 19.49%, negative in 25 of those years) − 3.36% = <b>8.28%</b>.</li>
+<li><b>Beta</b> = slope of the regression of the stock's returns on the market's returns. β = 1 moves with the market; β = 2 doubles the market's moves (both ways); β = 0.5 halves them.</li>
+<li>Delta Air Lines, monthly 2018–20: β ≈ <b>1.39</b>. Published betas differ (Yahoo 1.46, MarketWatch 1.29) because of the window (3–5 years), frequency (weekly vs monthly) and index choice.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 CAPM</span>
+<div class="eq">R<sub>e</sub> = R<sub>f</sub> + β(R<sub>m</sub> − R<sub>f</sub>)</div>
+DAL: 3.36% + 1.39 × 8.28% = 3.36% + 11.51% ≈ <b>14.87%</b> required return.</div>
+<p class="doodle">(The chapter never uses the term "security market line", but the CAPM equation plotted as return vs β is exactly the SML.)</p>
+</div>
+
+<div class="reading"><span class="tag">📘 §15.4 — Measuring manager performance</span>
+<div class="formula"><span class="tag">🧮 Three measures</span>
+<div class="eq">Sharpe = (R<sub>p</sub> − R<sub>f</sub>)/σ<sub>p</sub> &nbsp;— reward per unit of <b>total</b> risk</div>
+<div class="eq">Treynor = (R<sub>p</sub> − R<sub>f</sub>)/β<sub>p</sub> &nbsp;— reward per unit of <b>systematic</b> risk</div>
+<div class="eq">Jensen's α = R<sub>p</sub> − [R<sub>f</sub> + β<sub>p</sub>(R<sub>m</sub> − R<sub>f</sub>)] &nbsp;— return above what CAPM predicts</div></div>
+<ul>
+<li>McKinley example: R<sub>p</sub> 20%, R<sub>f</sub> 3%, σ 26%, β 1.2, R<sub>m</sub> 12% ⟹ Sharpe = 17/26 ≈ 0.65; Treynor = 0.17/1.2 ≈ 0.14; α = 0.20 − 0.138 = <b>+6.2%</b>.</li>
+<li>Sharpe and Treynor are <b>relative</b> (compare with peers or a benchmark); α is an <b>absolute</b> amount.</li>
+<li>Use Sharpe when the portfolio is the investor's whole wealth (total risk matters); use Treynor or α when it is one part of a diversified holding (only β risk matters).</li>
+</ul>
+<table>
+<tr><th>R<sub>f</sub> 2%, R<sub>m</sub> 11%</th><th>Return</th><th>σ</th><th>β</th><th>Sharpe</th><th>Treynor</th><th>α</th></tr>
+<tr><td>Mr Wong</td><td>14%</td><td>8%</td><td>1.2</td><td>1.50</td><td>10.0 (= 0.100)</td><td>+1.2%</td></tr>
+<tr><td>Ms Petrov</td><td>16%</td><td>10%</td><td>1.6</td><td>1.40</td><td>8.75 (= 0.0875)</td><td>−0.4%</td></tr>
+</table>
+<ul>
+<li>Wong wins on all three. Petrov earned more, but CAPM says β = 1.6 should earn 2 + 1.6 × 9 = 16.4% ⟹ her investors weren't fully paid for the risk.</li>
+</ul>
+<div class="alert"><span class="tag">⚠️ Unit slip in the chapter</span>
+The McKinley Treynor (0.14) uses decimals, but the Wong/Petrov Treynors (10, 8.75) use percentage points. They are the same measure; always compare Treynor ratios in the same units.</div>
+</div>
+
+<div class="reading"><span class="tag">📄 Dowd &amp; Blake (2006) — After VaR</span>
+<ul>
+<li><b>VaR<sub>α</sub></b> = the α-quantile of the <b>loss</b> distribution. Popular because it is a single, probability-based dollar number that works across risk types.</li>
+<li><b>Flaw 1 — tail blindness:</b> VaR says nothing about how big losses are beyond the cut-off. A trader can "game" it by selling deep out-of-the-money options (frequent small gains, rare huge losses).</li>
+<li><b>Flaw 2 — not subadditive:</b> combining positions can <b>raise</b> VaR, which punishes diversification. VaR is subadditive only for elliptical distributions (e.g., normal).</li>
+</ul>
+<div class="example"><span class="tag">✏️ Two-bond example</span>
+Two independent bonds, each with a 4% chance of default (loss 100). Alone: P(loss) = 4% &lt; 5% ⟹ 95% VaR = <b>0</b> each. Together: P(at least one default) = 1 − 0.96² = 7.84% &gt; 5% ⟹ 95% VaR = <b>100</b> &gt; 0 + 0. (Loss 0: 92.16%, 100: 7.68%, 200: 0.16%.)</div>
+<div class="def"><span class="tag">📌 Coherent risk measure ρ (Artzner et al.)</span>
+<ol>
+<li><b>Monotonicity:</b> if Y is always worth at least as much as X ⟹ ρ(Y) ≤ ρ(X).</li>
+<li><b>Subadditivity:</b> ρ(X + Y) ≤ ρ(X) + ρ(Y) — merging can't create risk (the key axiom).</li>
+<li><b>Positive homogeneity:</b> ρ(hX) = hρ(X) for h &gt; 0 — doubling the position doubles the risk.</li>
+<li><b>Translation invariance:</b> adding cash n reduces risk by n: ρ(X + n) = ρ(X) − n.</li>
+</ol>
+ρ can be read as the cash a regulator would require to make the position acceptable. (Liquidity effects can break homogeneity and subadditivity ⟹ <b>convex</b> risk measures are a generalisation.)</div>
+<div class="formula"><span class="tag">🧮 Expected shortfall and spectral measures</span>
+<div class="eq">ES<sub>α</sub> = [1/(1 − α)] ∫<sub>α</sub><sup>1</sup> q<sub>p</sub> dp &nbsp;— average of the worst (1 − α) losses; <b>coherent</b></div>
+<div class="eq">Spectral: M<sub>φ</sub> = ∫<sub>0</sub><sup>1</sup> φ(p) q<sub>p</sub> dp &nbsp;(φ = risk-aversion function / "risk spectrum")</div>
+<div class="eq">Coherent iff φ ≥ 0, ∫φ = 1, and φ <b>non-decreasing</b> (bigger losses get at least as much weight)</div>
+<div class="eq">Exponential spectrum: φ(p) = k e<sup>−k(1−p)</sup> / (1 − e<sup>−k</sup>) &nbsp;(k = absolute risk aversion)</div></div>
+<ul>
+<li>ES = spectral with φ = 1/(1 − α) on the tail, 0 elsewhere ⟹ <b>risk-neutral</b> within the tail. VaR puts all weight on one point and zero beyond ⟹ implies <b>risk-loving</b> behaviour in the tail.</li>
+<li>ES is also called CTE / Tail VaR. For discrete distributions, use the quantile-integral definition — E[L | L &gt; VaR] can be ambiguous there.</li>
+<li>Stress-test outcomes (worst loss across scenarios, e.g. CME's SPAN margins) and the max of several ESs are also coherent.</li>
+<li><b>Distortion risk measures:</b> reweight probabilities with g(F(x)), where g: [0,1] → [0,1] is increasing with g(0) = 0, g(1) = 1. Coherent iff g is continuous (concave is sufficient). VaR = a step g (discontinuous ⟹ not coherent).</li>
+<li><b>Wang transform:</b> g(u) = Φ[Φ<sup>−1</sup>(u) − λ], λ = market price of risk (≈ Sharpe ratio). Reproduces CAPM and Black–Scholes under normality; widely used for insurance pricing. Variants add a volatility parameter (catastrophe risk) or use a t distribution (parameter uncertainty).</li>
+</ul>
+<div class="keypt"><span class="tag">🎯 Estimation — it's all quantiles</span>
+<ul>
+<li>Estimate the quantiles q<sub>p</sub> on a fine grid (e.g., p in steps of 0.001), then take the φ-weighted average ⟹ any spectral measure. An existing VaR engine needs only a small change at the end.</li>
+<li><b>Parametric:</b> fit a distribution (normal, t, lognormal, Pareto, extreme-value — GEV or peaks-over-threshold; copulas for dependence) and use its quantile function. Check the fit with QQ and mean-excess plots. Weak with small samples.</li>
+<li><b>Non-parametric:</b> historical simulation (empirical quantiles), plus kernels, age/volatility weighting, bootstrapping (for confidence intervals), PCA. Weak in the sparse tails.</li>
+<li><b>Monte Carlo:</b> simulate the full model, then apply non-parametric quantiles to the simulated losses. Stratified and importance sampling improve tail accuracy.</li>
+</ul></div>
+</div>
+
+<div class="back-to-top"><a href="#r1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r3">Next: Readings L3 →</a></div>
+<!-- ================= READINGS L3 ================= -->
+<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 3: Cleaning High-Frequency Data</h2>
+  <div class="kw">Barndorff-Nielsen, Hansen, Lunde &amp; Shephard, "Realized Kernels in Practice: Trades and Quotes", <i>Econometrics Journal</i> 12, 2009, pp. C7–C8 • Brownlees &amp; Gallo, "Financial Econometric Analysis at Ultra-High Frequency: Data Handling Concerns", <i>CSDA</i> 51(4), 2006, §3.1–3.2</div>
+</div>
+
+<div class="reading"><span class="tag">📄 Barndorff-Nielsen et al. — the standard TAQ cleaning recipe</span>
+<p class="doodle">(Context: they estimate daily volatility with <b>realised kernels</b> — a weighted sum of realised autocovariances of intraday returns, with Parzen-kernel weights so the estimate is never negative. That estimator is robust to microstructure noise, but it still needs clean input. Example stock: Alcoa on NYSE, TAQ data.)</p>
+<table>
+<tr><th>Step</th><th>Rule</th></tr>
+<tr><td colspan="2"><b>All data</b></td></tr>
+<tr><td>P1</td><td>Keep only entries time-stamped within exchange hours (9:30 am – 4:00 pm).</td></tr>
+<tr><td>P2</td><td>Delete entries with a bid, ask or trade price equal to <b>zero</b>.</td></tr>
+<tr><td>P3</td><td>Keep only <b>one exchange</b> (the stock's main one, e.g. NYSE) — limits reporting-delay problems.</td></tr>
+<tr><td colspan="2"><b>Quotes only</b></td></tr>
+<tr><td>Q1</td><td>Several quotes with the same timestamp ⟹ one entry with the <b>median</b> bid and <b>median</b> ask.</td></tr>
+<tr><td>Q2</td><td>Delete <b>negative spreads</b>.</td></tr>
+<tr><td>Q3</td><td>Delete spreads above <b>50 × the day's median spread</b>.</td></tr>
+<tr><td>Q4</td><td>Delete mid-quotes more than <b>10 mean absolute deviations</b> from a rolling centred median of 50 observations (25 before, 25 after, excluding the one tested).</td></tr>
+<tr><td colspan="2"><b>Trades only</b></td></tr>
+<tr><td>T1</td><td>Delete <b>corrected</b> trades (CORR ≠ 0).</td></tr>
+<tr><td>T2</td><td>Delete trades with an abnormal <b>sale condition</b> (COND not blank, "E" or "F").</td></tr>
+<tr><td>T3</td><td>Several trades with the same timestamp ⟹ one entry with the <b>median</b> price.</td></tr>
+<tr><td>T4</td><td>Delete trades priced above ask + spread or below bid − spread (needs quotes; otherwise use a Q4-style rule on prices).</td></tr>
+</table>
+<ul>
+<li><b>Median and MAD</b> (not mean and SD) in Q4 ⟹ a run of several bad prints can't drag the reference level along with it.</li>
+<li>P3, T3 and Q1 delete the most rows; T4 rarely fires. The 50-observation window is ad hoc but worked in their experiments.</li>
+<li>Pooling trades from all exchanges badly biases plain realised variance; realised kernels are more stable. Better: compute per exchange, then average.</li>
+<li>Throwing away many observations can <b>improve</b> an estimator: equal-weight estimators are easily wrecked by a few outliers.</li>
+</ul>
+<div class="sticky blue"><b>My comparison with the lesson:</b> the lesson aggregates same-timestamp trades by <b>VWAP</b> and keeps the <b>last</b> quote; this paper uses the <b>median</b> for both. The median is more robust to a bad print; VWAP preserves the volume-weighted economics of a split order. Both are defensible — say which you used.</div>
+</div>
+
+<div class="reading"><span class="tag">📄 Brownlees &amp; Gallo — outlier filter and building the series</span>
+<div class="formula"><span class="tag">🧮 §3.1 Outlier rule (keep observation i if)</span>
+<div class="eq">| p<sub>i</sub> − p̄<sub>i</sub>(k) | &lt; 3 s<sub>i</sub>(k) + γ</div>
+p̄<sub>i</sub>(k) = δ-trimmed mean (10% trimming) and s<sub>i</sub>(k) = standard deviation of a neighbourhood of k ticks around i (excluding i). The window stays within one trading day; at the start/end of the day it uses the first/last k ticks.</div>
+<ul>
+<li><b>γ (granularity)</b>: prices often repeat ⟹ s = 0 ⟹ any tiny move would be flagged. γ sets a minimum allowed move — a multiple of the <b>tick size</b>.</li>
+<li><b>k</b>: small for thinly traded stocks, large for active ones. Tune by grid search + looking at plots. GE, April 2002: k = 40–80, γ = $0.02–0.06 tried; chosen k = 60, γ = $0.02. That removed about 11–30 ticks per day; γ mattered more than k.</li>
+<li>Trade data looked cleaner than quote data; errors cluster when trading is intense.</li>
+</ul>
+<div class="keypt"><span class="tag">🎯 §3.2 From raw ticks to a time series</span>
+<ul>
+<li><b>Simultaneous observations</b> (≈ 41% of raw GE ticks!) come from other venues, one order reported as several fills, or timestamp rounding. Price ⟹ <b>median</b> (or first/last at coarse frequencies); volume ⟹ <b>sum</b>; also record the <b>count</b>.</li>
+<li><b>Irregular ⟹ regular</b> bins (t<sub>j−1</sub>, t<sub>j</sub>]: aggregators First / Min / Max / Last (prices), Sum (volume), Count (number of trades or quotes). An empty bin ⟹ <b>missing</b>.</li>
+<li><b>Interpolation warning:</b> linear or next-point interpolation uses prices not yet known at t<sub>j</sub> (look-ahead). Filling empty bins also creates fake zero returns ⟹ artificial serial correlation. They prefer leaving them missing.</li>
+<li><b>Bid–ask bounce</b> (Roll, 1984): with no news, trade prices flip between bid and ask, creating negative autocorrelation. It's smaller on NYSE since decimalisation ($0.01 ticks) and price improvement. Fixes: use mid-quotes (needs trade/quote time alignment, e.g. Lee–Ready's 5-second rule) or ignore moves smaller than the spread.</li>
+<li><b>Open and close:</b> TAQ's first and last prints don't match official NYSE opening/closing prices (opening quotes can even come after the opening trade). They extend the day to 4:05 pm to catch late close prints, and drop the first 30 minutes for duration models.</li>
+<li>Impact on results (GE, price moves ≥ $0.10): the dirty series gives 1,121 durations (mean ≈ 7 min); the clean one 843 (mean ≈ 9.5 min). Cleaning choices <b>change model estimates</b> more than the choice between filters does.</li>
+</ul></div>
+</div>
+
+<div class="back-to-top"><a href="#r2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r4">Next: Readings L4 →</a></div>
+<!-- ================= READINGS L4 ================= -->
+<div class="lesson-hd" id="r4" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 4: SVD Basics &amp; the Link to Eigen-decomposition</h2>
+  <div class="kw">Murphy, <i>Probabilistic Machine Learning: An Introduction</i> (MIT Press, 2022), §7.5.1 Basics and §7.5.2 Connection between SVD and EVD</div>
+</div>
+
+<div class="reading"><span class="tag">📘 §7.5.1 — Basics</span>
+<p class="doodle">(Key ideas in my own words.)</p>
+<ul>
+<li>Any real m×n matrix factorises as <b>A = U S Vᵀ</b>: U (m×m) and V (n×n) have orthonormal columns; S (m×n) has the singular values σ<sub>i</sub> ≥ 0 on its main diagonal and zeros elsewhere. There are r = min(m, n) of them.</li>
+<li>Columns of U = left singular vectors; columns of V = right singular vectors.</li>
+<li>The outer-product form A = Σ σ<sub>i</sub> u<sub>i</sub> v<sub>i</sub>ᵀ writes A as a weighted sum of rank-1 matrices.</li>
+<li>When m &gt; n, at most n of the σ's can be non-zero, so the last m − n columns of U are irrelevant ⟹ the <b>economy-sized (thin) SVD</b>: A = Û Ŝ Vᵀ with Û (m×n) and Ŝ (n×n). If m &lt; n, it's V that gets trimmed.</li>
+<li>Cost of computing the SVD: O(min(mn², m²n)).</li>
+</ul></div>
+
+<div class="reading"><span class="tag">📘 §7.5.2 — SVD vs eigenvalue decomposition (EVD)</span>
+<div class="formula"><span class="tag">🧮 Connection</span>
+<div class="eq">AᵀA = V (SᵀS) Vᵀ &nbsp;⟹&nbsp; V = eigenvectors of AᵀA, eigenvalues λ<sub>i</sub> = σ<sub>i</sub><sup>2</sup></div>
+<div class="eq">AAᵀ = U (SSᵀ) Uᵀ &nbsp;⟹&nbsp; U = eigenvectors of AAᵀ, the same non-zero eigenvalues σ<sub>i</sub><sup>2</sup></div>
+<div class="eq">σ<sub>i</sub> = √λ<sub>i</sub>(AᵀA)</div></div>
+<ul>
+<li>So the SVD of A gives you the EVD of both Gram matrices AᵀA and AAᵀ for free.</li>
+<li>For a <b>symmetric positive semi-definite</b> matrix (e.g., a covariance matrix), SVD and EVD are the <b>same</b>: U = V and σ<sub>i</sub> = λ<sub>i</sub>. For a symmetric matrix with negative eigenvalues, σ<sub>i</sub> = |λ<sub>i</sub>| and the signs move into U or V.</li>
+<li>Practical message: to get eigenvectors of XᵀX (as in PCA), run the SVD on X itself — it avoids forming XᵀX and is numerically more accurate.</li>
+</ul>
+<div class="example"><span class="tag">✏️ Worked example (my own, checked with NumPy)</span>
+A = [[3, 2, 2], [2, 3, −2]] (2×3).
+AAᵀ = [[17, 8], [8, 17]] ⟹ eigenvalues 25 and 9 ⟹ <b>σ<sub>1</sub> = 5, σ<sub>2</sub> = 3</b>; u<sub>1</sub> = (1, 1)/√2, u<sub>2</sub> = (1, −1)/√2.
+v<sub>i</sub> = Aᵀu<sub>i</sub>/σ<sub>i</sub> ⟹ v<sub>1</sub> = (1, 1, 0)/√2, v<sub>2</sub> = (1, −1, 4)/(3√2). The third column of V completes an orthonormal basis of ℝ³ (its σ is "missing" because m = 2) — exactly what the thin SVD throws away.
+Best rank-1 approximation: 5·u<sub>1</sub>v<sub>1</sub>ᵀ = [[2.5, 2.5, 0], [2.5, 2.5, 0]], with Frobenius error √(3²) = 3.</div>
+</div>
+
+<div class="back-to-top"><a href="#r3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#f57c00);">
+  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+</div>
+<div class="formula"><span class="tag">🧮 Formulas</span>
+<div class="eq">r<sub>p</sub> = r·w &nbsp;|&nbsp; σ<sub>p</sub>² = wᵀΣw &nbsp;|&nbsp; Σ = DRD &nbsp;|&nbsp; ∂σ<sub>p</sub>²/∂ρ<sub>ij</sub> = 2w<sub>i</sub>w<sub>j</sub>σ<sub>i</sub>σ<sub>j</sub> &gt; 0</div>
+<div class="eq">r<sub>log</sub> = ln(1 + r<sub>pct</sub>) ≈ r<sub>pct</sub> − r²/2 &nbsp;|&nbsp; E[r<sub>log</sub>] ≈ E[r<sub>pct</sub>] − σ²/2 &nbsp;|&nbsp; ln(1 + R<sub>geo</sub>) = mean(r<sub>log</sub>)</div>
+<div class="eq">Annual: (1 + R<sub>geo</sub>)<sup>N</sup> − 1 &nbsp;|&nbsp; N·mean(r<sub>log</sub>) &nbsp;|&nbsp; EAR = (1 + HPR)<sup>m</sup> − 1</div>
+<div class="eq">TWR = Π(1 + r<sub>i</sub>) − 1, r<sub>i</sub> = (V<sub>i</sub> − V<sub>i−1</sub> − CF<sub>i</sub>)/V<sub>i−1</sub> &nbsp;|&nbsp; MWR = IRR</div>
+<div class="eq">CAPM: R = R<sub>f</sub> + β(R<sub>m</sub> − R<sub>f</sub>) &nbsp;|&nbsp; α = R<sub>p</sub> − CAPM &nbsp;|&nbsp; Sharpe = (R<sub>p</sub> − R<sub>f</sub>)/σ &nbsp;|&nbsp; Treynor = (R<sub>p</sub> − R<sub>f</sub>)/β</div>
+<div class="eq">CML: r = r<sub>f</sub> + Sharpe<sub>T</sub>·σ<sub>P</sub>, w<sub>T</sub> = σ<sub>P</sub>/σ<sub>T</sub></div>
+<div class="eq">VaR<sub>normal</sub> = μ + zσ (z<sub>.05</sub> = −1.645, z<sub>.01</sub> = −2.326) &nbsp;|&nbsp; VaR<sub>t</sub> = μ + σ√((ν−2)/ν)·t<sub>α,ν</sub> &nbsp;|&nbsp; ES = mean of losses beyond VaR</div>
+<div class="eq">Outlier rule: |p<sub>i</sub> − p̄<sub>i</sub>(k)| &lt; 3s<sub>i</sub>(k) + γ &nbsp;|&nbsp; VWAP = Σpv/Σv &nbsp;|&nbsp; OFI = Σ sign·volume</div>
+<div class="eq">A = UΣVᵀ &nbsp;|&nbsp; rank = # non-zero σ &nbsp;|&nbsp; AᵀA = VΣ²Vᵀ &nbsp;|&nbsp; best rank-k: Σ<sub>1</sub><sup>k</sup> σ<sub>i</sub>u<sub>i</sub>v<sub>i</sub>ᵀ, ‖error‖<sub>F</sub>² = Σ<sub>i&gt;k</sub> σ<sub>i</sub>²</div></div>
+<div class="sticky blue"><b>Must-remember facts</b>
+<ol>
+<li>Simple returns add <b>across assets</b>; log returns add <b>across time</b>.</li>
+<li>Geometric mean ⟹ historical growth; arithmetic mean ⟹ expected return for optimisation. Arithmetic ≥ geometric.</li>
+<li>+50% then −50% ⟹ −25% total (geometric −13.4% a period), not 0%.</li>
+<li>Higher correlation ⟹ higher portfolio variance (long-only). Crises push ρ → 1.</li>
+<li>Uniform correlation for n assets must be ≥ −1/(n − 1).</li>
+<li>Efficient frontier = max return per risk level; tangency portfolio = max Sharpe; CML (r<sub>f</sub> + T) beats the frontier.</li>
+<li>Top-Sharpe portfolios can have very different weights ⟹ optimal weights are unstable.</li>
+<li>Adjusted close = theoretical, retroactively changed, includes dividends &amp; splits.</li>
+<li>TWR (GIPS) = manager skill; MWR/IRR = investor experience.</li>
+<li>Jensen's α must be tested for significance (t-test), not just computed.</li>
+<li>Systematic risk can't be diversified; firm-specific can. ~a dozen low-correlation stocks get most of the benefit.</li>
+<li>VaR: needs horizon + confidence; tail-blind; <b>not subadditive</b> (two-bond 4% default example). ES is coherent.</li>
+<li>Coherence: monotonicity, subadditivity, positive homogeneity, translation invariance. Spectral φ must be non-decreasing.</li>
+<li>Historical VaR = no distribution assumption; normal VaR understates far-tail losses; Monte Carlo = model-dependent but handles options.</li>
+<li>Tick = minimum price increment. UNIX digits 10/13/16/19 ⟹ s/ms/µs/ns.</li>
+<li>is_buyer_maker = True ⟹ seller-initiated; False ⟹ buyer-initiated.</li>
+<li>Cleaning: hours, zero prices, one exchange, same-timestamp median/VWAP, negative spreads, spread &gt; 50× median, MAD outliers, corrected trades.</li>
+<li>Bigger bars ⟹ σ ∝ √Δt, kurtosis falls toward normal (but never fully).</li>
+<li>SVD works for any matrix; σ ≥ 0, sorted; rank = number of non-zero σ; economy SVD drops the zero blocks.</li>
+<li>PCA via SVD: V = loadings, σ² = eigenvalues (of the scaled data). Eigenvector sign is arbitrary. PCA must centre; standardising is optional.</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r4">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 3 register • Next: Alternative Data 🛰️ —</p>
+</div>
+</body>
+</html>
+
