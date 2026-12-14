@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 6 — Model Failure &amp; Crises | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">Lesson 1</a>
+  <a href="#l2">Lesson 2</a>
+  <a href="#l3">Lesson 3</a>
+  <a href="#l4">Lesson 4</a>
+  <a href="#r1">Readings L1</a>
+  <a href="#r2">Readings L2</a>
+  <a href="#r3">Readings L3</a>
+  <a href="#r4">Readings L4</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE — Financial Markets ✦ Register Notes</div>
+  <h1>📉 MODULE 6 📉</h1>
+  <div class="sub">Model Failure &amp; Crises</div>
+  <div><span class="badge">Lesson 1: Balance Sheet &amp; Leverage</span><span class="badge">Lesson 2: Debt vs Equity</span><span class="badge">Lesson 3: Housing Finance</span><span class="badge">Lesson 4: Picking Stocks</span><span class="badge">+ Required Readings 📚</span></div>
+  <p class="doodle">"Equity is the buffer — leverage is how thin you make it." ✍️</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — The Balance Sheet: Leverage &amp; Default</a></li>
+    <li><a href="#l2">Lesson 2 — Debt &amp; Equity Financing: Housing Development</a></li>
+    <li><a href="#l3">Lesson 3 — The Housing Finance Problem &amp; Its Solutions</a></li>
+    <li><a href="#l4">Lesson 4 — More Than One Way to Pick a Stock</a></li>
+    <li><a href="#r1">📖 Readings — L1: Khan, Wright §9.1, Foote &amp; Willen, Harris &amp; Meir</a></li>
+    <li><a href="#r2">📖 Readings — L2: Rent vs Buy, Strong Towns (development, landlords)</a></li>
+    <li><a href="#r3">📖 Readings — L3: Bah &amp; Faye (Africa), Fuller (REITs/REOCs)</a></li>
+    <li><a href="#r4">📖 Readings — L4: Roy, Madaan &amp; Singh, Lazzarino, Drakopoulou, de Souza, Arratia</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — The Balance Sheet: Leverage &amp; Default</h2>
+  <div class="kw">🔑 Keywords: Balance Sheet • Assets = Liabilities + Equity • Home Equity Loan (HEL) • Equity Multiplier • Frictionless Option Model • Double-Trigger Model • Recourse vs Non-recourse</div>
+</div>
+
+<div class="alert"><span class="tag">⚠️ Two meanings of "equity"</span>
+① <b>Stocks</b> ("investing in equities"); ② the <b>capital / net worth</b> on a balance sheet (= assets − liabilities). This lesson mostly means ②.</div>
+
+<h3>1. The fundamental accounting equation</h3>
+<div class="formula"><span class="tag">🧮 MEMORIZE</span>
+<div class="eq">Assets = Liabilities + Equity &nbsp;⟺&nbsp; Equity = Assets − Liabilities</div></div>
+<ul>
+<li>People have balance sheets too: personal equity = <b>net worth</b>. For many, the home is the biggest asset and the mortgage the biggest liability.</li>
+<li>Home worth less than the mortgage ⟹ <mark class="p">negative equity</mark> ("underwater"); worth more ⟹ "equity in the home", which a <b>home equity loan (HEL)</b> can turn into cash (adding a liability).</li>
+</ul>
+<div class="example"><span class="tag">✏️ Personal balance sheet</span>
+Assets: home €495,000 + cash €5,000 = €500,000. Liabilities: mortgage €400,000 + HEL €90,000 = €490,000 ⟹ <b>Equity = €10,000</b> (answer a).</div>
+
+<h3>2. Corporate (bank) balance sheet</h3>
+<table>
+<tr><th>Item</th><th>Where</th><th>Why</th></tr>
+<tr><td>Cash</td><td>Asset</td><td>Regulators require a minimum of liquid cash</td></tr>
+<tr><td>Loans</td><td>Asset</td><td>A bank's "plant &amp; machinery" — they earn interest</td></tr>
+<tr><td>Deposits</td><td>Liability</td><td>Owed to depositors; funds the loans (leverage)</td></tr>
+<tr><td>Bank capital</td><td>Equity</td><td>Shares sold + retained earnings</td></tr>
+<tr><td>Capital reserves</td><td>Equity</td><td>e.g., share premium; gain on selling a $100k machine for $140k</td></tr>
+<tr><td>Reserves for bad loans</td><td>Asset side (contra-account)</td><td>Allowance for loans that won't be repaid</td></tr>
+</table>
+<p>Watch for: what drives bank profit (interest on loans vs on deposits), <b>stockholders rank behind creditors</b>, and what happens when equity turns negative (insolvency).</p>
+<div class="example"><span class="tag">✏️ Bank XYZ (lesson's method)</span>
+Cash £5 m + securities £60 m + loans £290 m + reserves for bad loans £10 m = assets £365 m. Deposits £260 m + borrowings £74 m = liabilities £334 m ⟹ <b>equity £31 m</b>.</div>
+<div class="alert"><span class="tag">⚠️ Accounting caution</span>
+The lesson <em>adds</em> the bad-loan reserve to assets. In standard bank accounting the loan-loss allowance is a <b>contra-asset that is subtracted</b> from loans (net loans £280 m ⟹ assets £345 m ⟹ equity £11 m). For the WQU quiz, follow the lesson's convention; know the real-world one too.</div>
+
+<h3>3. Leverage via the equity multiplier</h3>
+<div class="formula"><span class="tag">🧮 Equity multiplier</span>
+<div class="eq">EM = Assets / Equity = (Liabilities + Equity) / Equity</div>
+More liabilities ⟹ more leverage. EM = 1× ⟹ unleveraged.</div>
+<div class="example"><span class="tag">✏️ Solved</span>
+Homeowner above: 500,000 / 10,000 = <b>50×</b> (highly leveraged). Same person with no mortgage and no HEL ⟹ equity = assets ⟹ <b>1×</b>.
+<span class="doodle">(The lesson's unleveraged example quotes assets of €600,000 = 400,000 + 200,000, which doesn't match the €500,000 above — the point, 1×, holds either way.)</span></div>
+<p>Higher leverage = thinner equity buffer between assets and liabilities ⟹ more risk. <b>Don't confuse</b> balance-sheet leverage with DTI (income-statement based) — both proxy credit risk.</p>
+
+<h3>4. Modelling default with options (Foote &amp; Willen)</h3>
+<div class="split">
+<div class="def"><span class="tag">📘 Mortgage as an option</span>
+Borrower = <b>long call</b> on the house (upside if prices rise, loss limited to equity) — or equivalently <b>house + long put</b> struck at the mortgage: if price falls below the loan, "sell" the house to the lender by defaulting.</div>
+<div class="def"><span class="tag">📘 Models to compare</span>
+<b>Frictionless Option Model (FOM):</b> default as soon as negative equity makes it optimal. <b>Double-Trigger Model (DTM):</b> default needs negative equity <em>and</em> a cash-flow shock (job loss, illness) — the borrower can't borrow to keep paying. Then hybrids of DTM + FOM.</div>
+</div>
+<div class="keypt"><span class="tag">⭐ Questions to ask of each model</span>
+Does negative equity <b>alone</b> cause default? Can the borrower borrow to make payments? Are the assumptions realistic? Better PD models ⟹ better MBS pricing.</div>
+
+<h3>5. Recourse vs non-recourse (Harris &amp; Meir)</h3>
+<table>
+<tr><th></th><th>United States</th><th>Europe</th></tr>
+<tr><td>Typical mortgage</td><td><b>Non-recourse</b> (in law or in practice): lender takes the house, nothing more</td><td><b>Recourse</b>: lender sells the house and still pursues the borrower</td></tr>
+<tr><td>Default risk borne by</td><td>Lender (and MBS investors)</td><td>Borrower</td></tr>
+<tr><td>Incentive effect</td><td>Strategic default / moral hazard for borrowers</td><td>Less walking away; different information problems</td></tr>
+</table>
+<p>The paper links the difference to <b>ideological / policy</b> differences between the US and European countries.</p>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Debt &amp; Equity Financing: Housing Development Example</h2>
+  <div class="kw">🔑 Keywords: Rent vs Own • Intangibles • Developer vs Landlord • Debt Financing (Bonds, Bank Loans) • Equity Financing (Stock, REIT, Private Equity) • Cooperative Development</div>
+</div>
+
+<h3>1. To rent or to own?</h3>
+<ul>
+<li>Houses are investments with caveats: maintenance, costly repairs, <b>local</b> markets exposed to the local economy. (US house-price series: FRED, St. Louis Fed.)</li>
+<li>Renting vs owning norms differ a lot by country, and in most places the <b>years of work needed to afford an apartment keep rising</b> (Statista charts).</li>
+<li>Khan Academy framework: list the costs and savings of each choice (mortgage interest, taxes, maintenance, opportunity cost of the down payment vs rent, investing the difference…) — inputs depend entirely on <b>your</b> circumstances.</li>
+<li>Include <b>intangibles</b> — stability (owning) vs flexibility (renting): hard to price, but real.</li>
+</ul>
+
+<h3>2. Developers vs landlords</h3>
+<div class="keypt"><span class="tag">⭐ Herriges (Strong Towns)</span>
+"A <b>landlord</b> profits by <mark>possessing</mark> real estate. A <b>developer</b> profits by <mark class="g">creating</mark> real estate."</div>
+<p>Study questions: who profits from <b>scarcity</b> and rising prices (landowners, landlords, existing homeowners) vs who profits from <b>adding supply</b> (developers)? Where do landowners' and developers' interests align or clash? Where do landlords and homeowners share interests?</p>
+
+<h3>3. Development costs &amp; how to finance them</h3>
+<p>Assets must be funded by <b>debt</b> or <b>equity</b> (Assets = Liabilities + Equity). Wu's five channels:</p>
+<table>
+<tr><th>Channel</th><th>Type</th><th>Pros</th><th>Cons</th></tr>
+<tr><td>Bonds</td><td>Debt</td><td>Tradable between investors</td><td>Short tenor ⟹ refinancing (rollover) risk; long tenor ⟹ higher coupons</td></tr>
+<tr><td>Bank loans</td><td>Debt</td><td>Direct relationship</td><td>Illiquid; more expensive &amp; restrictive (Białek-Jaworska &amp; Krawczyk)</td></tr>
+<tr><td>Stock market</td><td>Equity (public)</td><td>No debt service; ~permanent capital; shares losses</td><td>Complicated to issue; shares profits &amp; ownership</td></tr>
+<tr><td>REIT stake</td><td>Equity (private)</td><td>Same as above; specialised real-estate investor</td><td>Shares profits</td></tr>
+<tr><td>Cooperative development</td><td>Project-level partnership</td><td>Partner (builder, landowner) supplies construction or land ⟹ less capital needed</td><td>Profit-sharing on the project</td></tr>
+</table>
+<div class="example"><span class="tag">✏️ Why the financing mix matters (illustrative numbers)</span>
+Project costs 100, earns 12 before financing. Debt costs 6%.
+<ul>
+<li>All equity: return on equity = 12/100 = <b>12%</b>; equity multiplier 1×.</li>
+<li>60 debt / 40 equity: profit to equity = 12 − 0.06×60 = 8.4 ⟹ ROE = 8.4/40 = <b>21%</b>; EM = 100/40 = 2.5×.</li>
+<li>Bad year (earns 3): all-equity ROE 3%; levered ROE = (3 − 3.6)/40 = <mark class="p">−1.5%</mark>.</li>
+</ul>
+Debt boosts shareholder returns when the project beats the interest rate and amplifies losses when it doesn't — Module 4's leverage logic on a balance sheet.</div>
+<div class="sticky blue"><b>🔗 Link:</b> a developer's debt/equity choice mirrors an individual's (mortgage, HEL, car loan vs net worth). Next lesson: creative ways to combine debt and equity in housing finance.</div>
+
+<div class="back-to-top"><a href="#l1">← Lesson 1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — The Housing Finance Problem &amp; Its Solutions</h2>
+  <div class="kw">🔑 Keywords: Urbanization • Housing Microfinance • Contractual Savings for Housing • Housing Bonds • Mortgage Liquidity Facility • Micromortgages • Financialization • REIT • REOC</div>
+</div>
+
+<h3>1. Financing urbanization in Africa (Bah et al., <em>Housing Market Dynamics in Africa</em>)</h3>
+<div class="example"><span class="tag">✏️ The scale</span>
+Population 1.18 bn (2015) → <b>2.44 bn (2050)</b>; still ~60% rural, but urbanization 2000–2015 averaged <mark>3.5%/yr — the world's highest</mark>. Housing demand and supply both need finance.</div>
+<ul>
+<li>The formal housing-finance market is small and serves upper-middle/high-income households.</li>
+<li>Metric: <b>mortgage loans as % of GDP</b> — positively correlated with urbanization (MENA, sub-Saharan Africa), but below <b>1%</b> in many African countries ⟹ grow mortgages or find alternatives.</li>
+<li>Risk/valuation models for real estate must include <b>demographic projections</b> like these.</li>
+</ul>
+<table>
+<tr><th>Alternative</th><th>How it works</th><th>Key points to know</th></tr>
+<tr><td><b>Housing microfinance (HMF)</b></td><td>Microfinance institutions make small, short loans to build/extend/improve homes step by step</td><td>Upside: reaches low-income &amp; informal earners, diversifies MFI portfolios. Constraint: lack of long-term funding, high cost of lending</td></tr>
+<tr><td><b>Contractual savings for housing (CSH)</b></td><td>Save with an institution for a set period, then get a housing loan at a pre-agreed rate</td><td><b>Closed</b> = fixed savings/loan rates funded within the system; <b>open</b> = linked to market rates. Saving record ⟹ proven discipline ⟹ lower credit risk. Needs a steady stream of new savers (and often subsidies)</td></tr>
+<tr><td><b>Housing bonds</b></td><td>Lenders raise long-term funds in capital markets</td><td>Works best for large, well-capitalised, credible issuers</td></tr>
+<tr><td><b>Mortgage liquidity facilities (MLF)</b></td><td>Central refinancer lends long-term funds to mortgage lenders</td><td>Lenders: long-term funding; borrowers: longer tenors / lower rates; government: deeper market. Refinance criteria push up lending &amp; underwriting standards</td></tr>
+<tr><td><b>Micromortgages</b> (South Africa)</td><td>Small mortgage-like loans between microfinance and full mortgages</td><td>Slow progress — affordability and lender risk concerns</td></tr>
+<tr><td><b>Integrated partnerships</b></td><td>Developers + lenders + employers/governments/NGOs</td><td>Traditional underwriting handles <b>informal employment</b> poorly; residential REITs largely absent in Africa</td></tr>
+</table>
+<div class="sticky blue"><b>💡 Financial engineering angle:</b> extending access means designing business models that <b>manage the associated risks</b> — every alternative above has risks, limits and constraints that belong in a pricing/risk model.</div>
+
+<h3>2. REITs, REOCs &amp; renting — financialization (Fuller)</h3>
+<div class="def"><span class="tag">📘 Financialization (Aalbers)</span>
+The growing dominance of financial actors, markets, practices, measurements and narratives — transforming economies, firms, states and households.</div>
+<ul>
+<li>After the GFC, <b>REITs and REOCs</b> (real estate operating companies) bought distressed property portfolios ⟹ now among the <b>largest landlords</b> in the US and Canada; Germany's REOC <b>Vonovia</b> is Europe's largest corporate landlord (400,000+ homes).</li>
+<li>Both: own mainly residential property, earn mostly from rent/sales, are <b>listed</b>, remove the hassle of owning/letting/maintaining, let small investors own a slice of many properties. (Key structural differences — e.g., REITs' tax status and payout rules — are in Fuller's comparison table.)</li>
+</ul>
+<div class="keypt"><span class="tag">⭐ What to put in a REIT pricing / risk model</span>
+Local employers (e.g., near Amazon/Google — their expansion or cuts matter) • regulation &amp; politics (<b>rent controls</b>) • litigation (aggressive property management ⟹ class actions) • demographics &amp; economy. Fuller's three possible benefits of financialized rental housing relate to <b>incentives</b>, <b>transparency</b> and <b>alignment of interests</b>.</div>
+
+<div class="back-to-top"><a href="#l2">← Lesson 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — More Than One Way to Pick a Stock</h2>
+  <div class="kw">🔑 Keywords: Fundamental (DCF, Relative Valuation, Ratios) • Technical (Support, Resistance, Momentum, MACD, Lag) • Market Efficiency • Behavioral (Bubbles, Biases) • Sentiment / NLP • Statistical Arbitrage</div>
+</div>
+
+<h3>1. Fundamental analysis — intrinsic value</h3>
+<ul>
+<li>Uses <b>macro</b> (whole economy — e.g., REITs buying cheaply in the GFC) and <b>micro</b> (individual entities — e.g., a tech employer expanding in a REIT's city) information.</li>
+<li><b>Dividend models</b> (Module 2) are one method; the most detailed is <b>discounted cash flow (DCF)</b> — forecast cash flows from the balance sheet, income statement, cash-flow statement and statement of equity; lots of analyst judgement.</li>
+<li><b>Relative valuation</b>: compare multiples with a chosen peer group (median / average / market-cap-weighted), adding a premium or discount if the firm is better or worse than peers.</li>
+<li><b>EIC</b> (economy → industry → company) = top-down analysis.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Ratios (Roy) — with the lesson's corrections</span>
+<div class="eq">P/E = Price / EPS &nbsp;(a <b>low</b> P/E can look like a good buy)</div>
+<div class="eq">PEG = (P/E) / annual EPS growth &nbsp;(no extra "4")</div>
+<div class="eq">P/B = Price per share / Book value per share &nbsp;|&nbsp; BVPS = Shareholders' funds (equity) / shares</div>
+<div class="eq">P/S = Price / Sales per share</div></div>
+<p>Drakopoulou adds DCF, <b>GARP</b> (growth at a reasonable price) and screens like "current EPS up 25%, quarterly sales up 25%+ or accelerating".</p>
+
+<h3>2. Technical analysis — price &amp; volume patterns only</h3>
+<table>
+<tr><th>Concept</th><th>Meaning</th><th>Signal</th></tr>
+<tr><td><b>Resistance</b></td><td>Level price keeps failing to rise above</td><td>Break above = <mark class="g">bullish breakout ⟹ buy</mark></td></tr>
+<tr><td><b>Support</b></td><td>Level price keeps failing to fall below</td><td>Break below = <mark class="p">bearish breakout ⟹ sell</mark></td></tr>
+<tr><td>Moving-average version</td><td>Use e.g. 10-day MA instead of the raw price</td><td>MA crosses resistance/support</td></tr>
+<tr><td><b>Momentum</b></td><td>Price now − price x periods ago</td><td>Pick x by research &amp; holding period (10-min … 100-day)</td></tr>
+<tr><td><b>MACD</b></td><td>Difference of two MAs (e.g., 12-day vs 26-day)</td><td>Short above long ⟹ buy; below ⟹ sell</td></tr>
+</table>
+<div class="example"><span class="tag">✏️ Momentum &amp; lag</span>
+Champion Breweries: ₦2.30 ten days ago → ₦2.40 today ⟹ 10-day momentum = <b>₦0.10</b>.<br>
+Lag: price steady at ₦100 for 10 days, then drops to ₦90 (−10%) ⟹ 10-day MA = (9×100 + 90)/10 = <b>₦99</b>; even a 50% crash to ₦50 only moves it to ₦95.</div>
+<p>de Souza et al. test moving-average strategies in the <b>BRICS</b> markets (Brazil, Russia, India, China, South Africa).</p>
+<div class="keypt"><span class="tag">⭐ Efficient Market Hypothesis — 3 forms</span>
+<table>
+<tr><th>Form</th><th>Prices reflect…</th><th>Useless analysis</th></tr>
+<tr><td>Weak</td><td>All past prices</td><td>Technical</td></tr>
+<tr><td>Semi-strong</td><td>All public information</td><td>Technical + fundamental (only non-public info helps — insider trading is illegal)</td></tr>
+<tr><td>Strong</td><td>All info, public and private</td><td>Everything — market can't be beaten</td></tr>
+</table>
+Few believe strong form; evidence leans to weak / partly semi-strong; opinions differ.</div>
+
+<h3>3. Behavioral analysis — crowd psychology &amp; bubbles</h3>
+<div class="def"><span class="tag">📘 Bubble</span>
+Price far above fundamental value, driven by speculation rather than intrinsic worth.</div>
+<ol>
+<li>Rational start ⟹ prices rise ⟹ cautious investors feel regret and buy (<b>herding</b>).</li>
+<li>Rising prices "confirm" early buyers ⟹ they buy more.</li>
+<li>A trigger exposes wishful valuations; late buyers, greedy holders and optimists don't sell ⟹ slow initial decline.</li>
+<li>Media doubts, well-known investors sell ⟹ capitulation ⟹ panic selling pushes prices <b>below</b> intrinsic value. Bubbles usually end in equally spectacular crashes.</li>
+</ol>
+<p><b>Biases (Madaan &amp; Singh):</b> overconfidence • anchoring • disposition effect (sell winners too early, hold losers too long) • herding. (Full module on this in Portfolio Management.)</p>
+
+<h3>4. Sentiment analysis</h3>
+<ul>
+<li>Turn news/social text into sentiment series; apply filters (moving averages, exponential smoothing…) and relate them to prices/returns (Arratia) — overlaps with technical analysis.</li>
+<li>Modern NLP and deep-learning models (incl. ChatGPT — Fatouros et al., optional) improve accuracy; challenge: sector-specific jargon and nuanced headlines.</li>
+<li><b>Statistical arbitrage</b> (Lazzarino et al.) combines many approaches into strategies that reduce several risk types.</li>
+</ul>
+<div class="sticky blue"><b>🧠 Model choice:</b> to <em>understand</em> something, a simple model may be best (double-trigger default model, 5 Cs). For the best <em>prediction</em>, deep nets may win — but they're hard to interpret.</div>
+
+<h3>5. One stock, four lenses (McDonald's)</h3>
+<table>
+<tr><th>Analysis</th><th>Buy reason</th></tr>
+<tr><td>Fundamental</td><td>Operating margin improving, sales stable</td></tr>
+<tr><td>Technical</td><td>Ascending triangle; breakout above upper-trendline resistance</td></tr>
+<tr><td>Behavioral</td><td>New menu items, more restaurants, delivery, table service, self-service tech ⟹ customers respond</td></tr>
+<tr><td>Sentiment</td><td>$5 value meal well received as diners trade down in a post-pandemic inflationary environment</td></tr>
+</table>
+<p class="doodle">(The lesson writes "MACD" for McDonald's — its actual NYSE ticker is MCD; MACD is the indicator above.) Combine approaches: sentiment shouldn't ignore intrinsic value; fundamental can complement technical.</p>
+
+<div class="back-to-top"><a href="#l3">← Lesson 3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READINGS L1 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 1: Balance Sheet, Leverage &amp; Default</h2>
+  <div class="kw">Khan Academy (Intro to Balance Sheets • More on Balance Sheets &amp; Equity • Home Equity Loans) • Wright, <em>Finance, Banking &amp; Money</em> §9.1 • Foote &amp; Willen (Boston Fed 2017) pp. 1–19 • Harris &amp; Meir (CESifo DICE 2015)</div>
+</div>
+<div class="reading"><span class="tag">🎥 Khan Academy — key ideas</span>
+Personal balance sheet: assets (house, cash, car…) − liabilities (mortgage, loans) = <b>equity / net worth</b>. House price moves change equity one-for-one (leverage!). A <b>home equity loan</b> borrows against the equity: cash ⬆ and liabilities ⬆, net worth unchanged at that moment.</div>
+<div class="reading"><span class="tag">🧭 Wright §9.1 — The balance sheet</span>
+<ul>
+<li>Snapshot of what a firm owns and owes at a moment; Assets = Liabilities + Equity (net worth, capital).</li>
+<li>Bank profit mainly from the <b>gross spread</b> — e.g., borrow at 2%, lend at 5%+ — then expenses and taxes.</li>
+<li>Owners are <b>junior to creditors</b>; positive equity = going concern; <mark class="p">negative equity = economic bankruptcy</mark> (regulators/creditors may not close it immediately).</li>
+<li>Valuation at historical cost or <b>mark-to-market</b> (often a blend). Bank assets: reserves, secondary reserves, loans, other; liabilities: deposits, borrowings (+ shareholder equity on the right side). Early US banks held 20–30% reserves (runs were common).</li>
+</ul></div>
+<div class="reading"><span class="tag">🧭 Foote &amp; Willen — mortgage-default research</span>
+<ul>
+<li><b>Negative equity is necessary</b> for default (with positive equity you can just sell).</li>
+<li>Optimising (option/"arbitrage") models: default depends only on aggregate factors (prices, rates). <b>Double-trigger</b> models: job loss/illness trigger default — fit the data better but lack an optimising foundation. The crisis pushed research to a third approach giving double-trigger an optimising basis.</li>
+<li>Evidence: <mark>default was rare even with deep negative equity</mark> — strong aversion to default; things would have been worse if borrowers had behaved as theory predicted. Forecasters failed mainly because they missed the <b>house-price collapse</b>.</li>
+<li>Open question: why default is so rare (expectation of price recovery?).</li>
+</ul></div>
+<div class="reading"><span class="tag">🧭 Harris &amp; Meir — recourse, US vs Europe</span>
+<ul>
+<li>~10–15 US states effectively non-recourse (anti-deficiency or one-action rules), e.g., Arizona, California, Nevada (after 2009). Europe: generally <b>full recourse</b> (Spain's non-recourse option weak, rarely used).</li>
+<li>Why different: European contract law favours specific performance; insolvency historically seen as a moral failing in Europe vs a problem to solve in the US; different welfare-state reliance. Most Western European countries now allow debt discharge after 5–8 years.</li>
+<li>Non-recourse shifts downside to lenders (better able to hedge); little pricing difference found; borrowers walk away only when shortfalls are large. Downsides: moral hazard, financial-stability threats, foreclosure spirals hitting neighbours.</li>
+<li>Conclusion: mandating non-recourse is unwise where good discharge regimes exist; may suit high-ownership countries with weak insolvency systems.</li>
+</ul></div>
+
+<!-- ================= READINGS L2 ================= -->
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 2: Rent vs Own, Developers</h2>
+  <div class="kw">Khan Academy "Renting vs Buying a Home" • Herriges, "6 Things to Know About How Development Works" • Herriges, "Landlords Are Not Developers (and Vice Versa)" (Strong Towns)</div>
+</div>
+<div class="reading"><span class="tag">🧭 6 things about development</span>
+<ol>
+<li>"Developer" is broad — anyone who builds something raising a parcel's value (including whoever built your home).</li>
+<li><b>Build cost sets the price floor</b> for new homes; used homes can sell for less; new ones won't sell below cost without subsidy.</li>
+<li>Non-profits face the same cost floor.</li>
+<li><b>Rent repays construction</b>: costs = land + <b>soft</b> (design, legal, permits, marketing) + <b>hard</b> (construction, systems) + loan interest, funded by equity + debt; rent must cover operations, maintenance reserves, debt service and a lender-required <b>coverage buffer</b>.</li>
+<li>Land prices track development potential; upzoning raises land value less than proportionally ⟹ density lowers land cost per unit.</li>
+<li>Developer windfalls are rare — competition for land means <b>landowners</b> capture most gains.</li>
+</ol></div>
+<div class="reading"><span class="tag">🧭 Landlords ≠ developers</span>
+Landlords (incl. small landlords, speculators, corporate investors and investor-minded homeowners) profit from <b>owning</b> — they gain when <b>scarcity</b> keeps vacancies low and rents high. Developers profit from <b>creating</b> housing and usually need more building, though they aren't a unified bloc on zoning. Conflating them muddles policy (a tax on new construction ≠ a resale tax); ask who benefits from the status quo.</div>
+
+<!-- ================= READINGS L3 ================= -->
+<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 3: Housing Finance Beyond Mortgages</h2>
+  <div class="kw">Bah &amp; Faye, <em>Housing Market Dynamics in Africa</em>, Ch. 3 (pp. 57–108) • Fuller, "The Financialization of Rented Homes" (2021) pp. 551–567</div>
+</div>
+<div class="reading"><span class="tag">🧭 Both readings</span>
+<span class="doodle">(Springer blocks automated access — notes follow the lesson's detailed guide; see Lesson 3 table for HMF, CSH, housing bonds, MLFs, micromortgages, partnerships, and the REIT/REOC comparison.)</span> Use the lesson's question list as your reading checklist: drivers &amp; constraints of housing microfinance; open vs closed contractual-savings schemes and how saving history reduces credit risk; which issuers succeed with housing bonds; how MLFs help lenders, borrowers and government and raise lending standards; why South African micromortgages grew slowly; how partnerships handle informal employment; and why residential REITs are scarce in Africa. For Fuller: REIT vs REOC structure, the post-GFC buying of distressed portfolios, regional evolution (US, Europe/Germany, East &amp; Southeast Asia), and the three potential benefits (incentives, transparency, alignment of interests).</div>
+
+<!-- ================= READINGS L4 ================= -->
+<div class="lesson-hd" id="r4" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 4: Picking Stocks</h2>
+  <div class="kw">Roy (2015) • Drakopoulou (2015) • de Souza et al. (2018, BRICS) • Madaan &amp; Singh (2019) • Arratia et al. (2021) • Lazzarino et al. (2018)</div>
+</div>
+<div class="reading"><span class="tag">🧭 Roy — equity research ratios</span>
+<table>
+<tr><th>Ratio</th><th>Definition</th></tr>
+<tr><td>EPS</td><td>Net profit to equity holders / weighted average shares</td></tr>
+<tr><td>P/E</td><td>Price / EPS (usually trailing 4 quarters)</td></tr>
+<tr><td>PEG</td><td>P/E / annual EPS growth — <b>&lt; 1</b> generally desirable</td></tr>
+<tr><td>P/S</td><td>Market cap / 12-month sales — low may mean undervalued</td></tr>
+<tr><td>P/B</td><td>Price / book value per share</td></tr>
+<tr><td>Payout ratio</td><td>DPS / EPS</td></tr>
+<tr><td>Dividend yield</td><td>DPS / price</td></tr>
+<tr><td>ROCE</td><td>EBIT / capital employed (total assets − current liabilities)</td></tr>
+</table>
+Technical tools: simple &amp; exponential moving averages to spot support/resistance and trends.</div>
+<div class="reading"><span class="tag">🧭 Madaan &amp; Singh — behavioral biases</span>
+Survey of <b>243 individual investors</b> (NSE, India). All four biases (overconfidence, anchoring, disposition effect, herding) present; <mark>overconfidence and herding</mark> had significant positive effects on investment decisions; investors had limited knowledge.</div>
+<div class="reading"><span class="tag">🧭 Lazzarino et al. — statistical arbitrage</span>
+Definition: "a relative value strategy with a positive expected excess return and an acceptably small potential loss" — losses possible, unlike pure arbitrage. Six types: <b>pairs trading</b>, term-structure (yield-curve), volatility, swap-spread, mortgage, and capital-structure arbitrage. Pairs/term-structure rely on <b>mean reversion</b>; others on persistent positive carry. Risks = limits to arbitrage: fundamental, noise-trader, synchronization risk, inattentive investors. They propose classifying strategies by risk/return profile.</div>
+<div class="reading"><span class="tag">🧭 Drakopoulou, de Souza et al., Arratia et al.</span>
+<span class="doodle">(Hosts block automated access — key content as framed by the lesson:)</span> <b>Drakopoulou</b>: relative valuation (earnings, cash flow, book, sales), EIC top-down, DCF, GARP, growth screens (EPS &amp; sales up 25%+), and technical indicators (MAs, MACD, momentum, support/resistance) with their pros/cons — e.g., MAs lag. <b>de Souza et al.</b>: profitability of moving-average strategies in the BRICS markets, and technical analysis as reflecting crowd psychology. <b>Arratia et al.</b>: building sentiment indicators from financial news (filters, MAs, smoothing) and testing their relation to prices/returns.</div>
+
+<div class="back-to-top"><a href="#l4">← Lesson 4</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#f57c00);">
+  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+</div>
+<div class="formula"><span class="tag">🧮 Formulas</span>
+<div class="eq">Assets = Liabilities + Equity &nbsp;|&nbsp; Equity = Assets − Liabilities</div>
+<div class="eq">Equity multiplier = Assets / Equity = (Liabilities + Equity) / Equity</div>
+<div class="eq">Momentum = P<sub>t</sub> − P<sub>t−x</sub> &nbsp;|&nbsp; MACD = MA<sub>short</sub> − MA<sub>long</sub> (e.g., 12 vs 26)</div>
+<div class="eq">P/E = P / EPS &nbsp;|&nbsp; PEG = (P/E)/g &nbsp;|&nbsp; P/B = P / BVPS &nbsp;|&nbsp; Div. yield = DPS / P</div>
+</div>
+<div class="keypt"><span class="tag">⭐ One-liners</span>
+<ol>
+<li>Home €495k + cash €5k vs mortgage €400k + HEL €90k ⟹ equity €10k ⟹ EM 50×.</li>
+<li>Bank: cash, loans = assets; deposits, borrowings = liabilities; capital &amp; capital reserves = equity; bad-loan reserve = contra-asset.</li>
+<li>Bank profit = gross spread; stockholders junior to creditors; negative equity = economic bankruptcy.</li>
+<li>Borrower = long call on house (or house + long put at the mortgage).</li>
+<li>FOM: negative equity ⟹ default. Double trigger: negative equity + income shock. Reality: default rare even deep underwater.</li>
+<li>US ≈ non-recourse (AZ, CA, NV…), Europe = recourse.</li>
+<li>Landlords profit by possessing, developers by creating; landowners capture most development gains.</li>
+<li>Debt: bonds (tradable; rollover vs coupon trade-off), bank loans (illiquid, costlier). Equity: public stock, REIT (private). Cooperative development = project partnership.</li>
+<li>Africa: pop. 1.18 bn → 2.44 bn (2015–2050), urbanization 3.5%/yr; mortgages &lt; 1% of GDP in many countries.</li>
+<li>REITs/REOCs bought post-GFC portfolios; Vonovia = Europe's largest corporate landlord (400k+ homes).</li>
+<li>Fundamental (intrinsic value: DCF, relative), technical (price/volume), behavioral (biases, bubbles), sentiment (text) — combine them.</li>
+<li>EMH: weak (past prices), semi-strong (public info), strong (all info).</li>
+<li>MAs lag: steady 100 then a drop to 90 ⟹ 10-day MA only 99.</li>
+<li>Biases: overconfidence, anchoring, disposition effect, herding.</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r4">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 6 register • All the best! 🍀 Next up: ethics &amp; financial challenges —</p>
+</div>
+</body>
+</html>
+
