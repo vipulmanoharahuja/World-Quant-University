@@ -1,0 +1,71 @@
+name: Build module PDFs
+
+# Renders every moduleN.html into moduleN.pdf (same folder) with headless Chrome
+# and commits the PDFs back to main. Pushes made by this workflow use
+# GITHUB_TOKEN, so they do not trigger the workflow again.
+on:
+  push:
+    branches: [main]
+    paths: ['**.html']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-pdfs
+  cancel-in-progress: false
+
+jobs:
+  pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install puppeteer-core
+        run: npm install --no-save --no-package-lock puppeteer-core@22
+
+      - name: Render module pages to PDF
+        run: |
+          node --input-type=module <<'EOF'
+          import puppeteer from 'puppeteer-core';
+          import { execSync } from 'child_process';
+          import path from 'path';
+
+          const files = execSync("git ls-files '*module*.html'")
+            .toString().trim().split('\n').filter(Boolean);
+          const browser = await puppeteer.launch({
+            executablePath: '/usr/bin/google-chrome',
+            args: ['--no-sandbox'],
+          });
+          for (const f of files) {
+            const page = await browser.newPage();
+            await page.goto('file://' + path.resolve(f), { waitUntil: 'networkidle0', timeout: 90000 });
+            await page.evaluate(() => document.fonts.ready);
+            await page.pdf({
+              path: f.replace(/\.html$/, '.pdf'),
+              format: 'A4',
+              printBackground: true,
+              margin: { top: '12mm', bottom: '12mm', left: '10mm', right: '10mm' },
+            });
+            await page.close();
+            console.log('PDF built:', f);
+          }
+          await browser.close();
+          EOF
+
+      - name: Commit PDFs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A -- '*.pdf'
+          if git diff --cached --quiet; then
+            echo "No PDF changes"
+          else
+            git commit -m "Build module PDFs"
+            git push
+          fi
