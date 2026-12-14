@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 600 — Module 2: Equities and Cryptocurrencies | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">Lesson 1</a>
+  <a href="#l2">Lesson 2</a>
+  <a href="#l3">Lesson 3</a>
+  <a href="#l4">Lesson 4</a>
+  <a href="#r1">Readings L1</a>
+  <a href="#r2">Readings L2</a>
+  <a href="#r3">Readings L3</a>
+  <a href="#r4">Readings L4</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE — Financial Data ✦ Register Notes</div>
+  <h1>📈 MODULE 2 ₿</h1>
+  <div class="sub">Equities &amp; Cryptocurrencies</div>
+  <div><span class="badge">Lesson 1: Asset Data</span><span class="badge">Lesson 2: Returns &amp; Risk</span><span class="badge">Lesson 3: Special Matrices</span><span class="badge">Lesson 4: Data Ethics</span><span class="badge">+ Required Readings 📚</span></div>
+  <p class="doodle">“Prices tell you where; returns tell you how; tails tell you how badly.” 📉</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Financial Asset Data</a></li>
+    <li><a href="#l2">Lesson 2 — Financial Asset &amp; Return Analysis</a></li>
+    <li><a href="#l3">Lesson 3 — Special Matrices for Equity Analysis</a></li>
+    <li><a href="#l4">Lesson 4 — Ethical Practices with Data</a></li>
+    <li><a href="#r1">📖 Readings — L1: Log Returns, Mean–Variance, Spread</a></li>
+    <li><a href="#r2">📖 Readings — L2: VaR Approaches &amp; Normal/Lognormal</a></li>
+    <li><a href="#r3">📖 Reading — L3: Matrix World</a></li>
+    <li><a href="#r4">📖 Readings — L4: Manipulation, Theft &amp; Data Quality</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Financial Asset Data</h2>
+  <div class="kw">🔑 Keywords: yfinance • Stocks vs Bitcoin vs Bond ETF • Simple &amp; Log Returns • Geometric Annualisation • Future Value • High–Low • Moving-Average Distance • Standard Deviation • Growth vs Value • Domestic vs Foreign</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; data Aug 2019 – Jul 2024 from a CSV snapshot of Yahoo Finance "Adj Close".)</p>
+
+<h3>1. Getting and inspecting price data</h3>
+<ul>
+<li><code>yfinance.download([...], start, end, auto_adjust=False)["Adj Close"]</code> — or the notebook's saved CSV. Tickers: AMZN, F (Ford, public since 1956), BTC-USD, BLV, ^GSPC, ^RUT, VUG, VTV, SPEU, GXC.</li>
+<li><b>Always look first</b>: <code>head()</code>, <code>tail()</code>, <code>describe()</code>. Weekend rows are <b>NaN for stocks</b> but filled for Bitcoin (trades 24/7) ⟹ BTC has 1,827 rows vs 1,258 for stocks.</li>
+<li>Prices on different scales (BTC ~$30k vs Ford ~$9) can't be compared directly ⟹ use <b>returns</b>. Twin y-axes (<code>ax.twinx()</code>) help to plot them together.</li>
+</ul>
+
+<h3>2. $1,000 in each asset (1 Aug 2019 → 31 Jul 2024)</h3>
+<table>
+<tr><th>Asset</th><th>Buy price</th><th>Units</th><th>End price</th><th>Value</th><th>Simple return</th><th>Annualised (geometric)</th></tr>
+<tr><td>AMZN</td><td>92.77</td><td>10.78</td><td>186.98</td><td>$2,016</td><td>+101.6%</td><td>15.1% (252 d)</td></tr>
+<tr><td>Ford</td><td>6.83</td><td>146.33</td><td>9.79</td><td>$1,432</td><td>+43.2%</td><td>7.5% (252 d)</td></tr>
+<tr><td>Bitcoin</td><td>10,399.67</td><td>0.096</td><td>64,619.25</td><td>$6,214</td><td>+521.4%</td><td>44.0% (365 d)</td></tr>
+<tr><td>BLV (long bond ETF)</td><td>74.66</td><td>—</td><td>—</td><td>$909</td><td>−9.1%</td><td>−1.9% (252 d)</td></tr>
+</table>
+<div class="formula"><span class="tag">🧮 Returns</span>
+<div class="eq">Simple: R = (P<sub>1</sub> − P<sub>0</sub>)/P<sub>0</sub> &nbsp;|&nbsp; Log: r = ln P<sub>t</sub> − ln P<sub>t−1</sub></div>
+<div class="eq">Geometric mean: R<sub>g</sub> = [Π(1 + r<sub>i</sub>)]<sup>1/N</sup> − 1 &nbsp;⟹&nbsp; Annual = (1 + R<sub>g</sub>)<sup>252 or 365</sup> − 1</div>
+Use <b>252</b> trading days for stocks, <b>365</b> for 24/7 crypto. Check: 1.15<sup>5</sup> ≈ 2.02 ✔, 1.44<sup>5</sup> ≈ 6.2 ✔.</div>
+<ul>
+<li>Fractional shares are assumed (most retail brokers now allow them).</li>
+<li>Higher risk, higher potential reward: Bitcoin won hugely in this window — that's hindsight, not a forecast.</li>
+<li>Bonds rank ahead of shareholders in bankruptcy ⟹ less credit risk, lower expected return (risk–reward trade-off).</li>
+</ul>
+<div class="alert"><span class="tag">⚠️ My fact-checks on the notebook</span>
+<ul>
+<li>BLV's "Adj Close" already includes its coupon distributions, so the −9% is a <b>total</b> return. It was driven by the 2022 rate surge hitting a <b>long-duration</b> fund — not by "coupons not being counted".</li>
+<li>Typo: "(1 − 9.103) × 1000" should be (1 − 0.09103) × 1000 = $908.97.</li>
+<li>The AMZN code comment about a "20× multiple due to the stock split" doesn't apply: adjusted prices are already split-adjusted.</li>
+<li>S&amp;P rule "no dual share classes since 2017" was reversed in April 2023.</li>
+</ul></div>
+
+<h3>3. Indices as proxies</h3>
+<table>
+<tr><th>Index</th><th>What</th><th>Notes</th></tr>
+<tr><td><b>S&amp;P 500</b> (^GSPC)</td><td>Large caps, <b>market-cap weighted</b></td><td>Committee picks; criteria: market cap ≥ ~$18 bn, liquidity (annual $ traded / float-adjusted cap &gt; 1.0; ≥ 250k shares a month for 6 months), US company, NYSE/NASDAQ listed; no ETFs, MLPs, ADRs, preferreds etc.</td></tr>
+<tr><td>Dow Jones Industrial Average</td><td>30 stocks, <b>price weighted</b></td><td>Contrast with cap weighting</td></tr>
+<tr><td><b>Russell 2000</b> (^RUT)</td><td>2,000 small caps</td><td>Reconstituted annually; benchmark for small-cap funds</td></tr>
+</table>
+
+<h3>4. Future value</h3>
+<div class="formula"><div class="eq">FV = PV(1 + i)<sup>n</sup> &nbsp;|&nbsp; continuous: FV = PV·e<sup>r̄·n</sup></div>
+Log returns: mean daily × 252 = annual; FV = 1000·e<sup>annual × 5</sup>. Same answer from daily mean × 1,260 days.</div>
+<p>Result: S&amp;P 500 ≈ <b>$1,873</b>, Russell 2000 ≈ <b>$1,455</b>. <span class="doodle">With log returns this just replays history: e<sup>Σ r</sup> = P<sub>end</sub>/P<sub>start</sub>. Past ≠ future.</span></p>
+<div class="def"><span class="tag">📘 Why log returns?</span>
+① <b>Time-additive</b> (sum over days = multi-day return). ② Closer to normal. ③ More symmetric for small moves.</div>
+
+<h3>5. Three home-made volatility metrics</h3>
+<table>
+<tr><th>Metric</th><th>Formula idea</th><th>S&amp;P 500</th><th>Russell 2000</th></tr>
+<tr><td><b>High–Low</b> (last 365 days, scaled by last price)</td><td>(max − min)/P<sub>last</sub></td><td>0.281</td><td>0.278</td></tr>
+<tr><td><b>Moving-average distance</b></td><td>mean(|P − MA<sub>50</sub>| / P)</td><td>3.7%</td><td>4.9%</td></tr>
+<tr><td><b>Std dev of daily log returns</b></td><td>σ(r)</td><td>1.35%</td><td>1.75%</td></tr>
+</table>
+<ul>
+<li>Raw (max − min) or σ of <b>prices</b> isn't comparable across assets — scale it.</li>
+<li>Different metrics can disagree (High–Low says S&amp;P slightly higher; the other two say Russell is more volatile) ⟹ always state the method and window.</li>
+<li>50- and 200-day moving averages are common; MA smooths noise and shows the trend.</li>
+</ul>
+<div class="alert"><span class="tag">⚠️ Bug in the notebook's function</span>
+<code>investCompare</code> shows "nan%" for MovingAverageVolatility in most runs because the CSV contains weekend NaN rows, so the 50-day rolling window always hits a NaN. Fix: <code>prices = prices.dropna()</code> before computing the rolling mean. Also its High–Low always uses the <b>last 365 days</b>, so it doesn't change with the start date.</div>
+
+<h3>6. Comparisons with the <code>investCompare(start, end, tickers)</code> function</h3>
+<p>Wrapping metrics in a function = reproducible research (real code would also validate inputs).</p>
+<table>
+<tr><th>Comparison</th><th>Window</th><th>σ daily</th><th>Mean daily return</th><th>Takeaway</th></tr>
+<tr><td>S&amp;P 500 / Russell 2000 / Apple</td><td>2019–24</td><td>1.31% / 1.71% / 1.96%</td><td>0.058% / 0.036% / 0.104%</td><td>Single stock is more volatile than a diversified index</td></tr>
+<tr><td>Growth (VUG) / Value (VTV)</td><td>2022–24</td><td>1.35% / 0.86%</td><td>0.064% / 0.039%</td><td>Growth won but with more risk</td></tr>
+<tr><td>Growth / Value</td><td>2010–24</td><td>1.19% / 1.02%</td><td>0.065% / 0.051%</td><td>Gap narrows over the long run</td></tr>
+<tr><td>S&amp;P / Europe (SPEU) / China (GXC)</td><td>2022–24</td><td>1.03% / 1.10% / 1.63%</td><td>0.045% / 0.051% / −0.001%</td><td>China most volatile, negative</td></tr>
+<tr><td>S&amp;P / Europe / China</td><td>2010–24</td><td>1.06% / 1.23% / 1.53%</td><td>0.051% / 0.037% / 0.026%</td><td>US best; China still most volatile</td></tr>
+</table>
+<div class="keypt"><span class="tag">🎯 Long vs short windows</span>
+Long windows are usually better, but: market dynamics change (tech, regulation, geopolitics), investor horizon matters, short-term opportunities exist, and long histories suffer from <b>survivorship bias</b>. Use both.</div>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Financial Asset &amp; Return Analysis</h2>
+  <div class="kw">🔑 Keywords: Simple vs Log Returns • Variance &amp; Std Dev • Covariance &amp; Pearson Correlation • Sharpe Ratio • Semivariance • Symmetry • Non-constant Volatility • Normality Tests (D'Agostino–Pearson, Jarque–Bera) • Fat Tails • Student's t</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; S&amp;P 500, NASDAQ, Bitcoin Aug 2019 – Jul 2024; S&amp;P 500 2004–2024 for the distribution part.)</p>
+
+<h3>1. Why returns, and which kind?</h3>
+<ul>
+<li>Returns are <b>scale-free</b> and have nicer statistical properties than prices.</li>
+<li>Simple: $100 → $125 ⟹ +25%. Log: $100 → $80 ⟹ ln(0.8) = <b>−22.3%</b>. Many models assume (log) returns are normal.</li>
+<li>Cleaning: drop weekend NaNs, compute log returns, drop the first NaN row.</li>
+</ul>
+<table>
+<tr><th>Daily log returns</th><th>Mean</th><th>Std dev</th><th>Min</th><th>Max</th></tr>
+<tr><td>S&amp;P 500</td><td>0.050%</td><td>1.35%</td><td>−12.8%</td><td>+9.0%</td></tr>
+<tr><td>NASDAQ</td><td>0.062%</td><td>1.60%</td><td>−13.1%</td><td>+8.9%</td></tr>
+<tr><td>Bitcoin</td><td>0.145%</td><td>4.15%</td><td>−46.5%</td><td>+19.2%</td></tr>
+</table>
+<p class="doodle">Note: after dropping weekend rows, Bitcoin's Monday "daily" return actually covers Fri→Mon (3 days of trading), which inflates its σ a bit.</p>
+
+<h3>2. Variance &amp; standard deviation</h3>
+<div class="formula"><div class="eq">s² = Σ(x<sub>i</sub> − x̄)² / (n − 1) &nbsp;|&nbsp; s = √s²</div></div>
+<ul>
+<li>Treats up and down deviations the same; 0 ⟹ all values identical. Std dev is in the <b>same units</b> as returns ⟹ easier to read than variance.</li>
+<li>Pension funds avoid high volatility; hedge funds may trade it. Bitcoin's σ ≈ 3× the indices here. Lower σ isn't automatically "better" — it depends on risk appetite.</li>
+<li>Plot returns with the <b>same y-axis limits</b> to compare volatility fairly.</li>
+</ul>
+
+<h3>3. Covariance &amp; correlation</h3>
+<div class="formula"><div class="eq">Cov(X,Y) = Σ(x<sub>i</sub> − x̄)(y<sub>i</sub> − ȳ)/(N − 1) &nbsp;|&nbsp; ρ = Cov(X,Y)/(σ<sub>X</sub>σ<sub>Y</sub>)</div></div>
+<table>
+<tr><th>ρ (Pearson)</th><th>S&amp;P</th><th>NASDAQ</th><th>BTC</th></tr>
+<tr><td>S&amp;P 500</td><td>1</td><td>0.947</td><td>0.358</td></tr>
+<tr><td>NASDAQ</td><td>0.947</td><td>1</td><td>0.381</td></tr>
+<tr><td>Bitcoin</td><td>0.358</td><td>0.381</td><td>1</td></tr>
+</table>
+<p class="doodle">Check from the covariance matrix: 0.000203/(0.013458 × 0.015952) = 0.946 ✔.</p>
+<ul>
+<li>Covariance diagonal = variances; off-diagonal = co-movement, but units make it hard to read. Correlation is bounded [−1, 1].</li>
+<li>ρ = 0 ⟹ no <b>linear</b> relation (knowing X doesn't help predict Y linearly).</li>
+<li>Correlation is <b>not constant</b> — it changes with the time window.</li>
+<li><code>sns.regplot</code>: S&amp;P vs NASDAQ ≈ a tight line; S&amp;P vs BTC = a wide cloud with a slight upward slope.</li>
+</ul>
+
+<h3>4. Sharpe ratio</h3>
+<div class="formula"><div class="eq">Sharpe = (R<sub>p</sub> − R<sub>f</sub>) / σ<sub>p</sub> &nbsp;(lesson sets R<sub>f</sub> = 0)</div></div>
+<ul>
+<li>Daily Sharpe: S&amp;P <b>0.0370</b> vs Bitcoin <b>0.0350</b> ⟹ S&amp;P slightly better risk-adjusted. <span class="doodle">Annualised ≈ × √252: 0.59 vs 0.56.</span></li>
+<li>Flaw: uses σ, which penalises upside too and fits best when returns are normal (they rarely are).</li>
+</ul>
+
+<h3>5. Semivariance (downside risk)</h3>
+<div class="formula"><div class="eq">Semivariance = (1/n) Σ<sub>r<sub>i</sub> &lt; r̄</sub> (r<sub>i</sub> − r̄)²</div></div>
+<ul>
+<li>Only returns <b>below the mean</b> count (for a short position, use returns above it).</li>
+<li>Result: S&amp;P 0.00021 vs Bitcoin 0.00181 ⟹ Bitcoin has ~9× the downside risk.</li>
+</ul>
+<p class="doodle">Detail: the formula divides by all n, but the notebook's <code>.mean()</code> divides by the number of below-mean days only — the same idea, but the numbers are about twice as big. Compare with Module 1's target semi-deviation (threshold B, N − 1).</p>
+
+<h3>6. Are stock returns normal? (S&amp;P 500, 2004–2024, ~5,031 days)</h3>
+<table>
+<tr><th>Check</th><th>Result</th><th>Verdict</th></tr>
+<tr><td>Share above the mean</td><td>52.4%</td><td>More days above the mean ⟹ mean pulled down by big losses ⟹ slight <b>negative skew</b></td></tr>
+<tr><td>Rolling 50-day σ</td><td>Swings a lot (crisis spikes)</td><td>Volatility is <b>not constant</b></td></tr>
+<tr><td>D'Agostino–Pearson (<code>stats.normaltest</code>)</td><td>stat 1,234.7, p ≈ 7.6e−269</td><td>Reject normality</td></tr>
+<tr><td>Jarque–Bera (<code>stats.jarque_bera</code>)</td><td>p ≈ 0</td><td>Reject normality</td></tr>
+<tr><td>Extremes</td><td>max +10.96% (z = 9.05), min −12.77% (z = −10.60)</td><td>Normal: P(z ≤ −10.6) ≈ 1.5e−26 — should never happen</td></tr>
+<tr><td>Beyond ±3σ (bounds −3.59%, +3.65%)</td><td><b>84</b> days vs ~15 expected (0.3% × 5,031)</td><td><b>Fat tails</b></td></tr>
+<tr><td>Kurtosis (<code>df.kurt()</code>)</td><td>13.18</td><td>Strongly <b>leptokurtic</b> (taller peak, fatter tails)</td></tr>
+</table>
+<div class="alert"><span class="tag">⚠️ Corrections to the notebook</span>
+<ul>
+<li>It says "&gt; 0.5 above the mean suggests negative skew (more returns <em>below</em> the mean)" — the bracket is backwards: &gt; 0.5 means more returns <b>above</b> the mean; the negative skew comes from a few large losses. (It also quotes 52.6% while the output is 52.35%.)</li>
+<li>"Expect about 15 (.03% of 5,031)" — it's <b>0.3%</b>. And the normal rule is 68.27–95.45–99.73%.</li>
+<li>pandas <code>kurt()</code> returns <b>excess</b> kurtosis (normal = 0, not 3). 13.18 excess ≈ 16 in raw terms — leptokurtic either way.</li>
+<li>"Chance of a move as small as −12.77%" means as <b>large</b> a drop.</li>
+</ul></div>
+<div class="def"><span class="tag">📘 Gaussian properties to remember</span>
+Mean = median = mode; symmetric; ≈ 68% / 95% / 99.7% of data within ±1 / 2 / 3 σ; fully described by μ and σ.</div>
+
+<h3>7. A better fit: Student's t</h3>
+<ul>
+<li>Like a normal but with <b>heavier tails</b> (degrees of freedom control tail weight).</li>
+<li>Fit by <b>maximum likelihood</b>: <code>params = stats.t.fit(returns)</code> → <code>stats.t.rvs(*params, size=n)</code>.</li>
+<li>KDE comparison: a normal sample (same μ, σ) misses the peak and the left tail; the fitted t sample matches both much better (zoom on −7.5% to −4%).</li>
+</ul>
+<div class="keypt"><span class="tag">🎯 Takeaway</span> Assuming normality <b>underestimates extreme losses</b>. Check tails, use fat-tailed distributions and downside measures.</div>
+
+<div class="back-to-top"><a href="#l1">← Lesson 1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Special Matrices for Equity Analysis</h2>
+  <div class="kw">🔑 Keywords: Symmetric Matrices • Orthogonal Eigenvectors • Diagonalisation • Covariance ⇄ Correlation • Triangular Matrices • Positive (Semi-)Definite • Cholesky Factorisation • Correlated Monte Carlo</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; data = Apple, Ford, Walmart daily returns 2018–2023.)</p>
+
+<h3>1. Symmetric matrices</h3>
+<div class="def"><span class="tag">📘 Definition</span> Square matrix with <b>A = Aᵀ</b>, i.e. a<sub>ij</sub> = a<sub>ji</sub>.</div>
+<ul>
+<li>Properties: eigenvalues are <b>real</b>; eigenvectors can be chosen <b>orthogonal</b> (inner product 0 ⟹ perpendicular, linearly independent); always <b>diagonalisable</b>; rank = number of non-zero eigenvalues.</li>
+<li>Diagonalisation: <b>A = BΛB⁻¹</b>, Λ = diagonal of eigenvalues, B = eigenvectors as columns. With unit eigenvectors B is <b>orthogonal</b> (Bᵀ = B⁻¹) ⟹ <b>A = BΛBᵀ</b>. Makes computation and analysis simpler.</li>
+</ul>
+<div class="example"><span class="tag">✏️ Worked example</span>
+M = [[6, −2, −1], [−2, 6, −1], [−1, −1, 5]] ⟹ −λ³ + 17λ² − 90λ + 144 = −(λ − 8)(λ − 6)(λ − 3) = 0 ⟹ <b>λ = 8, 6, 3</b>.<br>
+Eigenvectors (−1, 1, 0), (−1, −1, 2), (1, 1, 1) — pairwise dot products 0. Normalise by √2, √6, √3 to get B.<br>
+<span class="doodle">Quick checks: sum of λ = trace = 6+6+5 = 17 ✔; product = det = 144 ✔; M(−1,1,0) = (−8, 8, 0) = 8·v ✔.</span></div>
+
+<h3>2. Covariance &amp; correlation matrices (both symmetric)</h3>
+<table>
+<tr><th>Apple / Ford / Walmart</th><th>Covariance</th><th>Correlation</th></tr>
+<tr><td>Diagonal</td><td>Var: 0.000398 / 0.000668 / 0.000199</td><td>1</td></tr>
+<tr><td>AAPL–F</td><td>0.000194</td><td>0.376</td></tr>
+<tr><td>AAPL–WMT</td><td>0.000103</td><td>0.365</td></tr>
+<tr><td>F–WMT</td><td>0.000068</td><td>0.185 (lowest)</td></tr>
+</table>
+<div class="formula"><span class="tag">🧮 Converting</span>
+<div class="eq">Corr = Cov / (d dᵀ), d = √diag(Cov) &nbsp;|&nbsp; Cov = Corr × (σ σᵀ)</div>
+In NumPy: <code>cov / np.outer(d, d)</code> and <code>corr * np.outer(std, std)</code>. Check symmetry with <code>np.allclose(A, A.T)</code>.</div>
+
+<h3>3. Triangular matrices</h3>
+<ul>
+<li><b>Lower</b>: zeros above the diagonal; <b>upper</b>: zeros below.</li>
+<li>Determinant = product of the diagonal; inverse (if it exists) is triangular of the same type; product of two lower (upper) triangular matrices is lower (upper) triangular.</li>
+</ul>
+
+<h3>4. Positive definite &amp; semi-definite</h3>
+<table>
+<tr><th></th><th>Positive definite</th><th>Positive semi-definite</th></tr>
+<tr><td>Definition</td><td>xᵀAx &gt; 0 for all x ≠ 0</td><td>xᵀAx ≥ 0 for all x</td></tr>
+<tr><td>Eigenvalues</td><td>all &gt; 0</td><td>all ≥ 0</td></tr>
+<tr><td>Determinant</td><td>&gt; 0</td><td>≥ 0</td></tr>
+<tr><td>Rank / inverse</td><td>full rank, invertible</td><td>maybe rank-deficient, maybe not invertible</td></tr>
+<tr><td>Example</td><td>[[25,15,−5],[15,18,0],[−5,0,11]] (λ ≈ 4.5, 12.0, 37.5)</td><td>all-ones 3×3 (λ = 3, 0, 0)</td></tr>
+</table>
+<ul>
+<li>[[3, 4], [4, 5]]: det = 15 − 16 = −1 &lt; 0 ⟹ <b>not</b> positive definite.</li>
+<li><b>Covariance and correlation matrices are always PSD</b>; they are PD unless some asset is an exact linear combination of others. Apple/Ford/Walmart correlation: λ = 1.63, 0.81, 0.56, det 0.74, rank 3 ⟹ PD.</li>
+<li>Test in code: <code>np.all(np.linalg.eigvals(A) &gt; 0)</code> (or &gt;= 0 for PSD).</li>
+</ul>
+<div class="alert"><span class="tag">⚠️ Corrections</span>
+<ul>
+<li>A positive determinant alone does <b>not</b> prove positive definiteness (−I₂ has det = +1 but is negative definite). Use all eigenvalues &gt; 0 or <b>Sylvester's criterion</b> (every leading principal minor &gt; 0). Likewise det = 0 doesn't prove PSD.</li>
+<li>The <b>sum</b> of two PD matrices is PD, but a product of two symmetric PD matrices is not even symmetric in general (only when they commute).</li>
+<li>The notebook's labels are confusing: "SPD" normally means symmetric positive <b>definite</b>; PSD = positive semi-definite.</li>
+</ul></div>
+
+<h3>5. Cholesky factorisation</h3>
+<div class="formula"><span class="tag">🧮 S = L Lᵀ (S symmetric PD, L lower triangular)</span>
+<div class="eq">l<sub>11</sub> = √s<sub>11</sub>; &nbsp; l<sub>21</sub> = s<sub>21</sub>/l<sub>11</sub>; &nbsp; l<sub>22</sub> = √(s<sub>22</sub> − l<sub>21</sub>²)</div>
+<div class="eq">l<sub>31</sub> = s<sub>31</sub>/l<sub>11</sub>; &nbsp; l<sub>32</sub> = (s<sub>32</sub> − l<sub>21</sub>l<sub>31</sub>)/l<sub>22</sub>; &nbsp; l<sub>33</sub> = √(s<sub>33</sub> − l<sub>31</sub>² − l<sub>32</sub>²)</div>
+Solve row by row, top to bottom.</div>
+<div class="example"><span class="tag">✏️ Worked example</span>
+S = [[25, 15, −5], [15, 18, 0], [−5, 0, 11]] ⟹ l<sub>11</sub> = 5, l<sub>21</sub> = 3, l<sub>22</sub> = √(18 − 9) = 3, l<sub>31</sub> = −1, l<sub>32</sub> = (0 − 3·(−1))/3 = 1, l<sub>33</sub> = √(11 − 1 − 1) = 3 ⟹ <b>L = [[5,0,0],[3,3,0],[−1,1,3]]</b> — matches <code>np.linalg.cholesky(S)</code>.</div>
+<p>Why it matters: fast, numerically stable way to solve linear systems and invert PD matrices.</p>
+
+<h3>6. Correlated Monte Carlo with Cholesky</h3>
+<ol>
+<li>L = cholesky(correlation matrix) — e.g., Apple–Ford ρ = 0.376.</li>
+<li>Draw independent standard normals Z (shape: assets × samples).</li>
+<li><b>X = L Z</b> ⟹ X has the target correlation (Cov(LZ) = L I Lᵀ = Σ).</li>
+</ol>
+<p>With 10,000 samples the simulated correlation ≈ 0.376 (heat maps match; the scatter plot is an elongated cloud). <span class="doodle">Scale each row by its σ (or use the covariance matrix) to simulate returns, not just standardised shocks.</span></p>
+
+<div class="back-to-top"><a href="#l2">← Lesson 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — Ethical Practices with Data</h2>
+  <div class="kw">🔑 Keywords: Misleading Data • Spoofing &amp; the Flash Crash • Fake Reviews • Fiduciary Duty &amp; Disclosure • Simulated vs Real Track Records • Benford's Law • Hidden Data • Smoothing • Extrapolation • Data Theft • GIGO • Privacy</div>
+</div>
+<p>Just as we judge data quality critically, we must <b>handle and provide</b> data ethically. (Irony to open with: employees of a Big Four accounting firm — Ernst &amp; Young — cheated on their <em>ethics</em> exams, and the firm didn't tell the regulator.)</p>
+
+<h3>The 12 unethical data practices</h3>
+<table>
+<tr><th>#</th><th>Practice</th><th>Example</th><th>Ethical rule</th></tr>
+<tr><td>1</td><td><b>Creating misleading data</b></td><td>Artist Simon Weckert pulled 99 phones in a wagon ⟹ fake Google Maps traffic jam. In markets: <b>spoofing</b> — Navinder Sarao's huge E-mini sell orders helped trigger the <b>2010 Flash Crash</b> (&gt;$1 trn wiped out, mostly recovered within the hour)</td><td>Never fake signals; robo-advisers and algos react to data without questioning it</td></tr>
+<tr><td>2</td><td><b>Fake reviews</b></td><td>"The Shed at Dulwich" — a non-existent restaurant made #1 on TripAdvisor; celebrity investors (e.g., Kevin Bacon) lost in FTX; stock forums used to tout or bash</td><td>Reviews ≠ due diligence; beware halo effect / appeal to authority</td></tr>
+<tr><td>3</td><td><b>Hiding fees / conflicts</b></td><td>Only 36% of adults trust wealth managers (Morning Consult); adviser pushes fund A for higher commission; two robo-advisers (one with &gt;$11 bn) made false tax-loss-harvesting claims</td><td>Fiduciary: disclose results, fees and risks</td></tr>
+<tr><td>4</td><td><b>Passing off simulated data as real</b></td><td>Father-and-son hedge fund sold back-tested results as a real-money track record (settled for millions)</td><td>Simulations are fine if clearly labelled — back-tests may ignore spreads and market impact</td></tr>
+<tr><td>5</td><td><b>Adding good data to bad</b></td><td>Chicago teachers filled in the last (hard) answers on students' tests (<i>Freakonomics</i>) — caught by odd patterns (easy wrong, hard right, whole class same)</td><td>Don't tamper; <b>Benford's Law</b> (expected first-digit frequencies) can expose manipulated bank accounts</td></tr>
+<tr><td>6</td><td><b>Hiding data</b></td><td>Systematic under-reporting of public debt over 50 years (exposed in bad times); feedback forms only for repeat customers</td><td>Don't drop "outliers" or thin-trading days that matter for risk</td></tr>
+<tr><td>7</td><td><b>Smoothing</b> P&amp;L</td><td>Illiquid/alternative funds marking positions smoothly</td><td>Understated σ ⟹ <b>overstated Sharpe</b></td></tr>
+<tr><td>8</td><td><b>Extrapolating</b></td><td>Challenger shuttle: launch far colder than tested; ~20° drop ⟹ ~15× odds of failure</td><td>Don't predict outside the tested range — non-linearity (e.g., market impact)</td></tr>
+<tr><td>9</td><td><b>Stealing data</b></td><td>Customer data used for fraud/identity theft; IP and code theft</td><td>Data theft hurts firm value (Chang et al.)</td></tr>
+<tr><td>10</td><td><b>Knowingly using poor data</b> (GIGO)</td><td>SEC charged Hertz over inaccurate financial reporting (2019) — investors had relied on it</td><td>Rigorous models don't fix bad data; audits build trust</td></tr>
+<tr><td>11</td><td><b>Collecting without permission</b></td><td>Apps harvesting user data</td><td>Get explicit consent (not buried in fine print)</td></tr>
+<tr><td>12</td><td><b>Disclosing without permission</b></td><td>Selling usage data to third parties; breaches</td><td>Protect and don't share without consent</td></tr>
+</table>
+
+<div class="example"><span class="tag">✏️ How smoothing fakes low risk</span>
+True daily P&amp;L: +5, −1, +1, −3 (total +2). Hold back 4 from the +5 as a "reserve", then use it to cancel the losses ⟹ reported +1, 0, +1, 0 (still +2 in total) — but volatility collapses and the track record looks loss-free.</div>
+<div class="def"><span class="tag">📘 Spoofing</span>
+Placing large orders you never intend to fill, to move prices: others see a "motivated seller", pull and lower their quotes, prices cascade, and the spoofer profits on the other side. A criminal offence; exchanges now have more controls.</div>
+<div class="keypt"><span class="tag">🎯 Takeaway</span> Reputations are slow to build and quick to fall — and the internet never forgets. Practise good ethics in data and in action.</div>
+
+<div class="back-to-top"><a href="#l3">← Lesson 3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READINGS L1 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 1: Log Returns, Mean–Variance, Spread</h2>
+  <div class="kw">Bionic Turtle, "FRM: Why We Use Log Returns in Finance" (video) • Damodaran, Corporate Finance Packet 1, slides 74–76 • Khan Academy, "Measures of Spread: Range, Variance &amp; Standard Deviation" (video)</div>
+</div>
+
+<div class="reading"><span class="tag">🎥 Why log returns (Bionic Turtle)</span>
+<p class="doodle">(Video — key ideas in my own words.)</p>
+<ul>
+<li>Log return r = ln(P<sub>t</sub>/P<sub>t−1</sub>) is the <b>continuously compounded</b> return.</li>
+<li><b>Time-additive</b>: a multi-period log return is the <b>sum</b> of the single-period ones (simple returns must be compounded: Π(1+R) − 1).</li>
+<li>If log returns are normal, prices are <b>lognormal</b> — prices can never go negative, which fits reality.</li>
+<li>For small moves, r ≈ R; they diverge for large moves (a −100% simple return is −∞ in logs).</li>
+<li>Simple returns are additive <b>across assets</b> in a portfolio; log returns are additive <b>across time</b>.</li>
+</ul></div>
+
+<div class="reading"><span class="tag">📊 Damodaran — mean–variance (slides 74–76)</span>
+<ul>
+<li><b>Slide 74:</b> variance measures how far actual returns stray from the expected return. Same expected return: a <b>low-variance</b> investment has outcomes tightly bunched; a <b>high-variance</b> one has them spread out.</li>
+<li><b>Slide 75 — Disney, Oct 2008 – Aug 2013 (monthly):</b> mean 1.65%/month, σ 7.64%/month ⟹ annual ≈ 21.7% and 26.47%. <span class="doodle">Check: 1.0165<sup>12</sup> − 1 = 21.7%; 7.64% × √12 = 26.47% ✔ (√t scaling assumes independent months).</span></li>
+<li><b>Slide 76 — "Do you live in a mean–variance world?"</b> Two bets, both 15% expected return and 25% σ: A has a tiny chance of quadrupling your money; B's best case is +60%. Which do you prefer? Then: what if A can lose 100% but B's worst is −50%? ⟹ mean and variance alone ignore <b>skewness</b> and tail shape; real investors care about more than two moments.</li>
+</ul></div>
+
+<div class="reading"><span class="tag">📐 Measures of spread (Khan Academy)</span>
+<p class="doodle">(Video — key ideas in my own words.)</p>
+<div class="formula">
+<div class="eq">Range = max − min</div>
+<div class="eq">Population variance σ² = Σ(x<sub>i</sub> − μ)² / N &nbsp;|&nbsp; Sample variance s² = Σ(x<sub>i</sub> − x̄)² / (n − 1)</div>
+<div class="eq">Standard deviation = √variance (same units as the data)</div></div>
+<ul>
+<li>Two data sets can share a mean but have very different spreads (e.g., {−10, 0, 10, 20, 30} vs {8, 9, 10, 11, 12}, both mean 10; ranges 40 vs 4).</li>
+<li>Range uses only two points (sensitive to outliers); variance uses all points; squaring makes negative and positive deviations count equally.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#l4">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r2">Next: Reading L2 →</a></div>
+
+<!-- ================= READINGS L2 ================= -->
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 2: VaR Approaches &amp; Normal/Lognormal Models</h2>
+  <div class="kw">Bionic Turtle, "Three Approaches to Value at Risk (VaR) and Volatility (FRM T4-1)" (video) • Downey, <em>Think Stats 2e</em> §5.2–5.4</div>
+</div>
+
+<div class="reading"><span class="tag">🎥 Three approaches to VaR (Bionic Turtle)</span>
+<p class="doodle">(Video — the standard FRM framework, in my own words.)</p>
+<table>
+<tr><th>Approach</th><th>How</th><th>Pros / cons</th></tr>
+<tr><td><b>Historical simulation</b></td><td>Re-apply past returns to today's portfolio; VaR = the loss at the chosen percentile of that empirical distribution</td><td>No distribution assumption, keeps fat tails; only as good as the window (ghost effects, may miss new regimes)</td></tr>
+<tr><td><b>Parametric</b> (variance–covariance / delta-normal)</td><td>Assume a distribution: VaR ≈ −(μ − z<sub>α</sub>σ) × value (z = 1.645 at 95%, 2.33 at 99%)</td><td>Fast, analytical; normality underestimates tails; linear positions only</td></tr>
+<tr><td><b>Monte Carlo simulation</b></td><td>Simulate many paths from a chosen model, revalue, take the percentile</td><td>Flexible (non-linear options, any distribution); computationally heavy, model risk</td></tr>
+</table>
+<p><b>Volatility</b> feeding VaR can be equally weighted (simple historical), exponentially weighted (<b>EWMA</b>: recent data count more), or from <b>GARCH</b> (adds mean reversion to a long-run variance). Scaling to horizon T: σ√T (assumes i.i.d. returns).</p></div>
+
+<div class="reading"><span class="tag">📈 Think Stats §5.2 — Normal distribution</span>
+<ul>
+<li>Two parameters μ and σ; standard normal μ = 0, σ = 1. No closed-form CDF, but <code>scipy.stats.norm.cdf(0)</code> = 0.5.</li>
+<li>NSFG birth weights: normal with μ = 7.28 lb, σ = 1.24 lb fits overall but <b>underestimates</b> the share of very light babies (below ~10th percentile) — the tails matter.</li>
+</ul></div>
+
+<div class="reading"><span class="tag">📏 §5.3 — Normal probability plot</span>
+<ol>
+<li>Sort the sample.</li>
+<li>Draw a standard normal sample of the same size and sort it.</li>
+<li>Plot sorted data vs sorted normal values.</li>
+</ol>
+Roughly normal data lie on a straight line with intercept ≈ μ and slope ≈ σ. Birth weights: middle fits, <b>both tails bend away</b> (heaviest heavier, lightest lighter than predicted); restricting to full-term births reduces the lower-tail gap. <span class="doodle">Same tool shows the fat tails of S&amp;P returns (a QQ plot).</span></div>
+
+<div class="reading"><span class="tag">🪵 §5.4 — Lognormal distribution</span>
+<ul>
+<li>X is lognormal if log X is normal: CDF<sub>lognormal</sub>(x) = CDF<sub>normal</sub>(log x).</li>
+<li>Its μ, σ are those of log X — <b>not</b> the mean/std of X. Mean of X = e<sup>μ + σ²/2</sup>.</li>
+<li>Adult weights (BRFSS 2008, 398,484 values): raw weights deviate from the normal line; <b>log weights</b> fit a normal well ⟹ weights are lognormal.</li>
+<li>Finance link: if log returns are normal, prices are <b>lognormal</b> (always positive, right-skewed).</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#r1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r3">Next: Reading L3 →</a></div>
+
+<!-- ================= READINGS L3 ================= -->
+<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading — Lesson 3: Matrix World</h2>
+  <div class="kw">Hiranabe (with Gilbert Strang), "Matrix World", <em>Linear Algebra for Everyone</em>, pp. 2–4 — a Venn-diagram map of all matrix types and their factorisations</div>
+</div>
+
+<div class="reading"><span class="tag">🗺️ The map from outside in</span>
+<table>
+<tr><th>Region</th><th>Test / property</th><th>Factorisation</th></tr>
+<tr><td>Any m×n matrix</td><td>row rank = column rank</td><td><b>A = CR</b>; <b>A = UΣVᵀ</b> (SVD); pseudoinverse A⁺ = VΣ⁺Uᵀ always exists</td></tr>
+<tr><td>Square: <b>invertible</b> vs <b>singular</b></td><td>invertible ⟺ det ≠ 0 ⟺ all λ ≠ 0 ⟺ A = LU has full pivots; singular ⟺ some λ = 0</td><td>Invertible: <b>A = QR</b> (Gram–Schmidt); any square: <b>A = LU</b></td></tr>
+<tr><td><b>Diagonalisable</b></td><td>n independent eigenvectors</td><td><b>A = XΛX⁻¹</b>; otherwise Jordan form A = XJX⁻¹</td></tr>
+<tr><td><b>Normal</b></td><td>AᵀA = AAᵀ</td><td>Diagonalisable by an <b>orthogonal</b> Q: A = QΛQᵀ (iff normal)</td></tr>
+<tr><td><b>Symmetric</b> (S = Sᵀ)</td><td>all λ real</td><td>S = QΛQᵀ (spectral theorem)</td></tr>
+<tr><td><b>Orthogonal</b> (Q⁻¹ = Qᵀ)</td><td>all |λ| = 1; permutations included</td><td>—</td></tr>
+<tr><td><b>Positive semidefinite</b></td><td>symmetric, all λ ≥ 0; AᵀA is always PSD</td><td>—</td></tr>
+<tr><td><b>Positive definite</b></td><td>symmetric, all λ &gt; 0; AᵀA is PD iff A's columns are independent</td><td>(Cholesky S = LLᵀ — lesson)</td></tr>
+<tr><td><b>Projection</b> (P² = P = Pᵀ)</td><td>symmetric PSD, λ = 0 or 1</td><td>Identity is the only invertible projection</td></tr>
+<tr><td>Centre: <b>Identity I</b></td><td>has every good property: diagonal, PD symmetric, orthogonal, projection, normal, invertible, square</td><td>—</td></tr>
+</table></div>
+
+<div class="reading"><span class="tag">💡 Notes from Strang's foreword</span>
+<ul>
+<li>Matrices that are both <b>symmetric and orthogonal</b> (e.g., reflections) have eigenvalues ±1 and can be written M = I − 2P with P a symmetric projection.</li>
+<li>SVD sits in the outer ring because it works for every matrix.</li>
+</ul></div>
+
+<div class="sticky blue"><b>🔗 Link to finance:</b> a covariance matrix = (1/(n−1))XᵀX of demeaned returns ⟹ <b>always PSD</b>, and PD iff no asset's returns are a linear combination of the others — which is exactly when Cholesky works and the matrix can be inverted for portfolio optimisation.</div>
+
+<div class="back-to-top"><a href="#r2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r4">Next: Reading L4 →</a></div>
+
+<!-- ================= READINGS L4 ================= -->
+<div class="lesson-hd" id="r4" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 4: Manipulation, Theft &amp; Data Quality</h2>
+  <div class="kw">Grammatikos &amp; Papanikolaou (2021), "Applying Benford's Law to Detect Accounting Data Manipulation in the Banking Industry" (tables &amp; charts) • Chang et al. (2020), "The Effect of Data Theft on a Firm's Short-Term and Long-Term Market Value" pp. 6–7 • Liu (2020), "Data Quality Problems Troubling Business and Financial Researchers" pp. 29–36</div>
+</div>
+
+<div class="reading"><span class="tag">🔢 Benford's Law in banking</span>
+<div class="formula"><div class="eq">First-digit frequency: f(d) = log<sub>10</sub>(1 + 1/d) ⟹ P(1) = 30.1%, … , P(9) = 4.6%</div></div>
+<ul>
+<li>Natural (unmanipulated) numbers start with small digits far more often. The paper tests the <b>second digit</b> (manipulation may not change the first).</li>
+<li><b>Upward manipulation</b> (e.g., 98 → 101 to cross a threshold): too many 0s/1s and too few 8s/9s in the 2nd position. <b>Downward</b>: the reverse.</li>
+<li>Tests: digit-by-digit <b>z-statistic</b> (with Yates correction; 1.64 / 1.96 / 2.57 ⟹ 10% / 5% / 1%) and an overall <b>χ²</b> with 9 df (critical 14.68 / 16.92 / 21.97).</li>
+<li>Data: US bank Call Reports 2003q1–2012q4; pre-crisis vs crisis (from 2007q4); 449 failed, 824 bailed-out (TARP/CPP), 6,302 non-distressed banks. Variables from CAMELS: Tier 1 capital, loan-loss provisions, interest and non-interest income, cash.</li>
+<li><b>Findings</b>: banks use loan-loss provisions to push earnings/interest income <b>up</b>; distressed banks push loan-loss allowances and non-performing loans <b>down</b>; manipulation is stronger in distressed banks and <b>during the crisis</b>, spreading to regulatory capital. (E.g., pre-crisis interest income of healthy banks: 0s +5.6 pp, 9s −7.2 pp vs Benford.)</li>
+<li>Advantages over accrual models (Jones etc.): no model to estimate, scale- and currency-independent, works for banks.</li>
+</ul></div>
+
+<div class="reading"><span class="tag">🕵️ Data theft and firm value (Chang et al.)</span>
+<ul>
+<li>Breach announcements by NYSE/NASDAQ firms, 2003–2014: 99 events for the short-term study; 47 / 33 / 26 firms at 1 / 2 / 3 years.</li>
+<li><b>Event study</b> (market model, estimation window days −255 to −47): CAR ≈ <b>−0.23%</b> on day 0 and <b>−0.41%</b> over [0, +1] — both significant.</li>
+<li><b>Long run</b> (buy-and-hold abnormal returns): ≈ <b>−10%</b> after 12 months, <b>−33%</b> after 24, <b>−34%</b> after 36 (similar with Fama–French 3-factor).</li>
+<li><b>Bigger breaches ⟹ bigger losses</b> (negative coefficient on log breach size).</li>
+</ul></div>
+
+<div class="reading"><span class="tag">🧹 Data quality problems in finance databases (Liu)</span>
+<p>Databases reviewed: CRSP, Compustat, Capital IQ, I/B/E/S, Datastream, Worldscope, SDC, Orbis… Many earlier research results changed once data problems were fixed.</p>
+<table>
+<tr><th>#</th><th>Problem</th><th>Example</th></tr>
+<tr><td>1</td><td>Missing values</td><td>CRSP delisting returns; Capital IQ credit-line data — dropping them causes selection bias</td></tr>
+<tr><td>2</td><td>Data errors</td><td>Typos/coding errors; complex items (COGS, NOLs) worse than simple ones</td></tr>
+<tr><td>3</td><td>Discrepancies</td><td>Databases disagree (I/B/E/S actual EPS ≠ analysts' 39% of the time) ⟹ "database effect"</td></tr>
+<tr><td>4</td><td>Biases</td><td>Survivorship, delisting, backfill, incubation — worst for new, small, foreign, delisted firms</td></tr>
+<tr><td>5</td><td>Inconsistencies</td><td>Different fiscal-year coding; announcement dates differ 22% of the time</td></tr>
+<tr><td>6</td><td>Static header data</td><td>Name/ticker/industry show only the latest value — wrong samples</td></tr>
+<tr><td>7</td><td>Standardisation</td><td>Vendor adjustments misstate COGS (7.5%) and gross margin (14.3%)</td></tr>
+<tr><td>8</td><td>Changes in history</td><td>I/B/E/S recommendations differ between downloads</td></tr>
+<tr><td>9</td><td>Lack of transparency</td><td>Methods and definitions not documented</td></tr>
+<tr><td>10</td><td>Reporting time</td><td>Unclear dates ⟹ look-ahead bias; Orbis lag ≈ 2 years</td></tr>
+<tr><td>11</td><td>Misuse</td><td>Compounding daily equal-weighted index returns biases monthly returns</td></tr>
+</table>
+<p><b>Advice</b>: don't assume reputable = accurate; cross-check sources incl. original filings; read the manuals; don't screen on static header fields; state biases and limitations; save dated snapshots; account for reporting lags; talk to vendors.</p></div>
+
+<div class="back-to-top"><a href="#r3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#f57c00);">
+  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+</div>
+<div class="formula"><span class="tag">🧮 Formulas</span>
+<div class="eq">Simple R = (P<sub>1</sub> − P<sub>0</sub>)/P<sub>0</sub> &nbsp;|&nbsp; Log r = ln(P<sub>1</sub>/P<sub>0</sub>) &nbsp;|&nbsp; Annual (geometric) = [Π(1+r)]<sup>252/N</sup> − 1</div>
+<div class="eq">FV = PV(1+i)<sup>n</sup> &nbsp;|&nbsp; s² = Σ(x − x̄)²/(n − 1) &nbsp;|&nbsp; ρ = Cov/(σ<sub>X</sub>σ<sub>Y</sub>)</div>
+<div class="eq">Sharpe = (R<sub>p</sub> − R<sub>f</sub>)/σ<sub>p</sub> &nbsp;|&nbsp; Semivariance = (1/n)Σ<sub>r&lt;r̄</sub>(r − r̄)²</div>
+<div class="eq">A = BΛBᵀ (symmetric) &nbsp;|&nbsp; S = LLᵀ (Cholesky) &nbsp;|&nbsp; X = LZ (correlated draws)</div>
+<div class="eq">Benford first digit: f(d) = log<sub>10</sub>(1 + 1/d) (P(1) = 30.1%)</div>
+</div>
+<div class="keypt"><span class="tag">⭐ One-liners</span>
+<ol>
+<li>Stocks have weekend NaNs; crypto trades 24/7 — annualise with 252 vs 365.</li>
+<li>$1,000 (Aug 2019 → Jul 2024): AMZN ≈ $2,016, Ford ≈ $1,432, BTC ≈ $6,214, BLV ≈ $909.</li>
+<li>Log returns: time-additive, closer to normal, symmetric for small moves.</li>
+<li>Home-made volatility: (High − Low)/price, mean |P − MA50|/P, std of returns — scale before comparing.</li>
+<li>Index stock is less volatile than single stocks; growth beat value with more risk; China ETF most volatile.</li>
+<li>S&amp;P 500 = cap-weighted large caps; Dow = price-weighted; Russell 2000 = small caps.</li>
+<li>Correlations: S&amp;P–NASDAQ 0.95, S&amp;P–BTC 0.36. Correlation changes over time.</li>
+<li>Daily Sharpe: S&amp;P 0.037 vs BTC 0.035; Sharpe uses σ, so it also penalises upside.</li>
+<li>S&amp;P 2004–24: 84 days beyond ±3σ vs ~15 expected; min z ≈ −10.6; excess kurtosis 13 ⟹ fat tails; Student's t fits better.</li>
+<li>Normality tests: D'Agostino–Pearson, Jarque–Bera (small p ⟹ reject normal).</li>
+<li>Symmetric ⟹ real λ, orthogonal eigenvectors, diagonalisable. Cov/corr matrices are symmetric PSD.</li>
+<li>PD: all λ &gt; 0 (det &gt; 0 alone is not enough); PSD: all λ ≥ 0.</li>
+<li>Cholesky of [[25,15,−5],[15,18,0],[−5,0,11]] = [[5,0,0],[3,3,0],[−1,1,3]].</li>
+<li>Matrix World: SVD for all; invertible ⟺ det ≠ 0; normal ⟺ orthogonally diagonalisable; I has every property.</li>
+<li>VaR: historical, parametric, Monte Carlo; vol: equal-weight, EWMA, GARCH.</li>
+<li>Lognormal: log X normal; mean = e<sup>μ+σ²/2</sup>; prices lognormal if log returns normal.</li>
+<li>12 unethical data practices: fake signals (spoofing), fake reviews, hidden fees, simulated-as-real, adding good data, hiding data, smoothing, extrapolating, theft, bad data, collecting/disclosing without permission.</li>
+<li>Data breaches: −0.4% in 2 days, ≈ −33% after 2 years. Liu: 11 data-quality problems (survivorship, static headers, changing history…).</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r4">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 2 register • Next: Portfolios &amp; Tick Data 📊 —</p>
+</div>
+</body>
+</html>
+
