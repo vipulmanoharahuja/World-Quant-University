@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 560 — Module 7: Integrating Ethics with Financial Challenges | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">Lesson 1</a>
+  <a href="#l2">Lesson 2</a>
+  <a href="#l3">Lesson 3</a>
+  <a href="#l4">Lesson 4</a>
+  <a href="#r1">Reading L1</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE — Financial Markets ✦ Register Notes</div>
+  <h1>⚖️ MODULE 7 ⚖️</h1>
+  <div class="sub">Integrating Ethics with Financial Challenges</div>
+  <div><span class="badge">Lesson 1: Valuation &amp; Stress</span><span class="badge">Lesson 2: Key Concepts</span><span class="badge">Lesson 3: Magnifying &amp; Frictional</span><span class="badge">Lesson 4: Ethics</span><span class="badge">+ Required Reading 📚</span></div>
+  <p class="doodle">“Reputation takes decades to build and moments to lose.” 🍀</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Valuation in Normal &amp; Stressed Markets</a></li>
+    <li><a href="#l2">Lesson 2 — Credit Risk, Financing, Volatility &amp; Correlation</a></li>
+    <li><a href="#l3">Lesson 3 — Leverage, Non-linearity, Liquidity &amp; Regulation</a></li>
+    <li><a href="#l4">Lesson 4 — Financial Ethics</a></li>
+    <li><a href="#r1">📖 Reading — L1: Fed Financial Stability Report (Apr 2024)</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Valuation in Normal &amp; Stressed Markets</h2>
+  <div class="kw">🔑 Keywords: Bond / Stock / Option / ETF Valuation • Market Stress • $-Duration • Modified Duration • $-Convexity • Heavy Tails • Underestimated Volatility • Sector &amp; Factor Risk</div>
+</div>
+
+<p>The plan of the lesson: first recall how each asset class is valued when markets are <b>calm</b>, then ask what breaks when markets are <b>stressed</b> (rate shocks, extreme moves, volatility we underestimated, a whole sector getting hit).</p>
+
+<h3>1. Valuation in normal markets — one table</h3>
+<table>
+<tr><th>Asset</th><th>How we value it</th><th>Known?</th><th>Weak spot</th></tr>
+<tr><td>Bond</td><td>Discount every cash flow at one rate — the <b>yield to maturity</b>. Price ⟺ yield.</td><td>Maturity ✔ &nbsp;Coupon size ✔</td><td>Interest-rate moves</td></tr>
+<tr><td>Stock</td><td>Dividend discount model (value stocks): discount a <b>never-ending</b> stream of <b>random</b> dividends</td><td>Maturity ✘ (perpetual) &nbsp;Dividend ✘ (random)</td><td>Dividend cuts, risk premium shifts</td></tr>
+<tr><td>Option</td><td><b>Replication</b> with stocks + bonds (stocks/bonds = "atoms", derivatives = "compounds")</td><td>5 of 6 inputs observable</td><td>Volatility — the one input we must model</td></tr>
+<tr><td>ETF / portfolio</td><td>Weighted average of returns (returns are linear); risk from the <b>covariance matrix</b></td><td>Weights ✔</td><td>Covariance matrix built in calm times</td></tr>
+</table>
+
+<div class="def"><span class="tag">📘 Bond vs stock — the 2 big differences</span>
+① A bond has a <b>maturity date</b>; after the last coupon + notional, cash flows stop. A stock has no maturity — the company is meant to live forever. <br>
+② A bond's <b>coupon is fixed</b> (hence "fixed income"); a dividend is a <b>random variable</b> — it can be cut or skipped (and a cut usually hits the share price, which is why results/dividends are often announced after the close).</div>
+<ul>
+<li>Day-count conventions (e.g., 30 days per month) complicate the time measure; the lesson ignores them and counts periods.</li>
+<li>Dividend modelling choices: constant (weak — doesn't keep up with inflation), <b>constant growth</b>, or variable growth.</li>
+<li>Option inputs: S, K, T, r, dividend yield (all from the market) + <b>σ</b> (30-day standard deviation, long-run mean-reverting level from a time-series model, or a proprietary model).</li>
+<li>Get σ too low ⟹ options <mark class="p">underpriced</mark> — painful if you sold them and must hedge in a high-vol world.</li>
+</ul>
+
+<h3>2. What stress does to each market</h3>
+<table>
+<tr><th>Market</th><th>Under stress</th></tr>
+<tr><td>Bonds</td><td>Central-bank hikes/cuts move all rates (H1 2022: hikes <em>and</em> the expected pace of hikes pushed equities into a bear market). A 5–10-year rate history may miss older, more relevant tightening/easing cycles — <b>recent ≠ relevant</b>.</td></tr>
+<tr><td>Equities</td><td>Returns may stay Gaussian with a bigger σ — or become a <b>mixture of normals</b> with excess kurtosis and <b>jumps</b>.</td></tr>
+<tr><td>Options</td><td>Volatility rises and swings faster; equity vols above 100% are possible ⟹ pricing and hedging both get hard.</td></tr>
+<tr><td>Sectors / ETFs</td><td>Two things degrade the covariance matrix: ① variances (the diagonal) jump; ② <b>correlations rise</b> ⟹ the basket behaves like one stock and diversification disappears when you need it.</td></tr>
+</table>
+
+<h3>3. Interest-rate risk: duration &amp; convexity</h3>
+<p>For equities, risk ≈ volatility. For bonds the main worry is <b>interest-rate risk</b>: when rates move, prices move the other way. Rule of thumb: duration 5 years and rates +1% ⟹ price ≈ −5%.</p>
+<div class="formula"><span class="tag">🧮 Price and its derivatives (annual payments)</span>
+<div class="eq">P<sub>t</sub>(r) = Σ<sub>i=1..N</sub> CF<sub>i</sub> / (1+r)<sup>t<sub>i</sub>−t</sup></div>
+<div class="eq">$-duration = P′(r) = −Σ (t<sub>i</sub>−t)·CF<sub>i</sub> / (1+r)<sup>t<sub>i</sub>−t+1</sup> &nbsp;(negative number)</div>
+<div class="eq">$-convexity = P″(r) = Σ (t<sub>i</sub>−t)(t<sub>i</sub>−t+1)·CF<sub>i</sub> / (1+r)<sup>t<sub>i</sub>−t+2</sup> &nbsp;(positive)</div>
+<div class="eq">Modified duration MD = −P′(r) / P(r)</div>
+</div>
+<div class="formula"><span class="tag">🧮 MEMORIZE — the quiz formulas</span>
+<div class="eq">Absolute (currency) gain/loss ≈ $-duration × Δr</div>
+<div class="eq">Relative (%) gain/loss ≈ −MD × Δr</div>
+<div class="eq">With convexity: ΔP ≈ $-duration × Δr + ½ × $-convexity × (Δr)²</div>
+</div>
+<p class="doodle">Where they come from: 1st-order Taylor expansion (slope) → duration; 2nd-order (curvature) → convexity. Derivations aren't tested, only the use of the formulas.</p>
+
+<div class="example"><span class="tag">✏️ Lesson example (10-yr, 6% annual coupon, YTM 5%)</span>
+Given $-duration = −810, MD = 7.55, yield falls 0.1% (Δr = −0.001):<br>
+Absolute: −810 × (−0.001) = <b>+$0.81</b> &nbsp;|&nbsp; Relative: −7.55 × (−0.001) = <b>+0.755%</b>.<br>
+<span class="doodle">I re-computed it: price = 107.72, $-duration = −809.7 ✔, MD = 809.7/107.72 = <b>7.52</b> (the lesson's 7.55 is slightly off — use the given numbers in quizzes). $-convexity ≈ 7,775, so the 2nd-order estimate is 0.810 + ½·7,775·(0.001)² ≈ <b>$0.814</b>.</span></div>
+
+<div class="formula"><span class="tag">🧮 Semi-annual version</span>
+<div class="eq">P′(r) = −Σ<sub>i=1..2N</sub> CF<sub>i</sub>(t<sub>i</sub>−t) / (1+r/2)<sup>2(t<sub>i</sub>−t)+1</sup></div>
+(Exercise left by the lesson: derive the general k-payments-per-year formula.)</div>
+
+<div class="keypt"><span class="tag">🎯 Bond takeaways</span>
+<ul>
+<li>Rates ⬆ ⟹ price ⬇; rates ⬇ ⟹ price ⬆.</li>
+<li>Duration alone = 1st-order estimate; duration + convexity = better 2nd-order estimate.</li>
+<li>Both are accurate only for <b>small</b> rate changes; for bigger moves, include convexity. <span class="doodle">(The lesson says "not small, say a few basis points" — a few bp is actually small; read it as "large moves, e.g., many tens or hundreds of bp".)</span></li>
+<li>Higher |$-duration| ⟹ more rate-sensitive ⟹ hedging matters more.</li>
+<li>Assumes <b>parallel shifts</b> of the yield curve. Steepening, flattening and twists need other tools, e.g., <b>principal components</b> (level / slope / curvature).</li>
+<li>Duration is over 100 years old — still useful, but software now handles non-parallel moves easily.</li>
+</ul></div>
+
+<h3>4. Equity risk: heavy tails</h3>
+<ul>
+<li>"That was a 3-sigma move!" assumes a <b>Gaussian</b> world: 99.7% inside ±3σ ⟹ 0.3% × 250 days ≈ 0.75 per year ≈ <b>3 events every 4 years</b>.</li>
+<li>Volatility behaves like a <b>variable</b> (time-varying), not a parameter ⟹ extreme values ⟹ <mark class="p">heavy tails</mark>.</li>
+<li>Best case: still Gaussian, we just <b>underestimated σ</b>. Worse: non-Gaussian, mixture of normals, or a time-changing distribution needing <b>regime-switching</b> models.</li>
+<li>Valuations depend on the <b>risk premium</b> investors demand — it moves over time, can drop abruptly in stress, and <b>cannot be observed directly</b> (Fed Financial Stability Report). That is a big reason equity valuation is so disputed.</li>
+</ul>
+
+<h3>5. Option risk: five ways to underestimate volatility</h3>
+<table>
+<tr><th>#</th><th>Mistake</th><th>Effect</th></tr>
+<tr><td>1</td><td>σ estimated in a calm period; vol later rises</td><td>Still Gaussian, but σ too small (statistical error)</td></tr>
+<tr><td>2</td><td>Ignored <b>kurtosis</b> (real returns closer to Student's t)</td><td>Underestimate frequency of large moves</td></tr>
+<tr><td>3</td><td>Ignored <b>skew</b> (assumed symmetry)</td><td>Underestimate frequency of negative returns</td></tr>
+<tr><td>4</td><td>Assumed no <b>jumps</b></td><td>Extreme moves only via "4-sigma" events, which a Gaussian says are near-impossible</td></tr>
+<tr><td>5</td><td>Ignored <b>hedging costs</b> (e.g., financing a short sale to hedge a put)</td><td>Implied vol should sit above realized vol; sell too cheap ⟹ costly hedging when options go ITM</td></tr>
+</table>
+
+<h3>6. Sector risk: factor exposure</h3>
+<ul>
+<li>COVID-19 showed supply-chain fragility: a car can be 99% complete and still not ship without chips. Causes: sourcing, regulation (non-"free-trade" counterparties), shipping/trucking shortages.</li>
+<li>Demand side too: pent-up demand for cars (people avoided public transport) vs. collapse in business travel ⟹ airlines and hotels hit.</li>
+<li>Pandemics, regulation, geopolitics, inflation can boost or bust a sector. Old "which sector wins in which business-cycle phase" playbooks need updating ⟹ find the <b>underlying factors</b> and stress-test exposure to them.</li>
+<li>ETFs pool idiosyncratic risk and proved <b>resilient</b> during COVID-19 stress (IOSCO 2021 thematic note).</li>
+</ul>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Key Concepts: Credit Risk, Financing, Volatility &amp; Correlation</h2>
+  <div class="kw">🔑 Keywords: Long vs Short • Credit Risk • Financing / Cost of Borrow • XVA • Risk vs Uncertainty • Semi-deviation • Pearson vs Spearman • Diversification • Default Correlation • Tranches</div>
+</div>
+
+<p>Lessons 2 and 3 review the course's big <b>financial challenges in pairs</b>: collateral-related (credit risk &amp; financing), statistical (volatility &amp; correlation), magnifying (leverage &amp; non-linearity), frictional (liquidity &amp; regulation) and failure (model failure &amp; crises). They shape the data we use, the models we build and the decisions we take when pricing, hedging and allocating money.</p>
+
+<h3>1. Long vs short — and why financing appears</h3>
+<table>
+<tr><th></th><th>Long</th><th>Short</th></tr>
+<tr><td>View</td><td>Price will rise</td><td>Price will fall</td></tr>
+<tr><td>Plan</td><td>Buy low → sell high</td><td>Borrow &amp; sell high → buy back low ("cover") → return the security</td></tr>
+<tr><td>What you need</td><td><b>Funds</b> (own cash, clients' money, or borrowed money = leverage)</td><td>To <b>borrow the security</b> from an owner, who charges a fee</td></tr>
+</table>
+<div class="alert"><span class="tag">⚠️ Financing is never free</span>
+Black–Scholes assumes the borrow cost is <b>zero</b> — unrealistic. Avellaneda ("Option Pricing for Stocks that are Hard-to-Borrow") models it as a <b>Brownian motion</b> driven by supply and demand for the stock ⟹ more realistic option prices.</div>
+
+<h3>2. Credit risk</h3>
+<div class="def"><span class="tag">📘 Plain definition</span>
+The lender gets back <b>less than lent or expected</b>. Example: FTX (2022) — customer funds lent out and not returned.</div>
+<ul>
+<li>Lending rate depends on ① <b>term</b> (upward yield curve ⟹ short loans cheaper), ② borrower <b>creditworthiness</b>, ③ <b>security/collateral</b> (mortgage &lt; credit-card rate: the bank can take the house; a credit-card spender may have consumed everything).</li>
+<li>Pricing a corporate bond: price the default-free bond first, then add default risk. PD can come from stocks, CDS, ratings, or a capital-structure model that treats <b>equity as an option</b> on the firm's assets (Module 4).</li>
+<li>Collateral, regulation and insurance (e.g., FDIC) mitigate credit risk; with collateral, you also need to track the <b>market risk of the collateral</b>.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Expected loss</span>
+<div class="eq">EL = PD × LGD × EAD</div>
+PD and LGD are <b>positively correlated</b> — bad times raise both.</div>
+<div class="example"><span class="tag">✏️ Variable-rate mortgage spiral</span>
+Rates ⬆ ⟹ mortgage payment ⬆ ⟹ <b>PD ⬆</b>. Same rates ⟹ housing demand ⬇ ⟹ house price (collateral) ⬇ ⟹ <b>LGD ⬆</b>. Two credit risks worsen together.</div>
+<p>Under stress, higher PDs raise funding costs, push up debt-to-equity, force bigger collateral cushions and squeeze profits — which nudges more defaults and lower recoveries (a feedback loop). Since the GFC, even a plain interest-rate swap needs credit adjustments: <b>XVA</b> (credit/debit value adjustments for your and your counterparty's credit risk).</p>
+
+<h3>3. Financing (cost of borrowing a security)</h3>
+<div class="example"><span class="tag">✏️ Lending Meta shares</span>
+You own Meta and agree to lend it. A bearish investor borrows it at the market fee (say <b>20 bp/yr</b>), sells it, hopes to cover lower. Win or lose, they pay you the fee — and if Meta pays a <b>dividend</b>, they must pay that too. True cost of borrowing = dividend + (volatile) financing fee. <span class="doodle">Securities aren't library books!</span></div>
+
+<h3>4. Where the program builds each "tool"</h3>
+<table>
+<tr><th>Course</th><th>Credit risk</th><th>Financing</th></tr>
+<tr><td>Econometrics</td><td>Logistic regression; default as a Poisson process; loss distributions</td><td>Cost of carry as a time series with exogenous drivers</td></tr>
+<tr><td>Derivative Pricing</td><td>Default ≈ call ending OTM; CDS isolates credit risk</td><td>B-S zero-cost financing; hedging a put by shorting — can't produce the smile</td></tr>
+<tr><td>Stochastic Models</td><td>Calibrate CDS to implied PD; Markov chains for rating migration</td><td>Financing cost as an extra Brownian motion</td></tr>
+<tr><td>Machine Learning</td><td>Supervised default prediction</td><td>Long–short strategy financing</td></tr>
+<tr><td>Deep Learning</td><td>Back out credit variables from first-to-default baskets</td><td>More market data</td></tr>
+<tr><td>Portfolio Mgmt</td><td>Copulas for joint defaults</td><td>Financing costs as rebalancing constraints</td></tr>
+<tr><td>Risk Mgmt</td><td>Bayesian networks</td><td>Liquidity crises &amp; financing costs</td></tr>
+</table>
+<div class="sticky blue"><b>🧰 Carpenter mindset:</b> courses (Econometrics, ML…) teach <em>tools</em>; credit risk, financing, volatility etc. are the <em>problems</em>. In interviews ask "which skills did I build that solve credit-risk problems?", not "what did I study in Econometrics?". Don't miss the forest for the trees.</div>
+
+<h3>5. Volatility — 11 properties</h3>
+<ol>
+<li><b>Risk vs uncertainty.</b> Risk = known distribution (coin flips → normal, z-scores, parametric VaR). Uncertainty = unknown/unstable distribution or outcomes (e.g., Bitcoin), mixtures of normals (bivariate mixture: 5 parameters, possibly time-varying). Heavier tails ⟹ more extreme outcomes. Q4 2022: NYSE record intraday down-then-up round trip.</li>
+<li><b>Indifferent to direction.</b> Reordering data doesn't change σ; σ measures size of move, not sign. A bounded variable (PD near 0) has little room on one side. Also: σ can't tell "good" volatility ($50→$120) from "bad" ($50→$15) ⟹ use <b>semi-deviation</b>.</li>
+<li><b>Non-linear</b> — portfolio σ isn't the weighted average of σs; correlation matters.</li>
+<li><b>Many types</b> — historical, realized, implied, local, stochastic.</li>
+<li><b>Many measures</b> — variance, semi-variance, inter-quartile range, high–low price range.</li>
+<li><b>Securitized pools need similar variances</b> — similar mortgages ⟹ prepayment can be modelled.</li>
+<li><b>Changes over time</b> — B-S assumes constant; GARCH (H = heteroskedasticity, "different variances") and SDEs let it vary. Key modelling choice: parameter vs variable.</li>
+<li><b>Doesn't necessarily scale with time</b> — frequency matters (daily close, 24/7 crypto with no close, intraday HFT). Gaussian √t scaling is often <em>not</em> advised.</li>
+<li><b>Implied from derivatives</b> — vanillas, variance swaps, volatility swaps via calibration.</li>
+<li><b>Affects other variables</b> — vol ⬆ ⟹ liquidity ⬇ ⟹ vol ⬆ …</li>
+<li><b>Variances sit on the diagonal</b> of the covariance matrix; the correlation matrix is the scaled version.</li>
+</ol>
+<div class="formula"><span class="tag">🧮 Downside (target) semi-deviation</span>
+<div class="eq">s<sub>B</sub> = √[ Σ<sub>r<sub>i</sub> ≤ B</sub> (r<sub>i</sub> − B)² / (N − 1) ]</div>
+Only returns at or below the target B enter the sum, but N is still the full sample size.</div>
+<div class="example"><span class="tag">✏️ Fund MNO (10 yearly returns)</span>
+4.5, 6.0, 2.2, −2.0, 0.0, 5.2, 4.1, 2.5, 5.5, 4.3 (%) ⟹ sample σ = <b>2.57%</b>.<br>
+Target B = 2%: only −2.0 and 0.0 qualify ⟹ √[((−4)² + (−2)²)/9] = √(20/9) = <b>1.49%</b> ✔ (re-checked).</div>
+
+<h3>6. Correlation — properties</h3>
+<ul>
+<li><b>Bounded [−1, 1], unit-free.</b> Most asset correlations are positive; ±1 is rare.</li>
+<li><b>No direction</b>: corr(X,Y) = corr(Y,X). Regression <em>is</em> directional (Y on X ≠ X on Y).</li>
+<li><b>Pearson = linear; Spearman = rank (monotonic).</b> Bond price vs yield: inverse and convex ⟹ Pearson &gt; −1 but <b>Spearman = −1</b>. <span class="doodle">(Lesson typo: "when the yield increases, the price increases" — it decreases.)</span></li>
+<li><b>Types</b>: equity, yield, default, asset correlations. <b>Measures</b>: Pearson, Spearman, Kendall, autocorrelation, partial autocorrelation.</li>
+<li><b>Not causality</b> — shoe size vs reading score (confounder: age). Macro variables interact in complex ways. <span class="doodle">(The lesson says finance/economics are sciences "better suited to controlled experiments" — the point is the opposite: markets are observational, we usually <em>can't</em> run controlled experiments.)</span></li>
+<li><b>Regression predictors should not be highly correlated</b> (multicollinearity — e.g., market cap and market share). Principal components make factors uncorrelated.</li>
+<li><b>Low correlation ⟹ diversification.</b></li>
+<li><b>Changes over time, rises under stress</b> — domestic/foreign equity corr 40% → 70% in a shock. Modelled with Engle's <b>DCC</b> (dynamic conditional correlation).</li>
+<li><b>Affects other variables</b> — PD and LGD move together: good state = low PD &amp; low LGD; bad state = high PD &amp; high LGD (low recovery). <span class="doodle">(Lesson says "high recoveries" in the bad state — read it as high losses / low recoveries.)</span> Underestimate one ⟹ EL badly understated.</li>
+<li><b>Alternatives</b> — cointegration (non-stationary data), copulas (joint distributions).</li>
+<li><b>Correlation fails</b> — a big source of model risk in the GFC; post-crisis rules make <b>SIFIs</b> run annual stress tests (crash + liquidity freeze + GDP fall).</li>
+</ul>
+<div class="example"><span class="tag">✏️ Mental-math diversification (Module 3 recap)</span>
+Equal weights, σ = 3 and 8:<br>
+ρ = −1 ⟹ (8 − 3)/2 = <b>2.5</b> (below the safer stock!) &nbsp;|&nbsp; ρ = +1 ⟹ (8 + 3)/2 = <b>5.5</b> &nbsp;|&nbsp; ρ = 0 ⟹ √(9 + 64)/2 = <b>4.27</b> — <em>not</em> the midpoint 4.0, because the relation is non-linear.<br>
+Interview Q: "Can a 2-stock long-only portfolio be less risky than either stock?" — <b>Yes, depending on correlation.</b> ρ = −1 is a perfect hedge, but it also wipes out profit potential.</div>
+
+<h3>7. Correlation × credit risk: structured-finance tranches</h3>
+<p>A collateral pool pays three tranches; losses hit the most junior first. <span class="doodle">(The lesson's labels are muddled — it calls the first-loss piece "mezzanine" but then discusses an "equity" tranche. Think: equity/first-loss → mezzanine → senior.)</span></p>
+<table>
+<tr><th>Default correlation</th><th>Equity (first-loss) tranche</th><th>Senior tranche</th></tr>
+<tr><td><b>Low</b></td><td>😟 A few scattered defaults can wipe it out</td><td>😀 Protected by the subordinated tranches; mass default very unlikely</td></tr>
+<tr><td><b>High (→1)</b></td><td>😀 All-or-nothing: usually no defaults ⟹ gets its high return</td><td>😟 All-or-nothing too: same risk as equity, but it paid for "AAA safety"</td></tr>
+</table>
+<div class="keypt"><span class="tag">🎯 Takeaway</span>
+Default correlation reshapes risk–reward across tranches and plays a role like <b>volatility</b> in their payoffs. (The lesson links this to the Group Work Project — work that part out yourself.)</div>
+
+<div class="back-to-top"><a href="#l1">← Lesson 1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Magnifying &amp; Frictional Factors</h2>
+  <div class="kw">🔑 Keywords: Leverage (force • financing • derivatives) • Macaulay Duration • Non-linearity (convexity, option payoff/price/Greeks, variance, market impact) • Liquidity (5 measures) • Regulation (TRACE • Sarbanes-Oxley • SIFIs • stress tests)</div>
+</div>
+
+<div class="sticky blue"><b>🗂 Map:</b> <b>Magnifying</b> factors = leverage + non-linearity (amplify returns — both ways). <b>Frictional</b> factors = liquidity + regulation (the "air resistance and friction" of finance — ignored in simple models, priced in real ones). The last pair — model failure &amp; crises — is postponed to the Financial Data course.</div>
+
+<h3>1. Leverage — three meanings</h3>
+<h4>1a. Leverage as force (seesaw) → Macaulay duration</h4>
+<p>Put each discounted cash flow of a bond on a seesaw at its time t<sub>i</sub>; the <b>balance point</b> is the Macaulay duration = weighted-average time to receive the cash flows.</p>
+<div class="formula"><span class="tag">🧮 Macaulay duration (at t = 0)</span>
+<div class="eq">MacD = Σ t<sub>i</sub> · w<sub>i</sub>, &nbsp;&nbsp; w<sub>i</sub> = PV(CF<sub>i</sub>) / P(r)</div>
+<div class="eq">Annual coupons: MacD = (1 + r) × MD &nbsp;⟺&nbsp; MD = MacD / (1 + r)</div>
+<span class="doodle">(Proposed by F. R. Macaulay, 1938. The lesson's formula mixes semi-annual discounting (1 + r/2) with the annual relation — for semi-annual bonds it's MD = MacD / (1 + r/2).)</span></div>
+<ul>
+<li>MacD ≤ maturity; <b>= maturity only for a zero-coupon bond</b>.</li>
+<li>Bigger coupon ⟹ heavier weights up front ⟹ <b>shorter</b> duration. Longer maturity ⟹ principal sits further out ⟹ <b>longer</b> duration.</li>
+<li>Meaning: a zero with maturity = MacD has about the same rate sensitivity (for small <b>parallel</b> shifts). Units are years, but it's a <b>risk</b> measure.</li>
+<li>Manager expects rates ⬇ ⟹ <b>lengthen</b> duration (more "lever"); expects rates ⬆ ⟹ <b>shorten</b> duration.</li>
+<li>Tilts/inversions break the analogy — all these duration formulas assume parallel shifts.</li>
+</ul>
+
+<h4>1b. Leverage as financing (borrowed money)</h4>
+<table>
+<tr><th>Case</th><th>Own money</th><th>Borrowed</th><th>Leverage</th><th>Asset return</th><th>Return on equity</th></tr>
+<tr><td>Cash trade</td><td>$100</td><td>$0</td><td>1:1</td><td>+10%</td><td><b>10%</b></td></tr>
+<tr><td>Half borrowed (0% rate)</td><td>$50</td><td>$50</td><td>2:1</td><td>+10% ($10)</td><td><b>20%</b></td></tr>
+<tr><td>House $200k, 20% down</td><td>$40k</td><td>$160k</td><td>5:1</td><td>+10% ($20k)</td><td><b>50%</b></td></tr>
+<tr><td>Futures-like</td><td>$5</td><td>$95</td><td>20:1</td><td>+10% ($10)</td><td><b>200%</b></td></tr>
+</table>
+<div class="alert"><span class="tag">⚠️ Works both ways</span>
+Leverage is "time-lapse photography" for returns. At 10:1 a −10% move = <b>−100%</b>; at 20:1 a −10% move = <b>−200%</b> (more than your capital). Risk management must provide checks and balances.</div>
+
+<h4>1c. Leverage through derivatives</h4>
+<ul>
+<li>Options can't be bought on credit (premium paid in full) but have a <b>multiplier</b>: 1 equity call controls 100 shares and costs far less than 100 shares; a stock rise gives a much larger % rise in the call (not a fixed multiple — non-linearity + time value).</li>
+<li>Futures have <b>both</b>: a multiplier (e.g., 1,000 barrels of oil) <b>and</b> built-in financing (deposit of only ~2–5%).</li>
+</ul>
+
+<h4>1d. Leverage interacting with other factors</h4>
+<table>
+<tr><th>With…</th><th>What happens</th></tr>
+<tr><td>Credit risk</td><td>&lt;20% down payment ⟹ a &gt;20% house-price drop puts the owner <b>underwater</b> (equity option OTM, Module 4). A big leveraged loss is a "double whammy": capital loss + you still owe the loan and financing. The loss can trigger a <b>downgrade</b> ⟹ costlier financing (like a credit card raising your rate after you miss another card's payment). Stricter post-GFC lending helped avoid a COVID-era housing crisis.</td></tr>
+<tr><td>Volatility</td><td>Exchanges cap how much can be financed. At 20:1, a 1% move looks like 20%, a 10% move like 200%. From outside it's hard to tell if a return came from more <b>risk</b> or more <b>leverage</b> — but leverage always carries financing costs, even after a loss.</td></tr>
+<tr><td>Correlation</td><td>Higher default correlation widens the loss distribution — the pool survives or defaults together; correlation "leverages" outcomes to the extremes, behaving like volatility.</td></tr>
+</table>
+
+<h3>2. Non-linearity — 7 places it shows up</h3>
+<table>
+<tr><th>Source</th><th>Key idea</th></tr>
+<tr><td>Bond convexity</td><td>Price vs yield is inverse &amp; convex. <b>DV01</b> = price change for 1 bp; a 10 bp move ≠ 10 × DV01. Slope is steep at low yields (point B), flatter at high yields (point A) ⟹ hedge ratios must keep changing.</td></tr>
+<tr><td>Option payoff</td><td>Piecewise linear: flat OTM, sloped ITM, kink at the strike (ATM). Not symmetric about the strike ⟹ call: unlimited upside, limited downside. A small drop keeps it ITM; a big one makes it OTM.</td></tr>
+<tr><td>Option price</td><td>Before expiry (e.g., Black–Scholes) the price is a smooth, continuous, <b>convex</b> — hence differentiable — function of S.</td></tr>
+<tr><td>Sensitivities (Greeks)</td><td>Delta, gamma, theta, vega are non-linear in S ⟹ options need <b>more frequent hedging</b>. Contrast: a stock's CAPM <b>beta</b> is a constant (linear, second derivative 0) — equity skills are more about sectors, management, earnings, ratios.</td></tr>
+<tr><td>Variance</td><td>Portfolio return and portfolio duration are weighted averages (linear); portfolio <b>variance</b>, convexity and option sensitivities are <b>not</b> (unless ρ = 1).</td></tr>
+<tr><td>Liquidity / market impact</td><td>Slippage (avg price paid − price at decision) grows non-linearly with volume (% of ADV). Looks linear for small sizes, then bends sharply — like an option payoff. <b>Back-tests assume zero impact</b> — fine for small size, dangerous for big size.</td></tr>
+<tr><td>ML learning functions</td><td>The best activation/learning functions (ReLU, softmax…) are non-linear.</td></tr>
+</table>
+<div class="keypt"><span class="tag">🎯 Takeaway</span> Assuming linearity when things are non-linear can be catastrophic. Don't just "complete the assignment" — ask how each model handles these challenges.</div>
+
+<h3>3. Liquidity — many meanings</h3>
+<table>
+<tr><th>Lens</th><th>Notes</th></tr>
+<tr><td><b>Solvency</b> (individual/company)</td><td>Enough cash flow to pay bills and surprises? An asset–liability problem. Lenders: e.g., ≤40% of income to the mortgage (a debt-to-income test); landlords: annual gross income ≥ 40 × monthly rent. Commission earners and COVID job losses show the risk.</td></tr>
+<tr><td><b>Bid–ask spread</b></td><td>How far from fair value you trade; the market maker's margin. Depends on security, venue and time: airport FX kiosk (wide — overhead) vs bank ATM (tight); NYSE hours vs overnight; pre-holiday sessions behave like off-hours.</td></tr>
+<tr><td><b>Volume</b></td><td>Bitcoin on Binance ~$11–12 bn/day (some crypto volume may be fake — Forbes/Paz); top-50 S&amp;P stocks ≫ bottom-50; on-the-run ≫ off-the-run Treasuries; some corporates don't trade for weeks (held to maturity); options can be newly written as demand grows.</td></tr>
+<tr><td><b>Fungibility</b></td><td>Identical units (shares, yen, BTC, standard oil barrels) trade easily; diamonds (4 Cs) and homes need item-by-item due diligence ⟹ less liquid.</td></tr>
+<tr><td><b>Time to trade</b></td><td>Stocks/REITs on an exchange: seconds. A house: weeks (lender, seller, realtors, appraiser, inspector, local officials).</td></tr>
+<tr><td><b>Market impact</b></td><td>Your buying pushes the price up; like a <b>spring</b> — liquid assets bounce back fast with small displacement. Impact on entry and exit can erase a strategy's alpha ⟹ execution algos slice large orders.</td></tr>
+<tr><td><b>Credit link</b></td><td>Can't meet liabilities ⟹ credit event. Start-ups with no debt but a <b>burn rate</b> still face this and need new funding.</td></tr>
+</table>
+<div class="def"><span class="tag">📘 Market vs limit order</span>
+<b>Market order</b>: takes liquidity, guaranteed fill, maybe at a bad price (walks the order book). <b>Limit order</b> (e.g., buy ≤ 99): adds liquidity, waits in the book in time order — may <b>never fill</b> (price only reaches 99.05) ⟹ <b>execution risk</b>.</div>
+<div class="example"><span class="tag">✏️ Round-trip cost</span>
+Buy at the ask, sell at the bid (prices unchanged) ⟹ you pay <b>one full spread</b> in total (≈ half on the way in vs mid, half on the way out) — not two spreads. Tick sizes differ: 1 cent for US stocks; Treasuries are quoted in 1/32nds of a point. <span class="doodle">(Lesson's "$32.50" tick — 1/32 of a point is $31.25 per $100k face.)</span></div>
+<p>At the <b>bank</b> level, liquidity failure is worse than at a firm: it erodes trust and spreads through interconnected counterparties — which leads to regulation.</p>
+
+<h3>4. Regulation</h3>
+<div class="alert"><span class="tag">⚠️ Why it's needed: the "free option"</span>
+Over-speculation, unethical or careless behaviour, and <b>misaligned incentives</b>. A trader already "OTM" (down on the year) loses little by gambling: a leveraged bet to make 9X or lose 10X can save the bonus, while the firm bears the loss. Same logic for pre-GFC banks: profits ⟹ bonuses; huge losses ⟹ bailout ("too big to fail").</div>
+<table>
+<tr><th>Level</th><th>Examples</th></tr>
+<tr><td><b>Asset</b></td><td><b>TRACE</b>: OTC trades (Treasuries, agencies, corporates, MBS…) reported within <b>15 minutes</b> — security, price, size, date/time, trade type ⟹ price discovery; violations are fined. Product disclosure for MBS (collateral ratings, tranche rules, cash-flow waterfall).</td></tr>
+<tr><td><b>Individual / company</b></td><td>Fiduciary duties; all communications recorded (16 Wall St firms fined ~$1.1 bn in 2022 for unrecorded messaging). <b>Enron</b> fraud ⟹ <b>Sarbanes-Oxley</b>: CEO/CFO who knowingly sign false statements face fines, prison and industry bans.</td></tr>
+<tr><td><b>Exchange / sector</b></td><td>Old equity exchanges: 100+ years of rules, circuit breakers. New venues like <b>FTX</b>: lending and financing went unchecked.</td></tr>
+<tr><td><b>Global (SIFIs)</b></td><td>Bank A defaults ⟹ B loses the swap leg that hedged its trade with C ⟹ C now faces B's credit risk — contagion even without direct exposure. Regulators remove the free option via <b>annual stress tests</b> (30-day/1-year cash survival, 20% equity crash, stability and leverage ratios); failing ⟹ loss of trust, others avoid trading with you.</td></tr>
+</table>
+<ul>
+<li>Banks must balance lending/investing (revenue) vs reserves (rainy day), while competing with FinTechs; plus <b>AML, KYC</b>, fee disclosure.</li>
+<li>Mortgages: no more <b>NINA</b> (no income, no assets) loans; bigger down payments (~20%). A homeowner is tested once at application; SIFIs are tested every year.</li>
+<li>COVID-19 acted as a stress test — far fewer mortgage defaults than in the GFC.</li>
+</ul>
+<div class="keypt"><span class="tag">🎯 Big picture</span> Finance is not physics: its "laws" are not immutable. Model failure &amp; crises (with data) come in the Financial Data course; next lesson: ethics — the cornerstone of markets.</div>
+
+<div class="back-to-top"><a href="#l2">← Lesson 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — Financial Ethics</h2>
+  <div class="kw">🔑 Keywords: Integrity • Plagiarism • Academic Integrity • Fiduciary Responsibility • Rogue Trading • Insider Trading • Spoofing • Newspaper Test</div>
+</div>
+
+<div class="def"><span class="tag">📘 Why ethics?</span>
+Adam Smith: a free market must rest on a sound ethical foundation. Markets exist only as far as people behave ethically. (Recall Module 1: creditors broke the trader's bench — <i>banca rotta</i> → "bankrupt"; the industry once policed itself.)</div>
+
+<h3>1. Five categories of ethical failure</h3>
+<table>
+<tr><th>Category</th><th>Typical forms</th><th>Cases</th></tr>
+<tr><td>Taking what isn't yours</td><td>Plagiarism, copying assignments, taking your employer's code or client list</td><td>Aleynikov (Goldman HFT code; inspired <i>Flash Boys</i>), Yihao Ben Pu (Citadel code, 3 yrs prison)</td></tr>
+<tr><td>Hiding what you shouldn't</td><td>Hidden trading losses; weak internal controls</td><td>Nick Leeson — Barings (233-year-old bank; film <i>Rogue Trader</i>); Daiwa — &gt;$1 bn hidden, $340 m fine</td></tr>
+<tr><td>Lying to colleagues / customers</td><td>Fake emails, false prices, Ponzi schemes, using client funds</td><td>Jérôme Kerviel — SocGen (~$7.2 bn loss; hacked surveillance, unhedged positions, fabricated emails); Madoff</td></tr>
+<tr><td>Failure to disclose risks</td><td>Unsuitable products, bribery, hidden balance-sheet tricks</td><td>Fabrice Tourre — Goldman CDO ($550 m SEC settlement); Jefferson County swaps (J.P. Morgan; huge municipal bankruptcy); Lehman's <b>Repo 105</b></td></tr>
+<tr><td>Trades you shouldn't do</td><td>Insider trading, spoofing</td><td>Mathew Martoma (~$275 m, 9 yrs); Martha Stewart; Navinder Sarao — 2010 Flash Crash</td></tr>
+</table>
+<p class="doodle">Fact-check notes: Barings was founded in 1762, so it was ~233 years old in 1995 (lesson: "230-year-old"). Kerviel's damages award (€4.9 bn) was cut to €1 m by a French appeals court in 2016. Martha Stewart's prison term was for obstruction and lying to investigators; the insider-trading charge was a civil SEC case. Insider trading = trading on <b>material, non-public</b> information.</p>
+
+<h3>2. Taking things that aren't yours</h3>
+<ul>
+<li>Test: would you still do it if you were sure no one was looking?</li>
+<li>At work, code you write (unless your contract says otherwise) and client lists belong to the <b>employer</b>. Taking them to a new firm can mean lawsuits or prison. You can usually rebuild from scratch — which is why a quant must actually understand the code, not just run someone else's.</li>
+</ul>
+<div class="alert"><span class="tag">⚠️ Three forms of academic plagiarism</span>
+① Using proper sources <b>without citing</b> them. ② Copying improper sources (e.g., a previous group's or semester's submission). ③ <b>Uploading your own solutions to public course portals.</b><br>
+Using AI tools (ChatGPT etc.) during <b>graded quizzes, group work projects and other assessments</b> counts as cheating at WQU; using them while learning is allowed.</div>
+
+<h4>Ten victims of plagiarism</h4>
+<ol>
+<li><b>The original author</b> — denied credit. Fix: cite in text and in references, and add your own analysis.</li>
+<li><b>Group mates</b> — the whole submission scores <b>0</b> for every member; plagiarism "poisons" the entire work and the group's trust.</li>
+<li><b>Classmates</b> — unfair to honest work; sets a bad example.</li>
+<li><b>Graduates</b> — employers start linking the degree with inflated grades.</li>
+<li><b>Future students</b> — posted solutions tempt them (and may even be wrong).</li>
+<li><b>Professors</b> — wastes the work of developers, reviewers, lecturers, graders.</li>
+<li><b>Administrators</b> — WQU's mission is free, accessible education; it costs nothing but demands integrity.</li>
+<li><b>Future employers</b> — hired on fake skills.</li>
+<li><b>Future coworkers</b> — they cover for missing skills; lies pile up (MIT admissions dean fired after 28 years over a false résumé).</li>
+<li><b>Yourself</b> — 1,500–2,000 hours of effort at risk; one violation ⟹ fail the course or be removed from the program.</li>
+</ol>
+
+<h4>Plagiarism through a credit-risk lens</h4>
+<table>
+<tr><th>Credit-risk concept</th><th>Plagiarism analogue</th></tr>
+<tr><td>Binomial tree: pay or default; <b>default is absorbing</b></td><td>Do your own work (graded on quality) vs plagiarize (stolen grade — or 0 if caught, for the whole group)</td></tr>
+<tr><td><b>PD</b> is rare and hard to estimate</td><td>Students underestimate P(caught) — a behavioral bias; Turnitin's source list keeps growing</td></tr>
+<tr><td><b>LGD / recovery rate</b> (= 1 − LGD)</td><td>"Just take 10 points off" = trying to negotiate recovery; the real recovery is <b>0</b> (plus no recommendation letters / capstone help)</td></tr>
+<tr><td><b>Default correlation</b></td><td>Someone who plagiarized once likely did it before and will again</td></tr>
+</table>
+<div class="sticky blue"><b>📌 Note for this repo:</b> these notes are written in my own words for study, contain <b>no graded quiz, code-activity or group-project answers</b>, and link to the official course pages. Do your own graded work.</div>
+
+<h3>3. Hiding things &amp; lying</h3>
+<ul>
+<li>Barings and Daiwa <i>had</i> risk management; unethical behavior plus <b>negligent controls</b> turned losses into disasters. This is about protecting the firm from its own employees, not just market risk.</li>
+<li>Kerviel: losses ≈ 1.5 × SocGen's market cap per the lesson; convicted, sentenced to prison.</li>
+<li><b>Fiduciary</b> = an agent who must act in the client's best interest. Hiding client losses, Ponzi schemes, and spending client money on a "lavish lifestyle" break that trust.</li>
+</ul>
+
+<h3>4. Failure to disclose risks (Claire Hill, "Bankers Behaving Badly")</h3>
+<ul>
+<li><b>Unsuitable products</b>: Tourre sold complex CDO securities without disclosing risks.</li>
+<li><b>Banker + client defraud a third party</b>: Jefferson County — bribes to commissioners for overpriced swaps ⟹ a two-stage fiduciary failure (bankers → county, commissioners → citizens). See Abdel-Khalik, <i>Brazen</i>.</li>
+<li><b>Hidden risks sink firms</b>: Lehman's Repo 105 dressed up its balance sheet (Jeffers). Sarbanes-Oxley tools helped expose it.</li>
+<li>Hence <i>caveat emptor</i> — let the buyer beware; professionals should know the risks of what they do for clients.</li>
+</ul>
+
+<h3>5. Trades you shouldn't do</h3>
+<ul>
+<li><b>Insider trading</b> — Martoma: expelled from Harvard Law for dishonesty, then Stanford revoked his MBA for hiding it. "False pretenses" has <b>no expiry date</b>.</li>
+<li><b>Spoofing</b> — orders placed with no intention to execute, to move prices in your favour. Sarao's huge E-mini S&amp;P 500 sell orders contributed to the <b>6 May 2010 Flash Crash</b> (~$1 trillion wiped out temporarily) — a classic <b>systemic-risk</b> example.</li>
+</ul>
+
+<h3>6. How to decide</h3>
+<div class="keypt"><span class="tag">🎯 Rules of thumb</span>
+<ul>
+<li><b>Jury test</b>: would a jury of my peers find this appropriate?</li>
+<li><b>Buffett's newspaper test</b>: would I be comfortable if a competent but unfriendly reporter wrote it up for everyone to read? "We can afford to lose money … not reputation."</li>
+<li>Unethical behavior adds uncertainty to <em>every</em> challenge — credit risk, financing, volatility, correlation, leverage, non-linearity, liquidity — and worsens model failure and crises. (Further reading: Svetlova, "AI Ethics and Systemic Risks in Finance".)</li>
+<li>Reputations are <b>asymmetric</b>: built over decades, lost in a moment — like credit, it's very hard to recover from "default".</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#l3">← Lesson 3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READINGS L1 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading — Lesson 1: Fed Financial Stability Report (April 2024)</h2>
+  <div class="kw">Board of Governors of the Federal Reserve System, <em>Financial Stability Report</em>, April 2024 — required: pp. i–vii (Purpose, Framework) + pp. 1–3 (Overview). Lessons 2–4 have no required readings.</div>
+</div>
+
+<div class="reading"><span class="tag">🎯 Purpose</span>
+The Fed publishes the report for <b>transparency and accountability</b>. Financial stability supports its other goals: full employment, stable prices, a safe banking system, efficient payments. A stable system keeps financing households, communities and businesses <b>even after shocks</b>.</div>
+
+<div class="reading"><span class="tag">🧭 Framework — watch vulnerabilities, not shocks</span>
+Shocks are hard to predict; <b>vulnerabilities</b> build up slowly and can be tracked. Four categories:
+<table>
+<tr><th>#</th><th>Vulnerability</th><th>Why it matters</th></tr>
+<tr><td>1</td><td><b>Valuation pressures</b></td><td>Prices high vs fundamentals/history ⟹ risk of sharp drops</td></tr>
+<tr><td>2</td><td><b>Excessive borrowing</b> by businesses &amp; households</td><td>Income or asset falls ⟹ forced spending cuts, defaults</td></tr>
+<tr><td>3</td><td><b>Excessive financial-sector leverage</b></td><td>Can't absorb losses ⟹ cut lending, sell assets, or fail</td></tr>
+<tr><td>4</td><td><b>Funding risks</b></td><td>Investors pull money fast ⟹ <b>fire sales</b></td></tr>
+</table>
+It also tracks near-term risks and how shocks could spread, admitting some risks are new or hard to measure. Tools: supervision &amp; regulation (higher-quality capital, <b>stress tests</b>, liquidity rules for the largest banks), the <b>countercyclical capital buffer</b>, and coordination through the FSOC.</div>
+
+<div class="reading"><span class="tag">📊 Overview — April 2024 findings</span>
+<table>
+<tr><th>Area</th><th>Assessment</th></tr>
+<tr><td>Asset valuations</td><td>Rose further: forward <b>P/E near the top</b> of its historical range, corporate bond <b>spreads low</b>, house prices still high vs rents; <b>CRE prices falling</b> (office stress).</td></tr>
+<tr><td>Borrowing</td><td>Solid: total private debt-to-GDP fell toward its historical average; business debt high vs GDP but debt service robust; household debt modest, mostly prime/high-equity borrowers.</td></tr>
+<tr><td>Financial leverage</td><td>Banks sound (capital well above requirements) but sizable fair-value losses on fixed-rate assets and CRE stress at some; <b>hedge-fund leverage at historic highs</b>; broker-dealer leverage near lows.</td></tr>
+<tr><td>Funding risks</td><td>Most banks liquid; a subset strained by uninsured deposits; run-prone: prime &amp; tax-exempt <b>MMFs, stablecoins</b>, bond/loan funds; life insurers lean on non-traditional liabilities.</td></tr>
+</table>
+<b>Top near-term risks</b> (survey, late Jan–Mar 2024): persistent inflation ⟹ tighter policy (~¾ of respondents); policy uncertainty (just under ⅔); large real-estate losses (over half, down from ¾); also banking stress and fiscal-debt sustainability.</div>
+
+<div class="sticky blue"><b>🔗 Link to Lesson 1:</b> the report's valuation section rests on the <b>risk premium</b> — compensation for risk that shifts over time and can't be observed directly. When appetite for risk falls abruptly (stress), the same assets are suddenly worth less: exactly the "normal vs stressed market" idea. Its four vulnerabilities also map onto the course's challenges: valuation ↔ volatility/model risk, borrowing &amp; leverage ↔ leverage/credit risk, funding ↔ liquidity.</div>
+<p class="doodle">(The lesson text quotes the November 2022 edition; the required reading is now the April 2024 edition — same framework, newer numbers.)</p>
+
+<div class="back-to-top"><a href="#l4">← Lesson 4</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#f57c00);">
+  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+</div>
+<div class="formula"><span class="tag">🧮 Formulas</span>
+<div class="eq">Bond: P = Σ CF<sub>i</sub>/(1+r)<sup>t<sub>i</sub></sup> &nbsp;|&nbsp; $-duration = P′(r) (negative) &nbsp;|&nbsp; MD = −P′(r)/P</div>
+<div class="eq">Absolute P&amp;L ≈ $-duration × Δr &nbsp;|&nbsp; % P&amp;L ≈ −MD × Δr</div>
+<div class="eq">ΔP ≈ $-duration × Δr + ½ × $-convexity × (Δr)²</div>
+<div class="eq">MacD = Σ t<sub>i</sub> · PV(CF<sub>i</sub>)/P &nbsp;|&nbsp; MacD = (1+r) × MD (annual)</div>
+<div class="eq">EL = PD × LGD × EAD &nbsp;|&nbsp; Recovery = 1 − LGD</div>
+<div class="eq">s<sub>B</sub> = √[ Σ<sub>r<sub>i</sub>≤B</sub>(r<sub>i</sub> − B)² / (N − 1) ]</div>
+<div class="eq">Return on equity with leverage L:1 ≈ L × asset return (ignoring financing cost)</div>
+</div>
+<div class="keypt"><span class="tag">⭐ One-liners</span>
+<ol>
+<li>Bond: maturity &amp; coupon known; stock: neither (perpetual, random dividend); option: 5 inputs observable, σ must be modelled; ETF: risk from the covariance matrix.</li>
+<li>Stress: rates jump, vols spike (&gt;100%), heavy tails/jumps, correlations ⬆ ⟹ diversification vanishes.</li>
+<li>Example: $-dur −810, MD 7.55, Δr = −0.1% ⟹ +$0.81 and +0.755%.</li>
+<li>Duration works for <b>small, parallel</b> shifts; add convexity for bigger moves; twists/tilts ⟹ principal components.</li>
+<li>Gaussian "3-sigma" ≈ 3 times every 4 years (0.3% × 250 days).</li>
+<li>5 ways to underestimate σ: calm-period estimate, kurtosis, skew, jumps, hedging costs.</li>
+<li>Long needs funds; short needs to borrow the security (fee + any dividend). B-S assumes free financing.</li>
+<li>Lending rate ⬆ with term (upward curve), lower credit quality, no collateral. PD and LGD rise together.</li>
+<li>Volatility: indifferent to direction ⟹ semi-deviation (MNO: σ 2.57%, s<sub>2%</sub> 1.49%).</li>
+<li>Pearson = linear; Spearman = ranks (price–yield Spearman = −1). Correlation ≠ causation; regression is directional.</li>
+<li>σ = 3 and 8, equal weights: ρ = −1 ⟹ 2.5; ρ = +1 ⟹ 5.5; ρ = 0 ⟹ 4.27.</li>
+<li>Low default corr: equity tranche suffers, senior safe. High default corr: equity benefits, senior suffers.</li>
+<li>Leverage: force (duration lever), financing (2:1 → 20%, 5:1 → 50%, 20:1 → 200%), derivatives (multiplier; futures add ~2–5% margin financing).</li>
+<li>Non-linear: convexity (10 bp ≠ 10 × DV01), option payoff/price/Greeks, variance, market impact, ML activations. Beta is linear.</li>
+<li>Liquidity measures: solvency, bid–ask, volume, fungibility, time to trade, market impact. Round trip = one spread.</li>
+<li>Market order = sure fill, uncertain price; limit order = sure price, uncertain fill (execution risk).</li>
+<li>Regulation: TRACE (15-min OTC reporting), Sarbanes-Oxley (Enron), SIFI annual stress tests remove the "free option", AML/KYC, no NINA loans.</li>
+<li>Ethics categories: taking, hiding, lying, not disclosing, forbidden trades (insider trading, spoofing).</li>
+<li>Plagiarism = credit risk: absorbing default, underestimated PD, recovery 0, correlated across assignments.</li>
+<li>Newspaper test (Buffett): lose money, never reputation.</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r1">← Reading</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 7 &amp; of MScFE 560 Financial Markets • All the best! 🍀 Next course: Financial Data —</p>
+</div>
+</body>
+</html>
+
