@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Module 5 — Liquidity &amp; Regulation | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">Lesson 1</a>
+  <a href="#l2">Lesson 2</a>
+  <a href="#l3">Lesson 3</a>
+  <a href="#l4">Lesson 4</a>
+  <a href="#r1">Readings L1</a>
+  <a href="#r2">Readings L2</a>
+  <a href="#r3">Readings L3</a>
+  <a href="#r4">Readings L4</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE — Financial Markets ✦ Register Notes</div>
+  <h1>🏦 MODULE 5 🏦</h1>
+  <div class="sub">Liquidity &amp; Regulation</div>
+  <div><span class="badge">Lesson 1: Securitization</span><span class="badge">Lesson 2: Frictions &amp; Model Risk</span><span class="badge">Lesson 3: Liquidity &amp; Credit</span><span class="badge">Lesson 4: Leverage &amp; Crisis</span><span class="badge">+ Required Readings 📚</span></div>
+  <p class="doodle">"Banks moved the risk, not stored it — until nobody could tell where it went." ✍️</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Securitization</a></li>
+    <li><a href="#l2">Lesson 2 — Valuation Challenges: Market Frictions &amp; Model Risk</a></li>
+    <li><a href="#l3">Lesson 3 — Liquidity &amp; the Credit Market</a></li>
+    <li><a href="#l4">Lesson 4 — Leverage &amp; Crisis</a></li>
+    <li><a href="#r1">📖 Readings — L1: Khan Academy MBS/CDO, Romero-Torres (ADB)</a></li>
+    <li><a href="#r2">📖 Readings — L2: Ashcraft &amp; Schuermann, Mišanková, Dodd-Frank debate</a></li>
+    <li><a href="#r3">📖 Readings — L3: Investor.gov bonds, TU Delft CDS, Booth &amp; de Bruin, Sun</a></li>
+    <li><a href="#r4">📖 Readings — L4: Leverage, Dong, Taleb, Adelino, Schoen, Yuksel</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Securitization</h2>
+  <div class="kw">🔑 Keywords: Origination • 5 Cs of Credit • Liquidity Risk • Concentration Risk • Investment Bank • SPE / SPV • MBS • CDO • Tranche • Waterfall • Prepayment Risk</div>
+</div>
+
+<div class="def"><span class="tag">📘 Refined definition of a derivative</span>
+Finite lifetime, and value known precisely at <b>inception</b> (e.g., swap) or <b>expiry</b> (e.g., option). So a weather derivative counts even without a traded underlying. An <b>MBS</b> is a derivative-like security backed by a bundle of home loans.</div>
+<p><b>Origination</b> = a bank creates the mortgage loan. <b>Securitization</b> = turning such assets into new securities collateralised by them.</p>
+
+<h3>1. Mortgages</h3>
+<ul>
+<li>Term typically 15–30 years, monthly payments; most are <b>fully amortizing</b> — same payment, but the principal/interest split shifts over time.</li>
+<li>Credit risk is large because repayment takes so long (job loss, illness…). <b>Variable rates</b> (e.g., 2.5% → 7.5%) can push payments beyond what the borrower can afford ⟹ <b>foreclosure</b>; sale may not recover the debt. Underwater borrowers may <b>walk away</b>.</li>
+<li><b>Subprime</b> mortgages: lower-credit borrowers, often <b>ARMs</b> (adjustable rates), higher rates to compensate the lender.</li>
+<li><b>Jumbo</b> loans: above the conforming limit set by the FHFA for <b>Fannie Mae (FNMA)</b> and <b>Freddie Mac (FHLMC)</b> — government-sponsored enterprises (<mark>GSEs, not government agencies</mark>) that buy most US residential mortgages so lenders can relend. Limit ≈ <b>$766,550</b> in most counties (2024). &gt;$3 trillion of jumbo loans were originated in the 2004–07 bubble on overly easy terms.</li>
+</ul>
+
+<h3>2. Credit risk &amp; the 5 Cs of credit</h3>
+<p>Credit risk = risk the lender isn't paid <b>in full and on time</b>. Typical US down payment 20% ($100k on a $500k home ⟹ borrow $400k).</p>
+<table>
+<tr><th>C</th><th>Question</th><th>Evidence</th></tr>
+<tr><td><b>Capacity</b></td><td>Can they repay?</td><td>Income vs expenses, job, business profits, <mark>DTI</mark> (lower = better), credit score</td></tr>
+<tr><td><b>Capital</b></td><td>How much do they own net?</td><td>Net worth = assets − liabilities (for firms: net assets)</td></tr>
+<tr><td><b>Character</b></td><td>Will they repay?</td><td>Repayment history, responsibility</td></tr>
+<tr><td><b>Collateral</b></td><td>What can be seized?</td><td>e.g., Nushi pledges a watch worth ₦4,000 for a ₦3,000 loan (not always required)</td></tr>
+<tr><td><b>Conditions</b></td><td>Terms &amp; environment</td><td>Amount, term, rate, purpose; economy / sector (recession, drought, tourism)</td></tr>
+</table>
+
+<h3>3. Origination — why banks don't want to keep the loan</h3>
+<div class="example"><span class="tag">✏️ Jacob's mortgage</span>
+Profitable farm 10 yrs (capacity), owns land (capital), pays everyone (character), house as collateral, 20% down + decent rate + good harvest (conditions) ⟹ $400k mortgage. Bank's asset: $400k loan.</div>
+<div class="split">
+<div class="alert"><span class="tag">⚠️ Liquidity risk</span>
+30 years of capital tied up. A single mortgage has no market ⟹ illiquid; forced sale only at a steep discount.</div>
+<div class="alert"><span class="tag">⚠️ Concentration risk</span>
+Bank with $4 m capital lends $400k = 10% of capital to one borrower; one default ⟹ capital $3.6 m. Opposite of diversification.</div>
+</div>
+<p>Solution: sell the loan to an <b>investment bank</b>.</p>
+
+<h3>4. Investment bank — "we're in the <mark>moving</mark> business, not the <mark class="p">storage</mark> business"</h3>
+<p>Serves larger institutions. Buys mortgages from retail banks and <b>moves</b> them into a <b>Special Purpose Entity / Vehicle (SPE/SPV)</b>, which issues MBS to investors; borrowers' monthly payments flow through the SPE to MBS holders. The investment bank keeps neither the liquidity nor the concentration risk.</p>
+
+<h3>5. The securitization transformation</h3>
+<ul>
+<li>One MBS = thousands of mortgages ⟹ a single borrower is a tiny fraction ⟹ <b>borrower concentration diversified away</b>. But the MBS is still <mark class="p">100% exposed to the mortgage market</mark> — that can't be diversified away within MBS.</li>
+<li>An active market ⟹ MBS is <b>liquid</b>: illiquid, concentrated loans → liquid, diversified security.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Pool statistics used to judge MBS collateral</span>
+<div class="eq">LTV = loan / home value &nbsp;($400k / $500k = 80%) &nbsp;|&nbsp; DTI = monthly debt payments / monthly income &nbsp;($330 / $1,000 = 33%)</div>
+<b>FICO</b> = third-party credit score (Fair Isaac Corp.); higher = more creditworthy.</div>
+<table>
+<tr><th>Prefer the MBS with…</th><th>Because</th></tr>
+<tr><td>Lower DTI</td><td>Capacity</td></tr>
+<tr><td>(More info on borrowers' cash &amp; investments)</td><td>Capital — not in pool stats</td></tr>
+<tr><td>Higher average FICO</td><td>Character</td></tr>
+<tr><td>Lower LTV</td><td>Collateral cushion</td></tr>
+<tr><td>Shorter terms, higher rates</td><td>Conditions — paid sooner, paid more</td></tr>
+</table>
+
+<h3>6. Tranches &amp; the payment waterfall</h3>
+<p>Investors differ in risk appetite ⟹ split the pool into bond classes (<b>CDO</b> structure). <b>Credit tranching / subordination</b> = internal credit enhancement: junior classes absorb losses first, protecting senior ones; juniors earn higher returns.</p>
+<table>
+<tr><th>Tranche</th><th>Risk</th><th>Loss order</th><th>Return</th></tr>
+<tr><td>Senior (A, B…)</td><td>Lowest</td><td>Last</td><td>Lowest</td></tr>
+<tr><td>Mezzanine</td><td>Medium</td><td>Second</td><td>Medium</td></tr>
+<tr><td>Equity</td><td>Highest</td><td><mark class="p">First</mark></td><td>Highest</td></tr>
+</table>
+<div class="example"><span class="tag">✏️ $300 m pool: A (senior) $200 m, B (mezz) $70 m, C (equity) $30 m</span>
+<ul>
+<li>Defaults ≤ $30 m ⟹ all hit C.</li>
+<li>Defaults $50 m ⟹ C loses $30 m, B loses $20 m, A untouched.</li>
+<li>Defaults $140 m ⟹ C and B wiped out ($100 m), <b>A loses $40 m</b>.</li>
+</ul></div>
+<div class="alert"><span class="tag">⚠️ Prepayment risk (→ reinvestment risk)</span>
+Rates fall (6% → 4.5%) ⟹ borrowers refinance ⟹ principal comes back early ⟹ lender/MBS investors must reinvest at lower rates. Fix: <b>time tranching</b> — classes with different expected maturities; prepayments hit subordinated classes first (they get paid more for it).</div>
+<div class="keypt"><span class="tag">⭐ Why use an SPE?</span>
+It gets its <b>own rating</b> (can differ from the issuer's), bonds are backed by <b>specific</b> collateral, and the issuer's bankruptcy <b>doesn't extend</b> to the SPE ⟹ courts can't reshuffle seniority.</div>
+<p>Other players (Romero-Torres reading): servicer, rating agency, credit-enhancement provider, arranger, issuer.</p>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Valuation Challenges: Market Frictions &amp; Model Risk</h2>
+  <div class="kw">🔑 Keywords: Collateral Pool • First / Second Lien • Cash-out Refinance • NINJA / Liar Loans • Asymmetric Information • Moral Hazard • Conflict of Interest • PD • LGD • EAD • RR • Model Risk • Dodd-Frank</div>
+</div>
+
+<h3>1. The 5 Cs applied to a subprime pool</h3>
+<div class="def"><span class="tag">📘 Subprime borrower (Ashcraft &amp; Schuermann)</span>
+Any of: ① 2+ 30-day delinquencies in 12 months or 1+ 60-day in 24 months; ② judgment / foreclosure / repossession / charge-off in 24 months; ③ bankruptcy in 5 years; ④ high default probability, e.g., <b>FICO ≤ 660</b>; ⑤ debt-service-to-income ≥ <b>50%</b>.<br>
+① – ④ ⟹ <b>character / capacity</b> problems; ⑤ = DTI ⟹ <b>capacity</b>.</div>
+<div class="example"><span class="tag">✏️ "Motivating example" pool</span>
+98.7% first-lien (rest second-lien home-equity) • 43.3% purchase loans (rest cash-out refis) • 90.7% owner-occupied primary residence • average <b>CLTV 80.34%</b> (CLTV = all loans secured by the property ÷ appraised value) — but an <em>average</em>: check how many borrowers are above 80%.</div>
+<p>Empirical (Dutch data): <mark>default rates rise with LTV and with DTI</mark>, especially as LTV → 100% (no down payment).</p>
+<div class="split">
+<div class="def"><span class="tag">📘 First vs second lien</span>
+On default, the house is sold and the <b>first-lien</b> lender is repaid first; the second-lien lender gets only what's left. Mostly first-lien pool ⟹ better collateral.</div>
+<div class="def"><span class="tag">📘 Conditions = loan purpose</span>
+Prefer <b>purchase</b> of a <b>primary residence</b>. Riskier: <b>cash-out refinance</b> (withdraw repaid principal as cash), second homes, investor/flipper loans — easier to walk away from.</div>
+</div>
+<p><b>Capital</b> matters less because mortgages are generally <b>non-recourse</b> — the lender can take the house but not other assets.</p>
+<div class="example"><span class="tag">✏️ Bank = short put, borrower = long call</span>
+$80k loan on a $100k house ⟹ bank short a put struck at $80k. House falls to $80k ⟹ most keep paying, no loss yet. House falls to $50k (underwater) ⟹ many walk away ⟹ bank loses ≥ $30k. Non-linear risk for the bank; the borrower keeps the upside.</div>
+
+<h3>2. NINJAs, liars &amp; low-doc loans</h3>
+<table>
+<tr><th>Loan</th><th>Income</th><th>Assets</th></tr>
+<tr><td>SIVA</td><td>Stated</td><td>Verified</td></tr>
+<tr><td>SISA</td><td>Stated</td><td>Stated</td></tr>
+<tr><td>NINA</td><td>None</td><td>None (job maybe checked)</td></tr>
+<tr><td><mark class="p">NINJA</mark></td><td>No income</td><td>No job, no assets info</td></tr>
+</table>
+<p>"Liar loans": easy to exaggerate capacity/capital; lenders leaned on the credit score alone.</p>
+
+<h3>3. Information &amp; moral hazard</h3>
+<div class="split">
+<div class="def"><span class="tag">📘 Asymmetric information (informational friction)</span>One side knows more than the other (borrower knows true income; lender doesn't).</div>
+<div class="def"><span class="tag">📘 Moral hazard</span>The better-informed or protected side takes excess risk because it won't bear the full cost. Classic: insured people take more risk. Here: overstate income, then walk away (non-recourse); stop paying $400k on a $300k house.</div>
+</div>
+
+<h3>4. Conflicts of interest — rating agencies</h3>
+<p>Don't ask Nushi (or her boyfriend Obie or mother Amara) what her watch is worth — they want the loan. Yet investors relied on <b>rating agencies paid by the issuers</b> they rated. Use independent information.</p>
+
+<h3>5. Model risk — "All models are wrong, but some are useful" (George Box)</h3>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td><b>PD</b> — probability of default</td><td>Likelihood of default within a period (logistic regression, credit scoring models)</td></tr>
+<tr><td><b>EAD</b> — exposure at default</td><td>Amount outstanding at default ($1 m loan, $700k left ⟹ EAD $700k)</td></tr>
+<tr><td><b>RR</b> — recovery rate</td><td>Fraction of each $ recovered (e.g., 40% ⟹ $0.40 per $1); better rating ⟹ higher RR</td></tr>
+<tr><td><b>LGD</b> — loss given default</td><td>Loss as $ or % of exposure; feeds expected loss, economic &amp; regulatory capital (Basel II)</td></tr>
+</table>
+<div class="formula"><span class="tag">🧮 Credit-loss formulas — MEMORIZE</span>
+<div class="eq">LGD($) = EAD × (1 − RR) &nbsp;&nbsp;|&nbsp;&nbsp; LGD(%) = 1 − Potential sale proceeds / Outstanding debt</div>
+<div class="eq">Expected Loss = PD × LGD($) = PD × EAD × LGD(%)</div></div>
+<div class="example"><span class="tag">✏️ Solved</span>
+$400k loan, now $320k outstanding (EAD); PD 6%; RR 50%; collateral sells quickly for $190k.
+<ul>
+<li>Ignoring collateral: LGD = 320,000 × 0.5 = <b>$160,000</b> ⟹ EL = 6% × 160,000 = <b>$9,600</b>.</li>
+<li>With collateral: LGD% = 1 − 190/320 = <b>40.63%</b> ⟹ EL = 320,000 × 6% × 40.63% ≈ <b>$7,801</b>.</li>
+</ul></div>
+<div class="alert"><span class="tag">⚠️ Model failure in the crisis</span>
+Rating agencies' proprietary models used bad assumptions and inputs ⟹ <b>model risk</b>; investors couldn't check them. Defences: do your own (in-house) credit analysis; treat <b>unrated</b> securities as low quality. One investor blindly trusting a model ⟹ losses; everyone doing it ⟹ <mark class="p">systemic</mark> problem. (PD/LGD modelling continues in the Financial Data course.)</div>
+
+<h3>6. Regulation</h3>
+<ul>
+<li>When investors lack information in vital markets, government intervention (regulation, bailouts) may be justified.</li>
+<li>"Erosion of Ethics" reading: reluctant regulators; excessive leverage incl. <b>synthetic leverage</b> via derivatives.</li>
+<li><b>Dodd-Frank</b> (post-crisis): limits on leverage, rules for complex derivatives, and rating-agency transparency (methods &amp; track records).</li>
+<li>Can risk be regulated away? Practical implementation problems (Eisinger &amp; Bernstein) and an ongoing, largely ideological debate over the proper scope of intervention ("Doomed to Repeat" presents one side's case and rebuttals).</li>
+<li>Regulation = first-order attempt to tame extremes from credit risk, shorting, volatility, correlation, leverage and non-linearity. Housing chain: job losses ⟹ prices fall ⟹ underwater ⟹ can't pay ⟹ collateral &lt; loan — regulation must be multifaceted.</li>
+</ul>
+
+<div class="back-to-top"><a href="#l1">← Lesson 1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Liquidity &amp; the Credit Market</h2>
+  <div class="kw">🔑 Keywords: Credit Market • Credit Spread (CS) • Implied PD • Recovery Rate • Credit Default Swap (CDS) • Ratings • Investment Grade vs Junk • Liquidity Risk • Bid-Ask Spread • Volume • Fungibility</div>
+</div>
+
+<h3>1. Size of the credit (debt / bond) market</h3>
+<ul>
+<li>Bond issuance is measured in <b>$ trillions</b>, equity issuance in <b>$ billions</b> ⟹ the bond market dwarfs equity. 2020 bond issuance ≈ 1.5× 2018 despite COVID (SIFMA 2021 Fact Book).</li>
+<li>Outstanding bonds 2020 ≈ <b>$123 tn</b>: <mark>US $47 tn (~38%)</mark>, EU ~20%, China ~15%, Japan ~12%, UK ~6%; the rest are small.</li>
+<li>Liquidity risk (SEC): the risk you can't find a market for the bond when you want to trade. Want low liquidity risk ⟹ start with big markets (e.g., Australia over Hong Kong); happy to be paid for liquidity risk ⟹ smaller ones (e.g., Singapore over Canada). No free lunch.</li>
+<li>Issuance growth as a health signal: Australia +92%, UK +81%; Singapore −26% ⟹ worth investigating.</li>
+</ul>
+
+<h3>2. Credit spreads &amp; implied probability of default</h3>
+<div class="formula"><span class="tag">🧮 Credit spread &amp; implied PD — MEMORIZE</span>
+<div class="eq">CS = Bond yield − Risk-free rate (same maturity)</div>
+<div class="eq">PD ≈ CS / (1 − RR) &nbsp;&nbsp;⟺&nbsp;&nbsp; CS ≈ PD × (1 − RR)</div>
+<div class="eq">Average PD between years x and y: PD<sub>x→y</sub> = (y·PD<sub>y</sub> − x·PD<sub>x</sub>) / (y − x) &nbsp;(NOT a simple average)</div></div>
+<div class="example"><span class="tag">✏️ Nushi's 1-month loan</span>
+₦4,000 loan at 5%, RFR 1% ⟹ CS = 4%. Watch (collateral) sells quickly for ₦3,000 ⟹ RR = 75%.
+<ul>
+<li>Implied PD = 0.04 / 0.25 = <b>16%</b>.</li>
+<li>If you think PD = 25% ⟹ required CS = 0.25 × 0.25 = 6.25% ⟹ charge 7.25% (₦290 interest).</li>
+<li>If PD = 10% ⟹ CS = 2.5%.</li>
+</ul></div>
+<div class="example"><span class="tag">✏️ Forward (intermediate) PD from CDS spreads</span>
+2-yr CDS 80 bp, 5-yr CDS 125 bp, RR 60% ⟹ PD<sub>2</sub> = 0.8%/0.4 = 2.00%, PD<sub>5</sub> = 1.25%/0.4 = 3.125% ⟹ PD<sub>2→5</sub> = (5×3.125% − 2×2%)/3 = <b>3.875%</b>.</div>
+<div class="alert"><span class="tag">⚠️ The formula only works locally</span>
+CS = 3%: RR = 90% ⟹ PD = 30% (fine); RR = 99% ⟹ PD = 300% ⟹ nonsense. CS and RR are <b>correlated</b>, not independent — with 99% recovery you'd hardly need a 3% spread. Never report a probability &gt; 1!</div>
+
+<h3>Credit default swaps (CDS)</h3>
+<div class="def"><span class="tag">📘 CDS</span>
+The protection buyer pays a regular premium (the CDS spread) to the protection seller; if the <b>reference entity</b> defaults, the seller compensates the buyer. Like insurance on a bond — but <mark>you don't need to own the bond</mark> ⟹ can hedge <b>or</b> speculate (like buying a put without owning the stock). Own bond + buy CDS ⟹ keep interest-rate risk, offload credit risk.</div>
+<p>Moral-hazard angle: imagine strangers buying fire insurance on your house. CDS <b>"commodify"</b> credit risk — package, price and transfer it.</p>
+
+<h3>3. Ratings, PD and credit spreads</h3>
+<ul>
+<li>Rating ↔ PD: AAA ≈ zero PD. <b>Investment grade</b> = BBB and above; below BBB = <b>junk</b> = <b>high yield</b> (just jargon).</li>
+<li>Spread ⬆ as rating ⬇, and spread ⬆ with <b>maturity</b> (longer exposure). A 1-yr A bond &lt; 0.78% (the 1-yr BBB figure); a 30-yr BB &gt; 3.83%.</li>
+<li>Different agencies, different models ⟹ "<em>a</em> PD", not "<em>the</em> PD".</li>
+<li>Trade idea: B1/B+ bond at a 400 bp spread but your model says 200 bp ⟹ market prices in a higher PD ⟹ bond is cheap if you're right.</li>
+</ul>
+<div class="alert"><span class="tag">⚠️ Ratings lag the market</span>
+CDS spreads move first and often stabilise at a new level <b>before</b> the upgrade/downgrade (Lee et al., "CDS Momentum"). Ratings are rear-view-mirror; the same criticism hits <b>VaR</b> and other history-based risk measures. Agencies don't bear the misrating loss (only reputation) ⟹ moral hazard. Yet they act as de facto gatekeepers for which investors may buy what (Booth &amp; de Bruin).</div>
+
+<h3>4. Liquidity &amp; liquidity risk</h3>
+<div class="def"><span class="tag">📘 Liquidity</span>
+How close you can sell to the true value. Worth CHF 100, can sell for 90 ⟹ CHF 10 measures illiquidity. A FAANG stock during NYSE hours ⟹ tight; an obscure stock after hours ⟹ wide bid-ask.</div>
+<p>Liquidity is <b>not binary</b>: it varies over time (even by time of day) non-linearly, with your <b>position size</b>, and with your <b>liquidation horizon</b> (Stange &amp; Kaserer).</p>
+<table>
+<tr><th>Measure</th><th>🏠 House</th><th>🍎 Apple shares</th><th>⌚ Nushi's watch</th></tr>
+<tr><td><b>Bid-ask spread</b> (÷ mid)</td><td>$250k ask vs $200k bid ⟹ $50k ≈ 22% — illiquid</td><td>Buy $160, sell $159 ⟹ ~0.6% — very liquid</td><td>₦4,000 vs ₦3,000 ⟹ ~29% — illiquid</td></tr>
+<tr><td><b>Volume</b> (Amihud illiquidity uses it)</td><td>Rarely traded</td><td>Tens of millions/day</td><td>Sold once</td></tr>
+<tr><td><b>Fungibility</b></td><td>No — every house unique (location, light, view)</td><td><mark class="g">Yes</mark> — any share = any share</td><td>No — hidden condition, battery…</td></tr>
+</table>
+<p>In the corporate-bond liquidity reading, the "yield spread over the benchmark curve (SP)" is just the <b>credit spread</b> again.</p>
+
+<div class="back-to-top"><a href="#l2">← Lesson 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — Leverage &amp; Crisis</h2>
+  <div class="kw">🔑 Keywords: Correlation • Wealth Effect • Credit-Price Effect • Leverage Risk • DTI / LTV Leverage • Moral Hazard • Skin in the Game • Regulation</div>
+</div>
+
+<h3>1. Stock market ↔ real estate — two mechanisms (Yuksel, Turkey)</h3>
+<p>Both views predict a <b>positive correlation</b> between stock and house prices (and with GDP). Lesson uses Pearson (parametric); Spearman/Kendall make no distribution assumption.</p>
+<div class="split">
+<div class="def"><span class="tag">📘 Wealth effect</span>
+Feeling richer ⟹ spend more. Either <b>actually</b> richer (higher salary, or extra homes held as investments) or <b>perceived</b> richer (your only home rose $500k → $600k — but you'd need to buy another pricier home, so it isn't free money). Stocks ⬆ ⟹ more housing demand ⟹ good time to <b>sell</b> a house, bad time to buy. Housing wealth effects drove the early-2000s boom and the recession that followed.</div>
+<div class="def"><span class="tag">📘 Credit-price effect</span>
+Rising property values ⟹ more <b>collateral</b> ⟹ firms borrow more and cheaper ⟹ stocks ⬆. "Big Prop Inc." (lots of real estate) borrows cheaper than "NoMaD Inc." — but when property prices start falling, BPI's collateral shrinks while NMDI, with little debt, is less affected.</div>
+</div>
+
+<h3>1.1 Leverage risk</h3>
+<ul>
+<li>Borrowing amplifies returns <b>and</b> adds new risks on top of the core business (e.g., real-estate price risk for BPI).</li>
+<li>Leverage also appears inside products: <b>closed-end funds</b> and ETFs (exchange-traded, may use leverage) and <b>swaps</b> (can create very large leverage — later courses).</li>
+<li>Adelino et al. on the GFC: banks <mark>lent against rising collateral values</mark> (wealth effect) and <mark class="p">underestimated default risk</mark> (model risk). Two kinds of household leverage: low/zero <b>down payment</b> (high LTV) and high <b>DTI</b>.</li>
+</ul>
+<div class="sticky blue"><b>📝 Study exercise from the lesson:</b> sort the crisis's default drivers into the 5 Cs, and list every moral hazard you can find.</div>
+
+<h3>2. Regulation &amp; crisis — two views</h3>
+<div class="keypt"><span class="tag">⭐ Why the market needed new "rules of the game"</span>
+A mortgage (especially zero-down, non-recourse) is like a <b>call option</b>: big upside, limited downside ⟹ temptation to "buy as many as possible" because <b>someone else carries the risk</b>. Decision makers who caused the GFC mostly didn't bear its costs ⟹ large-scale moral hazard the market didn't fix itself.</div>
+<table>
+<tr><th></th><th>Schoen — "Erosion of Ethics"</th><th>Taleb — <em>Skin in the Game</em> (Kling's review)</th></tr>
+<tr><td>Diagnosis</td><td>Moral hazard &amp; unethical conduct threaten society</td><td>Same — people take harmful risks when they don't bear the consequences</td></tr>
+<tr><td>Remedy</td><td><b>Centralised regulation</b> as the antidote</td><td><b>Decentralisation</b> that re-aligns decisions with responsibility</td></tr>
+<tr><td>View of regulation</td><td>Necessary protection</td><td>Restricts freedom and can excuse bad behaviour that is "technically legal"</td></tr>
+</table>
+<p class="doodle">Forum task: propose mortgage-market guidelines that prevent a repeat while keeping the market working — or argue what financial markets are for in the first place.</p>
+<div class="sticky"><b>➡️ Next module:</b> leverage on the balance sheet; real-estate finance (developer, REIT, landlord, renter) and alternatives to the traditional mortgage.</div>
+
+<div class="back-to-top"><a href="#l3">← Lesson 3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READING 1 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 1: Securitization</h2>
+  <div class="kw">Khan Academy (MBS Overview, MBS III, CDO Overview, CDO) • Romero-Torres et al., <em>Securitization in India</em> (ADB 2017), pp. 22–31, 39–48</div>
+</div>
+<div class="reading"><span class="tag">🎥 Khan Academy — key ideas</span>
+<ul>
+<li><b>MBS:</b> investment bank buys many mortgages from lenders, puts them in an SPV, and sells shares/bonds whose payments come from homeowners' monthly payments.</li>
+<li><b>MBS III:</b> follow the money — borrowers' payments flow through the SPV to the MBS holders.</li>
+<li><b>CDO:</b> slice the pool into senior / mezzanine / equity tranches; losses hit equity first, so senior can be rated AAA even if the pool is risky; juniors earn more.</li>
+</ul></div>
+<div class="reading"><span class="tag">🧭 Romero-Torres (ADB) — securitization structure in India</span>
+<ul>
+<li><b>Players:</b> originator (bank, NBFC or housing-finance company — usually also seller and <b>servicer</b>); borrowers' instalments fund investor payouts; an <b>SPV set up as a trust</b> is the issuer; <b>arrangers</b> structure the deal; <b>rating agencies</b> rate and monitor; a <b>credit-enhancement provider</b> (usually the originator) covers pool shortfalls; investors = banks, insurers, mutual funds.</li>
+<li>The trustee SPV issues <b>pass-through or pay-through certificates (PTCs)</b>; holders get beneficial interest, the trustee holds legal title.</li>
+<li><b>Credit enhancement:</b> internal = subordinated cash flows, <b>excess interest spread (EIS)</b>; external = cash collateral, corporate undertakings; third-party enhancement for a fee.</li>
+<li><b>Par structure</b> (investors pay face value; excess yield becomes EIS) vs <b>premium structure</b> (investors buy the full cash flow at a premium; no EIS). Senior PTCs paid first; subordinate PTCs absorb losses first.</li>
+<li><b>True sale</b> for derecognition: legal isolation of assets, investor can pledge/exchange them, originator gives up effective control.</li>
+<li>Market facts: first Indian deal 2006 (Rs 160 m); volume +45% 2015→16 (ABS +51%); stamp duty 3–14% (some states cut to 0.1%); insurers capped at 10% (life) / 5% (general) in ABS/MBS, pension funds 5%.</li>
+</ul></div>
+
+<!-- ================= READING 2 ================= -->
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 2: Frictions, Model Risk, Regulation</h2>
+  <div class="kw">Ashcraft &amp; Schuermann (NY Fed SR 318, 2008) pp. 14–16 • Mišanková et al. (2015) • Eisinger &amp; Bernstein, "From Dodd-Frank to Dud" (2011) • Konczal et al., <em>Doomed to Repeat</em> (Roosevelt Inst. 2017) pp. 32–53</div>
+</div>
+<div class="reading"><span class="tag">🧭 Ashcraft &amp; Schuermann — subprime securitization</span>
+Running example: a 2006 New Century Financial pool. Pp. 14–16 give the subprime-borrower definition and pool stats summarised in Lesson 2. The paper's framework — <b>seven informational frictions</b>:
+<table>
+<tr><th>#</th><th>Between</th><th>Friction</th></tr>
+<tr><td>1</td><td>Mortgagor ↔ originator</td><td>Predatory lending</td></tr>
+<tr><td>2</td><td>Originator ↔ arranger</td><td>Predatory borrowing &amp; lending (arranger knows less about loan quality)</td></tr>
+<tr><td>3</td><td>Arranger ↔ third parties</td><td>Adverse selection</td></tr>
+<tr><td>4</td><td>Servicer ↔ mortgagor</td><td>Moral hazard</td></tr>
+<tr><td>5</td><td>Servicer ↔ third parties</td><td>Moral hazard</td></tr>
+<tr><td>6</td><td>Asset manager ↔ investor</td><td>Principal–agent problem</td></tr>
+<tr><td>7</td><td>Investor ↔ rating agencies</td><td><mark>Model error</mark></td></tr>
+</table></div>
+<div class="reading"><span class="tag">🧭 Mišanková et al. — PD &amp; LGD</span>
+<span class="doodle">(Publisher site blocks automated access — core ideas:)</span> Expected loss = PD × LGD × EAD; LGD = 1 − RR. LGD estimation: <b>market LGD</b> (prices of defaulted bonds), <b>workout LGD</b> (discounted recoveries), <b>implied LGD</b> (from spreads of non-defaulted debt). PD is commonly modelled with logistic-type regressions; PD and LGD tend to move together (both worse in downturns) — a key reason simple models understate risk.</div>
+<div class="reading"><span class="tag">🧭 Eisinger &amp; Bernstein — "From Dodd-Frank to Dud"</span>
+<ul>
+<li>Dodd-Frank (July 2010) required <b>387 rules from 20 agencies</b>; regulators missed all 26 deadlines due in April 2011 (by then 24 rules final, 28 deadlines missed). Budget limits (SEC deferrals), Wall Street lobbying and inter-agency fights slowed it.</li>
+<li><b>Volcker rule</b> loopholes pushed (trading beyond Treasuries); <b>derivatives</b> exemptions proposed for some FX derivatives; swap-facility rule weak on price transparency.</li>
+<li><b>Rating agencies:</b> SEC oversight office under-staffed; liability provision shelved. <b>Resolution authority:</b> unwinding a giant like Citigroup may be practically impossible.</li>
+</ul></div>
+<div class="reading"><span class="tag">🧭 Konczal et al. — <em>Doomed to Repeat</em> (pro-Dodd-Frank perspective)</span>
+<ul>
+<li><b>FSOC</b> coordinates regulators and can designate large non-banks (insurers, hedge funds) as <b>SIFIs</b> for Fed oversight.</li>
+<li><b>Volcker Rule:</b> limits proprietary trading; covered-fund stakes capped at 3%. Critics: hurts market-making/liquidity, adds compliance cost. Report: no noticeable liquidity decline vs pre-crisis.</li>
+<li><b>Orderly Liquidation Authority</b> + living wills + single-point-of-entry resolution. Critics: a "permanent bailout", prefer bankruptcy. Report: bankruptcy too slow in a crisis.</li>
+<li>Also: capital requirements, stress tests, derivatives clearing as a staged answer to too-big-to-fail.</li>
+</ul></div>
+
+<!-- ================= READING 3 ================= -->
+<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 3: Credit Market &amp; Liquidity</h2>
+  <div class="kw">Investor.gov: Bonds • Corporate Bonds • What Are Corporate Bonds? (SEC) • High-Yield Bonds • TU Delft: CDS &amp; CDS Spreads • Booth &amp; de Bruin (2021) • Sun (2007) Ch. 1–2</div>
+</div>
+<div class="reading"><span class="tag">🧭 Investor.gov / SEC — bond basics</span>
+<ul>
+<li>A bond = an IOU: lend to a government, municipality or corporation for periodic interest + face value at maturity. Types: <b>corporate</b> (investment-grade or high-yield), <b>municipal</b> (general obligation, revenue, conduit), <b>US Treasuries</b> (bills, notes, bonds, TIPS).</li>
+<li>Corporate bond: face value typically <b>$1,000</b>; maturity short (&lt;3 yrs) to long (&gt;10 yrs); coupon fixed, floating or zero. <b>Secured</b> (pledged collateral) vs <b>unsecured debentures</b>; <b>senior</b> ranks above <b>junior/subordinated</b> in bankruptcy. No ownership or dividends.</li>
+<li>Prices move <b>inversely</b> to market rates ⟹ premium/discount vs par.</li>
+<li><b>Risks:</b> credit/default • interest-rate • inflation • liquidity • <b>call</b> (issuer repays early, usually when rates fall ⟹ reinvest lower).</li>
+<li><b>High-yield ("junk")</b>: issuers often highly leveraged, distressed, or small/emerging. Extra risks: <b>flight to quality</b> in downturns; check covenants, payment-in-kind terms, call provisions; read the prospectus on SEC EDGAR.</li>
+</ul></div>
+<div class="reading"><span class="tag">🧭 TU Delft — CDS &amp; CDS spreads</span>
+CDS = "insurance against credit risk": buyer pays a regular premium; on a credit event the seller buys the buyer's bonds at face value. PD ≈ CS / (1 − R). Their example uses a bond yield spread of 2.48% (5.48% yield − 3% risk-free) as the CS.</div>
+<div class="reading"><span class="tag">🧭 Booth &amp; de Bruin — "Stakes Sensitivity and Credit Rating"</span>
+<span class="doodle">(Publisher site blocks automated access — core argument as framed in the lesson:)</span> Ratings act not only as judges/monitors of creditworthiness but as <b>de facto endorsements</b> of which investments suit which investors. Whether a rating is "good enough" knowledge depends on <b>what's at stake</b> for the user — a high-stakes investor needs more than a low-stakes one — which a single letter grade can't reflect. The challenge for regulators: rules that hard-wire ratings into investment mandates ignore this.</div>
+<div class="reading"><span class="tag">🧭 Sun (2007) — liquidity, credit risk &amp; corporate bond pricing</span>
+Corporate bond yield spreads (over the benchmark curve — i.e., the <b>credit spread</b>) reflect both default risk and <b>liquidity</b>. Liquidity proxies: trading <b>volume</b>, bid-ask spread, and the <b>Amihud illiquidity</b> measure (price impact per unit of volume) — lower volume ⟹ less liquid ⟹ higher spread.</div>
+
+<!-- ================= READING 4 ================= -->
+<div class="lesson-hd" id="r4" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 4: Leverage &amp; Crisis</h2>
+  <div class="kw">Adelino et al. (2018) • Dong et al. (2021) • Kling on Taleb (2018) • SimpleStockInvesting "Leverage" • Schoen (2017) • Yuksel (2016) • Ali et al. (2017)</div>
+</div>
+<div class="reading"><span class="tag">🧭 Leverage: what it is (SimpleStockInvesting)</span>
+Leverage amplifies invested money. <b>Margin</b>: broker lends part of the price against the securities, you pay interest. Example: 1.5× margin on a +10% stock ⟹ +12.5% (after interest); a −3% move ⟹ −7%. Other routes: leveraged mutual funds, <b>closed-end funds</b>, ETFs (borrow cheaper than individuals), options, <b>swaps</b> (almost costless if counterparties exist). Dangers: amplified losses, <b>margin calls</b> forcing sales at bad prices, interest cost, and daily-rebalanced leveraged funds drifting below the target multiple in volatile markets.</div>
+<div class="reading"><span class="tag">🧭 Dong et al. (2021) — China</span>
+Data Jan 2000 – Dec 2019; TVP-SV-VAR + Bayesian DCC-GARCH. Rising <b>leverage ⟹ house prices ⬆, consumption ⬇</b>; rising house prices restrain leverage and weaken spending; higher spending raises leverage and house prices. Strongest pair: house prices vs consumption (negative correlation). Policy: manage leverage with monetary and macro-prudential tools.</div>
+<div class="reading"><span class="tag">🧭 Kling on Taleb, <em>Skin in the Game</em></span>
+Core: "double-negative utilitarianism" — minimise harm. People act responsibly only when they bear the consequences. <b>Silver Rule</b>: don't do to others what you wouldn't want done to you (≈ mind your own business). Officials deciding for others without bearing costs create dangerous asymmetries ⟹ favours <b>decentralisation</b>; sees 2008 as the result. Kling: sympathetic ("strong case for liberty"), but notes the irony that the book is itself an untested intellectual treatise.</div>
+<div class="reading"><span class="tag">🧭 Adelino et al. — housing &amp; mortgage markets in the crisis</span>
+<span class="doodle">(Repository blocks automated access — main points as framed by the lesson:)</span> Banks lent against <b>rising collateral values</b> and <b>underestimated default risk</b>. Two leverage channels: high LTV (little/no down payment) and high DTI. The paper challenges the pure "subprime only" story — middle-income and prime borrowers also drove defaults when <b>house-price expectations</b> reversed. Use it to sort crisis drivers into the 5 Cs and spot moral hazards.</div>
+<div class="reading"><span class="tag">🧭 Schoen — "Erosion of Ethics" case study</span>
+Causes of the 2007–09 crisis: lax lending and liar loans, securitization that separated originators from risk, conflicted rating agencies, <b>reluctant regulators</b>, and <b>excessive (incl. synthetic) leverage</b>. Most damage fell on people who didn't make the decisions. Remedy argued: regulation — Dodd-Frank's leverage limits, derivatives rules and rating-agency transparency.</div>
+<div class="reading"><span class="tag">🧭 Yuksel (2016) &amp; Ali et al. (2017) — stocks vs house prices</span>
+<span class="doodle">(Publisher sites block automated access — framing:)</span> Yuksel tests the stock–real-estate link in <b>Turkey</b> around the GFC through the <b>wealth effect</b> and <b>credit-price effect</b> (both imply positive correlation). Ali et al. ask the same question for a <b>panel of EU countries</b> ("Do house prices influence stock prices?").</div>
+
+<div class="back-to-top"><a href="#l4">← Lesson 4</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#f57c00);">
+  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+</div>
+<div class="formula"><span class="tag">🧮 Formulas</span>
+<div class="eq">LTV = loan / value &nbsp;|&nbsp; CLTV = all liens / appraised value &nbsp;|&nbsp; DTI = monthly debt / monthly income</div>
+<div class="eq">LGD($) = EAD × (1 − RR) &nbsp;|&nbsp; LGD(%) = 1 − sale proceeds / outstanding debt</div>
+<div class="eq">EL = PD × LGD($) = PD × EAD × LGD(%)</div>
+<div class="eq">CS = yield − risk-free &nbsp;|&nbsp; PD ≈ CS / (1 − RR) &nbsp;|&nbsp; CS ≈ PD (1 − RR) &nbsp;(local only!)</div>
+<div class="eq">PD<sub>x→y</sub> = (y·PD<sub>y</sub> − x·PD<sub>x</sub>) / (y − x)</div>
+<div class="eq">Bid-ask % = (ask − bid) / mid</div>
+</div>
+<div class="keypt"><span class="tag">⭐ One-liners</span>
+<ol>
+<li>5 Cs: Capacity (DTI), Capital (net worth), Character (history/FICO), Collateral (LTV), Conditions (terms, purpose, economy).</li>
+<li>Banks sell loans to escape liquidity risk + concentration risk; investment banks "move, not store".</li>
+<li>MBS diversifies borrower risk but stays 100% exposed to the mortgage market.</li>
+<li>Waterfall: losses hit equity → mezzanine → senior. $300 m (200/70/30): $140 m loss ⟹ senior loses $40 m.</li>
+<li>Prepayment risk = reinvestment risk; handled by time tranching.</li>
+<li>SPE: own rating, specific collateral, bankruptcy-remote.</li>
+<li>Fannie Mae / Freddie Mac = GSEs (not agencies); 2024 conforming limit ≈ $766,550.</li>
+<li>Subprime: FICO ≤ 660, DTI ≥ 50%, recent delinquencies/bankruptcy.</li>
+<li>First lien beats second lien; purchase + primary residence beats cash-out refi / investor loans.</li>
+<li>SIVA, SISA, NINA, NINJA = liar loans ⟹ asymmetric information ⟹ moral hazard.</li>
+<li>Rating agencies: issuer-paid (conflict), proprietary models (model risk), ratings lag CDS spreads.</li>
+<li>CDS: insurance on credit, no need to own the bond ⟹ hedge or speculate; commodifies credit risk.</li>
+<li>Investment grade ≥ BBB; below = junk = high yield. Spread ⬆ as rating ⬇ and maturity ⬆.</li>
+<li>Liquidity depends on time, size and horizon; measures: bid-ask, volume (Amihud), fungibility.</li>
+<li>Wealth effect vs credit-price effect ⟹ stocks and house prices positively correlated.</li>
+<li>Regulation debate: Schoen (central rules) vs Taleb (skin in the game, decentralisation).</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r4">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 5 register • All the best! 🍀 Next up: model failure &amp; crises —</p>
+</div>
+</body>
+</html>
+
