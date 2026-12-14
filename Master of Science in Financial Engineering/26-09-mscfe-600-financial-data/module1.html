@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 600 — Module 1: Fixed Income Data | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">Lesson 1</a>
+  <a href="#l2">Lesson 2</a>
+  <a href="#l3">Lesson 3</a>
+  <a href="#l4">Lesson 4</a>
+  <a href="#r1">Readings L1</a>
+  <a href="#r2">Readings L2</a>
+  <a href="#r3">Readings L3</a>
+  <a href="#r4">Readings L4</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE — Financial Data ✦ Register Notes</div>
+  <h1>🏛️ MODULE 1 🏛️</h1>
+  <div class="sub">Fixed Income Data</div>
+  <div><span class="badge">Lesson 1: Data Best Practices</span><span class="badge">Lesson 2: Government Data</span><span class="badge">Lesson 3: Curve Fitting</span><span class="badge">Lesson 4: PCA</span><span class="badge">+ Required Readings 📚</span></div>
+  <p class="doodle">“Know your data before you trust your model.” 📊</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Financial Data: Best Practices</a></li>
+    <li><a href="#l2">Lesson 2 — Government Data &amp; the Yield Curve</a></li>
+    <li><a href="#l3">Lesson 3 — Yield Curve Analysis (Nelson–Siegel, Splines)</a></li>
+    <li><a href="#l4">Lesson 4 — Bivariate Analysis &amp; PCA</a></li>
+    <li><a href="#r1">📖 Readings — L1: Data Science in Economics &amp; Finance</a></li>
+    <li><a href="#r2">📖 Reading — L2: Liquidity &amp; Information Shocks</a></li>
+    <li><a href="#r3">📖 Reading — L3: Spline Interpolation</a></li>
+    <li><a href="#r4">📖 Reading — L4: Eigenvalues &amp; Eigenvectors</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Financial Data: Best Practices</h2>
+  <div class="kw">🔑 Keywords: Alternative Data • Structured / Semi-structured / Unstructured • Data Sources • Tickers, CUSIP, SEDOL, ISIN • Fungibility • Time Zones • Splits, Dividends, Survivorship Bias • Data Quality • 5 Vs • Know Your Data</div>
+</div>
+
+<p>Financial Markets introduced the big challenges (credit risk, financing, volatility, correlation, liquidity, regulation, leverage, non-linearity, model failure, crises). Financial Data brings in the <b>data</b> that feeds models to interpret, predict and even prescribe answers to those challenges.</p>
+
+<h3>1. Why data (and "alternative data") matter</h3>
+<ul>
+<li>Analysts used to rely on market data, indicators and financial statements. Today they also use health, satellite, climate, noise/pollution, education data… = <mark class="p">alternative data</mark>. Examples: disease trends → pharma demand; satellite crop images → agricultural commodity prices; climate → crop yields and energy demand.</li>
+<li>Made possible by: <b>digitization</b>, <b>high-performance &amp; distributed computing</b> (streaming: Kafka, Amazon Kinesis, Google Pub/Sub, Azure Event Hubs), <b>analytical tools</b>, and <b>real-time protocols</b>.</li>
+</ul>
+<table>
+<tr><th>Free tools</th><th>Paid tools</th><th>Protocols</th></tr>
+<tr><td>Python (NumPy, pandas, SciPy), R (statistics, econometrics), Jupyter (run cells, markdown + maths)</td><td>Bloomberg Terminal, Refinitiv/Eikon; MATLAB, Mathematica; SAS, Stata, EViews</td><td><b>WebSocket</b>: one persistent two-way connection (live feeds + instant orders). <b>FIX</b>: vendor-neutral electronic-trading message standard (Salomon Brothers + Fidelity, 1992). <b>PTP</b>: precise clock sync for microsecond timestamps (MiFID II)</td></tr>
+</table>
+
+<h3>2. Types of data</h3>
+<table>
+<tr><th>Type</th><th>What it looks like</th><th>Python</th><th>Storage</th></tr>
+<tr><td><b>Structured</b></td><td>Rectangular: rows = observation times, columns = variables. 1000 × 50 matrix of closes ≈ 4 years × 50 ETF members. A row = <b>cross-section</b> ("snapshot"); a column = <b>time series</b> ("movie"). Intraday data can be an irregular time series.</td><td><code>pandas.DataFrame</code>; <code>numpy.array</code> for homogeneous data when speed matters</td><td>Time-series DBs (InfluxDB, kdb+/q, TimescaleDB, Prometheus); columnar (Parquet, ORC); CSV/Excel (readable, inefficient); HDF5 (large numerical hierarchies)</td></tr>
+<tr><td><b>Unstructured</b></td><td>Text, social posts, reviews, photos, audio, video (e.g., satellite weather images for weather derivatives; sentiment from social media)</td><td>Nested <code>dict</code> / <code>list</code> (any schema)</td><td>Harder — not rectangular</td></tr>
+<tr><td><b>Semi-structured</b></td><td>Some schema, not strict: emails (To/From/Subject/Date + free text), JSON, XML</td><td>dict/list, or DataFrame with <code>MultiIndex</code> if it fits a table</td><td>Searchable/indexable thanks to the schema</td></tr>
+</table>
+<p class="doodle">Note: business days are 1 apart even though calendar gaps are 1, 3 (weekend) or 4 (long weekend) days.</p>
+
+<h3>3. Data sources (4 informal groups)</h3>
+<table>
+<tr><th>Group</th><th>Examples</th><th>Notes</th></tr>
+<tr><td>A. Primary sources</td><td>Stock exchanges (NYSE, NASDAQ, Shanghai, Euronext, Nigeria, Nairobi…), CBOE, CME, LME, FX centres, crypto exchanges (Coinbase, Binance, Gemini), rating agencies, credit bureaus, card networks</td><td>Where data originates (trades, payments). Often most complete (quotes + trades).</td></tr>
+<tr><td>B. Financial platforms</td><td>Bloomberg, Thomson Reuters, FactSet</td><td>Mostly <b>redistributors</b>; in-platform or API</td></tr>
+<tr><td>C. Data vendors</td><td>Barchart, RavenPack, Capital IQ, CRSP, Datastream, Morningstar, Xignite, Refinitiv, dxFeed…</td><td>Sell/stream data via APIs; some clean it, some don't</td></tr>
+<tr><td>D. Free sites</td><td>Quandl (Nasdaq Data Link), Alpha Vantage, <b>FRED</b>, Yahoo Finance, Google Finance</td><td>Often limited (e.g., end-of-day trade prices only, no quotes)</td></tr>
+</table>
+<p class="doodle">(The lesson lists "CRISP" — the database is CRSP; and lists "Bitcoin" and FTX among exchanges — Bitcoin is a coin, FTX collapsed in 2022.) Data is itself a commodity that exchanges and vendors sell. Formats: FIX messages, CSV, tab-delimited…</p>
+
+<h3>4. Identifiers</h3>
+<table>
+<tr><th>ID</th><th>Stands for</th><th>Structure / use</th></tr>
+<tr><td>Ticker</td><td>—</td><td>Memorable, mainly stocks &amp; ETFs (AAPL, PZZA = Papa John's, LUV = Southwest). Bonds don't have tickers.</td></tr>
+<tr><td><b>CUSIP</b></td><td>Committee on Uniform Security Identification Procedures</td><td>9 characters (North America): 6 issuer + 2 issue/type + 1 check digit. <b>CINS</b> = CUSIP International Numbering System (starts with a letter for the country).</td></tr>
+<tr><td><b>SEDOL</b></td><td>Stock Exchange Daily Official List</td><td>Tied to the listing — changes when a stock is delisted/relisted. Hertz: Chapter 11 (May 2020), delisted from NYSE (Oct 2020) ⟹ your Hertz history must handle the venue switch.</td></tr>
+<tr><td><b>ISIN</b></td><td>International Securities Identification Number</td><td>12 characters: 2-letter country + 9 alphanumeric + 1 check digit. More universal (e.g., futures).</td></tr>
+</table>
+<p class="doodle">(Hertz detail: after the NYSE delisting it traded over the counter and returned to NASDAQ in Nov 2021.)</p>
+<div class="def"><span class="tag">📘 Fungible vs non-fungible</span>
+<b>Fungible</b> = interchangeable (shares, Bitcoin, unmarked gold, banknotes even with serial numbers). <b>Non-fungible</b> = unique (real estate, art, GIA-inscribed diamonds) ⟹ hard to identify and value. Zillow $100k → $500k: not 5× appreciation — vacant lot became a house (land + development). Property records are local; a global standard is impractical.</div>
+
+<h3>5. Time zones, trading days, 24/7 markets</h3>
+<p>"The closing price" depends on <b>where</b> you are.</p>
+<table>
+<tr><th>GMT</th><th>Sydney</th><th>Lagos</th><th>Event</th></tr>
+<tr><td>00:00</td><td>10:00</td><td>01:00</td><td>ASX opens</td></tr>
+<tr><td>06:00</td><td>16:00</td><td>07:00</td><td>ASX closes</td></tr>
+<tr><td>09:00</td><td>19:00</td><td>10:00</td><td>NGX opens</td></tr>
+<tr><td>13:30</td><td>23:30</td><td>14:30</td><td>NGX closes</td></tr>
+</table>
+<ul>
+<li>Correlating BHP (Sydney) with Dangote Cement (Lagos): closes ~7.5 h apart. Plan A (06:00 GMT) — Lagos not open yet. <b>Plan B (13:30 GMT)</b> — both days' closes are known; data available only after 13:30 GMT.</li>
+<li>A strategy built on that correlation can only trade the <b>next</b> day — otherwise you reverse cause and effect (look-ahead).</li>
+<li>OTC products (e.g., 5-yr CDS on IBM from Tokyo, London, NY) have several "closes". Ask vendors for time zone, market and currency.</li>
+<li>24/7 markets (crypto) have no natural close — pick a convention and be consistent. Always align so the trading date matches each market's close.</li>
+</ul>
+
+<h3>6. Complexities in financial data</h3>
+<ul>
+<li><b>Splits</b>: 100 m shares × $200 → 2-for-1 → 200 m × $100; reverse split → 50 m × $400. Market cap unchanged; history must be adjusted (no fake −50% day).</li>
+<li><b>Dividends</b> also move prices ⟹ use <b>Adjusted Close</b> (e.g., Yahoo Finance) rather than Close.</li>
+<li><b>ETFs</b>: members and weights change — track additions, deletions, re-weightings.</li>
+<li><mark class="p">Survivorship bias</mark>: studying only firms that survived the whole sample (e.g., S&amp;P 500 members back to 2007) excludes failures ⟹ results look too good.</li>
+<li><b>Time decay of instruments</b>: bonds mature, on-the-run issues roll, futures and options expire. Long histories use a <b>generic</b> series (e.g., generic 10-yr note switches to each new issue; generic futures roll). Options don't roll like this ⟹ hardest.</li>
+</ul>
+
+<h3>7. Data quality — 4 dimensions (UK Government Data Quality Hub)</h3>
+<table>
+<tr><th>Dimension</th><th>Lending example</th></tr>
+<tr><td><b>Accuracy</b></td><td>Right person — use unique reference data (national ID), don't mix up same-name family members</td></tr>
+<tr><td><b>Completeness</b></td><td>Full history (not just mortgages, also cards) — but only what regulation allows (protected classes like age/gender)</td></tr>
+<tr><td><b>Consistency</b></td><td>Sources agree — compare two or more credit agencies</td></tr>
+<tr><td><b>Timeliness</b></td><td>Real-time checks — six card applications in one morning must all show up; decisions often in under a minute</td></tr>
+</table>
+
+<h3>8. Big data — the 5 Vs</h3>
+<table>
+<tr><th>V</th><th>Meaning</th></tr>
+<tr><td>Volume</td><td>How much data</td></tr>
+<tr><td>Variety</td><td>Different sources and forms (structured/semi/unstructured)</td></tr>
+<tr><td>Velocity</td><td>Speed of creation: sub-millisecond exchange feeds vs quarterly macro data</td></tr>
+<tr><td>Veracity</td><td>Can you trust it? (fake news, spoofed orders)</td></tr>
+<tr><td>Value</td><td>Insight you can extract</td></tr>
+</table>
+
+<h3>9. KYD — Know Your Data (10 questions)</h3>
+<ol>
+<li><b>Predefined fields?</b> Yes ⟹ easier structure; no ⟹ looser structure.</li>
+<li><b>Scaled?</b> Log transform, or volume-weighting price ⟹ <b>VWAP</b>.</li>
+<li><b>Bounded?</b> Probabilities in [0,1]. Watch sentinel codes like <b>−99</b> for missing values — a classic import mistake.</li>
+<li><b>Observable?</b> Prices, volumes yes; default probabilities and some volatilities are model outputs (depend on the model).</li>
+<li><b>Trade vs quote?</b> Trades vs bids/asks + sizes; with a wide spread the mid-quote may not represent price.</li>
+<li><b>Quantitative / qualitative / hybrid?</b> Qualitative needs text mining or sentiment analysis.</li>
+<li><b>Continuous or categorical?</b> Ratings are ordered categories; industry codes are unordered — careful when categories look like numbers.</li>
+<li><b>Language issues?</b> Metaphors, idioms, multiple negations, sarcasm, emojis.</li>
+<li><b>Right frequency?</b> HFT data overwhelms a retirement investor; daily data misses intraday risk for a market maker.</li>
+<li><b>Cleaned by the vendor?</b> Don't assume — use <b>redundant sources</b> and rules/filters to catch gaps, misprints, transpositions.</li>
+</ol>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Government Data &amp; the Yield Curve</h2>
+  <div class="kw">🔑 Keywords: Macro News • Federal Reserve / FOMC • Government Data • Open Government Data • FRED &amp; fredapi • CMT Yields • Level, Slope, Curvature • Bull/Bear Steepening &amp; Flattening</div>
+</div>
+<p class="doodle">(This lesson lives in the course Jupyter VM. The notes below summarise its text; run the notebook yourself for the plots.)</p>
+
+<h3>1. Economics, news and markets</h3>
+<ul>
+<li>Asset prices react to the macroeconomy (business cycle, spending, central-bank actions).</li>
+<li><b>Expected news is already priced in</b> (efficient markets). Only the <b>surprise</b> moves prices: Netflix expected to pay $2.00 → pays $2.40 (rally) or $1.80 (drop).</li>
+<li>Bad surprises can hit every challenge from Financial Markets — credit risk, financing, volatility, correlation, leverage, non-linearity, liquidity, model failure, even crises.</li>
+<li>Relationships are <b>multi-directional</b> (rates ⇄ investment ⇄ policy…), so collect the <b>associated</b> data too (money supply, Fed decisions), not just the rate itself.</li>
+</ul>
+
+<h3>2. The Fed as a data source</h3>
+<ul>
+<li>8 scheduled rate decisions a year + 8 releases of <b>minutes</b> (qualitative text). Unexpected decisions ⟹ information shocks and volatility.</li>
+<li>2019: three cuts; equities rallied strongly. <span class="doodle">(The lesson says "+29% in Q4 2019" — the S&amp;P 500's ~29% gain was for the whole of 2019.)</span></li>
+<li>Data from one regime (e.g., 2018) extrapolated into another misses key events ⟹ think of a sample as the information <b>between events</b>. Possible groupings of daily equity data: none • per dividend announcement (intrinsic) • by Fed-funds level • per FOMC meeting (extrinsic).</li>
+</ul>
+
+<h3>3. Government data</h3>
+<p>Economic (GDP, inflation, employment), demographic, environmental, health, legal, agriculture, energy, education, real estate… — the evidence base for policy (e.g., health data during COVID-19).</p>
+<table>
+<tr><th>Aspect</th><th>Typical property</th></tr>
+<tr><td>Volume / Variety</td><td>Very large; structured and unstructured</td></tr>
+<tr><td>Authoritative</td><td>Official — used for policymaking</td></tr>
+<tr><td>Timeliness</td><td>Real-time and long history</td></tr>
+<tr><td>Quality</td><td>Can still be incomplete or inaccurate</td></tr>
+<tr><td>Format</td><td>Databases, CSV, JSON, reports</td></tr>
+<tr><td>Sensitivity</td><td>Personal data ⟹ restricted</td></tr>
+<tr><td>Metadata</td><td>Descriptions = inventory to navigate the data</td></tr>
+</table>
+<div class="def"><span class="tag">📘 Open Government Data timeline</span>
+<b>1966</b> US Freedom of Information Act (FOIA) — "reactive" transparency (you must ask) → <b>2009</b> Open Government Directive — "proactive" (published online by default) → UK Open Data Initiative <b>2010</b> → EU Open Data Directive <b>2019</b>; also Canada, Australia, India, Japan.<br>
+<b>Definition</b> (European Data Portal): information collected, produced or paid for by public bodies and made freely available for re-use for any purpose, under a licence.</div>
+
+<h3>4. FRED (Federal Reserve Bank of St. Louis)</h3>
+<ul>
+<li>Time series from US agencies (BLS, BEA), international bodies (World Bank, OECD) and private sources: GDP, inflation, employment, rates, FX, CPI/PPI, money aggregates.</li>
+<li>Features: free web/app/<b>API</b>, charts, CSV/Excel download, real-time updates, decades of history, simple transformations (units, % change).</li>
+<li>In Python: <code>fredapi</code> with your <b>own</b> free API key (FRED account → My Account → API Keys). Keep keys private — don't commit them to a public repo.</li>
+</ul>
+<div class="formula"><span class="tag">💻 Pattern used in the notebook</span>
+<div class="eq">fred = Fred(api_key=YOUR_KEY) → fred.get_series('DGS10', observation_start=…, observation_end=…)</div>
+Series IDs for CMT yields: DGS1MO, DGS3MO, DGS6MO, DGS1, DGS2, DGS3, DGS5, DGS7, DGS10, DGS20, DGS30 → combine into one DataFrame (one column per maturity).</div>
+
+<h3>5. The CMT yield curve</h3>
+<ul>
+<li><b>Constant Maturity Treasury</b> yields: the Treasury builds the curve daily from closing <b>bid</b> yields (not trade prices). Values are in <b>percent</b>, quoted to 1 bp (1.52 = 1.52%).</li>
+<li><b>Missing data</b> has reasons: short bills (1M/3M/6M) only tracked later; 20-yr not issued 1986–1993; 30-yr suspended Feb 2002–Feb 2006; other gaps = holidays (when 10-yr is missing, every maturity is missing).</li>
+<li>Pairplot (2001–2024): KDEs are <b>multimodal</b> (different regimes); yields are strongly positively correlated — near 1 for neighbouring maturities, lower for distant ones.</li>
+<li>Example curve 3 Jan 2020: 1M 1.52% … 2Y 1.53% … 10Y 1.80% … 30Y 2.26% — fairly flat at the short end.</li>
+</ul>
+
+<h3>6. Shape: level, slope, curvature</h3>
+<div class="keypt"><span class="tag">🎯 Three factors</span>
+① <b>Level</b> — how high all rates are (parallel shifts). ② <b>Slope</b> — long minus short (e.g., 10Y − 2Y or 30Y − 3M). ③ <b>Curvature</b> — the middle vs the ends. Level + slope explain ≈ <b>90%</b> of curve variation (Oprea).</div>
+<div class="example"><span class="tag">✏️ Level shift — 1994 "Great Bond Massacre"</span>
+Fed hiked from 3.00% to 3.25% in Feb 1994 and kept going, fearing inflation after the 1993 boom. Investors had borrowed short / lent long (spread &gt; 4 pp) with leverage ⟹ forced unwinds ⟹ bond sell-off. Month-end curves through 1994 move <b>up together</b>, slope roughly intact. <span class="doodle">(Fed funds reached 5.5% in Nov 1994 and 6.0% in Feb 1995. Also: the notebook multiplies yields by 100 for "%" though FRED yields are already in % — check the axis.)</span></div>
+<table>
+<tr><th>Slope</th><th>Meaning</th></tr>
+<tr><td>Positive (normal)</td><td>Long &gt; short — extra pay for holding longer bonds</td></tr>
+<tr><td>Flat</td><td>Long ≈ short</td></tr>
+<tr><td>Negative (inverted)</td><td>Short &gt; long</td></tr>
+</table>
+<table>
+<tr><th>Move</th><th>What happens</th><th>Notebook example</th></tr>
+<tr><td><b>Bull steepening</b></td><td>Short rates fall faster than long</td><td>(exercise)</td></tr>
+<tr><td><b>Bear steepening</b></td><td>Long rates rise faster than short</td><td>(exercise)</td></tr>
+<tr><td><b>Bull flattening</b></td><td>Long rates fall faster than short</td><td>2010–2012</td></tr>
+<tr><td><b>Bear flattening</b></td><td>Short rates rise faster than long</td><td>2004–2006 (Fed hiking)</td></tr>
+</table>
+<p class="doodle">Memory hook: "bull" = rates falling (bond prices up); "bear" = rates rising. Steepen/flatten says which end moves more.</p>
+
+<div class="sticky blue"><b>📝 Practice exercises in the notebook</b> (do them yourself): ① recessions since 1975 vs rates; ② find dates with a flat and an inverted curve; ③ recreate bull/bear <em>steepening</em> plots and explain the Fed's response; ④ plot S&amp;P 500 against the 10Y–2Y spread on twin axes.</div>
+
+<div class="back-to-top"><a href="#l1">← Lesson 1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Government Bond Yield Curve Analysis</h2>
+  <div class="kw">🔑 Keywords: Risk-free Rate • Credit Spread • Yield Volatility by Maturity • Price–Yield Convexity • Term Structure • Polynomial Fitting • Nelson–Siegel • Cubic Spline</div>
+</div>
+<p class="doodle">(Jupyter VM lesson — summary of the notebook text; run it yourself for the figures.)</p>
+
+<h3>1. Risk-free rates &amp; credit spreads</h3>
+<ul>
+<li>High-rated issuers borrow cheaper. By market convention, <b>US Treasury yields = risk-free rates</b> (whether Treasuries are truly default-free is debated).</li>
+<li><b>Credit spread</b> (credit premium, "excess return") = corporate yield − Treasury yield of the same maturity = pay for extra risk.</li>
+</ul>
+
+<h3>2. Volatility of Treasury yields</h3>
+<table>
+<tr><th>Maturity</th><th>1M</th><th>3M</th><th>6M</th><th>1Y</th><th>2Y</th><th>3Y</th><th>5Y</th><th>7Y</th><th>10Y</th><th>20Y</th><th>30Y</th></tr>
+<tr><td>Std dev (pp)</td><td>1.71</td><td>1.73</td><td>1.75</td><td>1.68</td><td>1.55</td><td>1.45</td><td>1.31</td><td>1.23</td><td>1.17</td><td>1.21</td><td>1.11</td></tr>
+</table>
+<p>(Daily CMT yields, rows with any missing dropped, to May 2024.) <b>Short rates are more volatile</b> (≈1.7) — they follow Fed policy; volatility falls steadily beyond 1 year.</p>
+
+<h3>3. Price–yield curve: inverse and convex</h3>
+<ul>
+<li>Yield ⬆ ⟹ price ⬇, but not linearly. The same yield change D moves price <b>less at high yields</b> (P1) than at low yields (P2): P1 &lt; P2.</li>
+<li>This slope-depends-on-level feature is the curve's <b>curvature (convexity)</b> — key for interest-rate risk management (links to $-duration/convexity in Financial Markets M7).</li>
+</ul>
+
+<h3>4. Fitting the term structure</h3>
+<p>Yield curve = yield vs maturity for similar bonds = <b>term structure</b>. We observe only 11 points; fitting gives a yield (and discount factor) for <b>any</b> maturity.</p>
+<div class="formula"><span class="tag">🧮 Polynomial fit</span>
+<div class="eq">y = β<sub>0</sub> + β<sub>1</sub>x + β<sub>2</sub>x² + … + β<sub>n</sub>xⁿ</div></div>
+
+<h4>4a. Nelson–Siegel (NS)</h4>
+<div class="formula"><span class="tag">🧮 Nelson–Siegel</span>
+<div class="eq">y(t) = β<sub>0</sub> + β<sub>1</sub>·[(1 − e<sup>−λt</sup>)/(λt)] + β<sub>2</sub>·[(1 − e<sup>−λt</sup>)/(λt) − e<sup>−λt</sup>] + ε</div>
+β<sub>0</sub> = <b>level</b> (long-run yield), β<sub>1</sub> = <b>slope</b> (short end; y(0) = β<sub>0</sub> + β<sub>1</sub>), β<sub>2</sub> = <b>shape/curvature</b> (hump), λ = decay rate. ⟹ a <b>yield-curve factor model</b>.</div>
+<ul>
+<li>Small λ ⟹ slow decay; large λ ⟹ fast convergence to the long-run level.</li>
+<li>Python: <code>nelson_siegel_svensson.calibrate.calibrate_ns_ols(t, y, tau0=…)</code>; maturities in years (1M = 0.08333).</li>
+<li>The package uses <b>τ</b> (tau) = 1/λ. <span class="doodle">(So the lesson's "λ between 0 and 1" corresponds to τ ≥ 1.)</span></li>
+</ul>
+<table>
+<tr><th>Date</th><th>Curve</th><th>β<sub>0</sub></th><th>β<sub>1</sub></th><th>β<sub>2</sub></th><th>τ</th></tr>
+<tr><td>2020-01-10</td><td>Upward</td><td>2.64</td><td>−1.10</td><td>−1.14</td><td>4.75</td></tr>
+<tr><td>2006-03-23</td><td>Dips from 6M to 10Y</td><td>4.77</td><td>−0.19</td><td>0.26</td><td>0.26</td></tr>
+</table>
+<p class="doodle">Read: 2020 — long level ~2.6%, short end ~1.5% (β<sub>0</sub>+β<sub>1</sub>), clearly upward. 2006 — nearly flat around 4.8% with a small hump: the fit captures the dip.</p>
+
+<h4>4b. Cubic spline</h4>
+<p>Piecewise cubics between "knots" (data points). With n points ⟹ n − 1 cubics ⟹ 4(n − 1) unknowns.</p>
+<div class="def"><span class="tag">📘 Conditions for 4 points (2, 5, 10, 30 yrs) ⟹ 3 cubics, 12 unknowns</span>
+① Each cubic passes through its two end points (6 equations). ② First derivatives match at interior knots 5 and 10 (2). ③ Second derivatives match there (2). ④ <b>Natural</b> boundary: second derivative = 0 at 2 and 30 (2). ⟹ <b>A·c = y</b>, solve <b>c = A⁻¹y</b>.</div>
+<div class="example"><span class="tag">✏️ 2020-01-10 (2Y 1.56, 5Y 1.63, 10Y 1.83, 30Y 2.28)</span>
+Interpolated: 7Y ≈ <b>1.70%</b> (actual 1.74%), 20Y ≈ <b>2.13%</b> (actual 2.14%). <span class="doodle">I checked the lesson's coefficients against SciPy's natural <code>CubicSpline</code> — they match.</span> The fitted curve gives discount factors for any cash-flow date ⟹ PV of an asset ⟹ rich/cheap analysis.</div>
+<p class="doodle">Lesson note: in the required reading on quadratic splines, the coefficient vector in the big matrix belongs on the left side, not the right. Tip: <code>np.linalg.solve(A, y)</code> is more stable than computing <code>inv(A)</code>.</p>
+
+<div class="back-to-top"><a href="#l2">← Lesson 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — Bivariate Analysis &amp; PCA of the Yield Curve</h2>
+  <div class="kw">🔑 Keywords: Covariance • Correlation • Heat Maps • Standardization • Eigenvectors &amp; Eigenvalues • Principal Component Analysis • Shift / Tilt / Twist • Value at Risk</div>
+</div>
+<p class="doodle">(Jupyter VM lesson — summary of the notebook text; data = daily CMT yields 2001-07-31 → 2024-05-03 after dropping missing rows.)</p>
+
+<h3>1. Bivariate analysis</h3>
+<div class="formula"><span class="tag">🧮 Covariance &amp; correlation</span>
+<div class="eq">Cov(X,Y) = E[(X − E[X])(Y − E[Y])]</div>
+<div class="eq">Corr(X,Y) = Cov(X,Y) / √(Var(X)·Var(Y)) ∈ [−1, 1]</div></div>
+<table>
+<tr><th></th><th>Covariance</th><th>Correlation</th></tr>
+<tr><td>Sign</td><td>+ same direction, − opposite, 0 linearly uncorrelated</td><td>same</td></tr>
+<tr><td>Scale</td><td>Changes with units ⟹ hard to compare across pairs</td><td>Unit-free, bounded ⟹ comparable</td></tr>
+<tr><td>Matrix</td><td>Covariance matrix (variances on diagonal)</td><td>Correlation matrix (1s on diagonal)</td></tr>
+</table>
+<ul>
+<li>All Treasury yield covariances are <b>positive</b> — yields rise and fall together (<code>yields.cov()</code>, <code>sns.heatmap</code>).</li>
+<li>Correlation is highest for <b>neighbouring maturities</b> (1M–3M ≈ 0.996) and falls as the gap widens (1M–10Y ≈ 0.66). Used for yield-curve trades, immunisation, risk management.</li>
+</ul>
+
+<h3>2. PCA — feature extraction / dimension reduction</h3>
+<h4>Step 1: standardise</h4>
+<div class="formula"><div class="eq">Z = (X − μ) / σ &nbsp;⟹ mean 0, std 1</div>
+The covariance matrix of standardised data = the correlation matrix of the raw data.</div>
+<h4>Step 2: eigen-decomposition</h4>
+<div class="def"><span class="tag">📘 Eigenvectors &amp; eigenvalues</span>
+<b>A x = λ x</b>: multiplying the special vector x by matrix A only rescales it by λ (direction kept, or flipped if λ &lt; 0). λ &gt; 1 stretches, 0 &lt; λ &lt; 1 shrinks, λ = 1 unchanged, λ = 0 collapses to a point. In PCA the eigenvectors are called <b>loadings</b>.</div>
+<h4>Step 3: project and rank</h4>
+<ul>
+<li>Principal components = standardised data · eigenvectors. Each PC's eigenvalue = the variance it explains; share = λ<sub>i</sub> / Σλ.</li>
+</ul>
+<table>
+<tr><th>PC</th><th>Eigenvalue</th><th>Share of variance</th><th>Yield-curve meaning</th></tr>
+<tr><td>PC1</td><td>9.22</td><td>≈ 84%</td><td><b>Shift</b> (level / parallel move) — looks like the yields themselves</td></tr>
+<tr><td>PC2</td><td>1.63</td><td>≈ 15%</td><td><b>Tilt</b> (slope) — corr with (2Y − 10Y) of standardised yields = <b>0.979</b></td></tr>
+<tr><td>PC3</td><td>0.12</td><td>≈ 1%</td><td><b>Twist</b> (curvature) — oscillates around 0</td></tr>
+<tr><td>PC4–PC11</td><td>&lt; 0.02 each</td><td>tiny</td><td>noise</td></tr>
+</table>
+<p class="doodle">Check: 11 standardised variables ⟹ total variance = 11; 9.22/11 = 83.8%, 1.63/11 = 14.8% ⟹ first two ≈ 99%. Same story as Lesson 2's "level + slope ≈ 90%".</p>
+<div class="alert"><span class="tag">⚠️ Coding tip</span>
+<code>np.linalg.eig</code> does not promise sorted output. For a symmetric covariance matrix use <code>np.linalg.eigh</code> (real, stable) and <b>sort eigenvalues and eigenvectors together</b> in descending order. The notebook's VaR section sorts the vectors but builds the explained-variance table from the unsorted eigenvalues.</div>
+
+<h3>3. Value at Risk with PCA</h3>
+<div class="def"><span class="tag">📘 VaR</span>
+Potential loss over a horizon at a confidence level. "1-day 95% VaR = $1 m" ⟹ 95% probability the portfolio won't lose more than $1 m in a day. Easy to compare across asset classes; used for risk limits, regulatory reporting, capital allocation.</div>
+<p>Notebook recipe: portfolio $2 m 2Y + $2 m 5Y + $1 m 10Y; daily yield changes → standardise → PCA (first 2 PCs ≈ 97%) → sensitivity = maturity × amount (duration ≈ maturity) → project → 95% VaR = −5th percentile of simulated P&amp;L. Result shown: <b>$458,249 (≈ 9.2% of $5 m)</b>.</p>
+<div class="alert"><span class="tag">⚠️ Sanity check (my note)</span>
+A 9% one-day loss on a Treasury portfolio is far too large. The recipe multiplies <b>percentage</b> yield changes (<code>pct_change</code>) by duration × notional; bond P&amp;L needs <b>absolute</b> yield changes in decimals: ΔP ≈ −D × P × Δy (Lesson FM M7). It also projects raw changes on loadings from standardised data. Treat this as a demo of the PCA workflow, not a real VaR number.</div>
+
+<div class="back-to-top"><a href="#l3">← Lesson 3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READINGS L1 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 1: Data Science in Economics &amp; Finance</h2>
+  <div class="kw">Barbaglia, Consoli et al., "Data Science Technologies in Economics and Finance: A Gentle Walk-In" (Springer 2021, ch. 1) • Yu, <em>Veridical Data Science</em>, Part 1 ch. 1 • "Massive Data Analytics for Macroeconomic Nowcasting" (Springer 2021, ch. 7) §3</div>
+</div>
+
+<div class="reading"><span class="tag">🧭 Consoli et al. — A Gentle Walk-In</span>
+<ul>
+<li><b>Problem:</b> key indicators are low-frequency, late (EU GDP ≈ 45 days) and revised ⟹ nowcasting/forecasting is hard. Traditional tools — <b>mixed-frequency</b> (bridge) models and <b>dynamic factor models</b> (Kalman filter for missing data, impulse responses) — can't handle huge <b>unstructured</b> data and assume <b>linearity</b>.</li>
+<li><b>New data:</b> scanner prices, card transactions, smart meters, traffic sensors, satellite images, real-time news, social media. <b>New methods:</b> ML handles more features than observations and non-linearity without an assumed stochastic process.</li>
+<li><b>Catch:</b> ML is a black box optimised for out-of-sample prediction, while economists need <b>inference</b> and impulse responses ⟹ interpretable AI: <b>partial dependence plots, Shapley values</b>.</li>
+<li><b>Technical challenges:</b>
+  <table>
+  <tr><th>Challenge</th><th>Key points</th></tr>
+  <tr><td>Computing</td><td>GPUs (CUDA, OpenCL), cloud (GCP, Azure, AWS); data still sits in silos</td></tr>
+  <tr><td>Big data</td><td>Too large for one machine's memory; volume, variety, veracity, velocity + trust, protection, privacy</td></tr>
+  <tr><td>Stewardship &amp; protection</td><td>Balance access vs protection; <b>FAIR</b> data (Findable, Accessible, Interoperable, Reusable — W3C); (pseudo-)anonymisation; loan-level data from Fannie Mae, Freddie Mac, European DataWarehouse</td></tr>
+  <tr><td>Quantity &amp; ground truth</td><td>Labelled (supervised: classification/regression) vs unlabelled (clustering). Card-fraud set: 284,807 transactions, 492 frauds (0.17%) ⟹ <b>stratified</b> splits; under/over-sampling for imbalance</td></tr>
+  <tr><td>Quality &amp; provenance</td><td>Check records against <b>metadata</b> (e.g., rates as fractions vs %; default definitions vary by country/time). <b>Provenance</b> = full history of how data was generated/processed — spot structural breaks, reproducibility</td></tr>
+  <tr><td>Integration &amp; sharing</td><td><b>ETL</b>; structural (schema), syntactic (access interface), semantic (meaning — ontologies, knowledge graphs) heterogeneity</td></tr>
+  <tr><td>Infrastructure</td><td>Distributed file systems (Hadoop, S3), Spark, MapReduce, MongoDB, Cassandra, Elasticsearch; GDELT news (8 TB+, ~500 m articles) ⟹ sentiment indices</td></tr>
+  </table></li>
+<li><b>Methods:</b> deep learning (ANNs: MLP, RBF; RNN/<b>LSTM</b> for sequences; CNNs on Gramian Angular Field images), <b>reinforcement learning</b> (trial and error — AlphaGo; portfolio optimisation, trading); Semantic Web / <b>NLP</b> (Linked Open Data, RDF/OWL, entity recognition, sentiment).</li>
+</ul></div>
+
+<div class="reading"><span class="tag">🔍 Yu — Veridical ("truthful") Data Science, ch. 1</span>
+<ul>
+<li>Goal: answer real-world questions with trustworthy, data-driven evidence using <b>human judgement calls + domain knowledge</b>.</li>
+<li><b>Three realms</b>: reality ↔ data (an approximation) ↔ algorithms (mental constructs). An algorithm is only as relevant as its data is to reality — and future data must resemble current data. (Facial-recognition bias from unrepresentative training images.)</li>
+<li><b>Critical thinking</b>: ask about the domain question (is it the right/ethical one? — "hide the cancel button" vs "why do customers cancel?"), the data (source, relevance, do "shoe-leather" work), and the analysis (assumptions, meaning). Beware <b>confirmation bias</b> and <b>desirability bias</b>. "Lies, damned lies and <em>bad</em> statistics."</li>
+<li>Case: "1 billion animals died" in the 2019–20 Australian bushfires — extrapolated from 2007 density estimates for a small NSW region × burnt area; excludes bats, frogs, insects. Legitimate source, limited scope; best available data — be transparent about assumptions.</li>
+<li><b>PCS framework</b>: <b>P</b>redictability (results reappear in future/external data or match domain knowledge — a reality check), <b>C</b>omputability (the computational workhorse), <b>S</b>tability (results survive reasonable perturbations to data, cleaning choices, algorithms — a stress test). Evidence, never proof (Popperian falsification).</li>
+<li><b>Splits</b>: train ≥ 50% (often 60%), validation 20–40%, test ~20%. Split by <b>time</b> (stock data: earliest 60% to train), by <b>group</b> (whole hospitals), or randomly (exchangeable data). Split <b>early</b> to avoid <b>data leakage</b>.</li>
+</ul></div>
+
+<div class="reading"><span class="tag">🚢 Nowcasting with massive alternative data (ch. 7 §3, QuantCube)</span>
+<table>
+<tr><th>Proxy for</th><th>Data</th><th>Method</th><th>Result</th></tr>
+<tr><td><b>Trade</b> (China)</td><td>AIS ship signals (70,000+ ships, daily since 2010); sea ≈ 90% of world trade</td><td>Count arrivals of container ships, bulk carriers, tankers at Chinese ports; 30-day rolling average; sum; YoY change</td><td>~80% correlation with official trade; <b>2 months ahead</b> of official data; up to 95% for sea-dependent countries</td></tr>
+<tr><td><b>Consumption</b> (Chinese tourism)</td><td>Google Trends / Baidu search queries</td><td>Top 15 destinations (60% of trips); sum keyword trends (visa, maps, airport, shopping…)</td><td>Korea: up to 95% correlation; caught MERS (2015) and the THAAD-related ban (2017: −48.3% visitors)</td></tr>
+<tr><td><b>Activity level</b></td><td>Sentinel-2 (10 m, free) for infrastructure; Pleiades (50 cm) for cars</td><td>Deep learning (100-layer "Tiramisu", 9 m parameters vs ~130 m for VGG19); 87,000 labelled vehicles</td><td>&gt;85% precision; car counts in parking lots track sales/activity</td></tr>
+</table></div>
+
+<div class="back-to-top"><a href="#l4">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r2">Next: Reading L2 →</a></div>
+
+<!-- ================= READINGS L2 ================= -->
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading — Lesson 2: Liquidity &amp; Information Shocks</h2>
+  <div class="kw">Ozenbas et al., <em>Liquidity, Markets and Trading in Action</em> (Springer 2022), ch. 3 "Liquidity and the Impact of Information Shocks: A Macroeconomics Course Application", §3.1–3.5</div>
+</div>
+
+<div class="reading"><span class="tag">🔄 §3.1 Business cycles &amp; interest rates</span>
+<ul>
+<li><b>Business investment</b> drives most cycles; investment ⇄ consumption is circular (boom → recession → recovery).</li>
+<li>Investment ⇄ rates is <b>simultaneous</b>: more investment ⟹ more demand for money ⟹ rates ⬆; rates too high ⟹ investment ⬇ ⟹ rates ⬇ later.</li>
+<li>The Fed steers the Fed Funds rate with <b>open market operations (OMO)</b>: <b>sell</b> Treasuries ⟹ money supply ⬇, rate ⬆ (<b>contractionary</b>, cools inflation); <b>buy</b> Treasuries ⟹ money supply ⬆, rate ⬇ (<b>expansionary</b>).</li>
+</ul></div>
+
+<div class="reading"><span class="tag">🔁 §3.2 Fed ⇄ markets feedback loop</span>
+<ul>
+<li>Asset value = PV of expected cash flows ⟹ rate surprises move all assets. In CAPM, a higher risk-free rate raises the Capital Market Line's intercept, flattens its slope ⟹ higher required market return.</li>
+<li>Markets' job: <b>price discovery</b> — needs liquidity.</li>
+<li>Oct 2018: Powell signals more hikes ⟹ stocks fall into Dec 2018. Jan 2019: "pause"/"patience" ⟹ rally. Three cuts in 2019 ⟹ S&amp;P 500 +29% for the year.</li>
+</ul></div>
+
+<div class="reading"><span class="tag">🐂🐻 §3.3 Divergent expectations</span>
+<ul>
+<li>A surprise cut can signal "economy weak now" (bears: buy bonds, sell stocks) <b>and</b> "Fed is supporting growth" (bulls: buy stocks). Trading between them discovers the new equilibrium — can take days or weeks, especially with conflicting data.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Two-group model (Handa, Schwartz &amp; Tiwari 2003)</span>
+<div class="eq">Equilibrium value ≈ k × V<sub>bull</sub> + (1 − k) × V<sub>bear</sub></div>
+Bulls value ABC at $30, bears at $20, k = share of bulls. k = 0.5 ⟹ $25. Participants learn k from the <b>order flow</b>.</div></div>
+
+<div class="reading"><span class="tag">🏛️ §3.4 Market structures</span>
+<table>
+<tr><th>Structure</th><th>How it works</th><th>Pros / cons</th></tr>
+<tr><td><b>Continuous order-driven</b> (limit order book)</td><td>Orders match continuously</td><td>Immediacy; when thin: wide spreads, <b>bid-ask bounce</b>, <b>market impact</b> ⟹ noisy signals, broken macro↔market feedback</td></tr>
+<tr><td><b>Periodic call auction</b></td><td>Orders batched, one clearing price that maximises volume at a set time</td><td>Concentrates liquidity, lower costs, <b>quantity discovery</b>, less impact/leakage, price improvement; no immediacy</td></tr>
+<tr><td><b>Dealer (quote-driven)</b></td><td>Market makers post two-sided quotes</td><td>Immediacy, low <b>execution risk</b>; wider spreads, less transparency</td></tr>
+<tr><td><b>Block trading</b></td><td>Large orders (≥ 10,000 shares) negotiated or electronic</td><td>Limits impact for institutions</td></tr>
+<tr><td><b>Dark pools</b></td><td>Private, non-displayed venues (incl. internalised retail flow)</td><td>Quantity discovery for big players; rely on "lit" prices — separates price and quantity discovery</td></tr>
+</table>
+<p>Unrevealed orders = <b>latent liquidity</b>; fear of revealing = <b>information leakage</b>. Most exchanges are <b>hybrid</b>: opening/closing call auctions + continuous trading; halts re-open with a call. The Fed watches market liquidity because prices are its feedback signal.</p></div>
+
+<div class="reading"><span class="tag">📉 §3.5 Case: Oct 2018 – Dec 2019</span>
+<table>
+<tr><th>When</th><th>Event</th><th>Market reaction</th></tr>
+<tr><td>3 Oct 2018</td><td>Powell: "a long way from neutral" after 9 hikes since Dec 2015</td><td>S&amp;P −0.4% from 2:15 pm peak to close (most between 2:15–2:55 pm), −1.8% by 5 Oct; 10-yr hit 3.21%</td></tr>
+<tr><td>Q4 2018</td><td>Recession fears</td><td>S&amp;P −14%; 10-yr down to 2.69% by year end</td></tr>
+<tr><td>Early Jan 2019</td><td>"Patience" on hikes</td><td>S&amp;P +3.4% that day</td></tr>
+<tr><td>Aug–Nov 2019</td><td>Three 25 bp cuts ("mid-cycle adjustment"): 2.0–2.5% → 1.50–1.75%</td><td>S&amp;P 2,506.85 → 3,230.78 in 2019 (+29%)</td></tr>
+</table>
+<p class="doodle">Lesson: efficient markets react within minutes, but harmonising bulls and bears continues for days. (The chapter's "end of Sept 2019 to Dec 2019" for the 14% drop is a typo for 2018.)</p></div>
+
+<div class="back-to-top"><a href="#r1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r3">Next: Reading L3 →</a></div>
+
+<!-- ================= READINGS L3 ================= -->
+<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading — Lesson 3: Spline Method of Interpolation</h2>
+  <div class="kw">Kaw, <em>Numerical Methods with Applications</em> (LibreTexts) §5.05, Lessons 1–5</div>
+</div>
+
+<div class="reading"><span class="tag">⚠️ L1 — Why splines? Runge's phenomenon</span>
+A degree-n polynomial can hit n+1 points but <b>oscillates</b> between them, worst near the ends. Runge's function y = 1/(1+25x²) on [−1, 1]:
+<ul>
+<li>6 equally spaced points ⟹ 5th-order fit; at x = 0.85 true 0.0525 vs fit −0.0558 (≈206% error).</li>
+<li>20 points ⟹ 19th-order fit: better in the middle, <b>worse</b> near the ends (≈1300% error at 0.85). Divergence for |x| ≳ 0.726.</li>
+</ul>
+⟹ use <b>low-degree pieces</b> between consecutive points.</div>
+
+<div class="reading"><span class="tag">📏 L2 — Linear spline</span>
+<div class="eq">f(x) = f(x<sub>i−1</sub>) + [f(x<sub>i</sub>) − f(x<sub>i−1</sub>)]/(x<sub>i</sub> − x<sub>i−1</sub>) · (x − x<sub>i−1</sub>)</div>
+Rocket data t = 0, 10, 15, 20, 22.5, 30 s; v = 0, 227.04, 362.78, 517.35, 602.97, 901.67 m/s ⟹ v(16) = 362.78 + 30.913·1 = <b>393.7 m/s</b>. Drawback: slope jumps at interior points (first derivative not continuous).</div>
+
+<div class="reading"><span class="tag">〰️ L3–L4 — Quadratic spline</span>
+n intervals ⟹ n quadratics a<sub>i</sub>x² + b<sub>i</sub>x + c<sub>i</sub> ⟹ <b>3n</b> unknowns:
+<ul>
+<li>Pass through both endpoints of each interval: <b>2n</b> equations.</li>
+<li>Equal first derivatives at interior points: <b>n − 1</b>.</li>
+<li>One extra condition: make the first (a<sub>1</sub> = 0) or last (a<sub>n</sub> = 0) piece linear — choose the end with the <b>shorter</b> interval.</li>
+</ul>
+Rocket example (5 pieces, 15 unknowns, a<sub>5</sub> = 0): v(16) = <b>395.50 m/s</b>; distance 11→16 s by integrating the pieces ≈ <b>1,590.7 m</b>; acceleration a(16) = dv/dt ≈ <b>32.26 m/s²</b>. Splines give smooth derivatives and integrals, not just values.</div>
+
+<div class="reading"><span class="tag">〽️ L5 — Cubic spline</span>
+4n unknowns: endpoints (2n) + equal first derivatives (n − 1) + equal second derivatives (n − 1) = 4n − 2, plus two end conditions:
+<ul>
+<li><b>Natural</b>: second derivative = 0 at both ends (6a<sub>1</sub>x<sub>0</sub> + 2b<sub>1</sub> = 0, 6a<sub>n</sub>x<sub>n</sub> + 2b<sub>n</sub> = 0) — used in Lesson 3's yield-curve fit.</li>
+<li><b>Quadratic end</b>: a<sub>1</sub> = 0 and a<sub>n</sub> = 0.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#r2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r4">Next: Reading L4 →</a></div>
+
+<!-- ================= READINGS L4 ================= -->
+<div class="lesson-hd" id="r4" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading — Lesson 4: Eigenvalues &amp; Eigenvectors</h2>
+  <div class="kw">Kuttler, <em>A First Course in Linear Algebra</em> (LibreTexts) §7.1 — "Definition of Eigenvectors and Eigenvalues" and "Finding Eigenvectors and Eigenvalues"</div>
+</div>
+
+<div class="reading"><span class="tag">📘 Definition</span>
+For an n×n matrix A, a <b>non-zero</b> vector X is an eigenvector if <b>AX = λX</b>; λ is its eigenvalue; the set of eigenvalues is the <b>spectrum</b> σ(A). X ≠ 0 because the zero vector has no direction and A·0 = λ·0 for every λ (trivial).</div>
+
+<div class="reading"><span class="tag">🧮 Characteristic equation</span>
+<div class="eq">AX = λX ⟺ (λI − A)X = 0 ⟹ need a non-trivial solution ⟹ (λI − A) singular ⟹ <b>det(λI − A) = 0</b></div>
+det(λI − A) = characteristic polynomial; its roots are the eigenvalues; how often a root repeats = its <b>multiplicity</b>.</div>
+
+<div class="reading"><span class="tag">🪜 Procedure</span>
+<ol>
+<li>Solve det(λI − A) = 0 for every λ.</li>
+<li>For each λ, find the basic (non-zero) solutions of (λI − A)X = 0 = <b>basic eigenvectors</b>. Any non-zero combination of them is also an eigenvector for that λ.</li>
+<li>Check AX = λX.</li>
+</ol></div>
+
+<div class="example"><span class="tag">✏️ Worked examples (I verified with NumPy)</span>
+<ul>
+<li>A = [[−5, 2], [−7, 4]]: λ² + λ − 6 = 0 ⟹ <b>λ = 2</b> with X = (2, 7) [A·X = (4, 14)], and <b>λ = −3</b> with X = (1, 1) [A·X = (−3, −3)].</li>
+<li>A = [[5, −10, −5], [2, 14, 2], [−4, −8, 6]]: (λ − 5)(λ − 10)² = 0 ⟹ λ = 5 with X = (5, −2, 4); λ = 10 (multiplicity 2) with two basic eigenvectors (−2, 1, 0) and (−1, 0, 1).</li>
+<li>A = [[0, 5, −10], [0, 22, 16], [0, −9, −2]]: (−5, −4, 3) is an eigenvector with λ = 10; (1, 0, 0) with λ = 0; (1, 1, 1) is <b>not</b> an eigenvector.</li>
+<li>A = [[2, 2, −2], [1, 3, −1], [−1, 1, 1]]: λ³ − 6λ² + 8λ = 0 ⟹ λ = 0, 2, 4; (1, 0, 1) is in the λ = 0 eigenspace.</li>
+</ul></div>
+<div class="sticky blue"><b>🔗 Link to PCA:</b> the covariance matrix is symmetric ⟹ real eigenvalues ≥ 0 and orthogonal eigenvectors. Eigenvalues = variance along each direction; eigenvectors = the directions (loadings).</div>
+
+<div class="back-to-top"><a href="#r3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#f57c00);">
+  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+</div>
+<div class="formula"><span class="tag">🧮 Formulas</span>
+<div class="eq">Nelson–Siegel: y(t) = β<sub>0</sub> + β<sub>1</sub>(1 − e<sup>−λt</sup>)/(λt) + β<sub>2</sub>[(1 − e<sup>−λt</sup>)/(λt) − e<sup>−λt</sup>] &nbsp;(level, slope, curvature)</div>
+<div class="eq">Cubic spline: n points ⟹ n−1 cubics ⟹ 4(n−1) unknowns; natural ends f″ = 0; solve A·c = y</div>
+<div class="eq">Cov(X,Y) = E[(X−EX)(Y−EY)] &nbsp;|&nbsp; Corr = Cov/√(VarX·VarY) &nbsp;|&nbsp; Z = (X − μ)/σ</div>
+<div class="eq">AX = λX &nbsp;|&nbsp; det(λI − A) = 0 &nbsp;|&nbsp; PC share = λ<sub>i</sub>/Σλ</div>
+<div class="eq">Two-group price: k·V<sub>bull</sub> + (1−k)·V<sub>bear</sub> (k = 0.5, $30/$20 ⟹ $25)</div>
+</div>
+<div class="keypt"><span class="tag">⭐ One-liners</span>
+<ol>
+<li>Data types: structured (tables, TSDB/Parquet/HDF5), semi-structured (JSON, XML, email), unstructured (text, images).</li>
+<li>Sources: primary (exchanges, bureaus), platforms (Bloomberg), vendors (RavenPack, CRSP…), free (FRED, Yahoo).</li>
+<li>IDs: CUSIP 9 (6 issuer + 2 issue + check), ISIN 12 (2 country + 9 + check), SEDOL changes with listing, tickers for stocks/ETFs.</li>
+<li>Align closes across time zones (Sydney 06:00 GMT vs Lagos 13:30 GMT); trade next day to avoid look-ahead.</li>
+<li>Use Adjusted Close (splits, dividends); watch survivorship bias; use generic series for rolling bonds/futures.</li>
+<li>Quality: accuracy, completeness, consistency, timeliness. 5 Vs: volume, variety, velocity, veracity, value.</li>
+<li>KYD: fields, scaling (VWAP), bounds (−99 sentinel), observability, trade vs quote, categorical vs continuous, language, frequency, vendor cleaning.</li>
+<li>Veridical DS: PCS = predictability, computability, stability; split early (time / group / random) to avoid leakage.</li>
+<li>Nowcasting: ships (AIS) → trade, search trends → consumption, satellite cars → activity.</li>
+<li>Open data: FOIA 1966 (reactive) → Open Government Directive 2009 (proactive).</li>
+<li>CMT yields: from bid yields, in %; 20Y gap 1986–93, 30Y gap 2002–06.</li>
+<li>Level + slope ≈ 90% of curve moves; PCA: PC1 shift ≈ 84%, PC2 tilt ≈ 15%, PC3 twist ≈ 1%.</li>
+<li>Bull = rates down, bear = rates up; steepen/flatten = which end moves more.</li>
+<li>Short-term yields are the most volatile (σ ≈ 1.7 pp vs ≈ 1.1 for 30Y).</li>
+<li>OMO: Fed sells Treasuries = contractionary (rates up), buys = expansionary.</li>
+<li>Market structures: continuous LOB (immediacy), call auction (quantity discovery), dealer (low execution risk), block, dark pools; most exchanges are hybrid.</li>
+<li>Runge: high-degree polynomials oscillate at the ends ⟹ splines.</li>
+<li>Eigenvector ≠ 0; eigenvalues of a covariance matrix = variances along PCs.</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r4">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 1 register • Next: Equities &amp; Cryptocurrencies 📈 —</p>
+</div>
+</body>
+</html>
+
