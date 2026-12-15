@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 600 — Module 5: News Data and Sentiment Analysis | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">L1</a>
+  <a href="#l2">L2</a>
+  <a href="#l3">L3</a>
+  <a href="#l4">L4</a>
+  <a href="#r1">📖 Readings</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE — Financial Data ✦ Register Notes</div>
+  <h1>📰 MODULE 5 🧠</h1>
+  <div class="sub">News Data &amp; Sentiment Analysis</div>
+  <div><span class="badge">Lesson 1: NMF</span><span class="badge">Lesson 2: News Data &amp; FinBERT</span><span class="badge">Lesson 3: Common Crawl &amp; GDELT</span><span class="badge">Lesson 4: Data Veracity</span><span class="badge">+ Required Readings 📚</span></div>
+  <p class="doodle">“Parts add up to the whole — and garbage in still means garbage out.” 🧩</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Non-Negative Matrix Factorization (NMF)</a></li>
+    <li><a href="#l2">Lesson 2 — News Data: Sources, FinBERT Sentiment, NMF Topics</a></li>
+    <li><a href="#l3">Lesson 3 — Large-Scale News: Common Crawl News &amp; GDELT</a></li>
+    <li><a href="#l4">Lesson 4 — Critical Thinking to Assess Data Veracity</a></li>
+    <li><a href="#r1">📖 Readings L1 — Lee &amp; Seung (1999); TU Dortmund NMF</a></li>
+    <li><a href="#r2">📖 Readings L2 — FinBERT (Araci 2019; Yang et al. 2020)</a></li>
+    <li><a href="#r3">📖 Readings L3 — GDELT studies (Bodas-Sagi &amp; Labeaga; Consoli et al. ×2)</a></li>
+    <li><a href="#r4">📖 Readings L4 — Information Literacy; Ismail et al.; Machete &amp; Turpin</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Non-Negative Matrix Factorization</h2>
+  <div class="kw">🔑 Keywords: V ≈ WH • Rank k • Frobenius Norm • Multiplicative Updates • Parts-based • Sparsity • Non-uniqueness • NNDSVD • Sparse / Constrained / Semi / Convex / Online NMF • PCA vs SVD vs ICA • Portfolio Diversification</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; the code cells are given un-run — data from yfinance, 2022.)</p>
+
+<h3>1. Definition</h3>
+<div class="box def"><span class="tag">📘 NMF</span>
+Given a non-negative matrix <b>V</b> (m × n), find non-negative <b>W</b> (m × k) and <b>H</b> (k × n) such that
+<div class="eq">V ≈ W H, &nbsp;&nbsp; W ≥ 0, H ≥ 0 (element-wise)</div>
+<b>k</b> = factorisation rank = number of factors / components (k is small ⟹ dimensionality reduction).</div>
+<div class="formula"><span class="tag">🧮 Cost &amp; multiplicative update rules (Frobenius)</span>
+<div class="eq">minimise ‖V − WH‖²</div>
+<div class="eq">W<sub>ia</sub> ← W<sub>ia</sub> · (V Hᵀ)<sub>ia</sub> / (W H Hᵀ)<sub>ia</sub></div>
+<div class="eq">H<sub>aj</sub> ← H<sub>aj</sub> · (Wᵀ V)<sub>aj</sub> / (Wᵀ W H)<sub>aj</sub></div>
+<p>Multiplication and division here are <b>element-wise</b>. Because every factor is ≥ 0, a non-negative start stays non-negative — no clipping needed.</p></div>
+<ul>
+<li><b>Stop when</b> the change in cost between iterations &lt; ε, i.e. | ‖V − W<sup>(t+1)</sup>H<sup>(t+1)</sup>‖² − ‖V − W<sup>(t)</sup>H<sup>(t)</sup>‖² | &lt; ε, <b>or</b> after a maximum number of iterations.</li>
+<li><b>Interpretation:</b> each <b>column of W</b> = a basis vector / feature; the matching <b>row of H</b> = how strongly that feature appears in each data point (column of V).</li>
+</ul>
+<p><b>Workflow:</b> start from non-negative V → initialise W, H → iterate updates → check convergence → interpret W and H.</p>
+
+<h3>2. Toy example (4 × 5, k = 2)</h3>
+<div class="box example"><span class="tag">✏️ V = numbers 1…20 row by row</span>
+<div class="eq">V = [[1,2,3,4,5],[6,7,8,9,10],[11,12,13,14,15],[16,17,18,19,20]]</div>
+<p>Random start W<sup>(0)</sup>, H<sup>(0)</sup> → after iterations:</p>
+<div class="eq">W ≈ [[0.96, 0],[1.93, 1.02],[2.89, 2.03],[3.85, 3.05]] &nbsp;&nbsp; H ≈ [[1.04, 2.08, 3.12, 4.16, 5.19],[3.93, 2.94, 1.95, 0.97, 0]]</div>
+<p>WH reproduces V to about ±0.008 per cell (reconstruction error V − WH ≈ 0).</p></div>
+<div class="sticky blue"><b>My note — why the fit is almost perfect.</b> Each row of V is row 1 + a multiple of [5,5,5,5,5], so V has <b>rank 2</b>. A rank-2 factorisation can then match it exactly; I checked: ‖V − WH‖<sub>F</sub> ≈ 0.013. Real data is never this tidy.</div>
+
+<h3>3. Properties</h3>
+<ul class="chk">
+<li><b>Non-negativity</b> ⟹ factors are <b>additive</b> combinations — easy to read.</li>
+<li><b>Dimensionality reduction</b> (noise removal, latent features).</li>
+<li><b>Parts-based</b> representation (faces → eyes, noses; text → topics).</li>
+<li>Often <b>sparse</b> W and H.</li>
+<li>More <b>interpretable</b> than PCA.</li>
+<li><b>Flexible</b> (text, images, audio, biology; different cost functions).</li>
+<li><b>Efficient</b> on sparse data.</li>
+<li>⚠️ <b>Not unique</b> — many W, H fit equally well.</li>
+</ul>
+
+<h3>4. Challenges &amp; fixes</h3>
+<table>
+<tr><th>Challenge</th><th>Why it hurts</th><th>Mitigation</th></tr>
+<tr><td>Non-uniqueness</td><td>different runs → different interpretations</td><td>regularisation (sparsity, orthogonality)</td></tr>
+<tr><td>Initialisation sensitivity</td><td>local minima, poor reproducibility</td><td>several random starts, <b>NNDSVD</b>, prior knowledge</td></tr>
+<tr><td>Choosing k</td><td>too few = information lost; too many = overfit noise</td><td>cross-validation, silhouette, domain judgement</td></tr>
+<tr><td>Needs V ≥ 0</td><td>returns and correlations can be negative</td><td>shift / scale data, or use mixed-sign methods (Semi-NMF)</td></tr>
+<tr><td>Interpretation still subjective</td><td>factor meaning not obvious</td><td>plot loadings, look at top features, domain knowledge</td></tr>
+<tr><td>Computational cost</td><td>many iterations on big data</td><td>sparse algorithms, <b>online NMF</b></td></tr>
+</table>
+
+<h3>5. NMF vs PCA vs SVD vs ICA</h3>
+<table>
+<tr><th></th><th>PCA</th><th>SVD</th><th>ICA</th><th>NMF</th></tr>
+<tr><td>Constraint</td><td>orthogonal, max variance</td><td>orthogonal (A = UΣVᵀ)</td><td>statistically <b>independent</b>, non-Gaussian</td><td><b>non-negative</b></td></tr>
+<tr><td>Interpretability</td><td>hard</td><td>hard</td><td>sources ("unmixing a cocktail")</td><td>easy (parts)</td></tr>
+<tr><td>Sparsity</td><td>dense</td><td>dense</td><td>either</td><td>often sparse</td></tr>
+<tr><td>Data</td><td>any</td><td>any</td><td>any</td><td>non-negative only</td></tr>
+<tr><td>Use when…</td><td>capture max variance</td><td>general factorisation</td><td>blind source separation</td><td>interpretable parts</td></tr>
+</table>
+<p class="doodle">They can be combined: e.g. PCA/SVD first to reduce dimension, then NMF/ICA for readable features.</p>
+
+<h3>6. Extensions</h3>
+<table>
+<tr><th>Variant</th><th>Idea</th><th>Why</th></tr>
+<tr><td><b>Sparse NMF</b></td><td>add L1 (or L2) penalties / limit non-zeros</td><td>interpretability, feature selection, noise reduction, generalisation</td></tr>
+<tr><td><b>Constrained NMF</b></td><td>extra constraints: sum-to-one (topic proportions), orthogonality, sparsity, domain rules</td><td>results that fit prior knowledge</td></tr>
+<tr><td><b>Semi-NMF</b></td><td>one factor may be negative</td><td>mixed-sign data such as <b>returns</b></td></tr>
+<tr><td><b>Convex NMF</b></td><td>factors restricted to a convex set (e.g. convex hull of data)</td><td>more unique, better convergence</td></tr>
+<tr><td><b>Online NMF</b></td><td>incremental updates as data streams in</td><td>real-time, memory-efficient; tune the learning rate</td></tr>
+</table>
+<div class="sticky"><b>Careful:</b> in the lesson's sparse-NMF list, "L2 regularisation" is named as sparsity-inducing. Only the <b>L1</b> penalty actually pushes entries to exactly zero; L2 just shrinks them.</div>
+
+<h3>7. NMF for portfolio diversification</h3>
+<ol>
+<li>Correlation matrix of daily returns.</li>
+<li>NMF → <b>W = factor loadings</b> (asset × factor), <b>H = factor scores</b>.</li>
+<li>Read top-loading assets per factor ⟹ name the factor.</li>
+<li>Pick assets that load on <b>different</b> factors ⟹ spread risk sources.</li>
+<li>Set weights (non-negative, sum to 1).</li>
+</ol>
+<pre><code>tickers = ['AAPL','MSFT','GOOG','AMZN','TSLA','NVDA','META','JPM']
+data = yf.download(tickers, start='2022-01-01', end='2023-01-01')['Close']
+returns_df = data.pct_change().dropna()
+corr = returns_df.corr()
+model = NMF(n_components=5, init='random', random_state=0)
+W = model.fit_transform(corr)        # loadings
+H = model.components_                # scores
+W_df = pd.DataFrame(W, index=returns_df.columns)
+for f in range(5): print(W_df.iloc[:, f].nlargest(3))</code></pre>
+<ul>
+<li>If correlations are negative: <b>shift</b> (corr + 1 ∈ [0, 2]) or take <b>absolute values</b> (strength only). In 2022 all eight correlations were positive.</li>
+<li>Example factor labels: F1 AMZN/MSFT/AAPL = large-cap growth; F2 JPM = financials/value; F3 TSLA/NVDA = disruptive tech; F4 GOOG/MSFT/AAPL = big-tech leaders; F5 META/AMZN/GOOG = social &amp; e-commerce ⟹ pick one asset per factor.</li>
+</ul>
+<div class="sticky blue"><b>My notes.</b> (1) The text says "five stocks" but the code downloads <b>eight</b>. (2) A correlation matrix is symmetric (assets × assets), so H here is factors × <i>assets</i>, not "importance over time". (3) 5 factors for 8 assets is a lot — almost no reduction; try 2–3 and compare reconstruction error.</div>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — News Data</h2>
+  <div class="kw">🔑 Keywords: Refinitiv • Bloomberg • FactSet • Factiva • yfinance news • Google News RSS / feedparser • News API • FinBERT • Softmax • MinMaxScaler • Topic Modelling • TF-IDF + NMF</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; case study = Microsoft. Saved file WQU_FD_news_data.csv, Sep–Oct 2024.)</p>
+
+<h3>1. Why news data matters</h3>
+<ul>
+<li><b>Sentiment:</b> news carries investor emotion and expectations.</li>
+<li><b>Event impact:</b> earnings, geopolitics, regulation ⟹ volatility; speed = edge.</li>
+<li><b>Risk management:</b> early warnings ⟹ adjust portfolios proactively.</li>
+<li><b>Sector insights:</b> trends, M&amp;A, sector rotation.</li>
+<li><b>Algo trading:</b> real-time feeds, sentiment scores in quant models.</li>
+<li><b>Behavioural finance:</b> herding, panic selling, FOMO.</li>
+</ul>
+
+<h3>2. Sources</h3>
+<div class="split">
+<div class="box def"><span class="tag">💰 Professional (paid)</span>
+<b>Refinitiv</b> (Eikon; sentiment, entities, alerts) • <b>Bloomberg</b> (Terminal; TV) • <b>FactSet</b> (fundamentals, research) • <b>Dow Jones Factiva</b> (decades of archives, many languages).<br>Choose by <b>cost</b>, <b>coverage</b>, <b>integration</b>.</div>
+<div class="box keypt"><span class="tag">🆓 Free / limited</span>yfinance news • Google News RSS • News API (free developer tier). Watch usage limits and terms of service.</div>
+</div>
+<table>
+<tr><th>Source</th><th>How</th><th>Pros</th><th>Cons</th></tr>
+<tr><td><b>yfinance</b></td><td><code>yf.Ticker("MSFT").news</code> → list of dicts (title, provider, URL, pubDate under <code>content</code>)</td><td>quick, free</td><td>~8–10 articles, no date/source/keyword filters, depends on external feeds</td></tr>
+<tr><td><b>Google News RSS</b></td><td><code>feedparser.parse("https://news.google.com/rss/search?q=Microsoft&amp;hl=en-US&amp;gl=US&amp;ceid=US:en")</code></td><td>free, no key, wide, fresh</td><td>no fine filtering, rate limits, <b>no history</b></td></tr>
+<tr><td><b>News API</b></td><td>REST: <code>/v2/everything?q=…&amp;apiKey=…&amp;language=en</code></td><td>many articles, search &amp; filters, more endpoints</td><td>free tier: 24 h delay, ≤ 1 month back, rate limits; sentiment is paid</td></tr>
+</table>
+<ul>
+<li>RSS = Really Simple Syndication / Rich Site Summary (WSJ, Reuters, FT, Seeking Alpha… have feeds).</li>
+<li>News API returns <code>publishedAt, source, author, title, description, content, url</code>. Status 200 = OK (the VM run got <b>401</b> = no valid key).</li>
+<li><b>"[Removed]"</b> content = publisher restrictions, News API policy, or filtering — get the full text from the original site.</li>
+<li><code>category</code> (business, tech…) works only on <code>/top-headlines</code>, one category per call, ~20–30 articles, popular sources only.</li>
+<li>Save results to CSV — free-tier data disappears after a month.</li>
+</ul>
+<p class="doodle">(Small bug: the RSS URL in the notebook is <code>q={query}t</code> — the extra "t" searches for "Microsoftt".)</p>
+
+<h3>3. Sentiment analysis for traders</h3>
+<ul>
+<li>Uses: overall market sentiment, <b>event-driven</b> trading, custom sentiment indicators, risk monitoring.</li>
+<li>Cautions: <b>accuracy</b> (jargon) — validate; <b>timeliness</b> (real-time needed); <b>integration</b> with trading systems; one tool among many.</li>
+</ul>
+
+<h3>4. FinBERT</h3>
+<div class="box def"><span class="tag">📘 What it is</span>
+BERT (Bidirectional Encoder Representations from Transformers) further trained / fine-tuned on financial text ⟹ understands financial jargon. <b>Transformers</b> model relationships between all words in a sentence.</div>
+<pre><code>MODEL = "ProsusAI/finbert"
+tokenizer = AutoTokenizer.from_pretrained(MODEL)
+model = AutoModelForSequenceClassification.from_pretrained(MODEL)
+
+def preprocess(text):                      # drop #tags, @users, http links
+    if text is None: return ""
+    return " ".join('' if (t.startswith('#') and len(t)&gt;1) or (t.startswith('@') and len(t)&gt;1)
+                    or t.startswith('http') else t for t in text.split(" "))
+
+def get_sentiment(text):
+    enc = tokenizer(preprocess(text), return_tensors='pt')   # PyTorch tensors
+    scores = softmax(model(**enc)[0][0].detach().numpy())    # logits → probabilities (sum = 1)
+    return {'positive': scores[0], 'negative': scores[1], 'neutral': scores[2]}</code></pre>
+<ul>
+<li>Pipeline: <b>tokenise</b> → <b>model inference</b> (logits) → <b>softmax</b>.</li>
+<li>Applied to the <b>Description</b> column after dropping "[Removed]"/NaN ⟹ <b>89</b> articles.</li>
+<li>Read it: highest probability = dominant sentiment; read the article for context. E.g. "Russian hacking group…" ⟹ negative 0.56; Windows 11 app speed-up ⟹ positive 0.89.</li>
+</ul>
+<div class="sticky blue"><b>My notes.</b> (1) The label order [positive, negative, neutral] is correct for <i>ProsusAI/finbert</i>, but always check <code>model.config.id2label</code> — other checkpoints use a different order. (2) <code>get_sentiment</code> is called 3 times per row ⟹ the model runs 3× — call once and split the dict. (3) Add <code>truncation=True</code>: BERT can't take more than 512 tokens.</div>
+
+<h3>5. Plotting sentiment</h3>
+<ul>
+<li>Several articles per day ⟹ <b>average</b> (sum / count) per day instead of summing, so busy days don't spike.</li>
+<li>Grouped bars per day: positive (green), neutral (orange), negative (red).</li>
+<li>Overlay MSFT price scaled with <b>MinMaxScaler</b> so both fit one axis:</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Min–max scaling</span><div class="eq">X<sub>scaled</sub> = (X − X<sub>min</sub>) / (X<sub>max</sub> − X<sub>min</sub>) ∈ [0, 1]</div></div>
+<p class="doodle">Only shape/trend is comparable after scaling, not price levels. And look-alike patterns ≠ causation.</p>
+
+<h3>6. Topic modelling with TF-IDF + NMF</h3>
+<div class="box def"><span class="tag">📘 Terms</span>
+<b>Document</b> (one article) • <b>Corpus</b> (all) • <b>Topic</b> (distribution over words) • <b>Document–topic</b> weights • <b>Topic–word</b> weights. Each document is a mixture of a few topics.</div>
+<pre><code>vectorizer = TfidfVectorizer(max_features=250, stop_words='english')
+dtm = vectorizer.fit_transform(df['Processed_Description'])     # (89, 250) sparse
+nmf = NMF(n_components=5, random_state=42)
+W = nmf.fit_transform(dtm)     # documents × topics
+H = nmf.components_            # topics × words
+for t in H: print([feature_names[i] for i in t.argsort()[:-11:-1]])   # top 10 words
+df['Dominant_Topic'] = W.argmax(axis=1) + 1</code></pre>
+<ul>
+<li><code>max_features</code>: usually 1,000–5,000; for ~90 documents 100–500 is fine.</li>
+<li>Start with few topics (5) — easier to label, cheaper; increase if needed.</li>
+</ul>
+<table>
+<tr><th>#</th><th>Top words</th><th>Label</th></tr>
+<tr><td>1</td><td>copilot, plus, feature, new, pcs, search, windows, ai</td><td>Windows AI enhancements</td></tr>
+<tr><td>2</td><td>data, energy, centers, power, nuclear, carbon</td><td>Data-centre sustainability</td></tr>
+<tr><td>3</td><td>hololens, headsets, vr, production, uploadvr</td><td>HoloLens &amp; AR/VR</td></tr>
+<tr><td>4</td><td>ai, openai, google, investments, financial</td><td>AI industry competition</td></tr>
+<tr><td>5</td><td>flight, game, simulator, 2024, test, reboot</td><td>Flight Simulator &amp; gaming</td></tr>
+</table>
+<p>Average topic weight (W.mean(axis=0)): <b>AI industry competition</b> highest, then HoloLens &amp; AR/VR.</p>
+<div class="sticky"><b>Note:</b> the plan said "analyse sentiment for each topic", but the notebook stops before doing it. Easy next step: <code>df.groupby('Dominant_Topic')[['Sent_positive','Sent_negative']].mean()</code>.</div>
+
+<div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Large-Scale News Data Collections</h2>
+  <div class="kw">🔑 Keywords: Common Crawl • CC-NEWS • WARC / WAT / WET • warcio • Streaming • newspaper3k • tqdm • Regex • GDELT • GKG • Events • Mentions • V2Tone • 15-minute Files • Intraday Candlesticks</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; case study = Netflix, 23 Sep 2024.)</p>
+
+<h3>1. Common Crawl &amp; News Crawl</h3>
+<ul>
+<li><b>Common Crawl</b> = non-profit that crawls the web and publishes an open corpus (&gt; 250 TiB compressed ⟹ big data: volume, velocity, variety, value). A filtered version was <b>60% of GPT-3's</b> training data.</li>
+<li><b>News Crawl (CC-NEWS)</b> = news only, found via <b>RSS feeds and sitemaps</b>; ~<b>600,000 articles a day</b>, many languages, full HTML.</li>
+<li>Crawlers follow links, sitemaps, and respect <b>robots.txt</b>.</li>
+</ul>
+<table>
+<tr><th>Format</th><th>Contains</th></tr>
+<tr><td><b>WARC</b> (Web ARChive)</td><td>raw responses: HTML + metadata (URL, timestamp, content type, HTTP headers). CC-NEWS comes <b>only</b> as WARC.</td></tr>
+<tr><td><b>WAT</b> (Web Annotation Text)</td><td>metadata about records</td></tr>
+<tr><td><b>WET</b> (Web Extracted Text)</td><td>plain text, no HTML</td></tr>
+</table>
+<ul>
+<li>Monthly listing: <code>https://data.commoncrawl.org/crawl-data/CC-NEWS/yyyy/mm/warc.paths.gz</code> (or <code>s3://commoncrawl/…</code>).</li>
+<li>File name: <code>CC-NEWS-yyyymmddHHMMSS-nnnnn.warc.gz</code> — timestamp of the first record + serial number (resets when the crawl restarts).</li>
+<li>One file (23 Sep 2024, 07:48) ≈ <b>1.02 GB</b> — check <code>content-length</code> before downloading.</li>
+</ul>
+
+<h3>2. Streaming WARC records</h3>
+<pre><code>with requests.get(warc_url, stream=True) as r:          # stream = chunks, not whole file
+    for record in warcio.ArchiveIterator(r.raw):        # read records from the "pipe"
+        if record.rec_type == 'response':
+            url  = record.rec_headers.get_header('WARC-Target-URI')
+            date = record.rec_headers.get_header('WARC-Date')
+            size = record.rec_headers.get_header('Content-Length')</code></pre>
+<ul>
+<li>Analogy: <code>response</code> is a <b>water pipe</b> to the reservoir; warcio drinks one cup (record) at a time ⟹ low memory.</li>
+<li>Headers only ⟹ fast: <b>25,498</b> response records in &lt; 1 minute.</li>
+</ul>
+<h4>Adding content extraction</h4>
+<ul>
+<li><code>record.content_stream().read().decode('utf-8','ignore')</code> → HTML.</li>
+<li>Language filter regex: <code>lang\s*=\s*['"]?en['"]?[\s\S]*?&lt;head&gt;</code> — lang="en", lang = 'en', lang=en, across line breaks.</li>
+<li><b>newspaper3k</b> <code>Article(url).download(input_html=html); .parse()</code> → title, main text.</li>
+<li>Keep only texts matching <code>re.search('netflix', text, re.I)</code>; wrap the iterator in <b>tqdm</b> for a progress bar; try/except for decode/parse errors; stop after <code>limit</code>.</li>
+<li>Result: 5,000 records in ~50 s ⟹ only <b>2</b> Netflix articles.</li>
+</ul>
+<p class="doodle">(The comment says "netflix in the title", but the code searches the article text. Also <code>count</code> grows for every record type, so "5,000 records" includes non-response records.)</p>
+
+<h3>3. GDELT</h3>
+<div class="box def"><span class="tag">📘 Global Database of Events, Language and Tone</span>
+Monitors world news in <b>65+ languages</b>, ~<b>100 million</b> articles/posts a day (lesson's figure), data from <b>1979</b>. Extracts events, entities, themes, tone. Formats: CSV, JSON, <b>GKG</b>. Stored on Google Cloud; updated near real time.</div>
+<table>
+<tr><th>Feature</th><th>News Crawl</th><th>GDELT</th></tr>
+<tr><td>Source</td><td>news via RSS / sitemaps</td><td>news, social, other online media</td></tr>
+<tr><td>Format</td><td>raw HTML (WARC)</td><td>CSV, JSON, GKG</td></tr>
+<tr><td>Gives you</td><td><b>full text</b> — do your own NLP</td><td><b>pre-processed</b> events, entities, tone</td></tr>
+<tr><td>Updates</td><td>several times a day</td><td>every 15 min (GKG)</td></tr>
+<tr><td>History</td><td>last few years</td><td>1979 →</td></tr>
+<tr><td>Weakness</td><td>heavy preprocessing</td><td>little raw text; collection bias</td></tr>
+</table>
+<h4>GDELT datasets</h4>
+<table>
+<tr><th>Dataset</th><th>What</th><th>Finance use</th><th>From</th></tr>
+<tr><td><b>GKG 2.0</b></td><td>entities, themes, locations, tone per article</td><td>sentiment, event detection, themes</td><td>Feb 2015</td></tr>
+<tr><td><b>Events 2.0</b></td><td>actors, event codes, places</td><td>risk, portfolio, quant signals</td><td>1979</td></tr>
+<tr><td><b>Mentions 2.0</b></td><td>every mention of an event</td><td>coverage, perception</td><td>Feb 2015</td></tr>
+<tr><td><b>Global Frontpage Graph</b></td><td>homepage headlines</td><td>breaking news</td><td>Apr 2017</td></tr>
+<tr><td><b>TV Explorer</b></td><td>TV news content</td><td>financial TV narratives</td><td>varies</td></tr>
+<tr><td><b>Geo 2.0</b></td><td>locations of events</td><td>geographic impact</td><td>1979</td></tr>
+<tr><td><b>Web NGrams 3.0</b></td><td>word/phrase frequencies</td><td>emerging topics</td><td>2010</td></tr>
+</table>
+
+<h3>4. Reading a GKG file</h3>
+<ul>
+<li>Name: <code>YYYYMMDDHHMMSS.gkg.csv.zip</code>, one every 15 minutes (~15–25 MB ⟹ fits in memory).</li>
+<li><b>No header row</b>, tab-separated, <b>27 columns</b> — names from the GKG 2.1 Codebook. Cells hold several values separated by ; and ,.</li>
+</ul>
+<pre><code>df = pd.read_csv("20240930081500.gkg.csv", sep='\t', header=None)
+df.columns = gkg_columns          # GKGRECORDID, DATE, …, V2Tone, …, GCAM, …, Extras
+netflix = df[df['Organizations'].str.contains("netflix", na=False)].copy()</code></pre>
+<p>Column groups: metadata (ID, date, source, URL) • entities (themes, locations, persons, organisations) • tone • context (dates, GCAM, images, videos, quotations, names, amounts, translation, extras).</p>
+
+<h3>5. V2Tone — the sentiment column</h3>
+<table>
+<tr><th>#</th><th>Field</th><th>Meaning (GKG codebook)</th></tr>
+<tr><td>1</td><td><b>Tone</b></td><td>Positive − Negative; range −100 … +100, usually −10 … +10</td></tr>
+<tr><td>2</td><td>Positive Score</td><td>% of words that are positive</td></tr>
+<tr><td>3</td><td>Negative Score</td><td>% of words that are negative</td></tr>
+<tr><td>4</td><td><b>Polarity</b></td><td>Positive + Negative ⟹ how <b>emotionally charged</b> the text is</td></tr>
+<tr><td>5</td><td>Activity Reference Density</td><td>% of active words</td></tr>
+<tr><td>6</td><td>Self/Group Reference Density</td><td>% of pronouns</td></tr>
+<tr><td>7</td><td>Word Count</td><td>words analysed</td></tr>
+</table>
+<pre><code>netflix[['Tone','Positive Score','Negative Score','Polarity','Activity','Self Direction','WordCount']] = \
+    netflix['V2Tone'].str.split(',', expand=True)</code></pre>
+<p>Example row: Tone −2.10 = 0.60 − 2.70; Polarity 3.30 = 0.60 + 2.70. ✓</p>
+<div class="sticky blue"><b>My note — Polarity is not direction.</b> The notebook says negative-tone articles can have "positive Polarity", meaning a positive sentiment direction. But Polarity = positive % + negative %, so it is <b>always ≥ 0</b>. A high value only means strong emotion, either way. The real takeaway: low Tone + high Polarity = emotionally charged and negative; Tone near 0 + high Polarity = mixed.</div>
+<p><b>Pros of GDELT Tone:</b> huge scale, real-time + history, 7-part breakdown, free, joins with other GDELT data. <b>Cons:</b> ambiguity / sarcasm / culture, context-dependence, news-only, source bias.</p>
+<h4>Other GKG columns to enrich sentiment</h4>
+<ul>
+<li><b>Themes / V2Themes</b> (e.g. ECON_INFLATION) ⟹ theme-to-sentiment lexicon.</li>
+<li><b>Quotations</b> ⟹ score the quotes themselves.</li>
+<li><b>GCAM</b> ⟹ see note below.</li>
+<li><b>AllNames</b> ⟹ which people/entities go with positive or negative coverage.</li>
+</ul>
+<div class="sticky"><b>Correction:</b> the notebook says GCAM is output from Google's Cloud Vision API on images. In the codebook, <b>GCAM (Global Content Analysis Measures)</b> is a <b>text</b> analysis: word counts from ~24 emotion and sentiment dictionaries (thousands of dimensions such as ANEW arousal and optimism). Image labels live in the separate Visual GKG. (Consoli et al. in the readings use GCAM emotion counts.)</div>
+
+<h3>6. Tone dynamics — two methods</h3>
+<div class="split">
+<div class="box keypt"><span class="tag">① Average per 15-min file</span>
+Download each GKG file → filter Netflix → mean Tone → time series (moving averages, volatility, correlation with price).<br>✓ simple, fast, real-time. ✗ loses article detail, sensitive to outliers, doesn't say <i>which</i> story moved it.</div>
+<div class="box def"><span class="tag">② Pool all articles</span>
+Merge all files → analyse each article's tone with its themes, entities, quotes → event detection.<br>✓ granular, event-centric. ✗ heavier, harder to read as a time trend.</div>
+</div>
+<pre><code>for ts in timestamps:                                   # 08:00 → 23:45, every 15 min
+    r = requests.get(f"http://data.gdeltproject.org/gdeltv2/{ts}.gkg.csv.zip")
+    with zipfile.ZipFile(io.BytesIO(r.content)) as z:   # in memory, nothing saved
+        df = pd.read_csv(z.open(name), sep='\t', header=None, on_bad_lines='skip',
+                         engine='python', encoding='latin-1')
+        ...  avg_tones[ts] = netflix['Tone'].mean()</code></pre>
+<ul><li>64 intervals on 23 Sep 2024, average tone between about −3.2 and +1.5.</li></ul>
+
+<h4>Netflix intraday + tone</h4>
+<ul>
+<li><code>yf.download('NFLX', interval='15m', prepost=True)</code> — 15-min data only for the <b>last 60 days</b> ⟹ use the saved CSV.</li>
+<li>Volume = 0 outside 09:30–16:00 (pre/post-market rows).</li>
+<li>Yahoo times are New York (EDT = UTC − 4); GDELT timestamps are <b>UTC</b> ⟹ <code>tz_localize('America/New_York').tz_convert('UTC')</code> before overlaying.</li>
+<li>Plotly <b>candlestick</b> (green: close &gt; open; red: close &lt; open; wicks = high/low) + tone line on a <b>secondary y-axis</b>.</li>
+<li>Reading: mostly positive tone from ~10:00 UTC, before the 13:30 UTC open, matched green candles at the open. Divergences (good tone, falling price) ⟹ other factors. Correlation ≠ causation.</li>
+</ul>
+<p class="doodle">(The text says "4 AM to 8 PM" but the code runs 08:00–23:45 UTC — that is 4 AM–7:45 PM New York time.)</p>
+
+<h4>Where each method fits</h4>
+<table>
+<tr><th>Method 1 (averages)</th><th>Method 2 (articles)</th></tr>
+<tr><td>real-time sentiment trading (thresholds → buy/sell), risk &amp; allocation, market microstructure, sentiment-spike event detection</td><td>event-driven trades on specific stories, fundamental analysis (earnings, launches), competitor analysis</td></tr>
+</table>
+
+<div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — Critical Thinking to Assess Data Veracity</h2>
+  <div class="kw">🔑 Keywords: Critical Thinking • Information Literacy • Source Credibility • Fake News • Garbage In, Garbage Out</div>
+</div>
+
+<h3>1. Critical thinking</h3>
+<div class="box def"><span class="tag">📘 Ismail et al.</span>Purposeful, goal-directed thinking when making decisions based on evidence in scientific problem solving.</div>
+<p>Study of mechanical engineers with <b>5 years' experience</b> (start of career maturity). Questionnaire items:</p>
+<ul>
+<li>identify problems in a complex system</li><li>improve explanation, analysis, evaluation</li><li>look for alternative and innovative solutions</li><li>justify decisions with strong evidence</li><li>persevere with assigned tasks</li><li>understand and adapt to workplace culture</li>
+</ul>
+<p>Needed for teamwork, data analysis, arguments, decisions, problem solving. In this program it is assessed in forum posts, group work and the capstone.</p>
+
+<h3>2. Information literacy</h3>
+<div class="box keypt"><span class="tag">📘 American Library Association</span>The abilities to <b>recognise</b> when information is needed, and to <b>locate, evaluate and use</b> it effectively.</div>
+<p>Harder today because of fake news, crowdsourced content and anonymous authors. Required: Bologna tutorial <b>TU2</b> (identify resources) and <b>TU5</b> (evaluate resources).</p>
+
+<h3>3. Why sources can be unreliable</h3>
+<ul>
+<li>24-hour news ⟹ sensational headlines, owners' partisan views, advertiser pressure.</li>
+<li>Decline of print and local journalism ⟹ more sources with <b>conflicts of interest</b>.</li>
+<li>Race to break the story ⟹ early reports often wrong ⟹ corrections and retractions later.</li>
+</ul>
+<div class="box example"><span class="tag">✅ Four questions for any source</span>
+<ol>
+<li><b>Who</b> wrote it? Expert? Reputable organisation? Bias or conflict of interest?</li>
+<li><b>When?</b> Outdated? Does it reflect recent developments?</li>
+<li>Does the <b>argument</b> hold up? Can facts be checked elsewhere? Reliable citations?</li>
+<li><b>Style / tone:</b> objective or emotional? Trying to sell or persuade?</li>
+</ol></div>
+<div class="alert"><span class="tag">⚠️ Why an FE should care</span>A sentiment trading model fed fake headlines = <b>garbage in, garbage out</b>. A fake source in a capstone can ruin the findings.</div>
+
+<h3>4. Spotting fake news</h3>
+<ul>
+<li><b>Accurate?</b> — confirmed by other sources?</li>
+<li><b>Authority?</b> — recognised by peers?</li>
+<li><b>Complete?</b> — key information left out?</li>
+<li><b>Timely?</b> — updates that make it outdated?</li>
+<li><b>Clickbait</b> or a genuine story?</li>
+</ul>
+<p>If some answers are "no": has it been <b>repeated and verified</b> by reliable sources? If doubt remains ⟹ keep it <b>out of the sentiment dataset</b>.</p>
+<div class="sticky"><b>Ethics:</b> never create or spread fake news; even if AI flags what's fake, <b>confirm yourself</b> before using it. Worse than GIGO is making key decisions on stories you assumed were true.</div>
+<p class="doodle">(The lesson text calls the review "Machete and Turpin", while the reference list says "Hattingh et al." — the paper's authors are Machete &amp; Turpin; Hattingh is an editor of the proceedings.)</p>
+
+<div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READINGS L1 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 1: NMF</h2>
+  <div class="kw">Lee &amp; Seung (1999) "Learning the parts of objects by non-negative matrix factorization", <i>Nature</i> 401 • TU Dortmund, "Non-negative Matrix Factorization" (ML bits + video)</div>
+</div>
+
+<div class="reading"><span class="tag">📘 Lee &amp; Seung (1999)</span>
+<ul>
+<li><b>Big idea:</b> non-negativity allows only <b>additive</b> combinations ⟹ NMF learns <b>parts</b>; VQ and PCA learn <b>holistic</b> representations.</li>
+<li>Same model V ≈ WH for all three; only the constraints differ:</li>
+</ul>
+<table>
+<tr><th></th><th>VQ (k-means)</th><th>PCA</th><th>NMF</th></tr>
+<tr><td>Constraint</td><td>each column of H has one 1 (unary)</td><td>W orthonormal, H orthogonal; any sign</td><td>W, H ≥ 0</td></tr>
+<tr><td>Faces basis</td><td>whole prototype faces</td><td>"eigenfaces" — hard to interpret</td><td>localised parts: mouths, noses, eyebrows</td></tr>
+<tr><td>Encoding</td><td>one prototype</td><td>dense, cancelling signs</td><td><b>sparse</b></td></tr>
+</table>
+<ul>
+<li><b>Faces:</b> 2,429 frontal faces, 19 × 19 pixels (n = 361), <b>r = 49</b> basis images.</li>
+<li><b>Objective:</b> a divergence based on a <b>Poisson</b> noise model, maximised with multiplicative updates (local optimum); columns of W normalised to sum to 1. Squared error also works.</li>
+<li><b>Text:</b> 30,991 Grolier encyclopedia articles, 15,276 words (430 commonest removed), <b>r = 200</b> semantic features.
+  <ul><li>"Constitution of the United States" = "supreme / court" feature + "president / congress" feature.</li>
+  <li><b>Polysemy:</b> "lead" appears in a <i>metal</i> feature and a <i>leadership/law</i> feature ⟹ NMF separates meanings.</li>
+  <li>VQ = one topic per document; PCA = many topics but hard to read; NMF = several readable topics.</li></ul></li>
+<li>Link to neuroscience: firing rates are non-negative, synapses don't change sign.</li>
+<li><b>Limits:</b> not every dataset decomposes into parts (very different viewpoints, articulated objects); no syntax between parts; may need hierarchical multi-layer models. ICA is poorly suited because parts co-occur.</li>
+</ul></div>
+
+<div class="reading"><span class="tag">📘 TU Dortmund — NMF (ML bits)</span>
+<p class="doodle">(This page is geo-blocked in India, so I couldn't open it; these are the standard points such a page covers.)</p>
+<ul>
+<li>NMF problem: min ‖V − WH‖<sub>F</sub>² (or KL / β-divergence) subject to W, H ≥ 0.</li>
+<li>Non-convex in (W, H) together but convex in each one alone ⟹ <b>alternating</b> schemes: multiplicative updates (Lee–Seung), alternating non-negative least squares, projected gradient / coordinate descent (scikit-learn default solver = 'cd').</li>
+<li>Exact NMF is NP-hard in general; solutions are not unique (W D, D⁻¹H for positive scaling/permutation D).</li>
+<li>Choose rank k, initialisation (random vs NNDSVD), and regularisation; interpret W columns as parts/topics.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#l4">← Lessons</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r2">Next: Readings L2 →</a></div>
+
+<!-- ================= READINGS L2 ================= -->
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 2: FinBERT</h2>
+  <div class="kw">Araci (2019) "FinBERT: Financial Sentiment Analysis with Pre-trained Language Models", arXiv:1908.10063 • Yang, Siy Uy &amp; Huang (2020) "FinBERT: A Pretrained Language Model for Financial Communications", arXiv:2006.08097</div>
+</div>
+
+<div class="reading"><span class="tag">📘 Araci (2019) — the ProsusAI FinBERT</span>
+<ul>
+<li><b>Problem:</b> little labelled financial data + specialised language ⟹ use <b>transfer learning</b>: BERT → further pre-train on finance → fine-tune for sentiment.</li>
+<li><b>Further pre-training corpus:</b> <b>TRC2-financial</b> (Reuters, 2008–2010): 46,143 documents, &gt; 29M words, ~400k sentences.</li>
+<li><b>Financial PhraseBank:</b> 4,845 sentences, 16 annotators; 59.4% neutral, 28.1% positive, 12.4% negative; subsets by agreement (100% agreement = 2,262 sentences).</li>
+<li><b>FiQA</b> task 1: 1,174 headlines/tweets with scores in [−1, 1] (regression).</li>
+<li><b>Fighting catastrophic forgetting</b> (losing general knowledge while fine-tuning): <b>slanted triangular learning rates</b>, <b>discriminative fine-tuning</b> (lower LR for lower layers, factor 0.85), <b>gradual unfreezing</b> (from the top layer down). Gradual unfreezing helped most.</li>
+</ul>
+<table>
+<tr><th>PhraseBank model</th><th>All data acc / F1</th><th>100% agreement acc / F1</th></tr>
+<tr><td>LSTM</td><td>0.71 / 0.64</td><td>0.81 / 0.74</td></tr>
+<tr><td>LSTM + ELMo</td><td>0.75 / 0.70</td><td>0.84 / 0.77</td></tr>
+<tr><td>ULMFit</td><td>0.83 / 0.79</td><td>0.93 / 0.91</td></tr>
+<tr><td><b>FinBERT</b></td><td><b>0.86 / 0.84</b></td><td><b>0.97 / 0.95</b></td></tr>
+</table>
+<ul>
+<li>FiQA: FinBERT MSE 0.07, R² 0.55 vs best previous 0.08 / 0.41 (different evaluation protocol).</li>
+<li>Further pre-training gave only a <b>small</b> gain over vanilla BERT (0.85 → 0.86 accuracy) — not clearly significant.</li>
+<li>Last layer (12) works best; fine-tuning only the last 2 layers ≈ similar accuracy in less than half the time.</li>
+<li>Good results with as few as ~250–500 labelled examples. Most errors: <b>positive vs neutral</b> confusion (labels themselves ambiguous).</li>
+</ul></div>
+
+<div class="reading"><span class="tag">📘 Yang, Siy Uy &amp; Huang (2020) — FinBERT for financial communications</span>
+<ul>
+<li><b>Pre-trained on 4.9B tokens</b> of financial text (BERT used 3.3B general tokens):
+  <ul><li>10-K / 10-Q filings (Russell 3000, 1994–2019): 2.5B</li><li>earnings-call transcripts (2004–2019): 1.3B</li><li>analyst reports (1995–2008): 1.1B</li></ul></li>
+<li><b>FinVocab</b>: new WordPiece vocabulary from the finance corpus (~29–31k tokens), only ~<b>41%</b> overlap with BERT's BaseVocab.</li>
+<li><b>4 versions</b>: cased/uncased × BaseVocab/FinVocab (BaseVocab ones continue from BERT; FinVocab ones trained from scratch).</li>
+<li>Tested on Financial PhraseBank, FiQA (as binary) and <b>AnalystTone</b> (10,000 analyst-report sentences).</li>
+<li><b>Results:</b> best accuracy PhraseBank 0.872, FiQA 0.844, AnalystTone 0.887 — gains over uncased BERT of ~4.4%, 15.6% and 4.3%.</li>
+<li><b>Uncased</b> beat cased on every task. Models released on GitHub (yya518/FinBERT).</li>
+</ul></div>
+<div class="sticky blue"><b>Two FinBERTs!</b> Araci = further pre-trained on Reuters news, fine-tuned for 3-class sentiment (the <code>ProsusAI/finbert</code> used in Lesson 2). Yang et al. = pre-trained on filings, calls and analyst reports with its own vocabulary.</div>
+
+<div class="back-to-top"><a href="#r1">← Readings L1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r3">Next: Readings L3 →</a></div>
+
+<!-- ================= READINGS L3 ================= -->
+<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 3: GDELT in Finance</h2>
+  <div class="kw">Bodas-Sagi &amp; Labeaga (2016) <i>IJIMAI</i> 3(6) • Consoli, Tiozzo Pezzoli &amp; Tosetti (2021) EU sovereign bonds • Consoli et al. (2020) Italian sovereign bonds</div>
+</div>
+
+<div class="reading"><span class="tag">📘 Bodas-Sagi &amp; Labeaga — GDELT and Spanish energy policy</span>
+<ul>
+<li><b>Context:</b> Spanish reforms since 2010 cut revenues for renewable (solar) generators ⟹ how did public opinion react?</li>
+<li><b>Data:</b> GDELT GKG through <b>Google BigQuery</b>, 18 Feb – 28 Oct 2015; themes <b>ENV_SOLAR</b> and <b>FUELPRICES</b>; location = Spain; text containing government words (gobierno, ministry…); Spanish + English.</li>
+<li><b>Indicator:</b> daily mean and std of <b>Tone</b> (−100…+100, usually −10…+10), with and without the government filter.</li>
+<li><b>Market data:</b> OMIE electricity <b>prices</b> and <b>demand</b> (logs).</li>
+<li><b>Methods:</b> Shapiro–Wilk normality tests, correlations, <b>LDA</b> and <b>correlated topic models</b> (R), parallel processing (R "snow").</li>
+<li><b>Findings:</b> tone towards solar / fuel-price policy was <b>negative</b> (more so with the government filter); only a <b>weak</b> negative link between fuel tone and log prices (≈ 10% significance), none with demand. Correlation, not causation.</li>
+</ul></div>
+
+<div class="reading"><span class="tag">📘 Consoli et al. (2021) — Information extraction from GDELT for EU sovereign bonds</span>
+<ul>
+<li>GDELT ≈ 88M articles a year from 150k+ outlets, ~8 TB growing 2 TB a year ⟹ relational DBs infeasible ⟹ stored in <b>Elasticsearch</b>.</li>
+<li><b>Feature selection:</b> Italian news (≈ 20 papers, 18,986 articles) with World Bank themes "Macroeconomic Vulnerability and Debt" / "Macroeconomic and Structural Policies", ≥ 3 keywords, ≥ 100 words; daily counts of themes and <b>GCAM</b> emotion words; drop low-variance, gappy and highly correlated (&gt; 80%) variables ⟹ 45 features.</li>
+<li><b>Target:</b> daily log-change of the <b>Italy − Germany 10-year spread</b>, Mar 2015 – Aug 2019.</li>
+<li><b>Model:</b> probabilistic <b>LSTM</b> (DeepAR) with rolling one-step forecasts; out-of-sample R² ≈ 0.23; worst during the May–July 2018 political crisis. "Work in progress, initial good performance."</li>
+</ul></div>
+
+<div class="reading"><span class="tag">📘 Consoli et al. (2020) — GDELT and the Italian sovereign bond market</span>
+<ul>
+<li>Same GKG feature pipeline (themes, GCAM emotions such as ANEW arousal, optimism, pessimism; locations).</li>
+<li><b>Model:</b> <b>Gradient Boosting</b> with quantile loss (90th percentile = stress), grid search + 10-fold CV, rolling forecasts.</li>
+<li><b>Baseline:</b> the same model with only classical yield-curve factors (Nelson–Siegel level, slope, curvature).</li>
+<li><b>Result:</b> adding GDELT features lowers forecast errors, most clearly from <b>May 2018</b> (error ratio ≈ 0.93). In the crisis, <b>ANEW arousal</b>, German location mentions and "Government" became the top predictors, ahead of slope.</li>
+<li>Takeaway: news emotions add most value in <b>stress periods</b>.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#r2">← Readings L2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r4">Next: Readings L4 →</a></div>
+
+<!-- ================= READINGS L4 ================= -->
+<div class="lesson-hd" id="r4" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 4: Information Literacy &amp; Fake News</h2>
+  <div class="kw">Univ. of Bologna, Information Literacy Tutorial (TU2, TU5) • Ismail et al. (2019) IOP Conf. Ser. 697 • Machete &amp; Turpin (2020) in <i>Responsible Design, Implementation and Use of ICT</i></div>
+</div>
+
+<div class="reading"><span class="tag">📘 Bologna Information Literacy Tutorial (TIL)</span>
+<ul>
+<li>Free self-learning course with six units: TU1 Focus &amp; formulate research • <b>TU2 Identify the required resources</b> • TU3 Search techniques • TU4 Search tools &amp; services • <b>TU5 Evaluate the resources</b> • TU6 Use the results.</li>
+<li><b>TU2</b> idea: know what kind of source you need — primary vs secondary; books, journal articles (peer-reviewed), theses, reports, statistics/data, grey literature, web pages.</li>
+<li><b>TU5</b> idea: judge every source by <b>authority</b> (author, publisher), <b>accuracy</b> (evidence, citations, peer review), <b>objectivity</b> (bias, purpose), <b>currency</b> (date, updates) and <b>coverage / relevance</b>.</li>
+</ul>
+<p class="doodle">(The TU2/TU5 module pages themselves weren't readable from here; the unit list is from the tutorial's page, and the criteria are the standard ones it teaches — match them with the lesson's four questions.)</p></div>
+
+<div class="reading"><span class="tag">📘 Ismail et al. (2019) — critical thinking &amp; problem solving for mechanical engineers</span>
+<ul>
+<li>Malaysian context: <b>Creative and Critical Thinking Skills</b> and <b>Higher Order Thinking Skills (HOTS)</b> built into exams from primary school to university.</li>
+<li>Aim: which critical-thinking and problem-solving elements does <b>industry</b> need from engineers?</li>
+<li>Quantitative questionnaire, <b>300 respondents</b> (employees with ~5 years' experience).</li>
+<li>Result: industry strongly values problem identification, analysis/evaluation, alternative and innovative solutions, evidence-based decisions, perseverance and cultural adaptation ⟹ engineering education should train them explicitly.</li>
+</ul></div>
+
+<div class="reading"><span class="tag">📘 Machete &amp; Turpin (2020) — critical thinking to identify fake news (systematic review)</span>
+<ul>
+<li><b>Question:</b> what role does critical thinking play in identifying fake news?</li>
+<li><b>Method:</b> <b>PRISMA</b> systematic review on Google Scholar up to Aug 2019: 94 records → <b>22 studies</b> included (11 on fake news, 4 on information literacy, 3 on critical thinking; 17 from the US).</li>
+<li>Critical thinking = ability to analyse and evaluate arguments for soundness and credibility.</li>
+<li><b>Findings:</b> subjects (mostly students) <b>struggle</b> to tell real from fake news; dogmatism and fundamentalism correlate with believing fake news; confidence in web searching makes people over-trust results; social-media filtering makes critical thinking harder; fact-checking plug-ins have had limited success.</li>
+<li><b>Conclusion:</b> information literacy + critical thinking are essential ⟹ universities and libraries should teach them. Few studies focus on critical thinking itself ⟹ more research needed, beyond students.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#r3">← Readings L3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#c2185b,#f06292);">
+  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+</div>
+<div class="formula"><span class="tag">🧮 Formula box</span>
+<div class="eq">V (m×n) ≈ W (m×k) H (k×n), W, H ≥ 0 &nbsp;|&nbsp; min ‖V − WH‖²</div>
+<div class="eq">W ← W ∘ (VHᵀ) ⊘ (WHHᵀ) &nbsp;|&nbsp; H ← H ∘ (WᵀV) ⊘ (WᵀWH)</div>
+<div class="eq">softmax(z)<sub>i</sub> = e<sup>z<sub>i</sub></sup> / Σe<sup>z<sub>j</sub></sup> &nbsp;|&nbsp; MinMax: (X − min)/(max − min)</div>
+<div class="eq">GDELT: Tone = Pos − Neg (−100…100) &nbsp;|&nbsp; Polarity = Pos + Neg (≥ 0)</div></div>
+<div class="sticky blue"><b>Must-remember facts</b>
+<ol>
+<li>NMF: non-negative ⟹ additive parts ⟹ interpretable, often sparse; but non-unique and initialisation-sensitive (fix with NNDSVD, regularisation, several runs).</li>
+<li>Columns of W = features/basis; rows of H = how much each feature is in each data point.</li>
+<li>Stop iterating when the cost change &lt; ε or after max iterations.</li>
+<li>PCA/SVD = orthogonal, dense; ICA = independent sources; NMF = non-negative parts.</li>
+<li>Sparse (L1), Constrained (sum-to-one, orthogonal), Semi (one factor mixed-sign), Convex (convex hull), Online (streaming).</li>
+<li>Negative correlations ⟹ shift (+1) or absolute values before NMF.</li>
+<li>Paid news: Refinitiv, Bloomberg, FactSet, Factiva. Free: yfinance (few, no filters), Google News RSS (no history), News API (free = 1 month, 24 h delay).</li>
+<li>News API "[Removed]" = publisher/API restrictions; category only on /top-headlines.</li>
+<li>FinBERT = BERT + finance text; tokenise → logits → softmax; ProsusAI order = positive, negative, neutral.</li>
+<li>Average daily sentiment (sum/count) before plotting; MinMax-scale price to compare shapes.</li>
+<li>Topic model: TF-IDF DTM → NMF; W = document–topic, H = topic–word; dominant topic = argmax of W row.</li>
+<li>CC-NEWS: ~600k articles/day, WARC only, monthly warc.paths.gz, ~1 GB per file ⟹ stream with warcio.</li>
+<li>WARC = raw HTML + metadata; WAT = metadata; WET = plain text.</li>
+<li>GDELT: 65+ languages, 1979→, GKG every 15 min, no header, 27 columns, tab-separated.</li>
+<li>V2Tone: Tone, Pos, Neg, Polarity, Activity density, Self/Group density, Word count.</li>
+<li>GCAM = text emotion dictionaries (ANEW arousal, optimism…), not image labels.</li>
+<li>Method 1 = average tone per 15-min file (real-time trend); Method 2 = article-level (events, context).</li>
+<li>Yahoo 15-min data only for 60 days; align NY time with GDELT UTC.</li>
+<li>Source check: who, when, does it hold up, what tone; fake-news check: accurate, authority, complete, timely, not clickbait.</li>
+<li>Lee &amp; Seung: faces 2,429 imgs, r = 49 parts; encyclopedia 30,991 articles, r = 200; "lead" polysemy.</li>
+<li>Araci FinBERT: PhraseBank acc 0.86 (0.97 at full agreement); gradual unfreezing vs forgetting. Yang FinBERT: 4.9B tokens, FinVocab 41% overlap, uncased better.</li>
+<li>GDELT studies: Spain solar tone negative, weak price link; Italian spread forecasts improve with GCAM emotions, esp. in the 2018 crisis.</li>
+<li>Machete &amp; Turpin: 22 studies; students struggle to spot fake news ⟹ teach information literacy.</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r4">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 5 register • Next: Geospatial &amp; Satellite Data 🛰️ —</p>
+</div>
+</body>
+</html>
