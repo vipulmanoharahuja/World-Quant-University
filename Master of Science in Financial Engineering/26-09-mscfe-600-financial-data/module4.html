@@ -1,0 +1,889 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 600 — Module 4: Alternative Data | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">L1</a>
+  <a href="#l2">L2</a>
+  <a href="#l3">L3</a>
+  <a href="#l4">L4</a>
+  <a href="#r1">📖 Readings</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE — Financial Data ✦ Register Notes</div>
+  <h1>🛰️ MODULE 4 💬</h1>
+  <div class="sub">Alternative Data</div>
+  <div><span class="badge">Lesson 1: Similarity Measures</span><span class="badge">Lesson 2: Search Engine Data</span><span class="badge">Lesson 3: Twitter &amp; StockTwits</span><span class="badge">Lesson 4: Social Media APIs</span><span class="badge">+ Required Readings 📚</span></div>
+  <p class="doodle">“Prices tell you what happened. Text tells you what people think is about to happen.” 🗞️</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Similarity Measures &amp; TF-IDF</a></li>
+    <li><a href="#l2">Lesson 2 — Search Engine Data (Google Trends, LSA)</a></li>
+    <li><a href="#l3">Lesson 3 — Applications: Twitter &amp; StockTwits</a></li>
+    <li><a href="#l4">Lesson 4 — Social Media (YouTube &amp; Reddit APIs)</a></li>
+    <li><a href="#r1">📖 Readings L1 — Distance Measures (MMDS 3.5) &amp; Vector Semantics (SLP ch. 6)</a></li>
+    <li><a href="#r2">📖 Readings L2 — Google Trends &amp; Markets (Preis; Challet &amp; Bel Hadj Ayed; Aslanidis)</a></li>
+    <li><a href="#r3">📖 Readings L3 — Tweet &amp; StockTwits Sentiment (SA-MAIS; FinBERT + SVM)</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Similarity Measures &amp; TF-IDF</h2>
+  <div class="kw">🔑 Keywords: Euclidean • Manhattan • Minkowski • WMD • DTW • Cosine • Jaccard • Pearson • Spearman • Textual Data • TF-IDF • TfidfVectorizer</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; small numeric example with two stocks + four "Acme Corp." headlines.)</p>
+
+<h3>1. Two families of similarity measures</h3>
+<div class="split">
+<div class="box def"><span class="tag">📏 Distance measures (dissimilarity)</span>
+<p><b>Smaller = more similar.</b></p>
+<ul><li>Euclidean</li><li>Manhattan</li><li>Minkowski</li><li>Word Mover's Distance (WMD)</li><li>Dynamic Time Warping (DTW)</li></ul></div>
+<div class="box keypt"><span class="tag">🤝 Similarity coefficients</span>
+<p><b>Bigger = more similar.</b></p>
+<ul><li>Cosine similarity</li><li>Jaccard index</li><li>Pearson correlation</li><li>Spearman rank correlation</li></ul></div>
+</div>
+
+<h3>2. Distance measures one by one</h3>
+<table>
+<tr><th>Measure</th><th>Data</th><th>Formula / idea</th><th>Typical use</th></tr>
+<tr><td><b>Euclidean</b> (L2)</td><td>numeric</td><td>√Σ(x<sub>i</sub> − y<sub>i</sub>)² — straight-line distance</td><td>k-means, k-NN</td></tr>
+<tr><td><b>Manhattan</b> (L1, city block)</td><td>numeric</td><td>Σ|x<sub>i</sub> − y<sub>i</sub>| — walk along the grid</td><td>recommenders, feature selection; <mark>less sensitive to outliers</mark></td></tr>
+<tr><td><b>Minkowski</b> (L<sub>p</sub>)</td><td>numeric</td><td>(Σ|x<sub>i</sub> − y<sub>i</sub>|<sup>p</sup>)<sup>1/p</sup>; p = 1 Manhattan, p = 2 Euclidean</td><td>try different p for the data</td></tr>
+<tr><td><b>Word Mover's Distance</b></td><td>text</td><td>minimum "travel cost" to move the words of one document onto the words of another, in a <b>word-embedding space</b></td><td>semantic document similarity, clustering</td></tr>
+<tr><td><b>Dynamic Time Warping</b></td><td>time series</td><td>finds the best alignment by <b>warping the time axis</b>, so series with different speed or shifts can still match</td><td>speech, gestures, financial series, anomaly detection</td></tr>
+</table>
+
+<h3>3. Similarity coefficients one by one</h3>
+<table>
+<tr><th>Measure</th><th>Data</th><th>Formula / idea</th><th>Range</th></tr>
+<tr><td><b>Cosine</b></td><td>vectors (often vectorised text)</td><td>A·B / (‖A‖‖B‖) — the angle only, not the length</td><td>−1 to 1</td></tr>
+<tr><td><b>Jaccard</b></td><td>sets</td><td>|A ∩ B| / |A ∪ B|</td><td>0 to 1</td></tr>
+<tr><td><b>Pearson ρ</b></td><td>numeric</td><td><b>linear</b> relationship</td><td>−1 to 1</td></tr>
+<tr><td><b>Spearman ρ<sub>s</sub></b></td><td>ranks / ordinal</td><td>Pearson on the ranks ⟹ <b>monotonic</b> relationship; no linearity or normality needed</td><td>−1 to 1</td></tr>
+</table>
+<div class="sticky"><b>Turn a correlation into a distance:</b> d = 1 − ρ. Then ρ = 1 ⟹ d = 0, and ρ = −1 ⟹ d = 2.</div>
+
+<h3>4. Where they are used in finance</h3>
+<ul>
+<li><b>ML building blocks:</b> clustering, classification, anomaly detection. In search engines they rank documents against a query; in recommender systems they find "items like this one".</li>
+<li><b>Time series:</b> DTW compares price or macro series even when one leads the other.</li>
+<li><b>Risk / diversification:</b> group assets with similar risk profiles, then spread exposure across groups.</li>
+<li><b>Algorithmic trading:</b> find stocks that historically moved together (pairs).</li>
+<li><b>Anomaly detection:</b> unusual trading activity, possible fraud.</li>
+<li><b>Prediction:</b> link patterns in indicators or news sentiment to price moves.</li>
+</ul>
+
+<h3>5. Worked example — two stocks, five days</h3>
+<table>
+<tr><th>Day</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
+<tr><td>A</td><td>0.02</td><td>−0.01</td><td>0.03</td><td>0.01</td><td>−0.02</td></tr>
+<tr><td>B</td><td>0.03</td><td>0.01</td><td>0.02</td><td>0.00</td><td>−0.01</td></tr>
+<tr><td>A − B</td><td>−0.01</td><td>−0.02</td><td>0.01</td><td>0.01</td><td>−0.01</td></tr>
+</table>
+<div class="box example"><span class="tag">✏️ Calculations</span>
+<div class="eq">Euclidean = √(0.0001 + 0.0004 + 0.0001 + 0.0001 + 0.0001) = √0.0008 ≈ <b>0.0283</b></div>
+<div class="eq">Manhattan = 0.01 + 0.02 + 0.01 + 0.01 + 0.01 = <b>0.06</b></div>
+<div class="eq">A·B = 0.0006 − 0.0001 + 0.0006 + 0 + 0.0002 = 0.0013 &nbsp;|&nbsp; ‖A‖ = √0.0019 ≈ 0.0436 &nbsp;|&nbsp; ‖B‖ = √0.0015 ≈ 0.0387</div>
+<div class="eq">Cosine = 0.0013 / (0.0436 × 0.0387) ≈ <b>0.77</b></div>
+<p>Small distances + cosine 0.77 ⟹ the two stocks usually move in the <b>same direction</b>, but not by the same amount.</p>
+<pre><code>np.sqrt(np.sum((a - b)**2))          # Euclidean
+np.sum(np.abs(a - b))                # Manhattan
+np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b))   # cosine</code></pre>
+</div>
+<div class="alert"><span class="tag">⚠️ Caveat</span> Five days is far too little data for a real conclusion — use a long sample and other metrics too.</div>
+<div class="sticky blue"><b>My note — cosine vs correlation.</b> Pearson correlation = cosine similarity of the <b>de-meaned</b> vectors. On raw returns (means ≈ 0) the two are close, but not identical.</div>
+
+<h3>6. How to choose a measure</h3>
+<table>
+<tr><th>If…</th><th>use…</th></tr>
+<tr><td>continuous numbers</td><td>Euclidean / Manhattan / Minkowski, or Pearson / Spearman for relationships</td></tr>
+<tr><td>categories / sets</td><td>Jaccard</td></tr>
+<tr><td>text, and meaning matters</td><td>WMD (or cosine on TF-IDF / embeddings)</td></tr>
+<tr><td>time series with shifts or speed changes</td><td>DTW</td></tr>
+<tr><td>outliers present</td><td>Manhattan rather than Euclidean</td></tr>
+<tr><td>linear relationship</td><td>Pearson; monotonic / non-linear ⟹ Spearman</td></tr>
+<tr><td>want to find differences / outliers</td><td>a distance; want to group similar items ⟹ a coefficient</td></tr>
+</table>
+
+<h3>7. Textual data = alternative data</h3>
+<div class="box def"><span class="tag">📘 Definitions</span>
+<p><b>Alternative data</b> = non-traditional sources (not market prices or financial statements) used to get investment insight.</p>
+<p><b>Textual data</b> = news, social media posts, earnings-call transcripts, company filings, regulatory documents, customer reviews…</p></div>
+<p>Text can reveal <mark>market sentiment</mark>, <mark class="g">company performance &amp; strategy</mark>, <mark class="p">emerging risks</mark>, and complements traditional data.</p>
+
+<h4>Main text-analysis techniques</h4>
+<ul>
+<li><b>TF-IDF</b> — weights words that are frequent in one document but rare across the corpus.</li>
+<li><b>Word embeddings</b> (Word2Vec, GloVe, FastText) — dense vectors; similar meaning ⟹ nearby vectors.</li>
+<li><b>Sentiment analysis</b> — lexicon-based (word lists with scores) or ML-based (classifier on labelled data).</li>
+<li><b>Topic modelling</b> (LDA, NMF) — find groups of co-occurring words = hidden themes.</li>
+<li><b>Named Entity Recognition</b> — tag people, companies, places, dates, money amounts.</li>
+<li><b>Text classification</b> — assign labels (news category, spam, review sentiment).</li>
+</ul>
+<p class="doodle">In practice these are combined: TF-IDF for important words + embeddings for meaning + sentiment for tone.</p>
+
+<h3>8. TF-IDF — definition</h3>
+<div class="formula"><span class="tag">🧮 Term Frequency × Inverse Document Frequency</span>
+<div class="eq">TF(t, d) = (count of t in d) / (total terms in d)</div>
+<div class="eq">IDF(t) = log( N / n<sub>t</sub> ) &nbsp;&nbsp; N = # documents, n<sub>t</sub> = # documents containing t</div>
+<div class="eq">TF-IDF(t, d) = TF(t, d) × IDF(t)</div></div>
+<ul>
+<li>A term in <b>every</b> document ⟹ IDF = log 1 = <b>0</b> ⟹ carries no information.</li>
+<li>A <b>rare</b> term ⟹ high IDF ⟹ distinctive for the documents that contain it.</li>
+</ul>
+
+<h3>9. Why TF-IDF is useful</h3>
+<ul class="chk">
+<li><b>Relevance:</b> separates filler words ("the", "is") from informative ones ⟹ better search ranking.</li>
+<li><b>Feature selection / dimensionality reduction:</b> high-score terms are the features worth keeping ⟹ cheaper computation.</li>
+<li><b>Semantic similarity:</b> documents with similar TF-IDF profiles tend to be about the same thing.</li>
+<li><b>Versatile:</b> classification, clustering, summarisation, topic modelling; language-agnostic.</li>
+</ul>
+<h4>Finance applications</h4>
+<table>
+<tr><th>Area</th><th>Idea</th><th>Example</th></tr>
+<tr><td>Sentiment</td><td>score news, posts, call transcripts</td><td>hedge fund trades on short-term sentiment shifts</td></tr>
+<tr><td>Alternative data</td><td>extract key facts from filings, patents, websites</td><td>spot innovative firms from patent text</td></tr>
+<tr><td>Risk management</td><td>track TF-IDF of risk words (regulation, downturn, disaster)</td><td>early warning for a risk manager</td></tr>
+<tr><td>Portfolio optimisation</td><td>diversify by text similarity of business descriptions</td><td>find hidden overlap between holdings</td></tr>
+<tr><td>Algorithmic trading</td><td>news- / sentiment-driven signals</td><td>HFT reacting to headlines</td></tr>
+</table>
+
+<h3>10. Worked example — four "Acme Corp." headlines</h3>
+<ol>
+<li>"Acme Corp. announces record profits, stock surges."</li>
+<li>"Acme Corp. faces regulatory scrutiny, shares decline."</li>
+<li>"Market volatility impacts Acme Corp. earnings."</li>
+<li>"Acme Corp. expands into new markets, analysts optimistic."</li>
+</ol>
+<p><b>Steps:</b> tokenise → lowercase → drop stop words &amp; punctuation → TF → IDF → multiply.</p>
+<div class="box example"><span class="tag">✏️ Headline 1 by hand (7 tokens)</span>
+<ul>
+<li>TF = 1/7 for every token.</li>
+<li>"acme", "corp" appear in all 4 headlines ⟹ IDF = log(4/4) = 0 ⟹ TF-IDF = 0.</li>
+<li>"announces", "record", "profits", "surges", "stock" appear only here ⟹ IDF = log 4 ⟹ TF-IDF = (1/7)·log 4.</li>
+</ul>
+<p>The positive words carry the weight ⟹ the headline's tone is positive.</p></div>
+<p class="doodle">(Correction to the notebook: it writes IDF("stock") = log(4/2). But "stock" is only in headline 1 — headline 2 says "shares" — so it is log(4/1) = log 4, the same as the other rare words.)</p>
+
+<h4>With scikit-learn</h4>
+<pre><code>vectorizer = TfidfVectorizer(stop_words='english')
+tfidf_matrix = vectorizer.fit_transform(headlines)   # rows = headlines, cols = vocabulary
+feature_names = vectorizer.get_feature_names_out()   # 21 words, alphabetical
+pd.DataFrame(tfidf_matrix.toarray(), columns=feature_names,
+             index=["Headline1","Headline2","Headline3","Headline4"])</code></pre>
+<ul>
+<li>Score of "profits" in headline 1 = <b>0.4247</b>; "acme" / "corp" = <b>0.2216</b> (not 0!).</li>
+<li>Note "market" and "markets" are <b>separate columns</b> — no lemmatisation here.</li>
+</ul>
+<div class="sticky blue"><b>My note — why sklearn's numbers differ from the hand formula.</b> By default <code>TfidfVectorizer</code> uses <b>raw counts</b> as TF, a <b>smoothed</b> IDF = ln((1 + N)/(1 + n<sub>t</sub>)) + 1, and then <b>L2-normalises</b> each row.<br>
+Check for headline 1: rare words get IDF = ln(5/2) + 1 = 1.916; acme/corp get ln(5/5) + 1 = 1. Row norm = √(5·1.916² + 2·1²) = 4.512.<br>
+⟹ profits = 1.916/4.512 = <b>0.4247</b> ✓ and acme = 1/4.512 = <b>0.2216</b> ✓. The "+1" is why words found everywhere don't drop to zero.</div>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Search Engine Data</h2>
+  <div class="kw">🔑 Keywords: Google Trends • pytrends • Interest over Time / by Region • Related Queries (Top vs Rising) • LSA • SVD • Lemmatisation • CountVectorizer vs TfidfVectorizer • Cosine • Jaccard</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; pytrends calls hit Google's rate limit in the VM — 429 TooManyRequests — so some outputs are the saved ones from 2024.)</p>
+
+<h3>1. What is search engine data?</h3>
+<p>Information created as users interact with search engines — what people search for, where and when. Two ways to get it: <b>APIs</b> from the engines (Google Trends, Bing) or <b>alternative-data vendors</b>.</p>
+<table>
+<tr><th>Use</th><th>Example</th></tr>
+<tr><td>Sentiment</td><td>rising searches for "Tesla stock price" ⟹ maybe growing bullishness</td></tr>
+<tr><td>Predictive modelling</td><td>train ML on historical search volume + other data</td></tr>
+<tr><td>Risk management</td><td>spikes in "economic recession", "market volatility"</td></tr>
+<tr><td>Algorithmic trading</td><td>buy when search volume for a stock's keywords rises</td></tr>
+</table>
+<p><b>TF-IDF fits in</b> by analysing the queries themselves, the pages returned by a search, and how term scores change over time (trend detection).</p>
+<div class="alert"><span class="tag">⚠️ Considerations</span> Search data is <b>noisy</b> and may not reflect true sentiment; there are <b>privacy</b> and ethics rules. Use it alongside other sources, never alone.</div>
+
+<h3>2. Google Trends with pytrends</h3>
+<p>Google Trends shows how often a term is searched <b>relative to all searches</b>, by region and language. <code>pytrends</code> is an unofficial Python wrapper that can:</p>
+<ul><li>fetch <b>interest over time</b>,</li><li>fetch <b>interest by region</b>,</li><li>find <b>related topics / queries</b> (top and rising).</li></ul>
+<pre><code>pytrends = TrendReq(hl='en-US', tz=360)
+pytrends.build_payload(["AAPL","TSLA","NVDA"], timeframe='2023-09-01 2024-09-01')  # or 'today 12-m'
+df = pytrends.interest_over_time()
+pytrends.interest_by_region()      # regions ranked, 0–100
+pytrends.related_queries()         # dict: [kw]['top'], [kw]['rising']</code></pre>
+
+<h4>What to look for in an interest-over-time plot</h4>
+<ul>
+<li><b>Trend</b> (up / down / flat) and <b>seasonality</b> (product launches, earnings seasons).</li>
+<li><b>Relative popularity</b> and <b>crossovers</b> between keywords.</li>
+<li><b>Volatility &amp; outliers</b> — then look up the news behind each spike.</li>
+<li><b>Correlation</b> between keywords, and with an index like the S&amp;P 500.</li>
+</ul>
+<div class="box example"><span class="tag">✏️ Sep 2023 – Sep 2024 result</span>
+<ul>
+<li><b>NVDA</b> spiked around <b>March 2024</b> (index ≈ 80; Blackwell GPU announcement) and again in <b>late August 2024</b> (Hot Chips, earnings).</li>
+<li>AAPL and TSLA fluctuate less. Typical pattern: TSLA peaks around April/July (earnings, announcements); AAPL around September (iPhone) and January (holidays).</li>
+<li>Interest by region for NVDA: Hong Kong 100, Taiwan 82, Israel 79, US 64, Singapore 61, Canada 56…</li>
+</ul></div>
+
+<h4>Related topics vs related queries</h4>
+<div class="split">
+<div class="box def"><span class="tag">🔝 Top</span>Most popular. Scored relative to the leader: 100 = most searched, 50 = half as often. ⟹ <b>broad, longer-term</b> picture (main themes, fundamentals).</div>
+<div class="box keypt"><span class="tag">🚀 Rising</span>Biggest <b>increase</b> since the previous period. "<b>Breakout</b>" = huge jump (new term). ⟹ <b>real-time</b> signals for sentiment trading and early risk warnings (lawsuits, recalls, investigations).</div>
+</div>
+<ul>
+<li>Portfolio optimisation and quant research: use <b>both</b>.</li>
+<li>A <b>shorter timeframe</b> works better for rising queries (catches short-term reactions).</li>
+<li>Example (two weeks before NVDA's Aug 2024 earnings): rising queries were dominated by <b>earnings</b> terms ("nvda earnings time today" = Breakout, "when does nvda report earnings", investor relations), searches in other languages (global interest), plus some <b>noise</b> (other tickers like LUNR, PDD, CRM).</li>
+</ul>
+
+<h3>3. Limitations of Google Trends</h3>
+<table>
+<tr><th>Issue</th><th>Why it matters</th></tr>
+<tr><td><b>Sampling</b></td><td>based on a sample of searches; method not disclosed ⟹ sampling noise</td></tr>
+<tr><td><b>Revisions</b></td><td>history can change when Google updates its processing</td></tr>
+<tr><td><b>Normalisation</b></td><td>scaled 0–100 to the peak <i>of the chosen window</i> ⟹ no absolute volume, and values change when the window changes</td></tr>
+<tr><td><b>Geographic granularity</b></td><td>detail varies by term and period</td></tr>
+<tr><td><b>External factors</b></td><td>media coverage, events, seasonality add bias</td></tr>
+<tr><td><b>Privacy</b></td><td>anonymised and aggregated, but still be careful with sensitive topics</td></tr>
+</table>
+
+<h3>4. Latent Semantic Analysis (LSA)</h3>
+<div class="box def"><span class="tag">📘 Definition</span>
+LSA analyses the relationship between a set of <b>documents</b> and the <b>terms</b> they contain by producing a smaller set of <b>concepts</b>. Assumption: words with similar meanings appear in similar pieces of text.</div>
+<ul>
+<li>A <b>document</b> = any unit of text you want to compare (sentence, post, article, product description…).</li>
+<li><b>Advantages:</b> hidden relationships, dimensionality reduction, better search/recommendation (meaning, not just keywords), topic modelling.</li>
+<li><b>Weakness:</b> handles <b>polysemy</b> (one word, many meanings) poorly; synonymy only partly.</li>
+</ul>
+<p>Financial engineers improve on the toy version with domain-chosen keywords, more data sources (news, filings, transcripts), NER / sentiment preprocessing, ensembles, and rigorous <b>backtesting</b>.</p>
+
+<h4>Preprocessing</h4>
+<ul>
+<li><b>Stop words</b> ("in", "and", "for") removed ⟹ less noise, smaller matrix.</li>
+<li><b>Stemming</b> chops affixes: playing → play, studies → <i>studi</i>, happily → <i>happi</i> (not always real words).</li>
+<li><b>Lemmatisation</b> maps to the dictionary form: studies → study, better → good. <mark>Preferred for financial text</mark> because it keeps meaning.</li>
+</ul>
+
+<h4>The 8 documents</h4>
+<ol>
+<li>Risk management in derivatives trading</li>
+<li>Portfolio optimization techniques and strategies</li>
+<li>Algorithmic trading and its impact on market efficiency</li>
+<li>Quantitative methods for financial modeling</li>
+<li>High-frequency trading and liquidity provision</li>
+<li>Integrating Derivatives into Portfolio Optimization Strategies</li>
+<li>High-Frequency Trading Strategies: Algorithmic Approaches and Market Impact</li>
+<li>Quantitative Methods for Algorithmic Trading and Portfolio Optimization</li>
+</ol>
+<pre><code>def preprocess_text(text):
+    text = re.sub(r'[^\w\s-]', '', text)          # drop punctuation, keep hyphens
+    tokens = nltk.word_tokenize(text.lower())
+    tokens = [lemmatizer.lemmatize(t) for t in tokens]
+    return [t for t in tokens if t not in set(stopwords.words('english'))]
+
+vectorizer = CountVectorizer(tokenizer=preprocess_text, token_pattern=None)
+tdm = pd.DataFrame(vectorizer.fit_transform(documents).toarray(),
+                   columns=vectorizer.get_feature_names_out()).T   # rows = 21 terms, cols = 8 docs</code></pre>
+<p>Example rows: "trading" appears in docs 1, 3, 5, 7, 8; "algorithmic" in 3, 7, 8. Document 1 = {derivative, management, risk, trading}.</p>
+
+<h3>5. LSA = SVD of the term–document matrix</h3>
+<div class="formula"><span class="tag">🧮 Factorisation</span>
+<div class="eq">A = U Σ Vᵀ</div>
+<p>One factor holds <b>document↔concept</b> weights, the other <b>term↔concept</b> weights, and Σ (diagonal singular values) says how important each concept is. Keep only the top k singular values ⟹ a k-dimensional <b>concept space</b> (like PCA).</p></div>
+<pre><code>lsa = TruncatedSVD(n_components=2, random_state=42)
+lsa_matrix = lsa.fit_transform(tdm)        # one 2-D point per TERM
+df_lsa = pd.DataFrame(lsa_matrix, index=tdm.index)</code></pre>
+<div class="alert"><span class="tag">⚠️ Why LSA output can change between runs</span>
+<ul><li><b>Rotation</b> freedom in the concept space.</li><li><b>Sign ambiguity</b> — a component and its negative mean the same thing.</li><li>Sensitivity to <b>small data changes</b>.</li><li><b>Random initialisation</b> of TruncatedSVD ⟹ fix <code>random_state</code>.</li></ul></div>
+
+<h4>Reading the result (2 components)</h4>
+<ul>
+<li><b>Columns</b> = concepts / components; <b>rows</b> = terms; <b>values</b> = coordinates = loadings (how much the term contributes to the concept).</li>
+<li>"trading" (1.93, −0.71) and "algorithmic" (1.49, −0.46) load highly on component 0 ⟹ comp 0 ≈ "algorithmic trading".</li>
+<li>Proposed clusters:
+  <ul>
+  <li><b>C1 Trading:</b> algorithmic, high-frequency, impact, market, trading (high comp 0, negative comp 1).</li>
+  <li><b>C2 Portfolio:</b> optimization = portfolio = (1.016, 1.344).</li>
+  <li><b>C3 Quant/derivatives:</b> derivative, method, quantitative.</li>
+  <li><b>C4 Risk/liquidity:</b> management, risk, liquidity, provision.</li>
+  <li>Distinct pair: <b>financial = modeling</b> (0.099, 0.155).</li>
+  </ul></li>
+<li>On the Plotly scatter the clusters are <b>not obvious</b> ⟹ eyeballing is subjective; use formal measures.</li>
+</ul>
+<div class="sticky blue"><b>My note — identical coordinates.</b> Terms that occur in exactly the same documents (impact &amp; market only in docs 3 and 7; financial &amp; modeling only in doc 4) have identical rows in the matrix, so LSA can never separate them.</div>
+
+<h3>6. Considerations &amp; limitations</h3>
+<h4>Choosing n_components</h4>
+<ul>
+<li>Start small (2, 3, 5) and increase until new components stop adding meaning.</li>
+<li>Small corpus ⟹ fewer components (avoid overfitting); big corpus ⟹ more.</li>
+<li>Judge <b>semantic coherence</b> of clusters; balance dimension reduction against information loss.</li>
+</ul>
+<h4>Limitation seen here</h4>
+<p>Cluster C1's terms all come from <b>document 7</b>. LSA groups terms by <b>co-occurrence</b>, so with a <b>small, homogeneous, sparse</b> corpus it finds document-level clusters rather than broad meaning.</p>
+<ul>
+<li>Still useful for: document summarisation / key-term extraction, dimensionality reduction, a basis for better models (e.g. <b>LDA</b>).</li>
+<li>Improve with: a bigger, more diverse corpus; careful preprocessing; <b>TF-IDF weighting</b> instead of raw counts; topic models like LDA.</li>
+</ul>
+
+<h3>7. Similarity measures on the LSA output</h3>
+<p class="doodle">Rule: don't rely on one similarity measure — each captures a different aspect.</p>
+<h4>a) Cosine between terms</h4>
+<ul>
+<li><b>C1:</b> all values ≈ 0.94–1.00. impact–market = 1 (identical vectors); algorithmic–trading = 0.999; high-frequency slightly lower.</li>
+<li><b>C4:</b> management–risk = 1, liquidity–provision = 1, cross pairs = 0.82.</li>
+</ul>
+<h4>b) Cosine between cluster centroids</h4>
+<pre><code>centroid_pair = df_lsa.loc[["financial","modeling"]].mean()
+centroids = [df_lsa.loc[c].mean() for c in clusters]
+cosine_similarity(centroid_pair.values.reshape(1,-1), centroid.values.reshape(1,-1))</code></pre>
+<table><tr><th>Pair vs</th><th>C1</th><th>C2</th><th>C3</th><th>C4</th></tr>
+<tr><td>cosine</td><td>0.084</td><td><b>0.997</b></td><td>0.961</td><td>0.056</td></tr></table>
+<p>⟹ "financial modeling" sits with the <b>portfolio</b> concept, then the quant/derivatives cluster.</p>
+<div class="sticky"><b>Careful:</b> in only 2 dimensions cosine looks at the angle alone, so points on the same ray from the origin score ≈ 1 even when they are far apart. Check distances too.</div>
+
+<h4>c) Cosine between documents (TF-IDF vectors)</h4>
+<pre><code>tfidf_matrix = TfidfVectorizer(tokenizer=preprocess_text, token_pattern=None).fit_transform(documents)
+cosine_similarity(tfidf_matrix)    # 8 × 8</code></pre>
+<div class="box keypt"><span class="tag">🎯 CountVectorizer vs TfidfVectorizer</span>
+<b>CountVectorizer</b> = raw term counts (local importance in a document). <b>TfidfVectorizer</b> = counts × IDF (importance relative to the whole corpus).</div>
+<ul>
+<li>Doc 3 – Doc 7 = <b>0.59</b> (algorithmic trading); Doc 2 – Doc 6 = <b>0.54</b> (portfolio optimisation).</li>
+<li>Doc 8 is a <b>bridge</b>: 0.42 with Doc 4, 0.36 with Doc 2, 0.32 with Doc 6, 0.26 with Doc 3.</li>
+<li>Docs 1 (risk management) and 5 (liquidity provision) are fairly independent (≈ 0.10 with others).</li>
+</ul>
+<p class="doodle">(The notebook's wording says 2–6 is "the most similar", but its own table shows 3–7 is higher: 0.589 &gt; 0.541.)</p>
+
+<h4>d) Jaccard between documents</h4>
+<pre><code>def jaccard_similarity(d1, d2):
+    t1, t2 = set(preprocess_text(d1)), set(preprocess_text(d2))
+    return len(t1 &amp; t2) / len(t1 | t2)</code></pre>
+<ul>
+<li>Doc 2–6 = 0.50 and Doc 3–7 = 0.50 (tie for highest); Doc 8 moderate with 2, 4 (0.25) and 6 (0.22); Docs 1 and 5 low.</li>
+<li>Same overall pattern as cosine, but <b>lower values</b>: Jaccard only counts overlap and ignores frequency and IDF.</li>
+</ul>
+
+<div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Applications of Alternative Data</h2>
+  <div class="kw">🔑 Keywords: Twitter Data • JSON / CSV • API Limits • IEEE DataPort • Time Zones • Retweets • Weekly Resampling • Data Gaps • Cashtags &amp; Hashtags • Regex • StockTwits • Bullish / Bearish Tags • Unix ms Timestamps</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; datasets: "Stock Market Tweets Data" (IEEE DataPort) and "SPY StockTwits messages" (figshare), both CC BY 4.0.)</p>
+
+<h3>1. Twitter data</h3>
+<ul>
+<li>Tweets, profiles, messages, trends, media, interactions — mostly delivered as <b>JSON</b> by the API; can be converted to CSV/TSV or stored in SQL / NoSQL (MongoDB) databases.</li>
+<li><b>Access limits:</b> rate limits, standard API ≈ last 7 days only, developer account + keys needed; the <b>Academic Research Track</b> gives more (needs a proposal).</li>
+<li><b>Bias:</b> over-represents active users and public opinions ⟹ not the whole investor population.</li>
+<li><b>Sparsity / quality:</b> check gaps, missing values, inconsistencies first.</li>
+<li><b>Ready-made datasets:</b> Kaggle (biggest community), figshare, Zenodo, Data.World, Hugging Face (NLP), IEEE DataPort (research), Mendeley Data, government agencies.</li>
+<li>Respect the <b>licence</b>, user <b>privacy</b> (anonymise) and <b>ethics</b> even for public data.</li>
+</ul>
+
+<h3>2. The tweet dataset</h3>
+<div class="box def"><span class="tag">📦 Stock Market Tweets Data (Taborda et al., IEEE DataPort)</span>
+<ul>
+<li>9 Apr – 16 Jul 2020; collected with #SPX500, the top-25 S&amp;P 500 companies and #stocks.</li>
+<li>ZIP with two CSVs (separator <code>;</code>): a 5,000-tweet random sample (1,300 hand-labelled positive / neutral / negative) and the remaining tweets.</li>
+<li>Combined: <b>928,673 rows</b> × [id, created_at, tweet_text, sentiment].</li>
+</ul></div>
+<pre><code>with zipfile.ZipFile('tweets.zip') as z: z.extractall('extracted_tweets')
+dfs = []
+for f in csv_files:
+    df = pd.read_csv(path, sep=';')
+    df = df.rename(columns={'full_text': 'tweet_text', 'text': 'tweet_text'})   # one common name
+    dfs.append(df)
+twitter_df = pd.concat(dfs, ignore_index=True)</code></pre>
+
+<h3>3. Time zones</h3>
+<p>"+00:00" in <code>created_at</code> ⟹ UTC. Convert to New York (handles daylight saving):</p>
+<pre><code>twitter_df['created_at'] = pd.to_datetime(twitter_df['created_at']).dt.tz_convert('America/New_York')
+# 2020-04-15 01:03:46+00:00  →  2020-04-14 21:03:46-04:00</code></pre>
+
+<h3>4. Retweets</h3>
+<pre><code>retweets_df  = twitter_df[ twitter_df['tweet_text'].str.startswith('RT')]   # 350,752
+remainder_df = twitter_df[~twitter_df['tweet_text'].str.startswith('RT')]   # 577,921</code></pre>
+<ul>
+<li>"RT" at the start marks a retweet. ~38% of rows are retweets.</li>
+<li>Row count ≠ number of unique tweets retweeted — one popular tweet can appear many times.</li>
+<li><b>Time-delay effect:</b> some retweets point to originals from slightly before the collection window.</li>
+</ul>
+
+<h3>5. Distribution over time &amp; the data gap</h3>
+<pre><code>weekly = twitter_df.set_index('created_at').resample('W-MON', label='left', closed='left').count()</code></pre>
+<ul>
+<li><code>'W-MON'</code> = weekly bins anchored on Monday; <code>label='left'</code> = label by the week's start; <code>closed='left'</code> = Monday is included in its own week.</li>
+<li>Weeks of <b>11 May and 18 May 2020 = 0 tweets</b>; 25 May is low. Daily plot ⟹ gap ≈ <b>10–27 May 2020</b> (collection problem or filtering).</li>
+<li><b>Imputation?</b> Simple: average of the days around the gap; advanced: time-series / ML models. Here the gap is too long and unpredictable, so it is <mark>left as it is</mark> — imputation would add bias.</li>
+</ul>
+
+<h3>6. Cashtags &amp; hashtags</h3>
+<pre><code>twitter_df['cashtags_hashtags'] = twitter_df['tweet_text'].str.findall(r'(?:\$|#)([a-zA-Z]+\.*[a-zA-Z]+)')
+twitter_df.explode('cashtags_hashtags')['cashtags_hashtags'].str.lower().value_counts().head(10)</code></pre>
+<table><tr><th>Regex piece</th><th>Meaning</th></tr>
+<tr><td><code>(?: … )</code></td><td>non-capturing group (match, don't store)</td></tr>
+<tr><td><code>\$|#</code></td><td>a literal $ or #</td></tr>
+<tr><td><code>[a-zA-Z]+</code></td><td>one or more letters</td></tr>
+<tr><td><code>\.*</code></td><td>dots allowed, e.g. $BRK.B</td></tr>
+<tr><td><code>( … )</code></td><td>capture only the symbol, without $ or #</td></tr></table>
+<p class="doodle">(Correction: <code>\.*</code> means zero <i>or more</i> dots — "zero or one" would be <code>\.?</code>. Also <code>[a-zA-Z]+…[a-zA-Z]+</code> needs at least 2 letters, so one-letter tickers like $F or $T are missed.)</p>
+<ul>
+<li><code>.explode()</code> turns each list into one row per tag ⟹ count tags.</li>
+<li>Top 10: stocks 262k, spx 191k, aapl 124k, spy 115k, amzn 108k, fb 86k, es 66k, stockmarket 65k, msft 62k, trading 60k.</li>
+<li>SPX, SPY (ETF) and ES (E-mini futures) all track the S&amp;P 500 — no surprise given how the data was collected.</li>
+</ul>
+
+<h3>7. Filtering tweets about SPY</h3>
+<pre><code>def contains_spy(text):
+    text = text.lower()
+    text = re.sub(r"[^a-zA-Z0-9 ]", "", text)
+    patterns = [r"\bspy\b", r"\$spy", r"#spy", r"\bspdr\b", r"\bs\&amp;p 500 etf\b", ...]
+    return any(re.search(p, text) for p in patterns)
+
+filtered_twitter_df = twitter_df[twitter_df['tweet_text'].apply(contains_spy)]   # 99,246 rows</code></pre>
+<ul><li><code>\b</code> = word boundary ⟹ "spy" matches, but "spying" does not.</li></ul>
+<div class="sticky blue"><b>My note — bugs in that function.</b><br>
+1) <code>re.sub(r"[^a-zA-Z0-9 ]", …)</code> removes <b>$, # and &amp;</b> before searching, so the cashtag, hashtag and "s&amp;p" patterns can never match. Only <code>\bspy\b</code> and <code>\bspdr\b</code> really work.<br>
+2) A missing comma between <code>r"\bsp500 etf\b"</code> and <code>r"\bspy etf\b"</code> joins them into one string (Python concatenates adjacent strings).<br>
+3) Removing punctuation glues words together ("SPX/SPY" → "spxspy"), so some mentions are lost.</div>
+
+<h3>8. StockTwits</h3>
+<ul>
+<li>"Twitter for traders": discussions organised by <b>cashtags</b> ($AAPL); community, follows, idea sharing.</li>
+<li>Key feature: users can tag a message <b>Bullish</b> or <b>Bearish</b> ⟹ ready-made labels for sentiment analysis, filtering and engagement.</li>
+<li><b>Cautions:</b> tags are <b>subjective</b>; <b>noise and manipulation</b> (pump and dump); sentiment <b>changes fast</b> ⟹ watch trends, not snapshots; verify with other sources.</li>
+<li><b>Access:</b> the public developer API is no longer available ⟹ enterprise partnerships, third-party vendors or public datasets.</li>
+</ul>
+
+<h3>9. The StockTwits dataset</h3>
+<div class="box def"><span class="tag">📦 SPY_stocktwits_messages.csv (Liu, figshare 2022)</span>
+3,261,867 SPY messages, 23 Mar 2020 – 6 Apr 2022. Columns: Sentence, Timestamp (Unix <b>ms</b>), DateTime, Sentiment (Bullish / Bearish / NaN).</div>
+<pre><code>stocktwits_df['DateTime'] = pd.to_datetime(stocktwits_df['DateTime'])
+mask = (stocktwits_df['DateTime'] &gt;= '2020-04-09') &amp; (stocktwits_df['DateTime'] &lt;= '2020-07-16')
+filtered_stocktwits_df = stocktwits_df[mask].copy()       # 564,588 rows (same window as the tweets)</code></pre>
+<p class="doodle">(Edge note: '2020-07-16' means midnight, so messages from 16 July itself are excluded.)</p>
+
+<h4>Two time columns — which one is right?</h4>
+<ul>
+<li><code>pd.to_datetime(Timestamp, unit='ms')</code> is always exactly <b>4 h ahead</b> of DateTime.</li>
+<li>⟹ Timestamp is UTC, DateTime is New York local time (EDT = UTC − 4 in summer).</li>
+</ul>
+<pre><code>filtered_stocktwits_df['DateTime_from_Timestamp'] = (
+    pd.to_datetime(filtered_stocktwits_df['Timestamp'], unit='ms', utc=True)
+      .dt.tz_convert('America/New_York'))</code></pre>
+<div class="keypt"><span class="tag">🎯 Unix time</span> Seconds (or ms, µs, ns) since 1 Jan 1970 00:00 UTC. Always check the unit and compare with another time column before trusting it.</div>
+
+<h3>10. Daily sentiment counts</h3>
+<pre><code>df.loc[df['Sentiment'].isnull(), 'Sentiment'] = 'Neutral'
+counts = (df.groupby([df['DateTime_from_Timestamp'].dt.date, 'Sentiment'])['Sentiment']
+            .count().unstack(fill_value=0)[['Bearish','Neutral','Bullish']])
+px.bar(counts, barmode='group', color_discrete_map={'Bearish':'red','Neutral':'grey','Bullish':'green'})</code></pre>
+<p class="doodle">Careful: NaN only means "no tag" — the user may still have an opinion. Calling it "Neutral" is a simplification.</p>
+
+<h3>11. Tickers in StockTwits</h3>
+<pre><code>df['tickers'] = df['Sentence'].str.findall(r'\$[a-zA-Z]+\.*[a-zA-Z]+')   # keeps the $ this time</code></pre>
+<p>Top: $SPY 553k, $QQQ 28k, $spy 13k (same ticker, lower case — the counts were not lowercased), $SPX 11k, $AAPL 11k, $DJIA, $DIA, $ES, $TSLA, $BA.</p>
+
+<h3>12. Twitter vs StockTwits</h3>
+<ul>
+<li>Same window: filtered tweets <b>99,246</b> vs StockTwits <b>564,588</b> ⟹ StockTwits much more active for SPY.</li>
+<li>Differences may come from <b>platform focus</b> and from different <b>collection / filtering</b> methods.</li>
+<li>Compare <b>normalised</b> or relative measures, not raw counts.</li>
+<li>Judge the Twitter gap (10–27 May) against the total volume, and report any scaling you apply.</li>
+</ul>
+
+<div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — Social Media</h2>
+  <div class="kw">🔑 Keywords: Social Network Sites • APIs • YouTube Data API v3 • Quota • Keyword Counting • Reddit / PRAW • Subreddits • NLTK • VADER • Tokenisation • Bull − Bear Index</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; the code needs your own API keys, so cells are not pre-run.)</p>
+
+<h3>1. A little history</h3>
+<p>SixDegrees.com (1997) was the first recognisable social network → Friendster, MySpace → Facebook. Facebook's <b>News Feed (2006)</b> made behaviour data far richer. Today social data is used in marketing, public health, political science and finance, mostly through <b>APIs</b>.</p>
+
+<h3>2. What is social media?</h3>
+<div class="box def"><span class="tag">📘 Three definitions</span>
+<ul>
+<li><b>boyd &amp; Ellison (2007)</b> — structure: web services that let you (1) build a public / semi-public <b>profile</b> in a bounded system, (2) list your <b>connections</b>, (3) view and traverse your and others' connections.</li>
+<li><b>Merriam-Webster</b> — communication: electronic communication through which users form <b>online communities</b> to share information, ideas, messages and content.</li>
+<li><b>Cambridge</b> — technology: websites and programs for communicating and sharing on the internet by computer or phone.</li>
+</ul></div>
+<p><b>Aspects:</b> profiles &amp; connections • communities • content sharing • platforms • user-generated content • interactivity • virtual networks • expression. <mark>Each one is a data-generating process</mark> (e.g. profiles ⟹ demographics, network; communities ⟹ membership and interaction patterns).</p>
+<p>For finance the key part is <b>user-generated content</b>: text (posts, comments), sentiment / opinion, multimedia.</p>
+<ul>
+<li>Market sentiment • short-term price prediction • <b>news spreads faster</b> than on traditional media • early risk and reputation warnings • <b>crypto</b> (online communities matter a lot).</li>
+</ul>
+
+<h3>3. YouTube — quantifying sentiment around the 2020 crash</h3>
+<p><b>Setup:</b> Google account → Google Cloud project → enable <b>YouTube Data API v3</b> → create an <b>API key</b>.</p>
+<div class="alert"><span class="tag">⚠️ Key considerations</span>
+<ul>
+<li><b>Quota:</b> limited free requests per day — run out and you wait until the next day.</li>
+<li><b>Keywords:</b> pick terms relevant to that event (recession, unemployment, crash, stimulus, crisis, inflation).</li>
+<li><b>Channels:</b> reputable, consistent (example: CNBC).</li>
+<li><b>Analysis:</b> count keywords, then compare with the S&amp;P 500.</li>
+</ul></div>
+<p><b>Workflow (functions in the notebook):</b></p>
+<ol>
+<li><code>get_channel_id_by_name</code> — search endpoint, type=channel ⟹ channelId.</li>
+<li><code>initialize_youtube</code> — <code>build('youtube','v3', developerKey=…)</code>.</li>
+<li><code>get_videos</code> — <code>search().list(channelId, publishedAfter/Before, maxResults=50, type='video')</code>, paging with <code>list_next</code>.</li>
+<li><code>get_comments</code> — <code>commentThreads().list(videoId, maxResults=100)</code>; catch the 403 <b>commentsDisabled</b> error and skip.</li>
+<li><code>filter_and_count_comments</code> — a 0 for every day in the window, then +1 for each comment containing any keyword (lowercased).</li>
+<li>Resample daily → <b>7-day rolling sum</b> → bar chart, with the S&amp;P 500 (^GSPC via yfinance) on a twin axis.</li>
+</ol>
+<p>Window: 1 Jan – 30 May 2020. Note: this cell can take ~20 minutes.</p>
+<ul>
+<li>A comment's JSON includes <code>likeCount</code> (weight popular comments more) and <code>totalReplyCount</code> (controversial / interesting topics).</li>
+<li><b>Result:</b> crisis-word mentions rise from March 2020 as the S&amp;P 500 falls ⟹ rising public concern. Logic: these words are rarely used without a reason, so unusually many mentions = sentiment.</li>
+</ul>
+<div class="sticky blue"><b>My notes on the code.</b><br>
+1) The main cell uses <code>channel_id</code>, which is just the last value left over from the loop — for several channels, loop over <code>CHANNEL_IDs</code>.<br>
+2) Newer yfinance versions adjust prices by default and have no 'Adj Close' column — use <code>['Close']</code> or set <code>auto_adjust=False</code>.<br>
+3) <code>any(keyword in text)</code> is substring matching: "crash" also matches "crashed", and a comment counts once however many keywords it has.<br>
+4) Never commit a real API key to a public repo.</div>
+<div class="box example"><span class="tag">📝 Exercise 1</span> Choose an asset and a period with big events, choose keywords and channels, follow the same workflow, plot, and post a "what we see" analysis in the forum.</div>
+
+<h3>4. Reddit — crypto sentiment</h3>
+<ul>
+<li>Register an app ⟹ <b>client_id, client_secret, user_agent</b>; use <b>PRAW</b>.</li>
+<li>The API was built for <b>moderators, not analysts</b> ⟹ effectively only the <b>recent past</b> (here: last 30 days) ⟹ results change every run.</li>
+<li><mark class="p">Don't spam the download cell</mark> — the app gets restricted (fix = new app). Sentiment data is not free!</li>
+<li>Sentiment and price don't always agree (manipulation, external news, regulation).</li>
+</ul>
+<pre><code>reddit = praw.Reddit(client_id=..., client_secret=..., user_agent=..., check_for_async=False)
+for s in reddit.subreddit('cryptocurrency').new(limit=None):
+    if s.created_utc &lt; start_date: break          # stop at posts older than 30 days
+    s.comments.replace_more(limit=0)               # drop "load more comments" stubs
+    for c in s.comments.list(): comments.append({'text': c.body, 'created_utc': ..., ...})</code></pre>
+<div class="split">
+<div class="box ex example"><span class="tag">🐂 Bull words</span>bull, bullish, moon, lambo, hodl, buy, long, uptrend, breakout, rally</div>
+<div class="box alert"><span class="tag">🐻 Bear words</span>bear, bearish, crash, dip, sell, short, downtrend, correction, dump, fud</div>
+</div>
+
+<h4>NLTK tools</h4>
+<ul>
+<li><b>VADER</b> (Valence Aware Dictionary and sEntiment Reasoner) — a <b>rule-based lexicon</b> tuned for social media.</li>
+<li><b>SentimentIntensityAnalyzer</b> — <code>sia.polarity_scores(text)</code> ⟹ neg / neu / pos / <b>compound</b> (−1 … +1). The lesson uses compound.</li>
+<li><b>word_tokenize</b> — splits text into tokens.</li>
+</ul>
+<div class="box keypt"><span class="tag">🎯 Exercise 2 — split(" ") vs word_tokenize</span>
+<b>Tokenisation</b> = cutting text into units (tokens) that a model can count or score.<br>
+<code>"BTC can't dip, can it? $BTC to 100k!".split(" ")</code> ⟹ ['BTC', "can't", 'dip,', 'can', 'it?', '$BTC', 'to', '100k!'] — punctuation stays glued to words.<br>
+<code>word_tokenize(…)</code> ⟹ ['BTC', 'ca', "n't", 'dip', ',', 'can', 'it', '?', '$', 'BTC', 'to', '100k', '!'] — punctuation becomes separate tokens, and contractions are split (Treebank rules: can't → ca + n't). So with split, "dip," would <b>not</b> match the bear keyword "dip"; with word_tokenize it does.</div>
+
+<h4>Two sentiment indices vs BTC-USD</h4>
+<pre><code>text_df['tokenized']  = text_df['text'].apply(word_tokenize).apply(lambda x: [w.lower() for w in x])
+text_df['bull_count'] = text_df['tokenized'].apply(lambda x: sum(w in bull_keywords for w in x))
+text_df['bear_count'] = text_df['tokenized'].apply(lambda x: sum(w in bear_keywords for w in x))
+text_df['sia'] = text_df['text'].apply(lambda x: sia.polarity_scores(x)['compound'])
+
+smooth_sia = text_df[['sia']].resample('D').mean().rolling('7D').mean()            # index 1
+daily = text_df[['bull_count','bear_count']].resample('D').sum()
+bull_minus_bear = (daily['bull_count'] - daily['bear_count']).rolling('7D').mean() # index 2</code></pre>
+<p>Both indices are plotted against <b>BTC-USD</b> on twin axes.</p>
+<div class="box example"><span class="tag">📝 Exercise 3</span> Same subreddit, your own keywords (altcoins, meme coins…); estimate sentiment with both NLTK and manual counting; post results.</div>
+
+<h3>5. Conclusion</h3>
+<p>Free APIs (YouTube, Reddit) + simple methods (keyword counts, VADER) already let you <b>extract, quantify and visualise</b> sentiment. But good sentiment data is <b>hard to find and usually expensive</b>, so choose periods, channels and subreddits carefully.</p>
+
+<div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READINGS L1 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 1: Distance Measures &amp; Vector Semantics</h2>
+  <div class="kw">Leskovec, Rajaraman &amp; Ullman, <i>Mining of Massive Datasets</i>, §3.5 Distance Measures • Jurafsky &amp; Martin, <i>Speech and Language Processing</i>, ch. 6 Vector Semantics and Embeddings</div>
+</div>
+
+<div class="reading"><span class="tag">📘 MMDS §3.5 — Distance measures</span>
+<ul>
+<li>A <b>distance measure</b> d(x, y) on a space must satisfy four axioms:
+  <ol><li>d(x, y) ≥ 0 (no negative distances)</li><li>d(x, y) = 0 ⟺ x = y</li><li>d(x, y) = d(y, x) (symmetry)</li><li>d(x, y) ≤ d(x, z) + d(z, y) (<b>triangle inequality</b>)</li></ol></li>
+<li><b>Euclidean space, L<sub>r</sub>-norm:</b> d = (Σ|x<sub>i</sub> − y<sub>i</sub>|<sup>r</sup>)<sup>1/r</sup>. r = 2 ⟹ Euclidean; r = 1 ⟹ Manhattan; r → ∞ ⟹ <b>L<sub>∞</sub> = max<sub>i</sub>|x<sub>i</sub> − y<sub>i</sub>|</b>.
+  <br>Example (2, 7) vs (6, 4): L2 = √(16 + 9) = 5, L1 = 4 + 3 = 7, L∞ = 4.</li>
+<li><b>Jaccard distance</b> d(x, y) = 1 − SIM(x, y) = 1 − |x ∩ y|/|x ∪ y| for sets. It is a true distance (the triangle inequality follows from minhashing: d = probability that a random minhash gives different values).</li>
+<li><b>Cosine distance</b> = the <b>angle</b> between the vectors (0°–180°; for non-negative vectors 0°–90°). Vectors with the same direction are the same point, so multiplying a vector by a constant doesn't change the distance. Triangle inequality holds: rotating x→z then z→y can't be shorter than x→y directly.</li>
+<li><b>Edit distance</b> (strings) = smallest number of single-character <b>insertions and deletions</b> to turn x into y.
+  <div class="eq">d(x, y) = |x| + |y| − 2·|LCS(x, y)|</div>
+  Example: x = abcde, y = acfdeg ⟹ LCS = acde (4) ⟹ d = 5 + 6 − 8 = <b>3</b> (delete b, insert f, insert g).</li>
+<li><b>Hamming distance</b> (vectors) = number of positions where they differ. 10101 vs 11110 ⟹ <b>3</b>. Usually for Boolean vectors of equal length.</li>
+<li>Some things are <i>not</i> distances: e.g. similarities (bigger = closer) and measures that break the triangle inequality.</li>
+</ul></div>
+
+<div class="reading"><span class="tag">📘 SLP ch. 6 — Vector semantics &amp; embeddings</span>
+<ul>
+<li><b>Distributional hypothesis:</b> words in similar contexts have similar meanings — "you shall know a word by the company it keeps".</li>
+<li><b>Lexical semantics</b> ideas: lemmas vs senses, synonymy, word <b>similarity</b> vs <b>relatedness</b> (coffee–cup are related, not similar), semantic fields, connotation (valence, arousal, dominance).</li>
+<li><b>Vector semantics:</b> represent a word as a point in space. Two kinds:
+  <ul><li><b>Sparse</b> long vectors (counts, TF-IDF, PPMI) — dimension = vocabulary size.</li>
+  <li><b>Dense</b> short vectors (<b>embeddings</b>, 50–1000 dims) — word2vec, GloVe, fastText.</li></ul></li>
+<li><b>Term–document matrix</b>: rows = words, columns = documents ⟹ document vectors (used in information retrieval). <b>Term–term (word–context) matrix</b>: counts of words in a ±k word window ⟹ word vectors.</li>
+<li><b>Cosine</b> = normalised dot product; raw dot product favours long, frequent vectors. For counts (non-negative) cosine is between 0 and 1.</li>
+<li><b>TF-IDF</b> in the book: tf = log<sub>10</sub>(count + 1), idf = log<sub>10</sub>(N / df). Words in every document (like "good" in all of Shakespeare's plays) get idf = 0.</li>
+<li><b>PMI</b> = log<sub>2</sub>[P(w, c) / (P(w)·P(c))] — do word and context co-occur more than chance? <b>PPMI</b> = max(PMI, 0), because negative values are unreliable. PMI is biased towards rare events ⟹ fix with smoothing (e.g. raise context counts to the power 0.75).</li>
+<li><b>Word2vec (skip-gram with negative sampling):</b> train a classifier "is c a real context word of w?". Positives = real neighbours, negatives = random words (k per positive, picked by weighted unigram frequency). Learn two matrices W (target) and C (context) by gradient descent; P(+|w,c) = σ(c·w). Embedding = w (or w + c).</li>
+<li>Variants: <b>fastText</b> (sub-word n-grams ⟹ handles unknown and rare words), <b>GloVe</b> (global co-occurrence ratios).</li>
+<li><b>Properties:</b> small windows ⟹ syntactic / similar words; large windows ⟹ topically related words. <b>Analogies</b> via parallelograms: king − man + woman ≈ queen. Embeddings shift over time (historical semantics).</li>
+<li><b>Bias:</b> embeddings learn and can amplify stereotypes from the training text (e.g. gender and occupations) ⟹ allocational and representational harms; debiasing is only partly successful.</li>
+<li><b>Evaluation:</b> correlation with human similarity ratings (e.g. WordSim-353, SimLex-999) and analogy tests.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#l4">← Lessons</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r2">Next: Readings L2 →</a></div>
+
+<!-- ================= READINGS L2 ================= -->
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 2: Google Trends &amp; Markets</h2>
+  <div class="kw">Preis, Moat &amp; Stanley (2013) <i>Scientific Reports</i> • Challet &amp; Bel Hadj Ayed (2014) arXiv:1307.4643 • Aslanidis, Bariviera &amp; López (2022) <i>Finance Research Letters</i></div>
+</div>
+
+<div class="reading"><span class="tag">📘 Preis, Moat &amp; Stanley — "Quantifying Trading Behavior in Financial Markets Using Google Trends"</span>
+<ul>
+<li><b>Data:</b> weekly Google search volume for <b>98 finance-related terms</b> (some suggested by Google Sets), Jan 2004 – Feb 2011; DJIA close on the first trading day of each week.</li>
+<li><b>Signal:</b> Δn(t − 1, Δt) = last week's search volume − the average of the previous Δt weeks.</li>
+</ul></div>
+<div class="formula"><span class="tag">🧮 "Google Trends strategy"</span>
+<div class="eq">Δn &gt; 0 (more searching) ⟹ <b>SELL</b> DJIA at the close of the first trading day of week t, buy back one week later</div>
+<div class="eq">Δn &lt; 0 ⟹ <b>BUY</b> DJIA, sell one week later</div></div>
+<div class="reading"><ul>
+<li>Log returns, transaction costs ignored (at most 104 trades a year); Δt = 1…6 weeks.</li>
+<li><b>Best term: "debt"</b>, Δt = 3 ⟹ portfolio up <b>326%</b> vs <b>16%</b> buy-and-hold. A strategy using DJIA price changes as the signal earned 33%.</li>
+<li>Compared with 10,000 <b>random strategies</b>: the average of the 98 US strategies was 0.60 standard deviations above random (t = 8.65, p &lt; 0.001).</li>
+<li><b>Financial relevance:</b> terms that appear more often in the Financial Times did better (Kendall τ = 0.275). US search data beat global data ⟹ investors focus on their home market.</li>
+<li><b>Interpretation:</b> rising searches for financial terms tend to <b>come before market falls</b> — people gather information before they sell (concern ⟹ selling). Real profits would be lower after costs.</li>
+</ul></div>
+
+<div class="reading"><span class="tag">📘 Challet &amp; Bel Hadj Ayed — "Predicting financial markets with Google Trends and not so random keywords"</span>
+<ul>
+<li><b>Critical replication.</b> Uses <b>SPY</b> (tradeable) rather than the DJIA index, with weekly returns aligned to Google's weeks and 2 bp transaction costs.</li>
+<li><b>Backtest biases they list:</b> tool bias (modern methods on old data); Google Trends data not reliably available back then; revisions, format changes, rounding; survivorship bias; untradeable indices; <mark>keywords chosen with hindsight</mark> (FT 2004–2011 = future information); coding errors (time shifts); no out-of-sample period; data snooping / parameter tuning; ignored fees.</li>
+<li><b>Random keyword test:</b> ~200 illnesses, 100 classic cars, 100 arcade games (all known before 2004). Some random words do as "well" as finance words (e.g. "Moon Patrol" t ≈ 2.7 vs "debt" t ≈ 2.3) — about what chance predicts.</li>
+<li>With an <b>industry-grade backtest</b> (non-linear ML, cross-validation, inputs = SVI, lags, moving averages, past returns): finance keywords give <b>no more predictive power than random keywords</b>.</li>
+<li>But <b>well-chosen keywords on suitable assets</b> gave modest, robust profits ⟹ the Preis intuition survives, the headline numbers don't. They suggest Wikipedia page views may be more promising.</li>
+<li><b>Lesson for us:</b> keyword choice is crucial, and always check for look-ahead bias and data snooping.</li>
+</ul></div>
+
+<div class="reading"><span class="tag">📘 Aslanidis, Bariviera &amp; López — "The link between cryptocurrencies and Google Trends attention"</span>
+<ul>
+<li>Crypto is "digitally native", so investors look for information online ⟹ Google searches = <b>attention</b>.</li>
+<li>They build a <b>Google Trends Cryptocurrency index</b> (crypto-specific search terms) and study <b>five cryptocurrencies</b>.</li>
+<li>A <b>general</b> Google Trends uncertainty index (Castelnuovo &amp; Tran, 2017) is <b>not</b> related to crypto ⟹ attention must be market-specific.</li>
+<li>Method: <b>transfer entropy</b> (directional information flow) and tail-dependence analysis.</li>
+<li><b>Findings:</b> <mark>bidirectional</mark> information flow between attention and returns, up to <b>six days</b>; the flow from <b>volatility → attention</b> is larger than the reverse; significant <b>tail dependence</b> between returns and attention.</li>
+<li>Results hold for all five coins, different sub-periods and different index compositions.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#r1">← Readings L1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r3">Next: Readings L3 →</a></div>
+
+<!-- ================= READINGS L3 ================= -->
+<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 3: Tweet &amp; StockTwits Sentiment</h2>
+  <div class="kw">Taborda, de Almeida, Dias, Batista &amp; Ribeiro (2023) <i>J. of Information Science</i> — SA-MAIS • Liu, Leu &amp; Holst (2023) <i>PeerJ Computer Science</i> 9:e1403</div>
+</div>
+
+<div class="reading"><span class="tag">📘 SA-MAIS — Hybrid automatic sentiment analyser for stock market</span>
+<ul>
+<li><b>Problem:</b> stock tweets are short and full of domain-specific language ⟹ general tools struggle.</li>
+<li><b>Data:</b> the <b>same tweet dataset as Lesson 3</b> (~928k tweets, 9 Apr – 16 Jul 2020, top-25 S&amp;P 500 companies, $SPX, #stocks). <b>2,100</b> tweets labelled positive / neutral / negative by two experts (Cohen's κ = 0.88).</li>
+<li><b>Step 1 — update the lexicon:</b> take the most frequent words missing from the <b>Loughran–McDonald</b> (LMcD) finance dictionary; from the top 500, manually keep 36 sentiment words (23 positive like "buy", "bull"; 13 negative like "short", "bear") ⟹ <b>LMcD20</b>.</li>
+<li><b>Step 2 — combine with a general tool:</b></li>
+</ul>
+<div class="formula"><span class="tag">🧮 Hybrid score</span>
+<div class="eq">P<sub>1</sub> = (W<sub>pos</sub> − W<sub>neg</sub>) / (W<sub>pos</sub> + W<sub>neg</sub>) &nbsp;(0 if no lexicon word)</div>
+<div class="eq">P = (1 − λ)·P<sub>0</sub> + λ·P<sub>1</sub>, &nbsp; P<sub>0</sub> = VADER score ∈ [−1, 1], best λ = 0.5</div></div>
+<ul>
+<li><b>Results (weighted average recall):</b> VADER alone ≈ 64%, LMcD20 alone ≈ 66% (≈ 11 points above the original LMcD), <b>SA-MAIS ≈ 72%</b>. It beat TextBlob, Stanza, BERTweet, Twitter-RoBERTa and FinBERT on this data. F1: positive 0.74, negative 0.74, neutral 0.68.</li>
+<li><b>Takeaway:</b> a lightweight hybrid (general + updated domain lexicon) can beat heavy pre-trained models on short financial text.</li>
+<li><b>Limits:</b> small labelled set, unigrams only, no live testing.</li>
+</ul></div>
+
+<div class="reading"><span class="tag">📘 Liu, Leu &amp; Holst — Stock price movement prediction with StockTwits sentiment, FinBERT &amp; ensemble SVM</span>
+<ul>
+<li><b>Data:</b> SPY only (most discussed). StockTwits ≈ 3.06M messages, 1 Apr 2020 – 28 Feb 2022 (1.33M user-tagged bullish/bearish, 1.73M untagged — the same family as the Lesson 3 figshare dataset). Test set: Apr 2021 – Feb 2022.</li>
+<li><b>Target:</b> 1 if SPY's price at <b>12:00 EST</b> &gt; the open, else 0 (intraday direction).</li>
+<li><b>Sentiment:</b> <b>FinBERT</b> (BERT pre-trained on financial text) labels <b>all</b> messages positive / negative / <b>neutral</b>, so untagged messages are used too.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Sentiment index</span>
+<div class="eq">S = (M<sub>pos</sub> − M<sub>neg</sub>) / (M<sub>pos</sub> + M<sub>neu</sub> + M<sub>neg</sub>)</div></div>
+<ul>
+<li><b>Features (10):</b> pre-market sentiment of the day, previous day's after-hours and intraday sentiment, plus 7 previous-day price features (O, H, L, C, volume, % change, turnover).</li>
+<li><b>Model:</b> SVM (RBF kernel) inside a <b>bagging ensemble</b> of 100; <b>rolling window</b> (~1 year) to avoid look-ahead bias; SMOTE to balance classes.</li>
+</ul>
+<table>
+<tr><th>Experiment</th><th>Single SVM F1</th><th>Ensemble F1</th></tr>
+<tr><td>No sentiment</td><td>53.6%</td><td>55.0%</td></tr>
+<tr><td>User tags only</td><td>59.7%</td><td>61.4%</td></tr>
+<tr><td>RoBERTa 2-class, all msgs</td><td>58.7%</td><td>60.2%</td></tr>
+<tr><td>VADER, all msgs</td><td>61.0%</td><td>61.7%</td></tr>
+<tr><td><b>FinBERT 3-class, all msgs</b></td><td>62.2%</td><td><b>65.3%</b></td></tr>
+</table>
+<ul>
+<li>Sentiment adds ≈ 10 points over price-only. Forcing untagged messages into bull/bear (2-class) <b>hurts</b> — many have no clear direction ⟹ keep a neutral class. FinBERT &gt; VADER on financial text. Ensembling always helped.</li>
+<li><b>Caveats:</b> one asset, one test period; sentiment can be manipulated (e.g. the 2021 GameStop squeeze).</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#r2">← Readings L2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#c2185b,#f06292);">
+  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+</div>
+<div class="formula"><span class="tag">🧮 Formula box</span>
+<div class="eq">Euclidean √Σ(x−y)² &nbsp;|&nbsp; Manhattan Σ|x−y| &nbsp;|&nbsp; Minkowski (Σ|x−y|<sup>p</sup>)<sup>1/p</sup> &nbsp;|&nbsp; L∞ = max|x−y|</div>
+<div class="eq">Cosine = A·B/(‖A‖‖B‖) &nbsp;|&nbsp; Jaccard = |A∩B|/|A∪B| &nbsp;|&nbsp; Jaccard distance = 1 − J &nbsp;|&nbsp; correlation distance = 1 − ρ</div>
+<div class="eq">Edit distance = |x| + |y| − 2|LCS| &nbsp;|&nbsp; Hamming = # differing positions</div>
+<div class="eq">TF = count/len &nbsp;|&nbsp; IDF = log(N/n<sub>t</sub>) &nbsp;|&nbsp; sklearn: idf = ln((1+N)/(1+n<sub>t</sub>)) + 1, then L2 row norm</div>
+<div class="eq">LSA: A = UΣVᵀ, keep top-k &nbsp;|&nbsp; PPMI = max(log₂ P(w,c)/(P(w)P(c)), 0)</div>
+<div class="eq">Preis: Δn &gt; 0 ⟹ sell, Δn &lt; 0 ⟹ buy &nbsp;|&nbsp; SA-MAIS: P = (1−λ)P<sub>VADER</sub> + λP<sub>lex</sub> &nbsp;|&nbsp; FinBERT index = (pos − neg)/total</div></div>
+<div class="sticky blue"><b>Must-remember facts</b>
+<ol>
+<li>Distances: smaller = closer. Coefficients: bigger = closer.</li>
+<li>Manhattan is more robust to outliers than Euclidean; DTW handles time shifts; WMD uses embeddings.</li>
+<li>Pearson = linear; Spearman = monotonic (ranks).</li>
+<li>Cosine ignores vector length — only direction.</li>
+<li>Distance axioms: non-negative, zero only for identical points, symmetric, triangle inequality.</li>
+<li>A word in every document ⟹ IDF = 0 (by the plain formula).</li>
+<li>Lemmatisation (study) &gt; stemming (studi) for financial text.</li>
+<li>LSA = SVD on the term–document matrix; signs/rotation can flip ⟹ fix random_state.</li>
+<li>LSA on a tiny corpus finds co-occurrence clusters, not real meaning; LDA is the next step.</li>
+<li>CountVectorizer = counts; TfidfVectorizer = counts × IDF.</li>
+<li>Jaccard ignores frequency ⟹ lower values than cosine on TF-IDF.</li>
+<li>Google Trends = relative (0–100 vs the window's peak), sampled, revised. Top = popular; Rising = biggest increase; "Breakout" = huge jump.</li>
+<li>Tweets: UTC → tz_convert('America/New_York'); "RT" = retweet; 'W-MON' left/left weekly bins.</li>
+<li>Gap 10–27 May 2020 in the tweet data — left un-imputed.</li>
+<li>StockTwits: Bullish/Bearish user tags; no public API now; Timestamp (UTC ms) = DateTime + 4 h.</li>
+<li>Same window: StockTwits SPY 564,588 vs Twitter SPY 99,246 ⟹ normalise before comparing.</li>
+<li>YouTube API: daily quota, API key, commentThreads; Reddit/PRAW: only recent data, don't spam requests.</li>
+<li>VADER = rule-based social-media lexicon; compound score −1…+1. word_tokenize splits punctuation, split(" ") doesn't.</li>
+<li>Preis: "debt" 326% vs 16% buy-and-hold; searches rise before falls.</li>
+<li>Challet: random keywords do as well ⟹ beware hindsight keyword choice and data snooping.</li>
+<li>Aslanidis: crypto-specific attention ↔ returns both ways (≤ 6 days); volatility → attention is stronger.</li>
+<li>SA-MAIS ≈ 72% (VADER + LMcD20, λ = 0.5); FinBERT + ensemble SVM F1 = 65.3% vs 55% without sentiment.</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r3">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 4 register • Next: Module 5 🧩 —</p>
+</div>
+</body>
+</html>
