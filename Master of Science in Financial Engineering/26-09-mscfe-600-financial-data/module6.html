@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 600 — Module 6: Geospatial and Satellite Data | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">L1</a>
+  <a href="#l2">L2</a>
+  <a href="#l3">L3</a>
+  <a href="#l4">L4</a>
+  <a href="#r1">📖 Readings</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE — Financial Data ✦ Register Notes</div>
+  <h1>🛰️ MODULE 6 🗺️</h1>
+  <div class="sub">Geospatial &amp; Satellite Data</div>
+  <div><span class="badge">Lesson 1: Geospatial Data</span><span class="badge">Lesson 2: Satellite Imagery</span><span class="badge">Lesson 3: GWR</span><span class="badge">Lesson 4: Model Failure</span><span class="badge">+ Required Readings 📚</span></div>
+  <p class="doodle">“Where something happens matters — and every model is only a map, not the territory.” 🧭</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Geospatial Data (CRS, vector vs raster, Hurricane Irene map)</a></li>
+    <li><a href="#l2">Lesson 2 — Satellite Imagery (remote sensing, bands, Landsat, NDVI, Camp Fire)</a></li>
+    <li><a href="#l3">Lesson 3 — Geographically Weighted Regression (Berlin Airbnb)</a></li>
+    <li><a href="#l4">Lesson 4 — Model Failure, Crises and the Need for Data</a></li>
+    <li><a href="#r1">📖 Readings L1 — GeoJSON; Shapefiles</a></li>
+    <li><a href="#r2">📖 Readings L2 — NASA Remote Sensing; Landsat 9</a></li>
+    <li><a href="#r3">📖 Readings L3 — Brunsdon, Fotheringham &amp; Charlton (1996)</a></li>
+    <li><a href="#r4">📖 Readings L4 — GameStop (Zhao); Leverage &amp; moral hazard (Hott); Challenger O-rings (Wujek)</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Geospatial Data</h2>
+  <div class="kw">🔑 Keywords: Features • Position &amp; Attributes • CRS • Latitude / Longitude • DMS vs DD • Raster vs Vector • Point / Line / Polygon • Geometry • GeoJSON • Shapefile • GIS • geopandas • folium • EPSG:4326</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; example = Hurricane Irene, August 2011.)</p>
+
+<h3>1. What is geospatial data?</h3>
+<div class="box def"><span class="tag">📘 Definition</span>Data about <b>features</b> on Earth's surface — things or events we can observe: static (tree, building, road, river) or dynamic (a car's route, a hurricane's path). Each feature has:
+<ul><li><b>Position</b> — where it is in a coordinate system.</li><li><b>Attributes</b> — everything else (building height, year built; hurricane wind speed, pressure).</li></ul></div>
+<h4>Uses in finance</h4>
+<ul>
+<li><b>Movement of people &amp; objects</b> — store foot traffic ⟹ sales forecasts.</li>
+<li><b>Credit risk</b> — a commercial-property loan judged by repayment history of neighbouring properties.</li>
+<li><b>Bank branch location</b> — put it where most residents' travel routes cross.</li>
+</ul>
+
+<h3>2. Coordinate Reference Systems (CRS)</h3>
+<ul>
+<li>A <b>CRS</b> describes locations on Earth. Most common: a <b>latitude–longitude</b> grid.</li>
+<li><b>Latitude</b>: horizontal lines, distance N/S of the <b>equator</b> (0°) ⟹ Northern / Southern Hemisphere.</li>
+<li><b>Longitude</b>: vertical lines, distance E/W of the <b>prime meridian</b> (0°) ⟹ Eastern / Western Hemisphere.</li>
+<li>Written as (<b>latitude, longitude</b>).</li>
+</ul>
+<div class="formula"><span class="tag">🧮 DMS ⟷ DD</span>
+<div class="eq">DD = degrees + minutes/60 + seconds/3600 &nbsp;&nbsp; (N, E ⟹ +; S, W ⟹ −)</div>
+<div class="eq">New York: 40° 43′ 50.196″ N, 73° 56′ 6.8712″ W ⟹ (40.730610, −73.935242)</div>
+<p>Check: 40 + 43/60 + 50.196/3600 = 40.7306 ✓</p></div>
+<div class="alert"><span class="tag">⚠️ Watch out</span>Some tables give only positive numbers and put the hemisphere in the header (°W). You must add the minus sign yourself — Irene's longitudes were all positive "°W" values.</div>
+
+<h3>3. Raster vs vector</h3>
+<div class="split">
+<div class="box def"><span class="tag">🟦 Raster</span>A grid of <b>pixels / cells</b>; attributes stored per pixel (satellite images — Lesson 2).</div>
+<div class="box keypt"><span class="tag">📐 Vector</span>Attributes stored per <b>shape</b>: <b>point</b>, <b>line</b>, <b>polygon</b>. Shapes are built from <b>vertices</b> (lat/lon pairs). Stored in the <b>geometry</b> column — what makes geodata different from a normal table. Formats: <b>GeoJSON</b>, <b>Shapefile</b>.</div>
+</div>
+<p><b>Sources:</b> GPS, wearables, mobile phones, satellites (remote sensing), IoT. <b>Software:</b> a GIS such as ArcGIS (paid) or QGIS (free).</p>
+
+<h3>4. Hurricane Irene in Python</h3>
+<ol>
+<li>Download the NHC (NOAA) storm report PDF; <code>tabula.convert_into(pdf, "irene.csv", pages=9, stream=True)</code> to pull the best-track table (tabula needs Java ⟹ <code>install-jdk</code>).</li>
+<li>Drop the units row and the empty last row; cast to float.</li>
+<li>Build full dates: "21 / 0000" ⟹ "08/21/2011/0000".</li>
+<li><code>irene['Longitude'] = 0 - irene['Longitude']</code> (°W ⟹ negative).</li>
+<li>Make a GeoDataFrame:</li>
+</ol>
+<pre><code>geometry = gpd.points_from_xy(irene.Longitude, irene.Latitude, crs="EPSG:4326")
+irene_g = gpd.GeoDataFrame(irene, geometry=geometry, crs="EPSG:4326")   # POINT (-59 15) ...</code></pre>
+<ul>
+<li><b>EPSG:4326</b> = WGS 84 latitude–longitude.</li>
+<li>A GeoDataFrame behaves like pandas: mean wind 69.6 kt, max 105 kt.</li>
+<li>US state borders: Census TIGER 2012 zipped <b>shapefile</b> ⟹ <code>gpd.read_file("us_state_shape")</code> (56 rows, MULTIPOLYGON / POLYGON geometry).</li>
+</ul>
+<pre><code>m = folium.Map(location=[30, -102], zoom_start=4, control_scale=True)
+folium.GeoJson(us_states).add_to(m)                                  # layer 1: borders
+folium.GeoJson(irene_g, marker=folium.Circle(radius=2000, color="red"),
+               tooltip=folium.GeoJsonTooltip(fields=["Date_Time","Wind Speed"])).add_to(m)</code></pre>
+<p>Result: Irene ran up most of the US east coast; strongest between the Dominican Republic and the Bahamas; weakened after landfall.</p>
+<div class="sticky blue"><b>My notes.</b> (1) People write (lat, lon), but shapely/GeoJSON points are <b>(x, y) = (lon, lat)</b> — that's why <code>points_from_xy</code> takes longitude first. (2) <code>irene_1.set_index("Date_Time")</code> isn't assigned back, so it does nothing. (3) Convert the date strings with <code>pd.to_datetime(..., format="%m/%d/%Y/%H%M")</code> to get real timestamps.</div>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Satellite Imagery</h2>
+  <div class="kw">🔑 Keywords: Remote Sensing • EMR • Spectrum &amp; Bands • RGB • Multispectral • Spatial &amp; Temporal Resolution • Landsat 8/9 • Sentinel-2 • Google Earth Engine • geemap • Cloud Cover • NDVI</div>
+</div>
+<p class="doodle">(Google Colab lesson; case study = 2018 Camp Fire, Butte County, California.)</p>
+
+<h3>1. Satellite images in finance</h3>
+<ul>
+<li><b>Economic activity:</b> cars in Walmart parking lots ⟹ foot traffic ⟹ sales. Also ship traffic at canals/ports (supply chains), factory sites (production), mines (commodity output).</li>
+<li><b>Crop yields:</b> crop health from infrared bands ⟹ predict over- or under-supply.</li>
+<li><b>Disaster damage:</b> insurers assess floods / wildfires in hours instead of months, even where sites are unreachable.</li>
+</ul>
+<div class="alert"><span class="tag">⚠️ Constraints for ordinary investors</span>
+(A) Free satellites revisit slowly (days); daily commercial imagery is expensive. (B) Processing needs heavy computing. (C) Raw images need special training. ⟹ Paid analytics platforms exist, but mostly hedge funds can afford them.</div>
+
+<h3>2. Remote sensing basics</h3>
+<ul>
+<li><b>Remote sensing</b> = getting information about Earth's surface from above (satellites, aircraft) with sensors.</li>
+<li>Sensors measure <b>electromagnetic radiation (EMR)</b> from the Sun reflected by the surface.</li>
+<li>Shorter <b>wavelength</b> (distance between wave tops) ⟹ higher <b>frequency</b>.</li>
+<li>Waves are grouped into <b>bands</b>. Earth-observation satellites mostly use <b>visible</b> and <b>infrared</b> bands.</li>
+<li>Visible light = combinations of <b>red, green, blue (RGB)</b>; each colour is one band.</li>
+<li><b>Multispectral</b> satellites record several bands.</li>
+</ul>
+<table>
+<tr><th>Landsat 8 band</th><th>Use</th><th>Resolution</th></tr>
+<tr><td>B2 blue, B3 green, B4 red</td><td>true colour = B4/B3/B2</td><td>30 m</td></tr>
+<tr><td>B5 near infrared (NIR)</td><td>vegetation (NDVI)</td><td>30 m</td></tr>
+<tr><td>B8 panchromatic</td><td>sharper detail</td><td><b>15 m</b></td></tr>
+<tr><td>B10, B11 thermal infrared</td><td>surface temperature</td><td><b>100 m</b></td></tr>
+</table>
+
+<h3>3. Resolution</h3>
+<ul>
+<li><b>Spatial resolution</b> = pixel size. 30 m pixel ⟹ 30 m × 30 m square. Smaller pixel ⟹ more pixels ⟹ finer image (30 m shows roads and plots; 300 m looks like a mosaic of land/water blocks). Each pixel stores the measured EMR intensity for that band.</li>
+<li><b>Temporal resolution</b> = days between visits to the same spot. Landsat 8 + 9 together: <b>8 days</b>; the two Sentinel-2 satellites: <b>5 days</b>.</li>
+<li>Popular free sources: <b>Landsat</b> (US) and <b>Sentinel-2</b> (ESA).</li>
+</ul>
+<div class="sticky"><b>Careful — revisit times.</b> Each Landsat alone revisits every <b>16 days</b>; 8 days is for Landsat 8 + 9 together. The lesson writes "Landsat 9 has 8 days" in one place and "Landsat 8 is 16 days" in another — both are consistent once you know this.</div>
+
+<h3>4. Google Earth Engine (GEE) demo — Camp Fire</h3>
+<p>Fire started 8 Nov 2018 (faulty transmission line), burned ~153,000 acres until 25 Nov 2018 — the costliest natural disaster of 2018.</p>
+<pre><code>ee.Authenticate(); ee.Initialize(project='YOUR-PROJECT-ID')
+poi = ee.Geometry.Point(-121.833619, 39.444012)          # (lon, lat)
+landsat = (ee.ImageCollection("LANDSAT/LC08/C02/T1_L2")   # Landsat 8, Collection 2, Level 2
+           .filterBounds(poi).filterDate('2018-10-01', '2019-01-31'))
+landsat.size().getInfo()                        # 8 images
+landsat.first().get('CLOUD_COVER').getInfo()    # cloud cover
+landsat.first().bandNames().getInfo()           # SR_B1…SR_B7, ST_…, QA_…</code></pre>
+<ul>
+<li>Display true colour: <code>{'bands': ['SR_B4','SR_B3','SR_B2'], 'min': 7000, 'max': 16000}</code> — min/max set brightness by trial and error.</li>
+<li><code>geemap.Map()</code> + <code>add_time_slider()</code> to flip through images (don't press "play").</li>
+<li>Pick <b>cloud-free</b> images (aim for cloud cover ≈ 5 or less): #0 before, #2 during, #5 after; clip with <code>poi.buffer(20000)</code> (20 km).</li>
+</ul>
+<div class="formula"><span class="tag">🧮 NDVI — Normalized Difference Vegetation Index</span>
+<div class="eq">NDVI = (NIR − Red) / (NIR + Red) &nbsp;&nbsp; Landsat 8: (B5 − B4)/(B5 + B4) ∈ [−1, 1]</div>
+<p>Healthy plants reflect lots of NIR and absorb red ⟹ high NDVI (green). Burnt / bare land ⟹ low NDVI (red).</p></div>
+<pre><code>ndvi = img.normalizedDifference(['SR_B5', 'SR_B4'])
+{'min': 0, 'max': 0.4, 'palette': ['red','yellow','green'], 'region': roi}</code></pre>
+<p>Before: mix of green/yellow/red. During: a red swath where the fire burned. After: a large red area in the upper middle ⟹ vegetation loss is clear in NDVI, not in true colour.</p>
+<div class="sticky blue"><b>My notes.</b> (1) The <code>ST_</code> bands are <b>surface temperature</b> (from thermal band 10), not "aerosol" sub-bands. (2) <code>CLOUD_COVER</code> is a <b>percentage</b> (0–100), so "0.05" means 0.05%, and "67" means 67%. (3) Collection-2 SR values are scaled integers: reflectance = DN × 0.0000275 − 0.2. Apply this before NDVI — the −0.2 offset does not cancel in the denominator. (4) The text calls the last NDVI picture "image #3", but there are only #0–#2.</div>
+
+<div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Geographically Weighted Regression (GWR)</h2>
+  <div class="kw">🔑 Keywords: Spatial Heterogeneity / Nonstationarity • Local WLS • Weight Matrix • Gaussian / Bisquare / Exponential Kernel • Bandwidth • AICc • mgwr • Local R² • Berlin Airbnb</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; data = 2,203 Airbnb listings in Prenzlauer Berg, Berlin, from libpysal.)</p>
+
+<h3>1. Idea</h3>
+<p>Ordinary ("global") regression assumes the <b>same coefficients everywhere</b>. GWR lets coefficients <b>vary with location</b>: run one <b>weighted least squares</b> regression per data point, where nearby points get more weight.</p>
+<div class="formula"><span class="tag">🧮 Global vs GWR</span>
+<div class="eq">Global: y<sub>i</sub> = β<sub>0</sub> + Σ<sub>k</sub> β<sub>k</sub> x<sub>ik</sub> + ε<sub>i</sub></div>
+<div class="eq">GWR: y<sub>i</sub> = β<sub>0</sub>(u<sub>i</sub>, v<sub>i</sub>) + Σ<sub>k</sub> β<sub>k</sub>(u<sub>i</sub>, v<sub>i</sub>) x<sub>ik</sub> + ε<sub>i</sub> &nbsp;&nbsp; (u, v) = coordinates</div>
+<div class="eq">β̂(u<sub>i</sub>, v<sub>i</sub>) = [Xᵀ W(u<sub>i</sub>, v<sub>i</sub>) X]⁻¹ Xᵀ W(u<sub>i</sub>, v<sub>i</sub>) y &nbsp;&nbsp; W = diagonal weights in [0, 1]</div>
+<div class="eq">ŷ<sub>i</sub> = X<sub>i</sub> β̂(u<sub>i</sub>, v<sub>i</sub>) &nbsp;|&nbsp; S = hat matrix (rows S<sub>i</sub>) &nbsp;|&nbsp; C<sub>i</sub> = [XᵀW<sub>i</sub>X]⁻¹XᵀW<sub>i</sub></div>
+<div class="eq">Var(β̂<sub>i</sub>) = C<sub>i</sub>C<sub>i</sub>ᵀ σ̂² &nbsp;&nbsp; σ̂² = Σ(y<sub>i</sub> − ŷ<sub>i</sub>)² / (n − tr(S))</div></div>
+<p class="doodle">(Small fixes to the notebook: the global formula should use β<sub>k</sub>, not β<sub>i</sub>; σ̂² is the error <i>variance</i>, not the standard deviation; and "m" in the denominator is the number of observations n.)</p>
+<p>Why weights are needed: at each point there is only one (or a few) observations — too few for OLS — so we <b>borrow data</b> from neighbours ("data-borrowing scheme").</p>
+
+<h3>2. Kernels, distance and bandwidth</h3>
+<table>
+<tr><th>Kernel</th><th>w<sub>ij</sub></th><th>Shape</th></tr>
+<tr><td>Gaussian</td><td>exp(−d<sub>ij</sub>² / 2b²)</td><td>smooth, gradual decay; never exactly 0</td></tr>
+<tr><td>Bisquare</td><td>(1 − (d<sub>ij</sub>/b)²)² if d<sub>ij</sub> &lt; b, else 0</td><td>sharp cut-off ⟹ clear border of influence</td></tr>
+<tr><td>Exponential</td><td>exp(−d<sub>ij</sub> / b)</td><td>fast decay but long tails</td></tr>
+</table>
+<ul>
+<li><b>Distance:</b> Euclidean √((u<sub>i</sub>−u<sub>j</sub>)² + (v<sub>i</sub>−v<sub>j</sub>)²); Manhattan |Δu| + |Δv| for street grids; <b>geodesic</b> for large areas (Earth's curvature) or varied terrain.</li>
+<li><b>Bandwidth b</b> = bias–variance trade-off. Small b ⟹ very local, low bias, high variance. Large b ⟹ smoother, may miss local patterns (as b → ∞, GWR → OLS). Choose by <b>cross-validation</b> or <b>AIC/AICc</b>.</li>
+<li>100 × 100 grid demo: bigger b ⟹ bigger influence area; Manhattan gives diamond shapes, Euclidean gives circles.</li>
+</ul>
+
+<h3>3. Berlin Airbnb example</h3>
+<pre><code>berlin = load_example('berlin')
+prenz = gp.read_file(berlin.get_path('prenzlauer.zip'))      # 2,203 listings
+y = np.log(prenz['price'].values.reshape(-1, 1))            # log price (skewed)
+X = prenz[['review_sco', 'accommodat', 'bathrooms']].values
+coords = list(zip(prenz['X'], prenz['Y']))
+bw = Sel_BW(coords, y, X).search()                          # 192  (default: adaptive bisquare, AICc)
+res = GWR(coords, y, X, bw).fit(); res.summary()</code></pre>
+<table>
+<tr><th></th><th>Global OLS</th><th>GWR</th></tr>
+<tr><td>Residual SS</td><td>406.3</td><td>320.9</td></tr>
+<tr><td>AICc</td><td>2537.8</td><td><b>2269.1</b></td></tr>
+<tr><td>R² / Adj. R²</td><td>0.272 / 0.271</td><td>0.425 / <b>0.391</b></td></tr>
+<tr><td>Effective parameters</td><td>4</td><td>tr(S) = 122.1</td></tr>
+</table>
+<table>
+<tr><th>Variable</th><th>OLS β</th><th>GWR mean</th><th>GWR min … max</th></tr>
+<tr><td>Intercept</td><td>3.003</td><td>2.853</td><td>1.154 … 5.115</td></tr>
+<tr><td>Review score</td><td>0.004</td><td>0.005</td><td>−0.011 … 0.021</td></tr>
+<tr><td>Guests (accommodates)</td><td>0.176</td><td>0.201</td><td>−0.039 … 0.309</td></tr>
+<tr><td>Bathrooms</td><td>0.163</td><td>0.148</td><td><b>−0.579 … 0.680</b></td></tr>
+</table>
+<ul>
+<li>2,203 sets of coefficients (<code>res.params</code>) and 2,203 <b>local R²</b> (<code>res.localR2</code>) — mapped: some areas &gt; 0.5, a zone left of centre &lt; 0.2.</li>
+<li>Bathrooms even change sign across the neighbourhood ⟹ a global coefficient hides this.</li>
+<li>Multiple-testing guard: adjusted α = 0.002, critical |t| = 3.153 for local tests.</li>
+</ul>
+<h4>Check by hand (location 0)</h4>
+<pre><code>W0 = np.diag(res.W[0]); X1 = np.hstack([np.ones((len(X), 1)), X])
+beta0 = np.linalg.inv(X1.T @ W0 @ X1) @ X1.T @ W0 @ y     # = res.params[0] ✓ (3.305, 0.0016, 0.206, −0.027)</code></pre>
+<div class="sticky blue"><b>My notes.</b> (1) "Adaptive" bisquare means the bandwidth is a <b>number of nearest neighbours</b> (192 listings), not a distance in metres. (2) X and Y are <b>projected</b> coordinates in metres (≈ 1.49e6, 6.90e6 — Web Mercator style), not latitude/longitude — that's why Euclidean distance is fine. (3) AICc is the small-sample corrected AIC; it isn't specific to spatial models, but it penalises the extra effective parameters that a small bandwidth creates.</div>
+
+<div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — Model Failure, Crises and the Need for Data</h2>
+  <div class="kw">🔑 Keywords: Model Paradigm • Behavioural Finance • Leverage • Variables vs Parameters • Operational Risk • Extrapolation • Liquidity / Market Impact • Appeal to Authority • Non-linearity • Assumptions • Validation • Backfire • Zillow</div>
+</div>
+<p>Markets aren't the problem — the <b>simplifying lens</b> (the model) is. Even tested, peer-reviewed, Nobel-winning, widely used models can fail. All models address the same challenges: credit risk &amp; financing, volatility, correlation, leverage, non-linearity, liquidity, regulation.</p>
+
+<h3>The ten takeaways</h3>
+<table>
+<tr><th>#</th><th>Takeaway</th><th>Key example / point</th></tr>
+<tr><td>1</td><td><b>Finance is not physics</b></td><td>Human behaviour = rational + irrational; markets swing between efficiency and bias (Lo's <b>Adaptive Market Hypothesis</b>). Behavioural Nobels (Kahneman, Thaler); Wilmott's post-GFC manifesto. GameStop: prices driven by more than risk/return.</td></tr>
+<tr><td>2</td><td><b>Leverage cuts both ways</b></td><td>8× leverage ⟹ 8× gains <i>or</i> losses, and always more risk around the expected value (Hott).</td></tr>
+<tr><td>3</td><td><b>Variables mistaken for parameters</b></td><td>Treating volatility, rates, correlations, distributions as constant. Constant-vol model can't fit the smile ⟹ stochastic volatility (needs maths, calibration, computing).</td></tr>
+<tr><td>4</td><td><b>Using a model wrongly</b></td><td>Dec 2005 fat-finger: "sell 1 share at ¥610,000" entered as "sell 610,000 shares at ¥1" (&gt; 40× shares outstanding) — not rejected; ~quarter-billion-dollar loss ⟹ operational risk. <b>Challenger 1986</b>: O-rings tested only in warm weather; launch-day cold ⟹ <b>extrapolation</b>; Feynman's ice-water demo.</td></tr>
+<tr><td>5</td><td><b>Liquidity changes results</b></td><td>Scaling a trade ⟹ <b>market impact / slippage</b> (pay more entering, get less exiting) can eat all the alpha.</td></tr>
+<tr><td>6</td><td><b>Fame ≠ validity</b></td><td>"Everyone uses it" is an <b>appeal to authority</b>. Black–Scholes' constant volatility; regimes change (central banks, index changes, option expiry, crypto). No one sends a memo when a model expires.</td></tr>
+<tr><td>7</td><td><b>Non-linearity</b></td><td>Convexity, option payoffs around the strike, market impact that is linear for small size and explodes for large size ⟹ costs underestimated.</td></tr>
+<tr><td>8</td><td><b>Know the assumptions</b></td><td>Gaussian vs not, stationary vs not, momentum vs mean reversion, sign limits. Regressing non-stationary series ⟹ <b>spurious regression</b>. Stock prices can't be negative, but rates and oil futures can.</td></tr>
+<tr><td>9</td><td><b>Models are paradigms ⟹ validate</b></td><td>Through "Gaussian glasses" a crash looks like a 5-sigma miracle; fat tails make it ordinary. Banks' internal models need validation (Basel). Start simple; add complexity only if it underfits.</td></tr>
+<tr><td>10</td><td><b>Models can backfire</b></td><td><b>Zillow</b>: huge data + Zestimate ⟹ home-flipping; nudged prices up, bought late in the cycle, clustered in hot spots (no diversification), slow renovations (liquidity), bad reputation ⟹ sold ~$80k below cost per house, lost hundreds of millions, layoffs, exited.</td></tr>
+</table>
+<div class="box keypt"><span class="tag">🎯 Three reasons models fail</span>
+<ol><li>Specified <b>incorrectly</b></li><li>Used <b>incorrectly</b></li><li>Used <b>inappropriately</b> (wrong conditions)</li></ol></div>
+<div class="alert"><span class="tag">⚠️ Capstone warning</span>Backtests that trade huge sizes at the closing price, with no bid–ask spread or market impact, are fantasy. Real trading pays the spread and moves the price.</div>
+<p class="doodle">(Typo in the lesson: a linear ratio of 1.5 means doubling the <i>input</i> triples the output — not "doubling the output". And the J-Com fat-finger loss is usually reported at about ¥40 billion, roughly $340 million.)</p>
+
+<div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READINGS L1 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 1: GeoJSON &amp; Shapefiles</h2>
+  <div class="kw">GeoJSON.org • Temple University Libraries, "What are Shapefiles?" • (recommended) IBM, "What is Geospatial Data?"</div>
+</div>
+<div class="reading"><span class="tag">📘 GeoJSON</span>
+<ul>
+<li>A JSON format for encoding geographic data structures.</li>
+<li>Geometry types: <b>Point, LineString, Polygon, MultiPoint, MultiLineString, MultiPolygon</b>.</li>
+<li>Geometry + extra properties = a <b>Feature</b>; a set of features = a <b>FeatureCollection</b>.</li>
+<li>Standard: <b>RFC 7946</b> (IETF, August 2016), replacing the 2008 spec.</li>
+</ul>
+<pre><code>{"type": "Feature",
+ "geometry": {"type": "Point", "coordinates": [125.6, 10.1]},   ← [longitude, latitude]
+ "properties": {"name": "Dinagat Islands"}}</code></pre>
+</div>
+<div class="reading"><span class="tag">📘 Shapefiles</span>
+<ul>
+<li><b>Shapefile (SHP)</b> = Esri vector format storing the <b>location, shape and attributes</b> of features; the most common GIS file type, an industry standard.</li>
+<li>Really a set of <b>3+ files</b> with the same name, kept in one folder. Mandatory:
+  <ul><li><b>.shp</b> — the geometry (points, lines, polygons).</li>
+  <li><b>.shx</b> — shape <b>index</b> (lets software seek forwards/backwards quickly).</li>
+  <li><b>.dbf</b> — the <b>attribute table</b> (dBase).</li></ul></li>
+<li>Common optional: <b>.prj</b> (CRS / projection), .cpg (text encoding), .sbn/.sbx (spatial index).</li>
+<li>That's why the Census file arrives as a <b>.zip</b> and geopandas reads the whole folder.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#l4">← Lessons</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r2">Next: Readings L2 →</a></div>
+
+<!-- ================= READINGS L2 ================= -->
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 2: Remote Sensing &amp; Landsat 9</h2>
+  <div class="kw">NASA Earthdata, "Remote Sensing" backgrounder • NASA Goddard, "9 Things about Landsat 9" (video, 2021)</div>
+</div>
+<div class="reading"><span class="tag">📘 NASA — Remote sensing</span>
+<p class="doodle">(NASA has reorganised this page into short sections; these notes combine its headings with the standard backgrounder content.)</p>
+<ul>
+<li><b>Remote sensing</b> = acquiring information from a distance, by instruments on satellites or aircraft that detect <b>reflected or emitted</b> energy.</li>
+<li><b>Orbits:</b> <b>geostationary</b> (~36,000 km, stays over one spot — weather), <b>low Earth orbit</b> incl. <b>polar / Sun-synchronous</b> (~700 km, same local time each pass — Landsat, Sentinel).</li>
+<li><b>Four resolutions:</b>
+  <ul><li><b>Spatial</b> — pixel size on the ground.</li>
+  <li><b>Spectral</b> — number and width of bands (multispectral vs hyperspectral).</li>
+  <li><b>Temporal</b> — revisit time.</li>
+  <li><b>Radiometric</b> — bits per pixel (8-bit = 256 levels; Landsat 9 records 14-bit).</li></ul>
+  Trade-offs: finer spatial usually means slower revisit or narrower swath.</li>
+<li><b>Electromagnetic spectrum:</b> gamma → X-ray → UV → <b>visible</b> (0.4–0.7 µm) → <b>infrared</b> (near, shortwave, thermal) → microwave → radio. Each surface has a <b>spectral signature</b> (vegetation: low red, high NIR).</li>
+<li><b>Passive</b> sensors measure natural energy (sunlight, thermal emission). <b>Active</b> sensors send their own signal: radar (<b>SAR</b> — works at night and through clouds), lidar.</li>
+<li><b>Processing levels:</b> Level 0 raw → Level 1 calibrated / geolocated → Level 2 derived geophysical variables (e.g. surface reflectance) → Level 3 gridded → Level 4 model output. (The Camp Fire demo used Landsat Collection 2 <b>Level 2</b>.)</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Landsat 9 video — key points</span>
+<ul>
+<li>Launched <b>27 September 2021</b> from Vandenberg, California — continuing a record that began with Landsat 1 in 1972 (~50 years of Earth images).</li>
+<li>Instruments: <b>OLI-2</b> (visible, NIR, shortwave IR) and <b>TIRS-2</b> (thermal), improved copies of Landsat 8's, with 14-bit radiometric resolution.</li>
+<li>Works with Landsat 8 ⟹ the same place every <b>8 days</b>.</li>
+<li>Data are <b>free and open</b> (USGS / NASA) — used for crops, water, forests, fires, urban growth.</li>
+</ul>
+<p class="doodle">(Summary from the mission's public facts; rewatch the video for the exact "9 things".)</p></div>
+
+<div class="back-to-top"><a href="#r1">← Readings L1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r3">Next: Readings L3 →</a></div>
+
+<!-- ================= READINGS L3 ================= -->
+<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 3: The Original GWR Paper</h2>
+  <div class="kw">Brunsdon, Fotheringham &amp; Charlton (1996) "Geographically Weighted Regression: A Method for Exploring Spatial Nonstationarity", <i>Geographical Analysis</i> 28(4) • (recommended) Charlton &amp; Fotheringham, GWR White Paper</div>
+</div>
+<div class="reading"><span class="tag">📘 Brunsdon, Fotheringham &amp; Charlton (1996)</span>
+<ul>
+<li><b>Spatial nonstationarity</b>: one global model can't describe a relationship that changes over space.</li>
+<li>Earlier fixes and their problems: Casetti's <b>expansion method</b> (parameters as trend surfaces — too rigid for complex variation); spatial adaptive filtering (ad hoc, untestable); random-coefficient / multilevel models (no spatial dependence; need an assumed hierarchy).</li>
+<li><b>GWR:</b> β(i) = (XᵀW(i)X)⁻¹XᵀW(i)y, with weights from <b>geographic</b> distance (unlike kernel regression, which weights by distance in attribute space). Can estimate at <b>any</b> point, even unsampled ones ⟹ smooth parameter maps. Equal weights = the global model.</li>
+<li><b>Weights:</b> hard cut-off (jumps as points enter/leave), Gaussian decay (smooth, all points count), bisquare (smooth and finite).</li>
+<li><b>Bandwidth:</b> fitting by least squares on the same points fails (bandwidth shrinks to a perfect fit). Use <b>cross-validation</b> — predict each point without itself — and minimise the CV score (golden-section search).</li>
+<li><b>Tests (Monte Carlo):</b> (1) Is GWR significantly better than the global model? (2) Does a given coefficient vary significantly? Use the spread of local estimates; build the null by <b>randomly permuting</b> data across locations.</li>
+<li><b>Example:</b> Tyne and Wear (UK), 1991 census wards. Cars per 100 households ~ male unemployment + share of households in social class I. Global R² = 0.83. Only the <b>social-class</b> coefficient varies significantly (p ≈ 0.04; local SD ≈ 5× the global SE).</li>
+<li><b>Caveats:</b> <b>edge effects</b> (fewer neighbours near the boundary ⟹ less reliable); multiple testing when testing every location; a single bandwidth for all variables (later fixed by MGWR, the package used in Lesson 3).</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#r2">← Readings L2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r4">Next: Readings L4 →</a></div>
+
+<!-- ================= READINGS L4 ================= -->
+<div class="lesson-hd" id="r4" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 4: Crises &amp; Model Failure</h2>
+  <div class="kw">Zhao (2021) GameStop surge, ICEMCI • Hott (2022) "Leverage and Risk Taking under Moral Hazard", <i>J. Financial Services Research</i> 61 • Wujek (1995) "Challenger O-Ring Data Analysis", Online Ethics Center</div>
+</div>
+<div class="reading"><span class="tag">📘 Zhao — GameStop and individual investors</span>
+<ul>
+<li>COVID-19 ⟹ more <b>direct trading by individual investors</b>; the 2021 GameStop short squeeze showed retail power.</li>
+<li>Four drivers of retail trading: (1) <b>lockdowns and stimulus cheques</b>, (2) <b>zero-commission</b> brokers (Robinhood model), (3) high <b>volatility</b> = speculation opportunities, (4) <b>social media</b> (Reddit WallStreetBets).</li>
+<li>Data: Yahoo Finance prices plus economic reasoning and policy context.</li>
+<li>Conclusion: retail traders had a complex impact, but their surge is <b>unlikely to last</b>; institutions stay dominant long-term.</li>
+<li>Link to Lesson 4: prices moved for reasons outside risk/return models ⟹ "finance is not physics".</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Hott — Leverage and risk taking under moral hazard</span>
+<ul>
+<li>Model of banks where <b>moral hazard</b> exists only for <b>systemically important</b> banks: there's a chance the government bails them out if insolvent ⟹ incentive to take more leverage and/or risk.</li>
+<li>Depositors' expected losses can rise <i>or</i> fall with leverage, because leverage and risk-taking are negatively related in the model.</li>
+<li><b>Leverage limits</b> can reduce the share of banks that are systemically important, but don't fix moral hazard for those that remain.</li>
+<li><b>Risk-weighted</b> requirements can curb moral hazard for low-leverage banks but don't affect (endogenous) systemic risk.</li>
+<li>Combining both, as in <b>Basel III</b>, can work — but only under restrictive conditions.</li>
+<li>(Skim the tables and charts: how leverage, risk choice and expected losses move with capital rules.)</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Wujek — Challenger O-ring data</span>
+<ul>
+<li>Data: <b>22</b> successful flights — O-ring temperature (53–81 °F) vs erosion depth (mils, 1 mil = 0.001 inch). Most flights show zero erosion; the coldest ones (53 °F, 57 °F) show large erosion.</li>
+<li>Tasks: fit a line and <b>extrapolate to 29 °F</b> (launch-day ambient); compute r; 95% confidence bands; goodness-of-fit tests; try polynomial / log fits (beware log(0)!).</li>
+<li>Results: |r| ≈ 0.56 &gt; critical 0.423 (5% level, 20 df) ⟹ significant association between cold and erosion. At 29 °F predicted loss ≈ <b>25–105 mils</b> (95%) — huge uncertainty.</li>
+<li><b>Lessons:</b> the world is probabilistic; extrapolation far outside the data is suspect — but when lives are at stake, <b>"not knowing" must mean "we have a problem"</b> ⟹ scrub the launch. Astronauts weren't told about the O-ring history ⟹ no informed consent.</li>
+</ul>
+<p class="doodle">(Read the case's chi-square / K-S section critically — its hypothesis wording is muddled. The key messages are the correlation, the wide interval at 29 °F, and the ethics.)</p></div>
+
+<div class="back-to-top"><a href="#r3">← Readings L3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#c2185b,#f06292);">
+  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+</div>
+<div class="formula"><span class="tag">🧮 Formula box</span>
+<div class="eq">DD = deg + min/60 + sec/3600; S and W negative &nbsp;|&nbsp; EPSG:4326 = WGS 84 lat/lon</div>
+<div class="eq">NDVI = (NIR − Red)/(NIR + Red); Landsat 8 = (B5 − B4)/(B5 + B4)</div>
+<div class="eq">β̂(u<sub>i</sub>,v<sub>i</sub>) = (XᵀW<sub>i</sub>X)⁻¹XᵀW<sub>i</sub>y &nbsp;|&nbsp; σ̂² = RSS/(n − tr S)</div>
+<div class="eq">Gaussian e<sup>−d²/2b²</sup> &nbsp;|&nbsp; Bisquare (1 − (d/b)²)² for d &lt; b &nbsp;|&nbsp; Exponential e<sup>−d/b</sup></div></div>
+<div class="sticky blue"><b>Must-remember facts</b>
+<ol>
+<li>Feature = position + attributes; static or dynamic.</li>
+<li>Latitude from the equator (N/S), longitude from the prime meridian (E/W); write (lat, lon), but GeoJSON/shapely use (lon, lat).</li>
+<li>Raster = pixels; vector = point / line / polygon in a geometry column.</li>
+<li>GeoJSON: 6 geometry types, Feature, FeatureCollection, RFC 7946 (2016).</li>
+<li>Shapefile = .shp (geometry) + .shx (index) + .dbf (attributes) (+ .prj CRS).</li>
+<li>Finance uses: foot traffic, credit risk, branch location, parking lots, ports, crops, disaster claims.</li>
+<li>Satellite limits: slow free revisits, compute, expertise ⟹ costly platforms.</li>
+<li>Shorter wavelength = higher frequency; visible = RGB; satellites use visible + infrared.</li>
+<li>Landsat 8: most bands 30 m, panchromatic B8 15 m, thermal B10/B11 100 m; true colour B4-B3-B2.</li>
+<li>Revisit: one Landsat 16 days, Landsat 8 + 9 = 8 days, Sentinel-2 pair = 5 days.</li>
+<li>Four resolutions: spatial, spectral, temporal, radiometric. Passive vs active (SAR).</li>
+<li>GEE: ImageCollection → filterBounds → filterDate; check CLOUD_COVER; geemap time slider.</li>
+<li>Camp Fire: 8–25 Nov 2018, ~153k acres; NDVI shows burn scar.</li>
+<li>GWR = one weighted regression per location; coefficients vary over space.</li>
+<li>Bandwidth = bias–variance; choose by CV or AICc; adaptive bandwidth = number of neighbours.</li>
+<li>Berlin: OLS adj R² 0.271 → GWR 0.391; AICc 2538 → 2269; bw = 192 neighbours.</li>
+<li>Brunsdon 1996: CV bandwidth, Monte Carlo permutation tests, Tyne &amp; Wear cars example, edge effects.</li>
+<li>Model failure reasons: specified wrongly, used wrongly, used in the wrong conditions.</li>
+<li>Ten takeaways: not physics, leverage, variables vs parameters, misuse (fat finger, Challenger), liquidity, appeal to authority, non-linearity, assumptions (spurious regression), validation (Gaussian glasses), backfire (Zillow).</li>
+<li>Challenger: 22 flights, r ≈ 0.56, extrapolation to 29 °F; "not knowing" = "we have a problem".</li>
+<li>Hott: bailout expectations ⟹ moral hazard; leverage + risk-weighted rules (Basel III) work only under restrictive conditions.</li>
+<li>GameStop: lockdowns, zero commissions, volatility, social media ⟹ retail surge, probably temporary.</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r4">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 6 register • Next: Ethics, Climate Data &amp; Numerical Methods 🌍 —</p>
+</div>
+</body>
+</html>
