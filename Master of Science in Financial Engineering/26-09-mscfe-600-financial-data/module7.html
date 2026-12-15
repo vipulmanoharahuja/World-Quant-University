@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 600 — Module 7: Integrating Ethics and Critical Thinking with Financial Data | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">L1</a>
+  <a href="#l2">L2</a>
+  <a href="#l3">L3</a>
+  <a href="#l4">L4</a>
+  <a href="#r1">📖 Reading</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE — Financial Data ✦ Register Notes</div>
+  <h1>🌍 MODULE 7 🧮</h1>
+  <div class="sub">Integrating Ethics &amp; Critical Thinking with Financial Data</div>
+  <div><span class="badge">Lesson 1: Climate Data</span><span class="badge">Lesson 2: Normalisation &amp; Sparse Data</span><span class="badge">Lesson 3: Numerical Methods I</span><span class="badge">Lesson 4: Numerical Methods II &amp; FE Skills</span><span class="badge">+ Required Reading 📚</span></div>
+  <p class="doodle">“Math, models and code are the three legs of the stool — the finance problem sits on the table.” 🪑</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Climate Data (point vs gridded, reanalysis, GCMs, RCPs, NetCDF + xarray)</a></li>
+    <li><a href="#l2">Lesson 2 — Matrix Normalisation &amp; Sparse Climate Data Compression (CSR)</a></li>
+    <li><a href="#l3">Lesson 3 — Numerical Methods for Data Preparation &amp; Statistical Analysis</a></li>
+    <li><a href="#l4">Lesson 4 — Numerical Methods for Modelling, Refinement &amp; Optimisation; FE Skills</a></li>
+    <li><a href="#r1">📖 Reading L1 — Wang, "Introduction to Climate Data and Climate Models"</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Climate Data</h2>
+  <div class="kw">🔑 Keywords: Climate Data Categories • Point vs Gridded • Spatial &amp; Temporal Resolution • Direct Observation vs Reanalysis • GCM • RCP Scenarios • Ensembles • NOAA PSL • NetCDF4 • xarray</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; data = NOAA CPC US daily precipitation, 2011–2014.)</p>
+
+<h3>1. Climate data and finance</h3>
+<div class="box def"><span class="tag">📘 Definition</span>Information collected on Earth's land, seas and atmosphere. Five categories: <b>temperature, wind, hydrologic, precipitation, solar</b>.</div>
+<ul>
+<li>Climate change brings <b>risks</b> (severe weather damages assets, disrupts business), <b>opportunities</b> (clean energy as traditional energy faces uncertainty) and <b>regulation</b>.</li>
+<li>Climate data in financial analysis ⟹ manage natural risks, spot new business, stay compliant.</li>
+</ul>
+
+<h3>2. Characteristics</h3>
+<div class="split">
+<div class="box keypt"><span class="tag">📍 Point data</span>From one <b>surface station</b> ⟹ represents that spot only. Stations are unevenly spread (dense in Europe &amp; North America) ⟹ gaps elsewhere.</div>
+<div class="box def"><span class="tag">🟦 Gridded data</span>Globe split into squares (about <b>9 km to 111 km</b> sides); one value per square. Smaller squares ⟹ higher <b>spatial resolution</b>.</div>
+</div>
+<p><b>Temporal resolution:</b> hourly, daily, seasonal, annual — more frequent ⟹ higher resolution.</p>
+<table>
+<tr><th>Source</th><th>How</th><th>Issues / benefits</th></tr>
+<tr><td><b>Direct observation</b></td><td>station networks + satellites; records back to ~1850s</td><td>gaps when sensors fail; uneven coverage; different frequencies by variable</td></tr>
+<tr><td><b>Reanalysis</b></td><td>combine historical observations with short-range forecasts (a model) to fill gaps</td><td>complete, globally consistent, time-consistent history</td></tr>
+</table>
+
+<h3>3. Climate projections</h3>
+<ul>
+<li><b>Climate model</b> = physics + maths equations for the Earth system; thousands of lines of code, supercomputers; regional or global.</li>
+<li><b>GCM</b> (general circulation / global climate model): <b>3-D</b> (lat, lon, height/pressure) grid model of atmosphere–land–ocean interactions between cells. Inputs: things that change absorbed / retained solar energy (solar output, greenhouse gases). Outputs: thousands of variables, hourly to annual.</li>
+<li><b>Scenarios</b> (IPCC) make different GCMs comparable: <b>Representative Concentration Pathways (RCPs)</b> — greenhouse gases, pollution etc. through 2100.</li>
+<li>Best practice: run <b>several GCMs (ensemble)</b> and average.</li>
+</ul>
+<div class="sticky"><b>Correction:</b> the four RCPs are <b>RCP2.6, RCP4.5, RCP6.0 and RCP8.5</b> (the number = radiative forcing in W/m² around 2100). The lesson writes "RCP6.5" and "RCP4", which don't exist. RCP8.5 is the highest emissions, RCP2.6 the lowest. The newer CMIP6 / IPCC AR6 work uses <b>SSP</b> scenarios such as SSP1-2.6 and SSP5-8.5 (see the reading).</div>
+
+<h3>4. Python: NOAA PSL + NetCDF</h3>
+<ul>
+<li><b>NOAA PSL</b> (Physical Sciences Laboratory) hosts free gridded climate data.</li>
+<li><b>NetCDF</b> (Network Common Data Form): multidimensional, array-based, <b>self-describing</b> (metadata inside the file); current version <b>NetCDF4</b>.</li>
+</ul>
+<pre><code>for yr in range(2011, 2015):
+    url = f'https://downloads.psl.noaa.gov/Datasets/cpc_us_precip/RT/precip.V1.0.{yr}.nc'
+    urllib.request.urlretrieve(url, url.split('/')[-1])
+
+ds2011 = xr.open_dataset('precip.V1.0.2011.nc')   # dims: lat, lon, time; variable: precip
+ds2011.attrs                                       # metadata</code></pre>
+<h4>Slicing, aggregating, converting</h4>
+<pre><code>boston = ds2011.precip.sel(lat=42.361145, lon=LON_0_360, method='nearest')   # nearest grid cell
+boston.plot.line()
+monthly = ds2011.groupby('time.month').sum()                     # daily → monthly totals
+ds = xr.open_mfdataset('precip.V1.0.*.nc', concat_dim='time', combine='nested')   # 4 files → 1
+annual = ds.groupby('time.year').sum()
+df = ds.to_dataframe().dropna()                                  # → pandas</code></pre>
+<ul>
+<li>Each day is a 120 × 300 grid = <b>36,000</b> cells; 2011–2014 = <b>1,461</b> days (2012 is a leap year).</li>
+</ul>
+<div class="sticky blue"><b>My note — the Boston longitude bug.</b> This dataset stores longitude as 0–360°. The notebook converts −71.057° with <code>71.057 + 180 = 251.06</code>. But the right conversion is <b>lon + 360</b>: <b>360 − 71.057 = 288.94</b>. 251.06° = −108.9°, which is in Colorado/Utah, so the "Boston" plot is really from the Rockies. Use <code>lon % 360</code> to be safe.</div>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Matrix Normalisation &amp; Sparse Climate Data Compression</h2>
+  <div class="kw">🔑 Keywords: Standardisation (Z-score) • Min–Max Scaling • Robust Scaling (median / IQR) • Rolling (Temporal) Normalisation • Feature Engineering • Sparse Matrix • Imputation / Interpolation • CSR Format</div>
+</div>
+<p class="doodle">(Google Colab lesson; data = SPY adjusted close + NYC Central Park station USW00094728, 2010–2023.)</p>
+
+<h3>1. Data</h3>
+<ul>
+<li><b>SPY</b> daily adjusted close from yfinance, 2010–2023.</li>
+<li><b>NCEI GHCN-Daily</b> (NOAA): ~30 sources, 90,000+ land stations. Central Park variables: <b>PRCP</b> (mm), <b>SNOW</b> (cm), <b>TMAX</b>, <b>TMIN</b> (°C), <b>AWND</b> (m/s), <b>RHAV</b> (%).</li>
+<li>API: <code>https://www.ncei.noaa.gov/access/services/data/v1?dataset=daily-summaries&amp;dataTypes=…&amp;stations=…&amp;startDate=…&amp;endDate=…&amp;units=metric</code> → CSV → merge with SPY on date (inner join ⟹ trading days only).</li>
+</ul>
+
+<h3>2. Why normalise?</h3>
+<ol>
+<li>Variables have <b>different units / scales</b> (7 variables, 6 units) ⟹ not comparable.</li>
+<li>Variables have <b>different distributions</b> (histograms: skewed rain/snow, bimodal temps, trending SPY).</li>
+<li>Many methods <b>require</b> normalised inputs.</li>
+</ol>
+
+<h3>3. Four methods</h3>
+<table>
+<tr><th>Method</th><th>Formula</th><th>Good for</th><th>Weakness</th></tr>
+<tr><td><b>Standardisation</b> (Z-score)</td><td>z = (x − μ)/σ ⟹ mean 0, var 1</td><td>roughly normal features; regression, PCA, clustering</td><td>sensitive to outliers</td></tr>
+<tr><td><b>Min–max</b></td><td>x′ = (x − min)/(max − min) ∈ [0, 1]</td><td>known bounds, few outliers; neural nets, images; no distribution assumption</td><td>one outlier squashes everything</td></tr>
+<tr><td><b>Robust</b></td><td>x′ = (x − median)/IQR, IQR = Q3 − Q1</td><td>outliers, non-normal data</td><td>range not fixed</td></tr>
+<tr><td><b>Rolling (temporal)</b></td><td>(x<sub>t</sub> − rolling mean)/rolling std over a window (e.g. 30 days)</td><td>time series with trends</td><td>first window−1 values are NaN; window choice matters</td></tr>
+</table>
+<pre><code>StandardScaler().fit_transform(X)    # mean 0, var 1
+MinMaxScaler().fit_transform(X)      # min 0, max 1
+RobustScaler().fit_transform(X)      # median 0, IQR 1
+
+def normalize_temporal_features(X, w):
+    return (X - X.rolling(w).mean()) / X.rolling(w).std()</code></pre>
+<ul>
+<li>All three scalers are <b>linear</b> ⟹ they keep the <b>shape</b> of each histogram; they change location and scale only.</li>
+<li>Rolling normalisation removes SPY's trend (oscillates around 0); climate variables still show seasonality.</li>
+<li><b>Mix methods per feature</b>: e.g. standardise AWND/TMAX/TMIN, min–max RHAV, robust PRCP/SNOW, rolling SPY — then combine.</li>
+</ul>
+<div class="sticky blue"><b>My notes.</b> (1) Variances print as 1.000284, not 1, because sklearn divides by n while pandas <code>.var()</code> divides by n − 1. (2) Standardising does <b>not</b> make data normal — skewed stays skewed. (3) PCA needs centring; standardising is a choice (correlation vs covariance PCA), so "PCA always requires standardisation" is too strong. (4) The intro promises "log transformation", but the lesson actually covers robust scaling. (5) For backtests, fit scalers on training data only — fitting on the whole 2010–2023 sample leaks future information.</div>
+
+<h3>4. Sparse climate data</h3>
+<ul>
+<li><b>Gaps</b> spanning years or decades: disasters, irregular collection, remote places, broken sensors.</li>
+<li>Effects: weak trend confidence, hidden signals, hard model validation, poor forecasts, wider uncertainty, lower statistical power.</li>
+<li>Fixes: <b>imputation</b>, <b>interpolation</b>.</li>
+<li>Storage problem: a matrix full of zeros wastes memory and slows models ⟹ <b>compress</b> it.</li>
+</ul>
+
+<h3>5. Compressed Sparse Row (CSR)</h3>
+<div class="box example"><span class="tag">✏️ Worked example (5 × 5, 12 non-zeros)</span>
+<div class="eq">[[3,0,0,7,0], [2,10,9,6,0], [5,0,0,8,13], [0,0,4,7,0], [0,0,0,0,15]]</div>
+<ul>
+<li><b>Values</b> (row by row, left to right): [3, 7, 2, 10, 9, 6, 5, 8, 13, 4, 7, 15]</li>
+<li><b>Column indices</b>: [0, 3, 0, 1, 2, 3, 0, 3, 4, 2, 3, 4]</li>
+<li><b>Row pointer</b>: index where each row starts in the value array + total count at the end ⟹ [0, 2, 6, 9, 11, <b>12</b>]</li>
+</ul>
+<p>Row r = values[ptr[r] : ptr[r+1]], e.g. row 1 = values[2:6] = 2, 10, 9, 6 ✓</p></div>
+<pre><code>csr = csr_matrix(M)
+csr.data, csr.indices, csr.indptr                  # the 3 arrays
+csr_matrix((csr.data, csr.indices, csr.indptr)).toarray()   # rebuild</code></pre>
+<ul>
+<li>Storage: 25 numbers → 12 + 12 + 6 = 30 here (tiny example), but for big, mostly-zero matrices CSR is far smaller. Also fast for row slicing and matrix–vector products.</li>
+<li>Real data: NYC PRCP + SNOW 1985–2000 — mostly zero days ⟹ CSR stores only rain/snow days (~2,115 non-zeros).</li>
+</ul>
+<div class="sticky"><b>Careful — zeros vs missing.</b> CSR saves space for <b>zeros</b> (no rain), not for <b>missing</b> values. A NaN is not zero, so CSR stores it as a non-zero entry. Treat gaps (imputation) separately from true zeros.</div>
+
+<div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Numerical Methods for Data Preparation &amp; Statistical Analysis</h2>
+  <div class="kw">🔑 Keywords: Imputation • Interpolation / Splines • EM • Brownian Bridge • Outlier Detection • Lasso • Transformations • Normalisation (3 meanings) • Factors / Latent Variables • Moneyball • Inference • Monte Carlo • Agent-Based Models</div>
+</div>
+<p>Lessons 3 and 4 are a <b>map of the numerical methods</b> used across the whole MScFE program.</p>
+
+<div class="box def"><span class="tag">🗺️ Lesson 3 map</span>
+<table>
+<tr><th>Group</th><th>Methods</th></tr>
+<tr><td>Data cleaning</td><td>① Imputing ② Excluding</td></tr>
+<tr><td>Data engineering</td><td>③ Transforming / normalising ④ Factoring / extracting</td></tr>
+<tr><td>Statistical analysis</td><td>⑤ Inferring / estimating ⑥ Simulating / randomising</td></tr>
+</table></div>
+
+<h3>1. Imputing (filling missing values)</h3>
+<ul>
+<li>Simple: <b>forward fill</b> (last known value).</li>
+<li>Interpolation from neighbours: linear, quadratic, cubic, quartic, <b>splines</b>.</li>
+<li>Resampling methods for missing / censored data.</li>
+<li>Advanced (later courses): <b>expectation–maximisation (EM)</b>, <b>Brownian bridge</b>.</li>
+<li>Seen already: <b>cubic spline</b> yield curve (Module 1) filled missing maturities.</li>
+</ul>
+
+<h3>2. Excluding (outliers)</h3>
+<ul>
+<li><b>Outliers</b> = points the results are extremely sensitive to.</li>
+<li>Find them with <b>EDA</b> (plots before modelling) and <b>diagnostic plots</b> (after).</li>
+<li>Can also drop whole <b>variables</b> — e.g. <b>Lasso</b> sets coefficients to zero.</li>
+<li>Dropping extreme points can change parameters a lot ⟹ interpret carefully. (More in Financial Econometrics.)</li>
+</ul>
+
+<h3>3. Transforming &amp; normalising</h3>
+<ul>
+<li><b>Fixed</b> conversions (°F → °C) vs <b>changing</b> ones (yen → naira).</li>
+<li>Finance transforms: logs, returns, <b>VWAP</b>, lags, <b>Fourier</b> (option pricing). Even "raw" prices are transformed: close prices come from ticks; adjusted close uses splits and dividends.</li>
+<li>"Normalisation" has three meanings:
+  <ol><li>make data more <b>Gaussian</b> (symmetric, bell-shaped);</li>
+  <li>= <b>standardisation</b> (subtract mean, divide by SD);</li>
+  <li>remove external effects, e.g. <b>detrending</b>.</li></ol></li>
+</ul>
+
+<h3>4. Factoring &amp; extracting</h3>
+<ul>
+<li>Hard because you must <b>identify</b> and <b>measure</b> factors. PCA is a start but often not intuitive; domain expertise helps.</li>
+<li>Industry factor models: <b>FICO</b> (credit), <b>MSCI Barra</b> (portfolio / risk).</li>
+<li>British name: <b>latent variable analysis</b>.</li>
+<li>Module 1 example: PCA on yields ⟹ <b>level</b> and <b>slope</b> factors. Later: factor analysis (FA).</li>
+</ul>
+<div class="box example"><span class="tag">⚾ Moneyball — a latent factor</span>
+Teams valued <b>hits / home runs</b>; the more valuable factor was <b>on-base percentage</b>:
+<div class="eq">OBP ≈ (hits + walks + hit-by-pitch) / plate appearances</div>
+<i>The Undoing Project</i> explains the <b>bias</b>: a walk looks like "doing nothing", a hit looks like action — yet both put the batter on first base. Discounting results achieved with little action is a cognitive bias.</div>
+
+<h3>5. Inferring &amp; estimating</h3>
+<ul>
+<li>Estimate population parameters from samples: mean, median, SD, percentiles, skewness, kurtosis, correlation.</li>
+<li>Two schools: <b>frequentist</b> and <b>Bayesian</b> (plus non-parametric, resampling).</li>
+<li>Examples: Nelson–Siegel parameters from yields; the correlation inside a <b>Student-t copula</b> for two corporate bonds.</li>
+</ul>
+<p class="doodle">(Small fix: the lesson calls Nelson–Siegel a "polynomial model" — it actually uses exponential decay terms, not a polynomial.)</p>
+
+<h3>6. Simulating &amp; randomising</h3>
+<ul>
+<li>Needs <b>no data</b> — generate it from a known distribution. Useful for new securities, short histories, testing models.</li>
+<li><b>Monte Carlo</b> = the main finance simulation: prices, returns, volatility, rates; derivative pricing without closed forms; VaR (Module 3).</li>
+<li><b>Agent-based models (ABM)</b>: bottom-up — simulate individual agents ⟹ <b>emergent</b> behaviour (e.g. a market ABM reproducing the <b>Flash Crash</b>).</li>
+<li>Uses: backtesting, pricing &amp; hedging, optimising portfolios, stress tests; correlated random series.</li>
+</ul>
+
+<div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — Core Modelling, Refinement, Optimal Solutions &amp; the FE Skill Set</h2>
+  <div class="kw">🔑 Keywords: Regression vs Classification • GARCH • Logistic • PCA / Clustering • Filtering • Kalman • Lasso / Ridge • Change Detection • Unit Roots • HMM • Calibration • Optimisation • Elastic Net • Ensembles • Pseudocode • Debugging • Soft Skills</div>
+</div>
+
+<div class="box def"><span class="tag">🗺️ Lesson 4 map</span>
+<table>
+<tr><th>Group</th><th>Methods</th></tr>
+<tr><td>Core modelling</td><td>⑦ Regressing / classifying ⑧ Reducing / conditioning</td></tr>
+<tr><td>Model refinement</td><td>⑨ Filtering ⑩ Detecting change</td></tr>
+<tr><td>Optimal solutions</td><td>⑪ Calibrating / optimising ⑫ Combining</td></tr>
+</table></div>
+
+<h3>1. Core modelling</h3>
+<ul>
+<li><b>Regression</b> = continuous target; <b>classification</b> = categorical target (e.g. <b>logistic</b> regression in ML). Linear/non-linear, cross-sectional/time-series, uni/multivariate.</li>
+<li>Turn <b>black boxes into white boxes</b>: know assumptions, derivation, pros/cons, interpretation.</li>
+<li><b>GARCH</b> (Financial Econometrics, M5): regress today's <b>variance</b> on yesterday's variance and yesterday's squared return.</li>
+<li><b>Reducing</b>: PCA (orthogonal components by decreasing variance; keep a few — 3 PCs explained most yield variation in Module 1), <b>clustering</b>, <b>conditioning</b> on subsets (classification trees, Naïve Bayes).</li>
+</ul>
+<div class="formula"><span class="tag">🧮 GARCH(1,1)</span><div class="eq">σ<sub>t</sub>² = ω + α r<sub>t−1</sub>² + β σ<sub>t−1</sub>²</div></div>
+
+<h3>2. Model refinement</h3>
+<ul>
+<li><b>Filtering</b>: anywhere in the pipeline; think of it as <b>weights</b> (weight 0 = exclude). Smooth noisy data — <b>Kalman filter</b> (Stochastic Modelling). Intraday bid/ask/trade data usually needs filtering; daily adjusted closes usually don't.</li>
+<li><b>Regularisation</b> = penalising complexity: <b>L1 Lasso</b> (drops variables) and <b>L2 Ridge</b> (shrinks coefficients).</li>
+<li><b>Detecting change</b>: stationary → non-stationary, mean-reverting → trending, sign flips; <b>unit-root / stationarity tests</b>, <b>regime-switching</b>, <b>error-correction</b> models; derivatives as rates of change (Greeks via stochastic calculus); <b>Hidden Markov Models</b> for calm vs turbulent, bull vs bear regimes.</li>
+</ul>
+
+<h3>3. Finding optimal solutions</h3>
+<ul>
+<li><b>Calibration</b> = go backwards: from market prices, <b>imply</b> the parameters. <b>Optimisation</b> = minimise an objective (maximise = minimise the negative) subject to constraints — hunt for the <b>global</b> minimum.</li>
+<li>Peter Carr: the top skill industry wants from FE grads is the ability to <b>calibrate and optimise</b>.</li>
+<li>Every regression is an optimisation (least squares, max likelihood); bias–variance tuning minimises MSE. Examples ahead: Bayesian GARCH(1,1) estimation; calibrating credit-risk models.</li>
+<li><b>Combining</b>: elastic net = Lasso + Ridge; <b>ensembles</b> — bumping, bagging, boosting; hybrid GARCH + neural network beats either alone.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Elastic net</span><div class="eq">min ‖y − Xβ‖² + λ<sub>1</sub>‖β‖<sub>1</sub> + λ<sub>2</sub>‖β‖<sub>2</sub>²</div></div>
+
+<h3>4. Technical foundation</h3>
+<table>
+<tr><th>Skill</th><th>What it means</th></tr>
+<tr><td><b>Mathematics</b></td><td>rigour, notation; learned by reading, re-reading, solving, getting stuck and fixing; write equations in <b>LaTeX</b></td></tr>
+<tr><td><b>Modelling</b> (stats / ML)</td><td>more "art": two statisticians can build different, equally good models; know the assumptions behind them</td></tr>
+<tr><td><b>Coding</b></td><td>① problem solving (<b>pseudocode</b> first, in plain English) ② <b>design</b> (functions, classes, patterns; maintainability) ③ <b>Pythonic</b> coding ④ <b>debugging</b> — systematic, not just print statements (negative prices or probabilities, 10³⁰⁰ simulated prices = bugs)</td></tr>
+</table>
+<div class="box keypt"><span class="tag">🪑 The three-legged stool</span>Legs = <b>maths, statistics/ML, computation</b>. On the table = the <b>finance problem</b>. Value comes from solving problems (faster, more accurate, more insightful), not from tools for their own sake.</div>
+
+<h3>5. Non-technical foundation</h3>
+<ul>
+<li><b>Communication</b>: visualise (a chart, not two pages of numbers), write for your audience, present (balance detail with time), read and listen carefully.</li>
+<li><b>Collaboration</b>: group projects (≤ 3 people, 3 per course). Avoid "one person does it all" and pure divide-and-conquer; aim for real teamwork with checks and balances.</li>
+<li><b>Critical thinking</b> (most valued by employers):</li>
+</ul>
+<table>
+<tr><th>Skill</th><th>Example</th></tr>
+<tr><td>Identifying disruptions</td><td>central banks, regulators, FinTech effects on volatility and liquidity</td></tr>
+<tr><td>Detecting biases</td><td>behavioural biases in pricing and regulation</td></tr>
+<tr><td>Systems thinking</td><td>markets, exchanges, regulation as one system</td></tr>
+<tr><td>Researching</td><td>market data, policies, tax law</td></tr>
+<tr><td>Problem-solving</td><td>classify problems as pricing, hedging or optimising</td></tr>
+<tr><td>Interpreting</td><td>Greeks, parameter values from models</td></tr>
+<tr><td>Stressing</td><td>worst cases with crisis data and scenarios</td></tr>
+<tr><td>Critiquing</td><td>model limits across cycles and crises</td></tr>
+<tr><td>Analysing</td><td>transaction analysis via the hedging strategy</td></tr>
+<tr><td>Recommending</td><td>portfolio / risk allocations from model results</td></tr>
+</table>
+<p><b>Conclusion:</b> think like a mathematician <i>and</i> a programmer <i>and</i> a statistician — then connect the dots to the financial problem.</p>
+<p class="doodle">(Wording note: the lesson says Ridge "normalizes the distribution of coefficients"; more precisely, Ridge <b>shrinks</b> all coefficients towards zero without setting any exactly to zero.)</p>
+
+<div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Reading →</a></div>
+
+<!-- ================= READING L1 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading — Lesson 1: Climate Data &amp; Climate Models</h2>
+  <div class="kw">Wang, Tongli. "Topic 2.1. Introduction to Climate Data and Climate Models", <i>Climatic and Ecological Modelling for Adaptive Forest Applications</i> (BCcampus, 2021)</div>
+</div>
+<div class="reading"><span class="tag">📘 Why climate data matter (ecology view)</span>
+<ul>
+<li>Climate determines <b>biome types</b> (Köppen–Geiger climates match biome maps), controls <b>plant distributions</b>, and drives <b>local adaptation</b> within species (transfer and response functions, e.g. lodgepole pine vs mean annual temperature).</li>
+<li>Historical data build/validate models; projections assess climate-change impact; paleoclimate data allow backcasting.</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Where climate data come from</span>
+<ul>
+<li><b>Weather stations</b>: most accurate but expensive, sparse (esp. developing countries), biased towards cities and valleys.</li>
+<li><b>Interpolated grids</b>: from station data; quality depends on station density, method and resolution (mountains are hard). Main products: <b>WorldClim, PRISM, CRU, ClimateNA</b>.</li>
+<li><b>Climate models</b> = systems of differential equations (physics, fluid motion, chemistry). Complexity ladder: single-point radiative model → radiative-convective → full coupled atmosphere–ocean–sea-ice <b>GCMs</b> (AGCM uses fixed sea temperatures; AOGCMs couple both — first built in the late 1960s at NOAA GFDL). Adding the carbon cycle etc. ⟹ <b>Earth system models</b>.</li>
+<li><b>CMIP</b> (World Climate Research Programme) compares 30+ modelling groups' models. <b>CMIP5</b> (IPCC AR5, 2013) used <b>RCP2.6, 4.5, 6.0, 8.5</b> — concentration (not emission) paths named by forcing in W/m². <b>CMIP6</b> (AR6) uses <b>SSP1-2.6, SSP2-4.5, SSP4-6.0, SSP5-8.5</b> plus new ones (SSP1-1.9, SSP4-3.4, SSP5-3.4, SSP3-7.0).</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Variables and time scales</span>
+<ul>
+<li><b>Essential Climate Variables</b> at the surface: temperature, precipitation, wind speed &amp; direction, radiation, pressure, water vapour. Ecological models mostly use temperature, precipitation (and sometimes radiation).</li>
+<li>Derived variables: daily/monthly/seasonal/annual min, max, mean; <b>degree-days</b>, dryness, climatic moisture deficit; <b>MAT</b> and <b>MAP</b> (mean annual temperature / precipitation) are the most used.</li>
+<li><b>Climate = long-term conditions, typically 30-year normals.</b> Daily data are huge, so most interpolated datasets give monthly, seasonal or annual values.</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Major datasets</span>
+<table>
+<tr><th>Dataset</th><th>Key facts</th></tr>
+<tr><td><b>WorldClim</b></td><td>global grids ~1 km; ANUSPLIN thin-plate splines (lat, lon, elevation). v1: 1960–1990 + 19 bioclimatic variables + CMIP5 futures; v2: 1970–2000, 30″ to 10′, adds radiation, wind, vapour</td></tr>
+<tr><td><b>CRU TS 4.03</b></td><td>monthly 1901–2018, 0.5° grid, angular-distance weighting; too coarse for local mountain work</td></tr>
+<tr><td><b>PRISM</b></td><td>US (not Alaska), 1895 →; station data + elevation model + expert rules (rain shadows, coasts, inversions) — strong for precipitation</td></tr>
+<tr><td><b>ClimateNA</b></td><td>Windows app; downscales 4 km PRISM/WorldClim normals to exact points (bilinear + elevation adjustment); 200+ variables; 1901–2100</td></tr>
+</table></div>
+
+<div class="back-to-top"><a href="#l4">← Lessons</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#c2185b,#f06292);">
+  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+</div>
+<div class="formula"><span class="tag">🧮 Formula box</span>
+<div class="eq">z = (x − μ)/σ &nbsp;|&nbsp; x′ = (x − min)/(max − min) &nbsp;|&nbsp; x′ = (x − median)/IQR &nbsp;|&nbsp; rolling: (x − μ<sub>w</sub>)/σ<sub>w</sub></div>
+<div class="eq">CSR: values, column indices, row pointer (length rows + 1, last = #non-zeros)</div>
+<div class="eq">GARCH(1,1): σ<sub>t</sub>² = ω + α r<sub>t−1</sub>² + β σ<sub>t−1</sub>² &nbsp;|&nbsp; Elastic net = L1 + L2 penalties</div>
+<div class="eq">Longitude in 0–360: lon360 = lon % 360 (−71.06° → 288.94°)</div></div>
+<div class="sticky blue"><b>Must-remember facts</b>
+<ol>
+<li>Climate data categories: temperature, wind, hydrologic, precipitation, solar.</li>
+<li>Point data = stations (uneven, gaps); gridded = squares 9–111 km; smaller = higher spatial resolution.</li>
+<li>Direct observation (from ~1850s) vs reanalysis (observations + short-range forecasts ⟹ complete, consistent).</li>
+<li>GCM = 3-D atmosphere–land–ocean grid model; ensemble of GCMs recommended.</li>
+<li>RCP2.6 / 4.5 / 6.0 / 8.5 (CMIP5); CMIP6 uses SSPs. Climate normal = 30 years.</li>
+<li>NetCDF = multidimensional, array-based, self-describing; NetCDF4 at NOAA PSL; open with xarray.</li>
+<li>xarray: .sel(method='nearest'), groupby('time.month').sum(), open_mfdataset, to_dataframe.</li>
+<li>Normalise because of different units, different distributions, method requirements.</li>
+<li>Standard / min–max / robust scaling keep histogram shape; robust handles outliers; rolling removes trends.</li>
+<li>GHCN-Daily: ~30 sources, 90k+ stations; Central Park USW00094728.</li>
+<li>CSR example: values [3,7,2,10,9,6,5,8,13,4,7,15], cols [0,3,0,1,2,3,0,3,4,2,3,4], ptr [0,2,6,9,11,12].</li>
+<li>Missing ≠ zero; impute / interpolate gaps.</li>
+<li>12 numerical-method families: impute, exclude, transform, factor, infer, simulate, regress/classify, reduce/condition, filter, detect change, calibrate/optimise, combine.</li>
+<li>Normalisation has 3 meanings: Gaussianise, standardise, detrend.</li>
+<li>Latent factor example: on-base percentage (Moneyball); bias against "inaction" (walks).</li>
+<li>Monte Carlo = top-down from a distribution; ABM = bottom-up, emergence (Flash Crash).</li>
+<li>Lasso drops variables (L1); Ridge shrinks (L2); Kalman filter smooths; HMM detects regimes.</li>
+<li>Calibration = imply parameters from market prices; Peter Carr: calibrate &amp; optimise is the key FE skill.</li>
+<li>Coding skills: pseudocode, design, Pythonic code, debugging.</li>
+<li>Stool: maths + stats/ML + computation; the finance problem is on the table.</li>
+<li>Soft skills: communication, collaboration, critical thinking (10 sub-skills: disruptions … recommending).</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r1">← Reading</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of MScFE 600 Financial Data register 🎓 • Next course: Financial Econometrics 📈 —</p>
+</div>
+</body>
+</html>
