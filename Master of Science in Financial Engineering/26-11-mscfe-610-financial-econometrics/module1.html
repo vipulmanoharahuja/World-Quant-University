@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 610 — Module 1: Getting Data Ready and Transformed | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">L1</a>
+  <a href="#l2">L2</a>
+  <a href="#l3">L3</a>
+  <a href="#l4">L4</a>
+  <a href="#r1">📖 Readings</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE — Financial Econometrics ✦ Register Notes</div>
+  <h1>📈 MODULE 1 🧹</h1>
+  <div class="sub">Getting Data Ready &amp; Transformed for Financial Econometrics</div>
+  <div><span class="badge">Lesson 1: Linear Regression</span><span class="badge">Lesson 2: Correlation &amp; Multicollinearity</span><span class="badge">Lesson 3: PCA &amp; Transformations</span><span class="badge">Lesson 4: Monte Carlo</span><span class="badge">+ Required Readings 📚</span></div>
+  <p class="doodle">“Before you trust a coefficient, check the scatter, the correlation, the outliers — and the luck.” 🎲</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Linear Regression Analysis (KO excess return model)</a></li>
+    <li><a href="#l2">Lesson 2 — Correlation &amp; Multicollinearity (VIF)</a></li>
+    <li><a href="#l3">Lesson 3 — PCA &amp; Variable Transformation (Box–Cox)</a></li>
+    <li><a href="#l4">Lesson 4 — Monte Carlo Simulation (LLN, CLT, confidence intervals)</a></li>
+    <li><a href="#r1">📖 Readings L1 — Multiple Linear Regression (MIT 18.443)</a></li>
+    <li><a href="#r2">📖 Readings L2 — Covariance &amp; Correlation (MIT 18.05)</a></li>
+    <li><a href="#r3">📖 Readings L3 — PCA (MIT 9.40); Box–Cox (Osborne 2010)</a></li>
+    <li><a href="#r4">📖 Readings L4 — Monte Carlo Simulation (MIT 6.0002)</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Linear Regression Analysis</h2>
+  <div class="kw">🔑 Keywords: Endogenous / Exogenous Variable • Scatter Plot • Pearson Correlation • Outlier • Leverage Point • OLS • Coefficients • p-value • R² • Adjusted R² • Overfitting • Cook's Distance • Influence Plot</div>
+</div>
+<p class="doodle">(Jupyter VM lesson; data = 22 quarters, 2016Q2–2021Q3, Yahoo Finance + Coca-Cola reports.)</p>
+
+<h3>1. The project</h3>
+<p>You're an equity analyst: why did <b>Coca-Cola (KO)</b> rise, and can it keep rising? Three steps:</p>
+<ol>
+<li><b>Identify</b> factors that might drive the price (sales, the whole market, peers…).</li>
+<li><b>Quantify</b> how much each factor moves the price ⟹ a regression model; check accuracy, refine.</li>
+<li><b>Forecast</b> with scenarios (e.g. revenue +0.5%, +1%, +2%).</li>
+</ol>
+
+<h3>2. Variables</h3>
+<div class="split">
+<div class="box def"><span class="tag">🎯 Endogenous (dependent)</span>Value determined <b>by the model</b>: KO quarterly <b>excess return</b> (return − T-bill rate).</div>
+<div class="box keypt"><span class="tag">🧩 Exogenous (independent)</span>Value given from <b>outside</b>: Dow 30 excess return, Pepsi excess return, KO revenue growth (all quarterly).</div>
+</div>
+<p class="doodle">Finance prefers <b>excess returns</b> to prices, and all variables are turned into returns/ratios so they are comparable.</p>
+
+<h3>3. Look before you regress — scatter plots</h3>
+<ol>
+<li><b>Linearity</b> — can a straight line fit most points?</li>
+<li><b>Independence</b> — a flat line (y doesn't change with x) ⟹ x has no explanatory power ⟹ drop it.</li>
+<li><b>Extreme points</b>:
+  <ul><li><b>Outlier</b> = doesn't follow the general trend (extreme in y).</li>
+  <li><b>Leverage point</b> = extreme value of the exogenous variable(s) (extreme in x).</li></ul>
+  Run the model with and without them and compare.</li>
+</ol>
+<ul>
+<li><b>Pearson correlation</b> ∈ [−1, 1] measures linear association.</li>
+<li><code>sns.pairplot</code> matrix: scatter + LOWESS line, histograms on the diagonal, ρ values. KO is clearly positively related to Dow and Pepsi; weakly to revenue growth.</li>
+</ul>
+
+<h3>4. OLS regression</h3>
+<div class="formula"><span class="tag">🧮 Multiple OLS</span>
+<div class="eq">KO<sub>ex</sub> = b<sub>0</sub> + b<sub>1</sub>·Dow<sub>ex</sub> + b<sub>2</sub>·Pepsi<sub>ex</sub> + b<sub>3</sub>·RevGrowth + ε</div>
+<p>One regressor = <b>simple</b> OLS; several = <b>multiple</b> OLS. b's are <b>parameters / coefficients</b>; their fitted values are <b>estimates</b>.</p></div>
+<pre><code>result = smf.ols("Coke_Q_EX_R ~ Dow_Q_EX_R + Pepsi_Q_EX_R + REV_Q_R", data=data_set).fit()
+result.summary()</code></pre>
+<table>
+<tr><th>Term</th><th>Coef</th><th>SE</th><th>t</th><th>p</th></tr>
+<tr><td>Intercept</td><td>−0.0080</td><td>0.011</td><td>−0.72</td><td>0.483</td></tr>
+<tr><td><b>Dow</b></td><td><b>0.6197</b></td><td>0.195</td><td>3.17</td><td><b>0.005</b></td></tr>
+<tr><td>Pepsi</td><td>0.2187</td><td>0.179</td><td>1.22</td><td>0.238</td></tr>
+<tr><td>Revenue growth</td><td>0.1435</td><td>0.088</td><td>1.63</td><td>0.120</td></tr>
+</table>
+<p>R² = 0.604, adj. R² = 0.538, F = 9.15 (p = 0.0007), n = 22.</p>
+<p><b>Reading a coefficient:</b> Dow excess return +1% (0.01) ⟹ KO excess return +0.62% (holding the others fixed).</p>
+
+<h3>5. Reviewing the model</h3>
+<h4>a) Each variable — p-values</h4>
+<ul>
+<li>p &lt; 0.05 ⟹ significant. Only <b>Dow</b> (p = 0.005) is.</li>
+<li>Before dropping Pepsi and revenue, ask: (1) is the relation non-linear? ⟹ try a <b>transformation</b> (√, log) — Lesson 3. (2) Are the regressors correlated (Dow–Pepsi ρ = 0.56)? ⟹ one can "steal" the other's explanatory power — <b>multicollinearity</b>, Lesson 2.</li>
+</ul>
+<h4>b) Whole model — R² and adjusted R²</h4>
+<div class="formula"><span class="tag">🧮 Fit measures</span>
+<div class="eq">R² = 1 − SSR/SST &nbsp;|&nbsp; R̄² = 1 − (1 − R²)(n − 1)/(n − k − 1)</div></div>
+<ul>
+<li>R² = share of the variation in y explained by the regressors: 0.604 ⟹ ~60% of KO's excess-return variation.</li>
+<li>Adding regressors <b>never lowers R²</b> ⟹ risk of <b>overfitting</b> (great in-sample, poor on new data).</li>
+<li><b>Adjusted R²</b> penalises extra regressors; it rises only if a new variable helps more than its penalty. Compare several candidate models by adjusted R² — modelling is iterative.</li>
+</ul>
+<div class="sticky blue"><b>My notes.</b> (1) Adjusted R² is ≤ R² and can even be <b>negative</b>, so "between 0 and 1" isn't strictly true. (2) A p-value is not "explanatory ability": it's the probability of seeing an estimate this far from 0 <i>if the true coefficient were 0</i>. (3) With n = 22 and 3 regressors, every extra variable costs a lot of degrees of freedom. (4) The Dow index contains KO itself, so part of the Dow–KO link is mechanical.</div>
+
+<h3>6. Outliers, leverage and influence</h3>
+<table>
+<tr><th>Case (30 points + one extra)</th><th>Effect on the fitted line</th></tr>
+<tr><td>Outlier in y, x in the middle — (2.5, 17)</td><td>small shift</td></tr>
+<tr><td>Leverage point on the trend — (8, 25)</td><td>almost none (non-influential)</td></tr>
+<tr><td>Leverage point off the trend — (8, 5)</td><td><b>big change</b> ⟹ <b>influential point</b></td></tr>
+</table>
+<ul>
+<li><b>Influential point</b> = changes the regression a lot. Find out why (special event? data error?), then compare models with and without it.</li>
+<li><b>Cook's distance</b> = how much all fitted values change when that point is removed. Rule of thumb: <b>D &gt; 1</b> ⟹ influential (some use 4/n).</li>
+<li><b>Influence plot</b>: x-axis = <b>hat value</b> (leverage: how far the point's x-values are from the average), y-axis = <b>studentised residual</b>, bubble size = Cook's D.</li>
+<li>KO data: point 15 has Cook's D = <b>1.21</b> ⟹ influential; point 18 next (0.19).</li>
+</ul>
+<pre><code>sm.graphics.influence_plot(result, criterion="cooks")
+result.get_influence().summary_frame().sort_values("cooks_d", ascending=False)</code></pre>
+<div class="formula"><span class="tag">🧮 Cook's distance</span><div class="eq">D<sub>i</sub> = e<sub>i</sub>² h<sub>ii</sub> / [ p · s² · (1 − h<sub>ii</sub>)² ] &nbsp;&nbsp; (big residual × big leverage ⟹ big D)</div></div>
+<p class="doodle">(Small notebook slips: the scatter plot puts KO on the x-axis although it's the dependent variable; the table column is "P&gt;|t|", not "Pr(&gt;|t|)"; and the comment on the (8, 5) example says "non-influential" though it's the influential case.)</p>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Correlation &amp; Multicollinearity</h2>
+  <div class="kw">🔑 Keywords: Covariance • Correlation • Positive / Negative / Uncorrelated • Collinearity • Multicollinearity • Correlation Matrix • Auxiliary Regression • VIF</div>
+</div>
+
+<h3>1. Expanded model</h3>
+<p>Add five more stocks' quarterly excess returns: <b>Google, Bank of America, Walmart, GE, Starbucks</b> ⟹ 8 regressors.</p>
+
+<h3>2. Covariance and correlation</h3>
+<div class="formula"><span class="tag">🧮 Definitions</span>
+<div class="eq">Cov(X, Y) = E[(X − E[X])(Y − E[Y])]</div>
+<div class="eq">Corr(X, Y) = Cov(X, Y) / √(Var(X)·Var(Y)) ∈ [−1, 1]</div></div>
+<ul>
+<li>Cov &gt; 0 same direction; &lt; 0 opposite; = 0 <b>linearly uncorrelated</b>.</li>
+<li>Covariance depends on <b>units/scale</b> ⟹ use correlation, which is unit-free.</li>
+<li>ρ = ±1 perfect linear relation; ρ = 0 no <i>linear</i> relation (there may still be a non-linear one).</li>
+</ul>
+
+<h3>3. Collinearity</h3>
+<ul>
+<li>Financial data aren't generated in a controlled experiment ⟹ variables often move together.</li>
+<li>Two correlated regressors = <b>collinearity</b>; more than two = <b>multicollinearity</b>.</li>
+<li>First check: the <b>correlation matrix</b> (<code>data.corr()</code> + heatmap; diagonal = 1; symmetric).</li>
+<li>KO data: KO correlates well with Dow, Pepsi, Google. Revenue, Walmart, Starbucks have low correlation with everything. Among regressors, Dow is highly correlated with Google and Bank of America; Google with Pepsi.</li>
+</ul>
+
+<h3>4. What multicollinearity does</h3>
+<ul class="cross">
+<li><b>Large variances / standard errors</b> of the coefficients ⟹ wide confidence intervals ⟹ imprecise.</li>
+<li>Coefficients often <b>not significant</b>, even for important variables.</li>
+<li>Hard to separate each variable's own effect.</li>
+</ul>
+<ul class="chk">
+<li>R² can still be high — the model as a whole may be fine.</li>
+<li>Forecasts can still be OK <b>if new data have the same collinearity pattern</b>.</li>
+</ul>
+<div class="box example"><span class="tag">✏️ 8-regressor model</span>
+R² 0.633 (up from 0.604) but <b>adjusted R² 0.407</b> (down from 0.538); F p-value 0.048. <b>No</b> coefficient significant — even Dow (p = 0.156, SE 0.47 vs 0.20 before).</div>
+
+<h3>5. Three fixes</h3>
+<table>
+<tr><th>Method</th><th>How</th><th>Limitation</th></tr>
+<tr><td>1. Drop highly correlated regressors</td><td>|ρ| ≈ 0.8–0.9 ⟹ remove one, re-run</td><td>only looks at pairs; misses 3-way collinearity</td></tr>
+<tr><td>2. Auxiliary regression + <b>VIF</b></td><td>regress each x<sub>j</sub> on all other x's ⟹ R²<sub>j</sub> ⟹ VIF<sub>j</sub></td><td>a diagnostic; you still decide what to change</td></tr>
+<tr><td>3. <b>PCA</b></td><td>Lesson 3</td><td>components hard to interpret</td></tr>
+</table>
+<div class="formula"><span class="tag">🧮 Variance Inflation Factor</span>
+<div class="eq">VIF<sub>j</sub> = 1 / (1 − R²<sub>j</sub>) ∈ [1, ∞)</div>
+<p>VIF = 1 ⟹ no collinearity; 1–5 ⟹ not severe; <b>&gt; 5 ⟹ severe</b>. VIF<sub>j</sub> is literally how many times the variance of b̂<sub>j</sub> is inflated.</p></div>
+<ul>
+<li>Dow regressed on the other 7: R² = <b>0.856</b> (BAC most significant) ⟹ VIF = 1/(1 − 0.856) ≈ <b>6.96</b> ✓ (matches the table).</li>
+<li>VIFs: Dow 6.96, BAC 4.27, GOOG 3.24, GE 3.10, Pepsi 2.75, WMT 2.18, REV 1.61, SBUX 1.51 ⟹ only Dow &gt; 5.</li>
+</ul>
+<pre><code>X = model_1.model.exog
+[variance_inflation_factor(X, i) for i in range(1, X.shape[1])]   # skip the intercept column</code></pre>
+<p class="doodle">(Notebook slip: under "Figure 4" it prints model_1's table again instead of the Dow auxiliary regression's.)</p>
+
+<div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — PCA &amp; Variable Transformation</h2>
+  <div class="kw">🔑 Keywords: Principal Components • Dimension Reduction • Standardisation • Covariance Matrix • Eigenvectors / Eigenvalues • Loadings • Explained Variance • Raw vs Transformed Variables • Log / √ / ∛ • Box–Cox</div>
+</div>
+
+<h3>1. PCA in one picture</h3>
+<ul>
+<li>Creates new variables, <b>principal components (PCs)</b>, as linear combinations of the originals: PC1 = a<sub>1</sub>Var<sub>1</sub> + a<sub>2</sub>Var<sub>2</sub>, PC2 = b<sub>1</sub>Var<sub>1</sub> + b<sub>2</sub>Var<sub>2</sub>.</li>
+<li>PCs are <b>orthogonal</b> (90°) ⟹ <b>uncorrelated</b> ⟹ no multicollinearity among them.</li>
+<li>Ranked: PC1 explains the most variance, then PC2… ⟹ keep the first few = <b>dimension reduction</b>.</li>
+</ul>
+<h3>2. Recipe</h3>
+<ol>
+<li><b>Standardise</b> each variable: (x − mean)/SD ⟹ mean 0, variance 1.</li>
+<li><b>Covariance matrix</b> of the standardised data (= the correlation matrix); diagonal = variances.</li>
+<li><b>Eigen-decomposition</b>: eigenvectors = the PC directions (loadings a, b); eigenvalues = variance explained by each PC. Order by eigenvalue.</li>
+<li><b>Transform</b>: PC scores = standardised data × eigenvectors.</li>
+</ol>
+<div class="formula"><span class="tag">🧮 Explained variance</span><div class="eq">share of PC<sub>k</sub> = λ<sub>k</sub> / Σ<sub>j</sub> λ<sub>j</sub> &nbsp;|&nbsp; Σλ = number of standardised variables</div></div>
+
+<h3>3. PCA on the 8 regressors</h3>
+<pre><code>pca_data = preprocessing.scale(pc)          # standardise
+pca = PCA(n_components=8).fit(pca_data)
+pca.explained_variance_ratio_              # shares
+pca.components_.T                          # loadings (variables × PCs)</code></pre>
+<table>
+<tr><th></th><th>PC1</th><th>PC2</th><th>PC3</th><th>PC4</th><th>PC5</th><th>PC6</th><th>PC7</th><th>PC8</th></tr>
+<tr><td>Share</td><td>41.8%</td><td>19.3%</td><td>17.1%</td><td>10.9%</td><td>4.2%</td><td>2.8%</td><td>2.7%</td><td>1.2%</td></tr>
+<tr><td>Cumulative</td><td>41.8%</td><td>61.1%</td><td>78.2%</td><td>89.1%</td><td>93.3%</td><td><b>96.1%</b></td><td>98.8%</td><td>100%</td></tr>
+<tr><td>Largest |loading|</td><td>Dow</td><td>WMT</td><td>REV</td><td>SBUX</td><td>REV</td><td>GOOG</td><td>GE</td><td>Dow</td></tr>
+</table>
+<ul>
+<li>Proxy idea: for each of the first 6 PCs (~96% of variance) keep the <b>original variable with the largest |loading|</b> ⟹ Dow, WMT, REV, SBUX, GOOG.</li>
+<li>Re-run: adj. R² <b>0.454</b> (vs 0.407 with 8 regressors) and <b>Dow significant again</b> (p = 0.049).</li>
+<li>Why not use PCs directly? Their coefficients are hard to interpret financially. Options: proxy variables (as above) or look for a <b>theme</b> in a PC's loadings.</li>
+<li>Trade-off: less multicollinearity vs losing some explained variation — judgement call.</li>
+</ul>
+<div class="sticky blue"><b>My notes.</b> (1) PCs are <b>uncorrelated</b>; they are only <i>independent</i> if the data are jointly normal — the lesson uses the two words as if equal. (2) Loading signs are arbitrary (PC1 is all negative here — flip it and nothing changes). (3) The "largest loading as proxy" rule is a heuristic: the proxies can still be correlated with each other. A cleaner alternative is <b>principal component regression</b> (regress y on the PC scores, then map back).</div>
+
+<h3>4. Variable transformation</h3>
+<ul>
+<li><b>Raw variable</b> = from the cleaned dataset, not otherwise manipulated (X). <b>Transformed</b> = a function of it (Y = 2X). (Raw <i>data</i> = straight from the source, uncleaned.)</li>
+<li><b>When?</b> (1) Not in a usable form — prices → returns; create new features (sales per trip, items bought together). (2) <b>Assumptions not met</b> — non-linear relation; a model that needs normality.</li>
+</ul>
+<table>
+<tr><th>Goal</th><th>Try</th></tr>
+<tr><td>Make a relation <b>linear</b></td><td>log, √, ∛ of x and/or y (keep order, shrink outliers) — e.g. y vs ln(x) becomes a line</td></tr>
+<tr><td>Make a variable <b>normal</b></td><td>log, √, ∛; consider dropping extreme tail outliers; or <b>Box–Cox</b></td></tr>
+</table>
+<div class="formula"><span class="tag">🧮 Box–Cox (Y &gt; 0)</span>
+<div class="eq">Y(λ) = (Y<sup>λ</sup> − 1)/λ if λ ≠ 0; &nbsp; ln Y if λ = 0</div>
+<p>λ chosen (max likelihood) to make the result as normal as possible. λ = 1 ⟹ no change in shape, ½ ⟹ ≈ √, 0 ⟹ log, −1 ⟹ ≈ reciprocal.</p></div>
+<pre><code>Y = np.random.exponential(size=500)      # right-skewed
+new_Y, lam = boxcox(Y)                    # λ ≈ 0.23 → roughly bell-shaped</code></pre>
+<p>Transformation is <b>art + science</b>: plot, transform, refit, check significance and fit, repeat.</p>
+<div class="sticky"><b>Careful:</b> OLS needs linearity in the <b>parameters</b> and (for exact t/F tests) normal <b>errors</b> — not normally distributed x's or y's. Also Box–Cox needs strictly positive data (shift first if needed), and after transforming, coefficients are in the new units (e.g. log ⟹ % effects).</div>
+
+<div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — Monte Carlo Simulation</h2>
+  <div class="kw">🔑 Keywords: Deterministic vs Stochastic Model • Random Sampling • Monte Carlo • Law of Large Numbers • Central Limit Theorem • Standard Error • 95% Confidence Interval • Variance Reduction</div>
+</div>
+
+<h3>1. Deterministic model</h3>
+<p>No random term ⟹ same inputs always give the same output. Example: deposit $10 at the start of each month, fixed 40% annual rate compounded monthly.</p>
+<div class="formula"><span class="tag">🧮 Year-end balance</span><div class="eq">B = Σ<sub>i=0</sub><sup>11</sup> 10·(1 + r/12)<sup>12−i</sup> = <b>$149.46</b> for r = 40%</div></div>
+<p>Other deterministic tools: PCA, factor analysis, clustering.</p>
+
+<h3>2. Stochastic model</h3>
+<p>Has a random component ⟹ each run gives a different path. Now r<sub>t</sub> ~ N(40%, 70%) is drawn each month:</p>
+<div class="eq">B = Σ<sub>i=0</sub><sup>11</sup> 10·(1 + r<sub>i</sub>/12)<sup>12−i</sup></div>
+<ul>
+<li>Same upward trend, but a squiggly path; three seeds ⟹ three different year-end balances.</li>
+<li>Linear regression is stochastic too (random error ε).</li>
+</ul>
+
+<h3>3. Monte Carlo (MC) simulation</h3>
+<div class="box def"><span class="tag">📘 Idea</span>Sample the random inputs from their distribution (known or empirical) many times ⟹ many outcomes ⟹ a distribution ⟹ estimate the mean and quantify its precision. "Random sampling from a probability distribution to estimate an unknown population parameter."</div>
+<h4>Theory behind it</h4>
+<div class="formula"><span class="tag">🧮 LLN &amp; CLT (iid x<sub>i</sub>, mean μ, variance σ²)</span>
+<div class="eq">LLN: ȳ<sub>n</sub> = (x<sub>1</sub> + … + x<sub>n</sub>)/n → μ as n → ∞</div>
+<div class="eq">CLT: z<sub>n</sub> = Σ(x<sub>i</sub> − μ)/√n → N(0, σ²) &nbsp; ⟺ &nbsp; μ̄ − μ ≈ (σ/√m)·Z, Z ~ N(0, 1)</div>
+<div class="eq">μ̄ = (1/m)Σx<sub>i</sub> &nbsp;|&nbsp; σ<sub>m</sub>² = Σ(x<sub>i</sub> − μ̄)²/(m − 1)</div>
+<div class="eq">95% CI: μ̄ ± 1.96·σ<sub>m</sub>/√m</div></div>
+<ul>
+<li>Error shrinks like <b>1/√m</b>: 100× more trials ⟹ only 10× more precise.</li>
+<li>Narrower CI ⟹ more trials <b>or</b> lower variance (variance-reduction techniques — antithetic variates, control variates, …).</li>
+</ul>
+<h4>Steps</h4>
+<ol><li>Draw 12 rates from N(40%, 70%).</li><li>Compute one year-end balance.</li><li>Repeat m times.</li><li>Mean, SD, 95% CI.</li></ol>
+<pre><code>def simulate(trials):
+    res = []
+    for _ in range(trials):
+        r = np.random.normal(0.4, 0.7, 12)
+        res.append(sum(10 * (1 + r[i]/12) ** (12 - i) for i in range(12)))
+    avg, sd = np.mean(res), np.std(res)
+    return avg, avg - 1.96*sd/np.sqrt(trials), avg + 1.96*sd/np.sqrt(trials)</code></pre>
+<p>Runs with 100, 1,000, 100,000 and 1,000,000 trials: the average settles at about <b>162.5</b>; the CI width keeps shrinking.</p>
+<div class="sticky blue"><b>My notes.</b> (1) <b>Why 162.5 and not 149.46?</b> Compounding is convex, so by <b>Jensen's inequality</b> E[(1 + r/12)<sup>n</sup>] &gt; (1 + E[r]/12)<sup>n</sup>. I computed the exact expectation: <b>162.508</b> ✓ — the random rate adds value on average. (2) With more trials the <b>histogram itself doesn't get narrower</b> — it just looks smoother and closer to the true distribution; it's the <b>CI for the mean</b> that narrows. (3) The text says width "drops from 1,000 to 100 runs" — it means from 100 to 1,000. (4) A 95% CI means 95% of such intervals would contain μ; it's not a 95% probability for this particular interval. (5) σ = 70% vs mean 40% lets monthly rates go very negative — fine as a toy, unrealistic for an account. (6) The loop variable is named <code>int</code>, which shadows Python's built-in.</div>
+
+<div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READINGS L1 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 1: Multiple Linear Regression</h2>
+  <div class="kw">Panchenko, D. "Multiple Linear Regression", MIT 18.443 Statistics for Applications (Fall 2006), Section 15</div>
+</div>
+<div class="reading"><span class="tag">📘 Matrix form of OLS</span>
+<ul>
+<li>Model: <b>Y = Xβ + ε</b> — Y is n × 1, X is n × p (first column of 1s for the intercept), β is p × 1, errors ε<sub>i</sub> iid N(0, σ²).</li>
+<li>Least squares minimises ‖Y − Xβ‖² ⟹ <b>normal equations</b> XᵀXβ = XᵀY ⟹ <b>β̂ = (XᵀX)⁻¹XᵀY</b> (needs XᵀX invertible — no perfect collinearity).</li>
+<li>Fitted values Ŷ = HY with the <b>hat matrix</b> H = X(XᵀX)⁻¹Xᵀ (its diagonal h<sub>ii</sub> = leverage); residuals e = (I − H)Y.</li>
+<li><b>Distribution:</b> β̂ ~ N(β, σ²(XᵀX)⁻¹) — unbiased; variances on the diagonal.</li>
+<li><b>Error variance:</b> σ̂² = RSS/(n − p) is unbiased; RSS/σ² ~ χ²<sub>n−p</sub>, independent of β̂.</li>
+<li><b>Tests:</b> (β̂<sub>j</sub> − β<sub>j</sub>)/SE(β̂<sub>j</sub>) ~ t<sub>n−p</sub> ⟹ t-tests and confidence intervals β̂<sub>j</sub> ± t<sub>α/2, n−p</sub>·SE; F-test for several coefficients at once (e.g. all slopes = 0).</li>
+<li>R² = 1 − RSS/TSS; prediction intervals for a new x include both parameter and noise uncertainty.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#l4">← Lessons</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r2">Next: Readings L2 →</a></div>
+
+<!-- ================= READINGS L2 ================= -->
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 2: Covariance &amp; Correlation</h2>
+  <div class="kw">Orloff, J. &amp; Bloom, J. "7b: Covariance and Correlation", MIT 18.05 Introduction to Probability and Statistics</div>
+</div>
+<div class="reading"><span class="tag">📘 Key facts</span>
+<ul>
+<li>Cov(X, Y) = E[(X − μ<sub>X</sub>)(Y − μ<sub>Y</sub>)] = <b>E[XY] − μ<sub>X</sub>μ<sub>Y</sub></b> (the handy computing form).</li>
+<li>Properties: Cov(aX + b, cY + d) = ac·Cov(X, Y); Cov(X<sub>1</sub> + X<sub>2</sub>, Y) = Cov(X<sub>1</sub>, Y) + Cov(X<sub>2</sub>, Y); Cov(X, X) = Var(X).</li>
+<li><b>Var(X + Y) = Var(X) + Var(Y) + 2Cov(X, Y)</b>.</li>
+<li>Independent ⟹ Cov = 0. <b>Not</b> the other way round: X uniform on {−1, 0, 1}, Y = X² ⟹ Cov = 0 but Y depends on X.</li>
+<li>Correlation ρ = Cov/(σ<sub>X</sub>σ<sub>Y</sub>): unit-free, −1 ≤ ρ ≤ 1, |ρ| = 1 iff Y = aX + b exactly. Measures <b>linear</b> association only.</li>
+<li>Discrete case: compute from the joint probability table; continuous: double integral of the joint density.</li>
+<li>Classic example: overlapping sums of coin flips (e.g. X = flips 1–2, Y = flips 2–3) ⟹ shared flip gives positive covariance.</li>
+<li>Correlation ≠ causation; scatter plots for different ρ show tighter lines as |ρ| → 1.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#r1">← Readings L1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r3">Next: Readings L3 →</a></div>
+
+<!-- ================= READINGS L3 ================= -->
+<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 3: PCA &amp; Box–Cox</h2>
+  <div class="kw">Fee, M. &amp; Zysman, D. "Principal Components Analysis", MIT 9.40 Introduction to Neural Computation (2018, video) • Osborne, J. (2010) "Improving your data transformations: Applying the Box-Cox transformation", <i>Practical Assessment, Research &amp; Evaluation</i> 15(12)</div>
+</div>
+<div class="reading"><span class="tag">📘 MIT 9.40 — PCA lecture</span>
+<ul>
+<li>High-dimensional data (e.g. many neurons, many stocks) often lie near a <b>low-dimensional</b> subspace.</li>
+<li>Variance of the data along a unit direction f = fᵀΣf. Maximise it subject to ‖f‖ = 1 ⟹ <b>Σf = λf</b>: the best direction is the <b>eigenvector</b> of the covariance matrix with the largest eigenvalue; λ = variance along it.</li>
+<li>Σ is symmetric ⟹ real eigenvalues, <b>orthogonal</b> eigenvectors ⟹ rotate into the eigenbasis: Σ = FΛFᵀ, new coordinates z = Fᵀ(x − mean) are uncorrelated.</li>
+<li>Keep the top k eigenvectors ⟹ reconstruct x ≈ mean + F<sub>k</sub>z<sub>k</sub>; the dropped eigenvalues measure the lost variance. Choose k from the eigenvalue spectrum ("scree" / elbow).</li>
+<li>Always <b>subtract the mean</b> first; scale variables if units differ.</li>
+</ul>
+<p class="doodle">(Video lecture — notes are a summary of its main ideas.)</p></div>
+<div class="reading"><span class="tag">📘 Osborne (2010) — Box–Cox as best practice</span>
+<ul>
+<li>Many analyses assume normality; researchers often reach for √, log or inverse transforms by habit. Box–Cox <b>generalises</b> these into one family with a power λ and picks the best one.</li>
+<li>Requires positive values ⟹ first <b>anchor</b> the minimum at 1 (add a constant) — the choice of constant affects how well the transformation works.</li>
+<li>Try a grid of λ (e.g. −2 … +2) and pick the one that makes the distribution closest to normal (skewness near 0 / best fit); common λ: 1 none, 0.5 square root, 0 log, −1 inverse.</li>
+<li>Shows real examples where Box–Cox reduces skew more than the usual "default" transformations.</li>
+<li>Caveats: transformed variables are harder to interpret; always check results (and report the transformation).</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#r2">← Readings L2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r4">Next: Readings L4 →</a></div>
+
+<!-- ================= READINGS L4 ================= -->
+<div class="lesson-hd" id="r4" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 4: Monte Carlo Simulation</h2>
+  <div class="kw">Grimson, E. et al. "Lecture 6: Monte Carlo Simulation", MIT 6.0002 Introduction to Computational Thinking and Data Science (Fall 2016, video)</div>
+</div>
+<div class="reading"><span class="tag">📘 MIT 6.0002 Lecture 6</span>
+<ul>
+<li><b>Origin:</b> Stanislaw Ulam (with von Neumann, 1940s) wondered about the odds of winning solitaire — easier to simulate many games than to calculate.</li>
+<li>Monte Carlo = estimate a value by <b>inferential statistics</b> on random samples; works because a <b>random sample</b> tends to have the properties of the population.</li>
+<li><b>Roulette simulation:</b> fair wheel ⟹ expected return 0; European / American wheels (extra 0 / 00) ⟹ negative expected return. Short runs vary wildly; long runs converge.</li>
+<li><b>Law of large numbers</b> — and the <b>gambler's fallacy</b>: past outcomes don't make the opposite outcome "due"; independent events don't balance out. <b>Regression to the mean</b> is different: after an extreme result, the next is likely less extreme.</li>
+<li>Variance and <b>standard deviation</b> measure spread; with more trials the estimate's spread falls.</li>
+<li><b>Confidence intervals</b> via the empirical rule: ~68% within 1 SD, ~95% within 1.96 SD, ~99.7% within 3 SD — valid when the mean estimate's errors are ~normal with mean 0 (CLT helps).</li>
+<li>Results depend on the <b>model being right</b>: a simulation of the wrong model gives a precise wrong answer.</li>
+</ul>
+<p class="doodle">(Video lecture — notes are a summary of its main ideas.)</p></div>
+
+<div class="back-to-top"><a href="#r3">← Readings L3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#c2185b,#f06292);">
+  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+</div>
+<div class="formula"><span class="tag">🧮 Formula box</span>
+<div class="eq">β̂ = (XᵀX)⁻¹XᵀY &nbsp;|&nbsp; H = X(XᵀX)⁻¹Xᵀ &nbsp;|&nbsp; σ̂² = RSS/(n − p)</div>
+<div class="eq">R² = 1 − RSS/TSS &nbsp;|&nbsp; R̄² = 1 − (1 − R²)(n − 1)/(n − k − 1)</div>
+<div class="eq">Cov = E[XY] − E[X]E[Y] &nbsp;|&nbsp; ρ = Cov/(σ<sub>X</sub>σ<sub>Y</sub>) &nbsp;|&nbsp; Var(X+Y) = VarX + VarY + 2Cov</div>
+<div class="eq">VIF<sub>j</sub> = 1/(1 − R²<sub>j</sub>) &nbsp;|&nbsp; Cook's D &gt; 1 ⟹ influential</div>
+<div class="eq">PCA: Σf = λf, share = λ<sub>k</sub>/Σλ &nbsp;|&nbsp; Box–Cox: (Y<sup>λ</sup> − 1)/λ, ln Y at λ = 0</div>
+<div class="eq">MC: μ̄ ± 1.96 σ<sub>m</sub>/√m &nbsp;|&nbsp; error ∝ 1/√m</div></div>
+<div class="sticky blue"><b>Must-remember facts</b>
+<ol>
+<li>Endogenous = determined by the model (y); exogenous = given (x).</li>
+<li>Use excess returns, not prices.</li>
+<li>Scatter plots check linearity, independence (flat line), outliers (extreme y) and leverage points (extreme x).</li>
+<li>KO model: Dow β = 0.62 (p = 0.005) the only significant regressor; R² 0.604, adj. 0.538.</li>
+<li>R² never falls when adding variables ⟹ overfitting risk; adjusted R² penalises extra variables (can be negative).</li>
+<li>Influential = leverage + off-trend; Cook's D (point 15 = 1.21); influence plot = hat value vs studentised residual, bubble = Cook's D.</li>
+<li>Cov = 0 ⟹ uncorrelated, not necessarily independent (Y = X²).</li>
+<li>Multicollinearity ⟹ big SEs, insignificant coefficients, unstable signs; R² can stay high; forecasts can still work.</li>
+<li>8-regressor model: R² 0.633 but adj. R² 0.407, nothing significant.</li>
+<li>Fixes: drop one of |ρ| &gt; 0.8 pairs; VIF &gt; 5 (Dow 6.96); PCA.</li>
+<li>PCA: standardise → covariance → eigenvectors/values → scores; PCs orthogonal, uncorrelated.</li>
+<li>6 PCs = 96% variance; proxies Dow, WMT, REV, SBUX, GOOG ⟹ adj. R² 0.454, Dow significant.</li>
+<li>Transform to get linearity (log, √, ∛) or normality (Box–Cox, needs Y &gt; 0; exponential data ⟹ λ ≈ 0.23).</li>
+<li>Deterministic = same output every run ($149.46); stochastic = random component.</li>
+<li>LLN ⟹ sample mean → μ; CLT ⟹ error ~ N(0, σ²/m).</li>
+<li>MC mean ≈ 162.5 (= exact expectation, Jensen's inequality); more trials ⟹ narrower CI, not narrower histogram.</li>
+<li>Gambler's fallacy ≠ regression to the mean.</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r4">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 1 register • Next: From Econometrics to Machine Learning ⚖️ —</p>
+</div>
+</body>
+</html>
