@@ -103,6 +103,20 @@ tr:nth-child(even) td{background:#f4f8fb;}
   background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
 }
 .quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
 @media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
 @media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
 </style>
@@ -149,7 +163,7 @@ tr:nth-child(even) td{background:#f4f8fb;}
   <h2>Lesson 1 — Geospatial Data</h2>
   <div class="kw">🔑 Keywords: Features • Position &amp; Attributes • CRS • Latitude / Longitude • DMS vs DD • Raster vs Vector • Point / Line / Polygon • Geometry • GeoJSON • Shapefile • GIS • geopandas • folium • EPSG:4326</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; example = Hurricane Irene, August 2011.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. What is geospatial data?</h3>
 <div class="box def"><span class="tag">📘 Definition</span>Data about <b>features</b> on Earth's surface — things or events we can observe: static (tree, building, road, river) or dynamic (a car's route, a hurricane's path). Each feature has:
@@ -202,6 +216,121 @@ folium.GeoJson(irene_g, marker=folium.Circle(radius=2000, color="red"),
                tooltip=folium.GeoJsonTooltip(fields=["Date_Time","Wind Speed"])).add_to(m)</code></pre>
 <p>Result: Irene ran up most of the US east coast; strongest between the Dominican Republic and the Bahamas; weakened after landfall.</p>
 <div class="sticky blue"><b>My notes.</b> (1) People write (lat, lon), but shapely/GeoJSON points are <b>(x, y) = (lon, lat)</b> — that's why <code>points_from_xy</code> takes longitude first. (2) <code>irene_1.set_index("Date_Time")</code> isn't assigned back, so it does nothing. (3) Convert the date strings with <code>pd.to_datetime(..., format="%m/%d/%Y/%H%M")</code> to get real timestamps.</div>
+
+
+<h3>📓 Notebook walkthrough (VM) — code, outputs and a static map</h3>
+<figure class="fig"><img src="img/m6/my_l1_irene.png" alt="Hurricane Irene track"><figcaption>The notebook's Irene GeoDataFrame drawn as a static map (the folium map is interactive and doesn't survive outside Jupyter), with Natural Earth country outlines. Points are coloured by maximum sustained wind. Peak intensity of 105 kt came on 24 Aug over the southeastern Bahamas. The storm was already back to a tropical storm at its New Jersey landfall (60 kt, 09:35 UTC on 28 Aug) and the New York City landfall (55 kt). Right: wind and central pressure move as mirror images; pressure bottoms out at 942 mb on 26 Aug.</figcaption></figure>
+<div class="figrow">
+<div class="box"><span class="tag">🧩 Concept — vector vs raster, and what a GeoDataFrame adds</span>
+<pre class="flow">VECTOR (this lesson)                       RASTER (Lesson 2)
+feature = shape + attributes               grid of pixels, value per cell
+ • Point   (x=lon, y=lat)   → hurricane fix  • 1 band  = e.g. elevation, NDVI
+ • Line    (vertex list)    → storm track     • 3 bands = RGB photo
+ • Polygon (closed ring)    → state border    • n bands = multispectral image
+file: GeoJSON / Shapefile(.shp .shx .dbf .prj)  file: GeoTIFF, JP2 …
+
+GeoDataFrame = pandas DataFrame + 'geometry' GeoSeries + .crs (here EPSG:4326 = WGS84 lon/lat)</pre></div>
+<div class="box"><span class="tag">🔢 Numbers worth knowing</span>
+<ul>
+<li>DMS → DD check: 40°43′50.196″N, 73°56′6.8712″W → (40.73061, −73.935242) ✓.</li>
+<li>points_from_xy takes <b>x = longitude, y = latitude</b>, the reverse of how coordinates are spoken aloud. Swap them and Irene lands in Antarctica.</li>
+<li>Mean wind of 69.6 kt counts every row equally. The 09:35 and 13:00 landfall fixes are extra points, so a time-weighted mean is 71.1 kt.</li>
+<li>Track ≈ 5,700 km. Median forward speed is ≈ 23 km/h, rising to ≈ 59 km/h after it went extratropical.</li>
+</ul></div>
+</div>
+<details class="code" id="code-l1"><summary>💻 Lesson 1 — notebook code &amp; outputs (tabula → geopandas → folium) + my additions</summary>
+<div class="cell">Setup: geopandas + fiona, a JDK for tabula (PDF tables)</div>
+<pre>!pip install fiona geopandas install-jdk tabula-py folium
+import jdk
+from jdk.enums import OperatingSystem
+jdk.install(&#x27;11&#x27;, operating_system=OperatingSystem.LINUX)
+os.environ[&#x27;JAVA_HOME&#x27;] = &#x27;/root/.jdk/jdk-11.0.25+9&#x27;
+os.environ[&#x27;PATH&#x27;] = f&quot;{os.environ.get(&#x27;PATH&#x27;)}:{os.environ.get(&#x27;JAVA_HOME&#x27;)}/bin&quot;
+import os, urllib.request, zipfile, pandas as pd, geopandas as gpd, fiona, tabula</pre>
+<pre class="out">&#x27;/root/.jdk/jdk-11.0.25+9&#x27;</pre>
+<div class="cell">Hurricane Irene best track: NHC Tropical Cyclone Report PDF → page 9 table → DataFrame</div>
+<pre>url = &quot;https://www.nhc.noaa.gov/data/tcr/AL092011_Irene.pdf&quot;
+irene_pdf, _ = urllib.request.urlretrieve(url)
+tabula.convert_into(irene_pdf, &quot;irene.csv&quot;, output_format=&quot;csv&quot;, stream=True, pages=9)
+irene_1 = pd.read_csv(&quot;irene.csv&quot;)
+irene_1.drop([0, 40], inplace=True)          # row 0 = units &quot;(UTC) (°N) (°W) (mb) (kt) Stage&quot;, row 40 = empty
+irene_1 = irene_1.astype({&#x27;Date/Time&#x27;: str, &#x27;Latitude&#x27;: float, &#x27;Longitude&#x27;: float, &#x27;Pressure&#x27;: float, &#x27;Wind Speed&#x27;: float})</pre>
+<pre class="out">   Date/Time  Latitude  Longitude  Pressure  Wind Speed      Unnamed: 5
+1  21 / 0000      15.0       59.0    1006.0        45.0  tropical storm
+6  22 / 0600      18.2       65.9     990.0        65.0       hurricane
+15 24 / 1200      21.9       73.3     957.0       105.0               &quot;      ← peak
+31 28 / 0935      39.4       74.4     959.0        60.0  tropical storm    ← Little Egg Inlet NJ landfall
+33 28 / 1300      40.6       74.0     965.0        55.0               &quot;      ← New York City
+35 29 / 0000      44.2       72.1     979.0        45.0   extratropical
+39 30 / 0000      53.0       60.0     991.0        40.0               &quot;
+(39 rows; &#x27;Unnamed: 5&#x27; = stage, &#x27;&quot;&#x27; means &quot;same as above&quot;)</pre>
+<div class="cell">Date-time, hemisphere sign, geometry, GeoDataFrame</div>
+<pre>irene_1[[&quot;Date&quot;, &quot;Time&quot;]] = irene_1[&quot;Date/Time&quot;].str.split(&quot; / &quot;, expand=True)
+irene_1[&quot;Date_Time&quot;] = &quot;08/&quot; + irene_1[&quot;Date&quot;] + &quot;/2011/&quot; + irene_1[&quot;Time&quot;]      # a string, not a datetime
+irene_1[&#x27;Longitude&#x27;] = 0 - irene_1[&#x27;Longitude&#x27;]                                    # table is °W → DD needs a minus sign
+irene_2 = irene_1[[&quot;Date_Time&quot;, &quot;Longitude&quot;, &quot;Latitude&quot;, &quot;Wind Speed&quot;]]
+geometry = gpd.points_from_xy(irene_2.Longitude, irene_2.Latitude, crs=&quot;EPSG:4326&quot;)  # x = lon, y = lat
+irene_3 = gpd.GeoDataFrame(irene_2, geometry=geometry, crs=&quot;EPSG:4326&quot;)
+irene_3.head(); type(irene_3); type(irene_3[&#x27;geometry&#x27;])
+print(&quot;Mean wind speed of Hurricane Irene is {} knots and it can go up to {} knots maximum&quot;.format(
+      round(irene_2[&#x27;Wind Speed&#x27;].mean(), 4), irene_2[&#x27;Wind Speed&#x27;].max()) + &quot;.&quot;)</pre>
+<pre class="out">         Date_Time  Longitude  Latitude  Wind Speed            geometry
+1  08/21/2011/0000      -59.0      15.0        45.0      POINT (-59 15)
+2  08/21/2011/0600      -60.6      16.0        45.0    POINT (-60.6 16)
+3  08/21/2011/1200      -62.2      16.8        45.0  POINT (-62.2 16.8)
+geopandas.geodataframe.GeoDataFrame
+geopandas.geoseries.GeoSeries
+Mean wind speed of Hurricane Irene is 69.6154 knots and it can go up to 105.0 knots maximum.</pre>
+<div class="cell">US state borders (Census TIGER 2012 shapefile) + folium map</div>
+<pre>us_state_url = &quot;http://www2.census.gov/geo/tiger/TIGER2012/STATE/tl_2012_us_state.zip&quot;   # notebook has a leading space in the string
+us_state_shape_zip, _ = urllib.request.urlretrieve(us_state_url)
+with zipfile.ZipFile(us_state_shape_zip, &#x27;r&#x27;) as zObject:
+    zObject.extractall(&quot;us_state_shape&quot;)
+us_state_shape_g = gpd.read_file(&quot;us_state_shape&quot;)
+us_state_shape_g.info()
+
+map = folium.Map(location=[30, -102], zoom_start=4, control_scale=True)
+folium.GeoJson(us_state_shape_g).add_to(map)
+folium.GeoJson(irene_3,
+               marker=folium.Circle(radius=2000, fill_color=&quot;red&quot;, fill_opacity=0.4, color=&quot;red&quot;, weight=5),
+               tooltip=folium.GeoJsonTooltip(fields=[&quot;Date_Time&quot;, &quot;Wind Speed&quot;]),
+               popup=folium.GeoJsonPopup(fields=[&quot;Date_Time&quot;, &quot;Wind Speed&quot;])).add_to(map)
+map</pre>
+<pre class="out">RangeIndex: 56 entries (50 states + DC + PR + island areas), 15 columns:
+REGION DIVISION STATEFP STATENS GEOID STUSPS NAME LSAD MTFCC FUNCSTAT ALAND AWATER INTPTLAT INTPTLON geometry
+0  Hawaii  MULTIPOLYGON (((-155.96333 19.08159, …
+1  Arkansas  POLYGON ((-94.46025 34.53838, …
+&lt;folium.folium.Map&gt;  — interactive Leaflet map (≈25 MB of embedded GeoJSON in the saved notebook; not rendered outside Jupyter)</pre>
+<div class="cell">My additions (my_l1.py): DMS→DD, time-weighted mean wind, forward speed by haversine, static map</div>
+<pre>def dms_to_dd(d, m, s, hemi):
+    dd = d + m / 60 + s / 3600
+    return -dd if hemi in &quot;SW&quot; else dd
+print(&quot;New York:&quot;, round(dms_to_dd(40, 43, 50.196, &quot;N&quot;), 6), round(dms_to_dd(73, 56, 6.8712, &quot;W&quot;), 6))
+
+irene[&quot;time&quot;] = pd.to_datetime(&quot;2011-08-&quot; + irene.day.astype(str).str.zfill(2) + &quot; &quot; + irene.hhmm, format=&quot;%Y-%m-%d %H%M&quot;, utc=True)
+dt_h = irene.time.diff().dt.total_seconds().div(3600).shift(-1).fillna(0)          # hours each fix &quot;represents&quot;
+print(irene.wind.mean(), np.average(irene.wind[:-1], weights=dt_h[:-1]))
+
+R = 6371.0088
+lat, lon = np.radians(irene.lat.values), np.radians(irene.lon.values)
+a = np.sin(np.diff(lat)/2)**2 + np.cos(lat[:-1]) * np.cos(lat[1:]) * np.sin(np.diff(lon)/2)**2
+dist_km = 2 * R * np.arcsin(np.sqrt(a)); speed = dist_km / dt_h[:-1].values</pre>
+<pre class="out">New York: 40.73061 -73.935242
+naive mean wind  69.6154 kt | time-weighted mean 71.06 kt | max 105 kt
+track length 5732 km; forward speed median 23 km/h, max 59 km/h (29 Aug 06:00)
+stage change -&gt; tropical storm  21 Aug 00:00 UTC at (15.0, -59.0)
+stage change -&gt; hurricane       22 Aug 06:00 UTC at (18.2, -65.9)
+stage change -&gt; tropical storm  28 Aug 09:35 UTC at (39.4, -74.4)
+stage change -&gt; extratropical   29 Aug 00:00 UTC at (44.2, -72.1)</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections / reading notes</span>
+<ul>
+<li><code>irene_1.set_index("Date_Time")</code> isn't assigned, so it does nothing. <code>Date_Time</code> also stays a string ("08/21/2011/0000"); use <code>pd.to_datetime(..., format="%m/%d/%Y/%H%M", utc=True)</code>. The NHC times are UTC.</li>
+<li>The stage column uses <code>"</code> for "same as above". Forward-fill it before you use it (as in my script).</li>
+<li>The Census URL string starts with a space (<code>" http://www2.census…"</code>); strip it.</li>
+<li><code>folium.Map(location=[30, -102])</code> centres the map on Texas. Something like [30, −72] frames the track.</li>
+<li>Degrees aren't distances: a degree of longitude shrinks by cos(latitude). For distances or buffers, use haversine or reproject to a metric CRS first.</li>
+</ul></div>
 
 <div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
 
@@ -268,6 +397,90 @@ landsat.first().bandNames().getInfo()           # SR_B1…SR_B7, ST_…, QA_…<
 <p>Before: mix of green/yellow/red. During: a red swath where the fire burned. After: a large red area in the upper middle ⟹ vegetation loss is clear in NDVI, not in true colour.</p>
 <div class="sticky blue"><b>My notes.</b> (1) The <code>ST_</code> bands are <b>surface temperature</b> (from thermal band 10), not "aerosol" sub-bands. (2) <code>CLOUD_COVER</code> is a <b>percentage</b> (0–100), so "0.05" means 0.05%, and "67" means 67%. (3) Collection-2 SR values are scaled integers: reflectance = DN × 0.0000275 − 0.2. Apply this before NDVI — the −0.2 offset does not cancel in the denominator. (4) The text calls the last NDVI picture "image #3", but there are only #0–#2.</div>
 
+
+<h3>🛰️ Colab notebook — code, plus offline demos (the shared notebook has no saved outputs, and GEE needs your own project)</h3>
+<figure class="fig"><img src="img/m6/my_l2_spectrum.png" alt="Landsat 8 bands and reflectance curves"><figcaption>Where the Landsat 8 OLI bands sit, with <em>schematic</em> reflectance curves. Healthy leaves absorb red (B4) and reflect strongly in near-infrared (B5), which is what NDVI measures. Char and ash reflect little NIR but relatively more short-wave infrared (B7), which is why burn mapping uses NBR = (NIR − SWIR2)/(NIR + SWIR2).</figcaption></figure>
+<figure class="fig"><img src="img/m6/my_l2_scene.png" alt="synthetic fire scene"><figcaption>A synthetic Landsat-like 12 km scene (my simulation, not real imagery). Top row: in true colour a burn scar is easy to miss next to bare soil, while the false-colour SWIR2/NIR/Red composite makes it obvious. Bottom row: NDVI drops from about 0.52 to 0.18 inside the scar. dNBR (before − after) is about 0.56 inside and 0.00 outside; thresholding it at 0.27 finds 88 % of the burned pixels with no false alarms.</figcaption></figure>
+<div class="figrow">
+<figure class="fig"><img src="img/m6/my_l2_resolution.png" alt="30 m vs 300 m"><figcaption>Spatial resolution: the same "after" scene averaged into 300 m blocks. Each pixel now mixes forest, soil and scar, which produces the mosaic effect in the lesson's Figure 6.</figcaption></figure>
+<div class="box"><span class="tag">🔢 Spectral / spatial / temporal resolution</span>
+<ul>
+<li><b>Spectral</b>: which bands, and how narrow they are (11 bands on Landsat 8: OLI B1–B9 plus TIRS B10–B11).</li>
+<li><b>Spatial</b>: pixel size. Landsat is 30 m (15 m pan, 100 m thermal); Sentinel-2 is 10/20/60 m.</li>
+<li><b>Temporal</b>: revisit time. Each Landsat is 16 days, and Landsat 8 + 9 together give 8; the two Sentinel-2 satellites give 5.</li>
+<li><b>Radiometric</b>: bits per pixel. Collection-2 products are stored as 16-bit integers, so they need scale factors before use.</li>
+</ul></div>
+</div>
+<details class="code" id="code-l2"><summary>💻 Lesson 2 — Colab / Earth Engine code (+ the scaled-reflectance fix) and my offline demo with outputs</summary>
+<div class="cell">Lesson code (Google Colab + Earth Engine). The shared notebook has no saved outputs, and running it needs your own GEE project, so outputs are described in the text</div>
+<pre>import pandas as pd, geopandas as gpd, ee, geemap
+ee.Authenticate()
+ee.Initialize(project=&#x27;[REPLACE PROJECT ID]&#x27;)
+
+lat, lon = 39.444012, -121.833619                       # Camp Fire area, Butte County CA
+poi = ee.Geometry.Point(lon, lat)                       # ee wants (lon, lat)
+start_date, end_date = &#x27;2018-10-01&#x27;, &#x27;2019-01-31&#x27;
+landsat = ee.ImageCollection(&quot;LANDSAT/LC08/C02/T1_L2&quot;).filterBounds(poi).filterDate(start_date, end_date)
+
+print(&#x27;Total number:&#x27;, landsat.size().getInfo())
+landsat.first().get(&#x27;CLOUD_COVER&#x27;).getInfo()           # percent of the scene, 0–100
+landsat.first().get(&#x27;DATE_ACQUIRED&#x27;).getInfo()
+landsat.first().bandNames().getInfo()                   # SR_B1…SR_B7, SR_QA_AEROSOL, ST_B10, ST_*, QA_PIXEL, QA_RADSAT</pre>
+<pre class="out">(per the lesson text) 8 images, image #0 = 2018-11-07; cloud cover varies, e.g. image #3 ≈ 67 %, image #5 ≈ 6 %</pre>
+<div class="cell">Visualise: RGB composite, time slider, pick 3 clear images, 20 km buffer</div>
+<pre>landsat_list = landsat.toList(landsat.size())
+labels = [&quot;Image #&quot; + str(i) + &quot;, &quot; + str(ee.Image(landsat_list.get(i)).get(&#x27;DATE_ACQUIRED&#x27;).getInfo())
+          + &quot;, Cloud cover:&quot; + str(ee.Image(landsat_list.get(i)).get(&#x27;CLOUD_COVER&#x27;).getInfo())
+          for i in range(landsat.size().getInfo())]               # 2 server round-trips per image
+parameters = {&#x27;min&#x27;: 7000, &#x27;max&#x27;: 16000, &#x27;dimensions&#x27;: 800, &#x27;bands&#x27;: [&#x27;SR_B4&#x27;, &#x27;SR_B3&#x27;, &#x27;SR_B2&#x27;]}
+Map = geemap.Map(); Map.addLayer(landsat.first(), parameters, &quot;First_Image&quot;); Map.setCenter(lon, lat, 8); Map
+Map2 = geemap.Map(); Map2.add_time_slider(landsat, parameters, labels=labels, time_interval=1); Map2
+
+img1, img2, img3 = (ee.Image(landsat_list.get(k)) for k in (0, 2, 5))    # before / during / after
+landsat_2 = ee.ImageCollection.fromImages([img1, img2, img3])
+roi = poi.buffer(20000)                                                 # metres
+parameters_2 = {&#x27;min&#x27;: 6000, &#x27;max&#x27;: 16000, &#x27;dimensions&#x27;: 800, &#x27;bands&#x27;: [&#x27;SR_B4&#x27;, &#x27;SR_B3&#x27;, &#x27;SR_B2&#x27;], &#x27;region&#x27;: roi}</pre>
+<div class="cell">NDVI images (as in the lesson) — and the scaled version you should use</div>
+<pre>landsat_list_2 = landsat_2.toList(landsat_2.size())
+img_ndvi_1 = ee.Image(landsat_list_2.get(0)).normalizedDifference([&#x27;SR_B5&#x27;, &#x27;SR_B4&#x27;])   # (NIR − Red)/(NIR + Red) on raw DNs
+...
+ndvi_parameters = {&#x27;min&#x27;: 0, &#x27;max&#x27;: 0.4, &#x27;dimensions&#x27;: 512, &#x27;palette&#x27;: [&#x27;red&#x27;, &#x27;yellow&#x27;, &#x27;green&#x27;], &#x27;region&#x27;: roi}
+
+# better: apply the Collection-2 scale factors first, then compute NDVI / NBR
+def to_reflectance(img):
+    sr = img.select(&#x27;SR_B.&#x27;).multiply(0.0000275).add(-0.2)
+    return img.addBands(sr, None, True)
+ndvi = lambda img: to_reflectance(img).normalizedDifference([&#x27;SR_B5&#x27;, &#x27;SR_B4&#x27;]).rename(&#x27;NDVI&#x27;)
+nbr  = lambda img: to_reflectance(img).normalizedDifference([&#x27;SR_B5&#x27;, &#x27;SR_B7&#x27;]).rename(&#x27;NBR&#x27;)
+dnbr = nbr(img1).subtract(nbr(img3))                                    # burn severity, before − after</pre>
+<div class="cell">My offline demo (my_l2.py): synthetic 30 m scene, NDVI / dNBR / resampling, and NDVI on raw DN vs reflectance</div>
+<pre>def ndvi(img): return (img[3] - img[2]) / (img[3] + img[2])          # bands: 0 blue, 1 green, 2 red, 3 NIR, 4 SWIR2
+def nbr(img):  return (img[3] - img[4]) / (img[3] + img[4])
+dnbr = nbr(before) - nbr(after)
+pred = dnbr &gt; 0.27
+def coarse(a, k=10): return a.reshape(n // k, k, n // k, k).mean(axis=(1, 3))     # 30 m → 300 m block average
+
+scale, offset = 2.75e-05, -0.2
+for name, r, nir in [(&quot;dense forest&quot;, .04, .38), (&quot;grass/soil&quot;, .13, .26), (&quot;burn scar&quot;, .07, .10)]:
+    dn_r, dn_n = (r - offset) / scale, (nir - offset) / scale
+    print(name, (nir - r) / (nir + r), (dn_n - dn_r) / (dn_n + dn_r))</pre>
+<pre class="out">burned pixels 37405 -&gt; 3366 ha (8318 acres) in the synthetic scene
+mean NDVI in scar: before 0.52, after 0.18 | mean dNBR in scar 0.56, outside 0.00
+dNBR&gt;0.27 mask: recall 0.877, precision 1.000
+dense forest  red=0.04 NIR=0.38 | DN   8727  21091 | NDVI(reflectance) 0.810 | NDVI(raw DN) 0.415
+grass/soil    red=0.13 NIR=0.26 | DN  12000  16727 | NDVI(reflectance) 0.333 | NDVI(raw DN) 0.165
+burn scar     red=0.07 NIR=0.10 | DN   9818  10909 | NDVI(reflectance) 0.176 | NDVI(raw DN) 0.053</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections / reading notes</span>
+<ul>
+<li><b>NDVI on raw Collection-2 numbers is biased.</b> LANDSAT/LC08/C02/T1_L2 stores surface reflectance as DN, with reflectance = DN × 2.75e-5 − 0.2. The −0.2 offset doesn't cancel in a normalised difference, so forest that truly has NDVI 0.81 comes out at about 0.42 on raw DNs. That's why the lesson's colour scale stops at max 0.4. Scale first (code above).</li>
+<li><code>ST_*</code> bands are <b>surface temperature</b> products derived from thermal band 10, plus their QA layers. They aren't "sub-bands of the aerosol band"; the coastal/aerosol band is SR_B1, with SR_QA_AEROSOL as its QA.</li>
+<li><code>CLOUD_COVER</code> is a <b>percentage</b> (0–100), so "around or below 0.05" and "cloud coverage at 67" use different units. Aim for a low percentage, and mask clouds with QA_PIXEL rather than relying on the scene-level number.</li>
+<li>Oct 1 – Jan 31 is four months, not three. A point near path/row edges can also be covered by adjacent paths, so the count isn't simply 90/16; the lesson ends up with 8 images.</li>
+<li>Temporal resolution is stated as 8 days in §2.4/§3.4 but 16 days in §5.5. Both are right in context: 16 days per satellite, 8 days for Landsat 8 and 9 combined.</li>
+<li>To map <b>burn</b> damage, NBR/dNBR (NIR vs SWIR2) is the standard index; NDVI tracks greenness and mixes up burn scars with bare soil or dry grass.</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
 
 <!-- ================= LESSON 3 ================= -->
@@ -275,7 +488,7 @@ landsat.first().bandNames().getInfo()           # SR_B1…SR_B7, ST_…, QA_…<
   <h2>Lesson 3 — Geographically Weighted Regression (GWR)</h2>
   <div class="kw">🔑 Keywords: Spatial Heterogeneity / Nonstationarity • Local WLS • Weight Matrix • Gaussian / Bisquare / Exponential Kernel • Bandwidth • AICc • mgwr • Local R² • Berlin Airbnb</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; data = 2,203 Airbnb listings in Prenzlauer Berg, Berlin, from libpysal.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Idea</h3>
 <p>Ordinary ("global") regression assumes the <b>same coefficients everywhere</b>. GWR lets coefficients <b>vary with location</b>: run one <b>weighted least squares</b> regression per data point, where nearby points get more weight.</p>
@@ -333,6 +546,147 @@ res = GWR(coords, y, X, bw).fit(); res.summary()</code></pre>
 beta0 = np.linalg.inv(X1.T @ W0 @ X1) @ X1.T @ W0 @ y     # = res.params[0] ✓ (3.305, 0.0016, 0.206, −0.027)</code></pre>
 <div class="sticky blue"><b>My notes.</b> (1) "Adaptive" bisquare means the bandwidth is a <b>number of nearest neighbours</b> (192 listings), not a distance in metres. (2) X and Y are <b>projected</b> coordinates in metres (≈ 1.49e6, 6.90e6 — Web Mercator style), not latitude/longitude — that's why Euclidean distance is fine. (3) AICc is the small-sample corrected AIC; it isn't specific to spatial models, but it penalises the extra effective parameters that a small bandwidth creates.</div>
 
+
+<h3>📓 Notebook walkthrough (VM) — kernels, the Berlin GWR, and where coefficients really matter</h3>
+<div class="figrow">
+<figure class="fig"><img src="img/m6/l3_kernels_euclid_b25.png" alt="kernels euclidean b=25"><figcaption>Notebook Figure 2 (Euclidean distance, b = 25). The Gaussian decays smoothly, the bisquare is exactly 0 beyond b, and the exponential has a sharp peak with long tails.</figcaption></figure>
+<figure class="fig"><img src="img/m6/l3_kernels_manhattan_b25.png" alt="kernels manhattan b=25"><figcaption>Notebook Figure 1 (Manhattan distance, b = 25). With the same kernels the iso-weight contours become diamonds, because distance is measured along the grid.</figcaption></figure>
+</div>
+<div class="figrow">
+<figure class="fig"><img src="img/m6/l3_local_r2.png" alt="local R2"><figcaption>Notebook output: local R² for each of the 2,203 listings. It runs from about 0.07 on the west side to about 0.6 in pockets. The global OLS R² is 0.272; GWR reaches 0.425 overall, or an adjusted 0.391 after charging for ≈122 effective parameters.</figcaption></figure>
+<div class="box"><span class="tag">🧩 Concept — one WLS per location</span>
+<pre class="flow">for each listing i:
+  d_ij  = distance to every listing j
+  b_i   = distance to its 192nd nearest neighbour   (adaptive)
+  w_ij  = (1 − (d_ij / b_i)²)²  if d_ij &lt; b_i else 0  (bisquare)
+  β̂_i  = (Xᵀ W_i X)⁻¹ Xᵀ W_i y
+  ŷ_i  = X_i β̂_i   → row i of the hat matrix S
+tr(S) = effective no. of parameters (here 122.1, vs 4 for OLS)
+AICc trades fit (RSS) against tr(S) → golden-section search over b</pre></div>
+</div>
+<figure class="fig"><img src="img/m6/my_l3_coef_maps.png" alt="GWR coefficient maps"><figcaption>My offline reproduction (identical bandwidth, R² and coefficients), mapping each local β and greying it out where |t| is below the corrected critical value of 3.15. Capacity ("accommodates") raises price almost everywhere. Bathrooms and review score are significant <em>globally</em> (t = 4.4 and 3.3) but only at about 3 % and 1 % of locations locally. Their wide local ranges (bathrooms from −0.58 to +0.68) are mostly noise, so don't read them as neighbourhood effects.</figcaption></figure>
+<details class="code" id="code-l3"><summary>💻 Lesson 3 — notebook code &amp; outputs (kernels, Sel_BW, GWR summary, hand-computed WLS) + my significance maps</summary>
+<div class="cell">Kernels on a 100 × 100 grid: Gaussian, bisquare, exponential × Manhattan / Euclidean distance</div>
+<pre>i_indices, j_indices = np.arange(100), np.arange(100)
+I, J = np.meshgrid(i_indices, j_indices, indexing=&#x27;ij&#x27;)
+manhattan_distance = np.abs(I - 50) + np.abs(J - 50)
+euclidean_distance = np.sqrt((I - 50)**2 + (J - 50)**2)
+
+def gaussian_kernel(D, b):    return np.exp(-(D ** 2) / (2 * b ** 2))
+def bisquare_kernel(D, b):    return ((1 - (D / b) ** 2) ** 2) * (D &lt; b)     # (D &lt; b) is the cut-off: weight 0 beyond b
+def exponential_kernel(D, b): return np.exp(-D / b)
+
+def plot_kernels(D, bandwidth):
+    fig, axs = plt.subplots(1, 3, figsize=(18, 6))
+    for ax, (nm, f) in zip(axs, [(&quot;Gaussian&quot;, gaussian_kernel), (&quot;Bisquare&quot;, bisquare_kernel), (&quot;Exponential&quot;, exponential_kernel)]):
+        sns.heatmap(f(D, bandwidth), cmap=&#x27;viridis&#x27;, ax=ax); ax.set_title(f&#x27;{nm} Kernel (b = {bandwidth})&#x27;)
+    plt.tight_layout(); plt.show()
+
+for b in [10, 25, 50]:
+    plot_kernels(D=manhattan_distance, bandwidth=b)      # Figure 1 (diamonds)
+    plot_kernels(D=euclidean_distance, bandwidth=b)      # Figure 2 (circles)</pre>
+<pre class="out">6 heat-map figures (b = 25 shown above)</pre>
+<div class="cell">Berlin Airbnb data (libpysal example &#x27;berlin&#x27;), variables, bandwidth search, GWR fit</div>
+<pre>import libpysal as ps
+from libpysal.examples import available, load_example
+from mgwr.gwr import GWR, MGWR
+from mgwr.sel_bw import Sel_BW
+import geopandas as gp, folium
+
+available()                                   # 99 example datasets
+berlin = load_example(&#x27;berlin&#x27;)
+prenz = gp.read_file(berlin.get_path(&#x27;prenzlauer.zip&#x27;))
+prenz_bound = gp.read_file(berlin.get_path(&#x27;prenz_bound.zip&#x27;))
+prenz.head(); len(prenz)</pre>
+<pre class="out">   accommodat  review_sco  bedrooms  bathrooms  beds  price             X             Y                         geometry
+0           2       100.0       1.0        1.0   1.0   35.0  1.494450e+06  6.899036e+06  POINT (1494450.105 6899036.141)
+1           2        90.0       1.0        1.0   1.0   23.0  1.494354e+06  6.899121e+06  POINT (1494353.555 6899120.594)
+2203
+prenz_bound: 1 row, neighbourh = &#x27;Helmholtzplatz&#x27;, POLYGON ((1496989.669 6899662.266, …</pre>
+<div class="cell">(continued)</div>
+<pre>b_y = np.log(prenz[&#x27;price&#x27;].values.reshape((-1, 1)))
+b_X = prenz[[&#x27;review_sco&#x27;, &#x27;accommodat&#x27;, &#x27;bathrooms&#x27;]].values
+b_coords = list(zip(prenz[&#x27;X&#x27;], prenz[&#x27;Y&#x27;]))
+selector = Sel_BW(b_coords, b_y, b_X)          # defaults: adaptive bisquare kernel, golden-section search on AICc
+bw = selector.search(); print(bw)
+gwr_results = GWR(b_coords, b_y, b_X, bw).fit()
+gwr_results.summary()</pre>
+<pre class="out">192.0
+Global Regression Results
+Residual sum of squares: 406.306   AICc: 2537.769   R2: 0.272   Adj. R2: 0.271
+Variable    Est.     SE   t(Est/SE)  p-value
+X0         3.003  0.112      26.767    0.000      (intercept)
+X1         0.004  0.001       3.294    0.001      (review_sco)
+X2         0.176  0.007      25.472    0.000      (accommodat)
+X3         0.163  0.037       4.382    0.000      (bathrooms)
+
+Geographically Weighted Regression (GWR) Results
+Spatial kernel: Adaptive bisquare      Bandwidth used: 192.000
+Residual sum of squares: 320.948   Effective number of parameters (trace(S)): 122.107
+Degree of freedom (n - trace(S)): 2080.893   Sigma estimate: 0.393
+AIC: 2254.424   AICc: 2269.122   BIC: 2955.833   R2: 0.425   Adjusted R2: 0.391
+Adj. alpha (95%): 0.002   Adj. critical t value (95%): 3.153
+
+Summary Statistics For GWR Parameter Estimates
+Variable    Mean     STD     Min   Median     Max
+X0         2.853   0.661   1.154    2.830   5.115
+X1         0.005   0.006  -0.011    0.005   0.021
+X2         0.201   0.068  -0.039    0.217   0.309
+X3         0.148   0.214  -0.579    0.167   0.680</pre>
+<div class="cell">Local parameters, local R², and the WLS formula by hand for location 0</div>
+<pre>gwr_results.params[0:5]
+gwr_results.localR2[0:10]
+prenz[&#x27;R2&#x27;] = gwr_results.localR2
+prenz.plot(&#x27;R2&#x27;, legend=True); plt.title(&quot;Local Model Fit&quot;); plt.show()
+
+W_matrix = np.diag(gwr_results.W[0])                                  # weights used at location 0
+b_X_1 = np.hstack([np.ones((b_X.shape[0], 1)), b_X])                 # add intercept column
+beta_1 = np.linalg.inv(b_X_1.T @ W_matrix @ b_X_1) @ b_X_1.T @ W_matrix @ b_y
+beta_1.ravel(), gwr_results.params[0]</pre>
+<pre class="out">params[0:5] =
+[[ 3.3048   0.00161  0.2062  -0.0267]
+ [ 3.4364  -0.00045  0.1958   0.0537]
+ [ 3.2791   0.00293  0.2124  -0.0811]
+ [ 2.8878   0.00506  0.2457   0.0465]
+ [ 2.8931   0.00307  0.1673   0.3425]]
+localR2[0:10] = 0.396 0.417 0.357 0.436 0.448 0.418 0.422 0.414 0.366 0.463
+beta_1 = [3.30479996, 0.00161014, 0.20624341, -0.02673219]   ← identical to gwr_results.params[0]</pre>
+<div class="cell">My extension (my_l3.py): reproduce offline, then ask WHERE each coefficient is actually significant</div>
+<pre>filt = gwr_results.filter_tvals()            # zero out |t| below the multiple-testing-corrected critical value (3.153)
+for k, nm in enumerate([&quot;intercept&quot;, &quot;review score&quot;, &quot;accommodates&quot;, &quot;bathrooms&quot;]):
+    sig = filt[:, k] != 0
+    print(nm, gwr_results.params[:, k].mean(), sig.mean())
+lat = np.degrees(2 * np.arctan(np.exp(prenz[&quot;Y&quot;].mean() / 6378137)) - np.pi / 2)
+print(1 / np.cos(np.radians(lat)))           # Web-Mercator scale factor</pre>
+<pre class="out">CRS: EPSG:3857 | n = 2203
+         price  review_sco  accommodat  bathrooms
+count  2203.00     2203.00     2203.00    2203.00
+mean     63.07       93.61        2.76       1.07
+std      35.73        8.13        1.40       0.26
+min      18.00       20.00        1.00       0.00
+25%      39.00       90.00        2.00       1.00
+50%      55.00       96.00        2.00       1.00
+75%      77.00      100.00        4.00       1.00
+max     240.00      100.00       12.00       3.00
+bandwidth (nearest neighbours): 192.0
+global-equivalent check  R2 0.425  adjR2 0.391  AICc 2269.12  tr(S) 122.1
+adj. alpha 0.0016  adj. critical t 3.153
+intercept     mean   2.853  range [ 1.154,  5.115]  significant at  93.6% of locations (positive 93.6%)
+review score  mean   0.005  range [-0.011,  0.021]  significant at   1.0% of locations (positive  1.0%)
+accommodates  mean   0.201  range [-0.039,  0.309]  significant at  93.0% of locations (positive 93.0%)
+bathrooms     mean   0.148  range [-0.579,  0.680]  significant at   2.9% of locations (positive  2.9%)
+mean latitude 52.54 deg -&gt; EPSG:3857 metres are 1.64x ground metres</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections / reading notes</span>
+<ul>
+<li><code>X</code> and <code>Y</code> are not latitude and longitude. They are Web-Mercator (EPSG:3857) easting and northing in metres; at 52.5°N one such "metre" is about 0.61 ground metres (scale factor 1.64). With an <b>adaptive</b> (nearest-neighbour) kernel this barely matters. For a fixed-distance bandwidth, reproject to a local metric CRS (e.g. EPSG:25833) first.</li>
+<li>"Bandwidth 192" is a <b>number of neighbours</b>, not metres (mgwr's default is <code>fixed=False</code>).</li>
+<li>AICc isn't "a special AIC for spatial analysis". It is Hurvich's small-sample-corrected AIC; GWR uses it with tr(S) as the parameter count.</li>
+<li>Cell 23 prints <code>type(prenz)</code> twice; the second should be <code>type(prenz_bound)</code>. Also, prenz_bound is a single polygon labelled "Helmholtzplatz", one of the Prenzlauer Berg sub-districts.</li>
+<li>"Review score from the last visitor" is better read as the listing's overall rating out of 100 (median 96, so heavily skewed toward the top).</li>
+<li>Local t-tests need the corrected α = α·p / tr(S) = 0.05 × 4 / 122.1 ≈ 0.0016 (da Silva–Fotheringham), which gives a critical |t| of 3.15. Testing each of the 2,203 overlapping regressions at 0.05 gives many false "local effects".</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
 
 <!-- ================= LESSON 4 ================= -->
@@ -360,6 +714,68 @@ beta0 = np.linalg.inv(X1.T @ W0 @ X1) @ X1.T @ W0 @ y     # = res.params[0] ✓ 
 <ol><li>Specified <b>incorrectly</b></li><li>Used <b>incorrectly</b></li><li>Used <b>inappropriately</b> (wrong conditions)</li></ol></div>
 <div class="alert"><span class="tag">⚠️ Capstone warning</span>Backtests that trade huge sizes at the closing price, with no bid–ask spread or market impact, are fantasy. Real trading pays the spread and moves the price.</div>
 <p class="doodle">(Typo in the lesson: a linear ratio of 1.5 means doubling the <i>input</i> triples the output — not "doubling the output". And the J-Com fat-finger loss is usually reported at about ¥40 billion, roughly $340 million.)</p>
+
+
+<h3>🧭 Concept diagram + demos — how the lesson's failure modes look in numbers</h3>
+<p class="doodle">(The L4 notebook is prose only, with no code cells. The figure and code below are my own simulations of three of the ten takeaways.)</p>
+<figure class="fig"><svg viewBox="0 0 880 200" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+<defs><marker id="m6a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<g fill="#eef3fb" stroke="#4a6fa5"><rect x="10" y="20" width="140" height="56" rx="8"/><rect x="190" y="20" width="140" height="56" rx="8"/><rect x="370" y="20" width="140" height="56" rx="8"/><rect x="550" y="20" width="140" height="56" rx="8"/><rect x="730" y="20" width="140" height="56" rx="8"/></g>
+<g text-anchor="middle"><text x="80" y="44">Assumptions</text><text x="80" y="62" font-size="10">Gaussian? stationary?</text>
+<text x="260" y="44">Specification</text><text x="260" y="62" font-size="10">variables vs parameters</text>
+<text x="440" y="44">Calibration</text><text x="440" y="62" font-size="10">which data window?</text>
+<text x="620" y="44">Use</text><text x="620" y="62" font-size="10">size, leverage, controls</text>
+<text x="800" y="44">Monitoring</text><text x="800" y="62" font-size="10">backtest, regime checks</text></g>
+<g stroke="#555" marker-end="url(#m6a)"><line x1="150" y1="48" x2="188" y2="48"/><line x1="330" y1="48" x2="368" y2="48"/><line x1="510" y1="48" x2="548" y2="48"/><line x1="690" y1="48" x2="728" y2="48"/></g>
+<path d="M800,76 C800,150 80,150 80,80" fill="none" stroke="#c62828" stroke-dasharray="5,4" marker-end="url(#m6a)"/>
+<text x="440" y="140" text-anchor="middle" fill="#c62828">no one sends a memo when a model expires → re-validate</text>
+<g font-size="10" fill="#555" text-anchor="middle"><text x="260" y="98">specified incorrectly</text><text x="440" y="98">(GFC "5-sigma" days)</text><text x="620" y="98">used incorrectly / inappropriately</text><text x="620" y="112">(J-Com, Challenger, Zillow)</text></g>
+</svg><figcaption>The lesson's "three reasons models fail" placed on the model lifecycle. Monitoring loops back to the assumptions because regimes change.</figcaption></figure>
+<figure class="fig"><img src="img/m6/my_l4_model_failure.png" alt="model failure simulations"><figcaption><b>(a)</b> A Gaussian 99% VaR fitted on 500 calm days (1.86%) is breached 53 times in the next 250 volatile days, against 2.5 expected; the worst day looks like an 8.6-σ "miracle". <b>(b)</b> Leverage scales the mean (7% → 29% at 8×) but the spread far more: at 8×, 29% of one-year paths lose more than half and 19% are wiped out. <b>(c)</b> With square-root market impact on entry and exit, a 2% edge peaks at about 11% of daily volume and is gone by 25%. The "paper" backtest keeps rising in a straight line.</figcaption></figure>
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — my simulation code &amp; output (VaR under a regime change, leverage, market impact)</summary>
+<div class="cell">My simulations of three takeaways (my_l4.py) — the lesson notebook itself is prose only</div>
+<pre>import numpy as np, matplotlib
+from scipy import stats
+rng = np.random.default_rng(64)
+
+# (a) calibrate a Gaussian 99% 1-day VaR on 500 calm days, then live through 250 crisis days
+calm = rng.standard_t(5, 500) * 0.008 / np.sqrt(5 / 3)          # ~0.8% daily vol, fat-ish tails
+crisis = rng.standard_t(4, 250) * 0.025 / np.sqrt(2)            # ~2.5% daily vol, fatter tails
+var99 = -(calm.mean() + stats.norm.ppf(0.01) * calm.std(ddof=1))
+exc_calm, exc_crisis = (calm &lt; -var99).sum(), (crisis &lt; -var99).sum()
+p_kupiec = stats.binom.sf(exc_crisis - 1, 250, 0.01)
+print(f&quot;(a) Gaussian 99% VaR from calm sample = {var99*100:.2f}% | exceedances: calm {exc_calm}/500 (exp 5), &quot;
+      f&quot;crisis {exc_crisis}/250 (exp 2.5), P(&gt;= that many | model right) = {p_kupiec:.1e}&quot;)
+worst = crisis.min(); z = (worst - calm.mean()) / calm.std(ddof=1)
+print(f&quot;    worst crisis day {worst*100:.1f}% = a {abs(z):.1f}-sigma event through calm &#x27;Gaussian glasses&#x27; (prob {stats.norm.cdf(z):.1e})&quot;)
+
+# (b) leverage: one year of an asset with 7% drift, 18% vol, financed at 4%
+r_asset = rng.normal(0.07, 0.18, 100_000)
+for L in (1, 3, 8):
+    eq = L * r_asset - (L - 1) * 0.04
+    print(f&quot;(b) leverage {L}x: mean {eq.mean()*100:6.1f}%  sd {eq.std()*100:6.1f}%  P(lose &gt;50%) {np.mean(eq &lt; -0.5)*100:5.1f}%  P(wiped out) {np.mean(eq &lt;= -1)*100:5.1f}%&quot;)
+
+# (c) square-root market impact: cost per $ traded = k * sigma * sqrt(Q / ADV), paid on entry and exit
+alpha, sigma, k = 0.02, 0.02, 1.0                     # 2% expected edge per trade, 2% daily vol, impact coefficient
+q = np.linspace(0.001, 1.5, 400)                      # trade size as a fraction of average daily volume
+cost = 2 * k * sigma * np.sqrt(q)
+pnl = q * (alpha - cost)                              # in units of ADV-dollars
+q_star = (alpha / (3 * k * sigma)) ** 2               # d/dq [q*alpha - 2k*sigma*q^1.5] = 0
+q_zero = (alpha / (2 * k * sigma)) ** 2
+print(f&quot;(c) optimal size {q_star*100:.1f}% of ADV, edge fully eaten at {q_zero*100:.0f}% of ADV; &quot;
+      f&quot;a &#x27;paper&#x27; backtest at 100% of ADV books {1*alpha*100:.1f}% of ADV but really earns {np.interp(1, q, pnl)*100:.1f}%&quot;)</pre>
+<pre class="out">(a) Gaussian 99% VaR from calm sample = 1.86% | exceedances: calm 9/500 (exp 5), crisis 53/250 (exp 2.5), P(&gt;= that many | model right) = 1.1e-52
+    worst crisis day -6.7% = a 8.6-sigma event through calm &#x27;Gaussian glasses&#x27; (prob 5.5e-18)
+(b) leverage 1x: mean    7.1%  sd   18.1%  P(lose &gt;50%)   0.1%  P(wiped out)   0.0%
+(b) leverage 3x: mean   13.2%  sd   54.2%  P(lose &gt;50%)  12.0%  P(wiped out)   1.8%
+(b) leverage 8x: mean   28.6%  sd  144.4%  P(lose &gt;50%)  29.3%  P(wiped out)  18.7%
+(c) optimal size 11.1% of ADV, edge fully eaten at 25% of ADV; a &#x27;paper&#x27; backtest at 100% of ADV books 2.0% of ADV but really earns -2.0%</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Reading notes</span>
+<ul>
+<li>Even in the calm sample, the Gaussian VaR is breached 9 times in 500 days, against 5 expected, because the simulated returns are fat-tailed (Student-t, 5 df). Takeaways 8 and 9 apply before any regime change happens.</li>
+<li>Zillow: the lesson presents "market manipulation" as fact. That is a criticism, not a finding. Zillow itself blamed its price-forecasting errors when it shut Zillow Offers in November 2021, with an inventory write-down of about $300m in Q3 2021 and a cut of roughly a quarter of its staff.</li>
+</ul></div>
 
 <div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
 
