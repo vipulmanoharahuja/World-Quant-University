@@ -103,6 +103,20 @@ tr:nth-child(even) td{background:#f4f8fb;}
   background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
 }
 .quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
 @media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
 @media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
 </style>
@@ -148,7 +162,7 @@ tr:nth-child(even) td{background:#f4f8fb;}
   <h2>Lesson 1 — Similarity Measures &amp; TF-IDF</h2>
   <div class="kw">🔑 Keywords: Euclidean • Manhattan • Minkowski • WMD • DTW • Cosine • Jaccard • Pearson • Spearman • Textual Data • TF-IDF • TfidfVectorizer</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; small numeric example with two stocks + four "Acme Corp." headlines.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Two families of similarity measures</h3>
 <div class="split">
@@ -297,6 +311,97 @@ pd.DataFrame(tfidf_matrix.toarray(), columns=feature_names,
 Check for headline 1: rare words get IDF = ln(5/2) + 1 = 1.916; acme/corp get ln(5/5) + 1 = 1. Row norm = √(5·1.916² + 2·1²) = 4.512.<br>
 ⟹ profits = 1.916/4.512 = <b>0.4247</b> ✓ and acme = 1/4.512 = <b>0.2216</b> ✓. The "+1" is why words found everywhere don't drop to zero.</div>
 
+
+<h3>📓 Notebook walkthrough (VM) — re-run code, my checks and figures</h3>
+<p>This notebook is self-contained (no downloads), so every cell below was re-run here; outputs match the VM.</p>
+<figure class="fig"><img src="img/m4/my_l1.png" alt="distance geometry and headline similarity"><figcaption>My charts — left: Euclidean (straight line), Manhattan (grid path) and cosine (angle) for two vectors; right: cosine similarity between the four TF-IDF headline vectors — only "acme"/"corp" are shared, so all off-diagonal similarities are ≈ 0.1.</figcaption></figure>
+<details class="code" id="code-l1"><summary>💻 Lesson 1 — distances, cosine, Minkowski, Pearson vs cosine, DTW, TF-IDF with sklearn + my checks</summary>
+<div class="cell">Lesson cells — distances and cosine similarity for two 5-day return vectors (re-run, same outputs)</div>
+<pre>import numpy as np, pandas as pd
+from sklearn.feature_extraction.text import TfidfVectorizer
+stock_a = np.array([0.02, -0.01, 0.03, 0.01, -0.02])
+stock_b = np.array([0.03, 0.01, 0.02, 0.00, -0.01])
+print(&quot;Euclidean:&quot;, np.sqrt(np.sum((stock_a - stock_b) ** 2)))
+print(&quot;Manhattan:&quot;, np.sum(np.abs(stock_a - stock_b)).round(10))
+print(&quot;Cosine:   &quot;, np.dot(stock_a, stock_b) / (np.linalg.norm(stock_a) * np.linalg.norm(stock_b)))</pre>
+<pre class="out">Euclidean: 0.0282842712474619
+Manhattan: 0.06
+Cosine:    0.7700535410868201</pre>
+<div class="cell">My additions — Minkowski p, Pearson = cosine of DE-MEANED vectors, Spearman</div>
+<pre>from scipy import stats
+for p in (1, 2, 3, np.inf):
+    d = np.max(np.abs(stock_a - stock_b)) if p == np.inf else np.sum(np.abs(stock_a - stock_b) ** p) ** (1 / p)
+    print(f&quot;Minkowski p={p}: {d:.4f}&quot;)
+a0, b0 = stock_a - stock_a.mean(), stock_b - stock_b.mean()
+print(&quot;cosine(demeaned) =&quot;, round(a0 @ b0 / np.linalg.norm(a0) / np.linalg.norm(b0), 4), &quot;| Pearson =&quot;, round(stats.pearsonr(stock_a, stock_b)[0], 4),
+      &quot;| Spearman =&quot;, round(stats.spearmanr(stock_a, stock_b)[0], 4))</pre>
+<pre class="out">Minkowski p=1: 0.0600
+Minkowski p=2: 0.0283
+Minkowski p=3: 0.0229
+Minkowski p=inf: 0.0200
+cosine(demeaned) = 0.7625 | Pearson = 0.7625 | Spearman = 0.8</pre>
+<div class="cell">My addition — a tiny Dynamic Time Warping vs Euclidean on a shifted series</div>
+<pre>def dtw(x, y):
+    n, m = len(x), len(y); D = np.full((n + 1, m + 1), np.inf); D[0, 0] = 0
+    for i in range(1, n + 1):
+        for j in range(1, m + 1):
+            D[i, j] = abs(x[i - 1] - y[j - 1]) + min(D[i - 1, j], D[i, j - 1], D[i - 1, j - 1])
+    return D[n, m]
+t = np.linspace(0, 2 * np.pi, 50); x = np.sin(t); y = np.sin(t - 0.6)          # same shape, lagged
+print(f&quot;lock-step L1 (same-day matching) {np.abs(x - y).sum():.3f} | DTW (best alignment) {dtw(x, y):.3f} | DTW(x, x) {dtw(x, x):.1f}&quot;)</pre>
+<pre class="out">lock-step L1 (same-day matching) 19.001 | DTW (best alignment) 4.360 | DTW(x, x) 0.0</pre>
+<div class="cell">Lesson cells — TF-IDF of the four Acme headlines with sklearn (re-run, same outputs)</div>
+<pre>headlines = [&quot;Acme Corp. announces record profits, stock surges.&quot;,
+             &quot;Acme Corp. faces regulatory scrutiny, shares decline.&quot;,
+             &quot;Market volatility impacts Acme Corp. earnings.&quot;,
+             &quot;Acme Corp. expands into new markets, analysts optimistic.&quot;]
+vectorizer = TfidfVectorizer(stop_words=&#x27;english&#x27;)
+tfidf_matrix = vectorizer.fit_transform(headlines)
+feature_names = vectorizer.get_feature_names_out()
+print(feature_names)
+print(&quot;profits in headline 1:&quot;, tfidf_matrix[0, feature_names.tolist().index(&#x27;profits&#x27;)])
+print(pd.DataFrame(tfidf_matrix.toarray(), columns=feature_names, index=[f&quot;H{i}&quot; for i in range(1, 5)])[[&#x27;acme&#x27;, &#x27;profits&#x27;, &#x27;stock&#x27;, &#x27;earnings&#x27;]].round(4))</pre>
+<pre class="out">[&#x27;acme&#x27; &#x27;analysts&#x27; &#x27;announces&#x27; &#x27;corp&#x27; &#x27;decline&#x27; &#x27;earnings&#x27; &#x27;expands&#x27;
+ &#x27;faces&#x27; &#x27;impacts&#x27; &#x27;market&#x27; &#x27;markets&#x27; &#x27;new&#x27; &#x27;optimistic&#x27; &#x27;profits&#x27;
+ &#x27;record&#x27; &#x27;regulatory&#x27; &#x27;scrutiny&#x27; &#x27;shares&#x27; &#x27;stock&#x27; &#x27;surges&#x27; &#x27;volatility&#x27;]
+profits in headline 1: 0.42468159315633897
+      acme  profits   stock  earnings
+H1  0.2216   0.4247  0.4247    0.0000
+H2  0.2216   0.0000  0.0000    0.0000
+H3  0.2448   0.0000  0.0000    0.4691
+H4  0.2216   0.0000  0.0000    0.0000</pre>
+<div class="cell">My check — why sklearn gives &#x27;acme&#x27; 0.2216 (not 0): smooth IDF + L2 row normalisation</div>
+<pre>n = 4
+idf = lambda df: np.log((1 + n) / (1 + df)) + 1          # sklearn default (smooth_idf=True)
+row = np.array([idf(4), idf(4)] + [idf(1)] * 5)          # acme, corp, announces, record, profits, stock, surges (raw counts 1)
+print(&quot;raw IDF: common&quot;, idf(4), &quot;| rare&quot;, round(idf(1), 4))
+print(&quot;after L2 normalisation:&quot;, (row / np.linalg.norm(row)).round(4))
+print(&quot;textbook IDF log(N/df): acme&quot;, np.log(4 / 4), &quot;| stock&quot;, round(np.log(4 / 1), 4), &quot;(stock is only in headline 1)&quot;)</pre>
+<pre class="out">raw IDF: common 1.0 | rare 1.9163
+after L2 normalisation: [0.2216 0.2216 0.4247 0.4247 0.4247 0.4247 0.4247]
+textbook IDF log(N/df): acme 0.0 | stock 1.3863 (stock is only in headline 1)</pre>
+<div class="cell">My addition — cosine similarity between headlines and Jaccard on word sets</div>
+<pre>S = (tfidf_matrix @ tfidf_matrix.T).toarray()            # rows are unit-length → dot product = cosine
+print(pd.DataFrame(S, index=[f&quot;H{i}&quot; for i in range(1, 5)], columns=[f&quot;H{i}&quot; for i in range(1, 5)]).round(3))
+sets = [set(vectorizer.build_analyzer()(h)) for h in headlines]
+print(&quot;Jaccard(H1, H2) =&quot;, round(len(sets[0] &amp; sets[1]) / len(sets[0] | sets[1]), 3), sorted(sets[0] &amp; sets[1]))</pre>
+<pre class="out">       H1     H2     H3     H4
+H1  1.000  0.098  0.108  0.098
+H2  0.098  1.000  0.108  0.098
+H3  0.108  0.108  1.000  0.108
+H4  0.098  0.098  0.108  1.000
+Jaccard(H1, H2) = 0.167 [&#x27;acme&#x27;, &#x27;corp&#x27;]</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections</span>
+<ul>
+<li><b>IDF("stock") = log(4/1)</b>, not log(4/2): "stock" appears only in headline 1 (headline 2 says "shares").</li>
+<li>The hand calculation (TF × log(N/df)) and sklearn disagree on purpose: sklearn uses <b>smooth IDF</b> ln((1+N)/(1+df)) + 1 and <b>L2-normalises</b> each row, so words in every headline get 0.2216, not 0, and all rare words get 0.4247 (my check reproduces both).</li>
+<li>Cosine of raw returns is an <i>uncentred</i> correlation; Pearson = cosine of de-meaned vectors (0.7625 vs 0.7701 here). For TF-IDF vectors (all ≥ 0) cosine lies in [0, 1], not [−1, 1].</li>
+<li>No stemming: "market" and "markets" are separate features.</li>
+<li>DTW compares series after the best alignment: a lagged sine has lock-step L1 distance 19.0 but DTW 4.4.</li>
+<li>Typos: "appied", "folowing", "exaple", "Eucledian", "needd", "eadlines", "followig".</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
 
 <!-- ================= LESSON 2 ================= -->
@@ -304,7 +409,7 @@ Check for headline 1: rare words get IDF = ln(5/2) + 1 = 1.916; acme/corp get ln
   <h2>Lesson 2 — Search Engine Data</h2>
   <div class="kw">🔑 Keywords: Google Trends • pytrends • Interest over Time / by Region • Related Queries (Top vs Rising) • LSA • SVD • Lemmatisation • CountVectorizer vs TfidfVectorizer • Cosine • Jaccard</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; pytrends calls hit Google's rate limit in the VM — 429 TooManyRequests — so some outputs are the saved ones from 2024.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. What is search engine data?</h3>
 <p>Information created as users interact with search engines — what people search for, where and when. Two ways to get it: <b>APIs</b> from the engines (Google Trends, Bing) or <b>alternative-data vendors</b>.</p>
@@ -479,6 +584,112 @@ cosine_similarity(tfidf_matrix)    # 8 × 8</code></pre>
 <li>Same overall pattern as cosine, but <b>lower values</b>: Jaccard only counts overlap and ignores frequency and IDF.</li>
 </ul>
 
+
+<h3>📓 Notebook walkthrough (VM) — figures, code and my checks</h3>
+<figure class="fig"><img src="img/m4/l2_interest_over_time.png" alt="Google Trends AAPL TSLA NVDA"><figcaption>Interest over time (weekly, Sep 2023 – Sep 2024; each term scaled to its own peak in the window): NVDA spikes in late February 2024 and hits 100 at the end of August 2024 — both weeks of NVIDIA's quarterly results. TSLA peaks in late April 2024 (Q1 results).</figcaption></figure>
+<figure class="fig"><img src="img/m4/my_l2_lsa.png" alt="LSA term map"><figcaption>My plot of the notebook's 2-component LSA coordinates (the notebook uses an interactive Plotly chart). Labels stacked on one point have <b>identical</b> vectors: they occur in exactly the same documents.</figcaption></figure>
+<svg class="dg" viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+<defs><marker id="a6" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#455a64"/></marker></defs>
+<g stroke="#1565c0" fill="#e3f2fd"><rect x="5" y="30" width="130" height="70" rx="8"/><rect x="150" y="30" width="130" height="70" rx="8"/><rect x="295" y="30" width="130" height="70" rx="8"/><rect x="440" y="30" width="130" height="70" rx="8"/><rect x="585" y="30" width="130" height="70" rx="8"/></g>
+<g text-anchor="middle"><text x="70" y="55" font-weight="bold">documents</text><text x="70" y="75">8 short titles</text>
+<text x="215" y="55" font-weight="bold">preprocess</text><text x="215" y="75">lower · lemma · stop</text>
+<text x="360" y="55" font-weight="bold">term × doc</text><text x="360" y="75">counts (or TF-IDF)</text>
+<text x="505" y="55" font-weight="bold">truncated SVD</text><text x="505" y="75">keep k concepts</text>
+<text x="650" y="55" font-weight="bold">compare</text><text x="650" y="75">cosine · Jaccard</text></g>
+<g stroke="#455a64" marker-end="url(#a6)"><line x1="135" y1="65" x2="148" y2="65"/><line x1="280" y1="65" x2="293" y2="65"/><line x1="425" y1="65" x2="438" y2="65"/><line x1="570" y1="65" x2="583" y2="65"/></g>
+<text x="360" y="130" text-anchor="middle">LSA (rows = terms here): X ≈ U_k Σ_k V_kᵀ — term coordinates U_kΣ_k, document coordinates V_kΣ_k</text>
+</svg>
+<details class="code" id="code-l2"><summary>💻 Lesson 2 — notebook code &amp; outputs (pytrends, term-document matrix, LSA, cosine/Jaccard) + my checks</summary>
+<div class="cell">pytrends: interest over time for AAPL, TSLA, NVDA (Sep 2023 – Sep 2024)</div>
+<pre>from pytrends.request import TrendReq
+pytrends = TrendReq(hl=&#x27;en-US&#x27;, tz=360)
+kw_list = [&quot;AAPL&quot;, &quot;TSLA&quot;, &quot;NVDA&quot;]
+pytrends.build_payload(kw_list, timeframe=&#x27;2023-09-01 2024-09-01&#x27;)   # &#x27;today 12-m&#x27; for the latest year
+interest_over_time_df = pytrends.interest_over_time()               # each series scaled so its peak in the window = 100
+for term in kw_list:
+    plt.plot(interest_over_time_df.index, interest_over_time_df[term], label=term)</pre>
+<div class="cell">Interest by region (top 10 for NVDA)</div>
+<pre>pytrends.build_payload([&quot;NVDA&quot;], timeframe=&#x27;2023-09-01 2024-09-01&#x27;)
+pytrends.interest_by_region().sort_values(by=&#x27;NVDA&#x27;, ascending=False).head(10)</pre>
+<pre class="out">Hong Kong 100 · Taiwan 82 · Israel 79 · United States 64 · Singapore 61 · Canada 56 · China 33 · Switzerland 17 · South Korea 13 · UAE 11</pre>
+<div class="cell">Related queries (top / rising) — in the saved VM run Google answered 429 / IndexError</div>
+<pre>pytrends.build_payload([&quot;NVDA&quot;], timeframe=&#x27;2024-08-18 2024-09-01&#x27;)
+time.sleep(10)                                # be polite: Google rate-limits unofficial clients hard
+related_queries_dict = pytrends.related_queries()
+related_queries_dict[&quot;NVDA&quot;][&quot;top&quot;], related_queries_dict[&quot;NVDA&quot;][&quot;rising&quot;]</pre>
+<pre class="out">IndexError: list index out of range        (TooManyRequestsError: code 429 earlier in the session)</pre>
+<div class="cell">Preprocess (lowercase, lemmatise, drop stop words) and build the term-document matrix</div>
+<pre>documents = [&quot;Risk management in derivatives trading&quot;, &quot;Portfolio optimization techniques and strategies&quot;,
+             &quot;Algorithmic trading and its impact on market efficiency&quot;, &quot;Quantitative methods for financial modeling&quot;,
+             &quot;High-frequency trading and liquidity provision&quot;, &quot;Integrating Derivatives into Portfolio Optimization Strategies&quot;,
+             &quot;High-Frequency Trading Strategies: Algorithmic Approaches and Market Impact&quot;,
+             &quot;Quantitative Methods for Algorithmic Trading and Portfolio Optimization&quot;]
+lemmatizer = WordNetLemmatizer()
+def preprocess_text(text):
+    text = re.sub(r&#x27;[^\w\s-]&#x27;, &#x27;&#x27;, text)                       # keep hyphens: &quot;high-frequency&quot;
+    tokens = [lemmatizer.lemmatize(t) for t in nltk.word_tokenize(text.lower())]
+    return [t for t in tokens if t not in set(stopwords.words(&#x27;english&#x27;))]
+vectorizer = CountVectorizer(tokenizer=preprocess_text, token_pattern=None)
+term_document_matrix = pd.DataFrame(vectorizer.fit_transform(documents).toarray(),
+                                    columns=vectorizer.get_feature_names_out()).T     # 21 terms × 8 documents</pre>
+<pre class="out">trading      1 0 1 0 1 0 1 1      algorithmic 0 0 1 0 0 0 1 1      portfolio 0 1 0 0 0 1 0 1 …</pre>
+<div class="cell">LSA = truncated SVD of the term-document matrix (2 concepts)</div>
+<pre>lsa = TruncatedSVD(n_components=2, random_state=42)
+df_lsa = pd.DataFrame(lsa.fit_transform(term_document_matrix), index=term_document_matrix.index)</pre>
+<pre class="out">                    0          1
+algorithmic  1.487743  -0.457823
+optimization 1.015624   1.343809
+portfolio    1.015624   1.343809
+trading      1.928666  -0.706808      … (21 rows; full table plotted below)</pre>
+<div class="cell">Cosine similarity within &quot;clusters&quot; and between cluster centroids</div>
+<pre>cosine_similarity(df_lsa.loc[[&quot;algorithmic&quot;, &quot;high-frequency&quot;, &quot;impact&quot;, &quot;market&quot;, &quot;trading&quot;]])
+cosine_similarity(df_lsa.loc[[&quot;management&quot;, &quot;risk&quot;, &quot;liquidity&quot;, &quot;provision&quot;]])</pre>
+<pre class="out">algorithmic–trading 0.9986 · impact–market 1.0000 · high-frequency–impact 0.9999
+management–risk 1.0 · liquidity–provision 1.0 · management–liquidity 0.8224
+centroid(&quot;financial&quot;,&quot;modeling&quot;) vs clusters 1–4: 0.084, 0.997, 0.961, 0.056</pre>
+<div class="cell">Document similarity: TF-IDF cosine and Jaccard on token sets</div>
+<pre>tfidf_matrix = TfidfVectorizer(tokenizer=preprocess_text, token_pattern=None).fit_transform(documents)
+cosine_similarity(tfidf_matrix)
+def jaccard_similarity(d1, d2):
+    a, b = set(preprocess_text(d1)), set(preprocess_text(d2))
+    return len(a &amp; b) / len(a | b)</pre>
+<pre class="out">cosine:  D3–D7 0.589 · D2–D6 0.541 · D4–D8 0.420 · D2–D8 0.360 · D6–D8 0.319 · D1 vs others ≤ 0.22
+Jaccard: D2–D6 0.50 · D3–D7 0.50 · D8–D2 0.25 · D8–D4 0.25 · D8–D6 0.22</pre>
+<div class="cell">My check — LSA coordinates from the notebook: identical vectors come from identical document patterns</div>
+<pre>import numpy as np, pandas as pd
+lsa = pd.DataFrame({0: [1.487743, .578476, .492907, .427052, .099332, .812589, 1.005528, .286096, .234112, .206810, 1.005528,
+                         .581547, .099332, 1.015624, 1.015624, .234112, .581547, .206810, 1.111885, .247313, 1.928666],
+                    1: [-.457823, -.378199, .525547, -.387020, .155108, -.596790, -.765219, .555942, -.218591, -.030394, -.765219,
+                         .462505, .155108, 1.343809, 1.343809, -.218591, .462505, -.030394, .658213, .480471, -.706808]},
+                   index=[&#x27;algorithmic&#x27;, &#x27;approach&#x27;, &#x27;derivative&#x27;, &#x27;efficiency&#x27;, &#x27;financial&#x27;, &#x27;high-frequency&#x27;, &#x27;impact&#x27;, &#x27;integrating&#x27;,
+                          &#x27;liquidity&#x27;, &#x27;management&#x27;, &#x27;market&#x27;, &#x27;method&#x27;, &#x27;modeling&#x27;, &#x27;optimization&#x27;, &#x27;portfolio&#x27;, &#x27;provision&#x27;,
+                          &#x27;quantitative&#x27;, &#x27;risk&#x27;, &#x27;strategy&#x27;, &#x27;technique&#x27;, &#x27;trading&#x27;])
+docs = {&#x27;impact&#x27;: {3, 7}, &#x27;market&#x27;: {3, 7}, &#x27;management&#x27;: {1}, &#x27;risk&#x27;: {1}, &#x27;liquidity&#x27;: {5}, &#x27;provision&#x27;: {5},
+        &#x27;portfolio&#x27;: {2, 6, 8}, &#x27;optimization&#x27;: {2, 6, 8}, &#x27;financial&#x27;: {4}, &#x27;modeling&#x27;: {4}, &#x27;method&#x27;: {4, 8}, &#x27;quantitative&#x27;: {4, 8}}
+dup = lsa.round(6).duplicated(keep=False)
+for vec, grp in lsa[dup].round(6).groupby([0, 1]):
+    print(list(grp.index), &quot;→ documents&quot;, [sorted(docs[t]) for t in grp.index][0])
+cos = lambda a, b: a @ b / np.linalg.norm(a) / np.linalg.norm(b)
+print(&quot;cos(derivative, efficiency) =&quot;, round(cos(lsa.loc[&quot;derivative&quot;].values, lsa.loc[&quot;efficiency&quot;].values), 3), &quot;→ LSA coordinates can be negative, so cosines range over [−1, 1]&quot;)</pre>
+<pre class="out">[&#x27;financial&#x27;, &#x27;modeling&#x27;] → documents [4]
+[&#x27;management&#x27;, &#x27;risk&#x27;] → documents [1]
+[&#x27;liquidity&#x27;, &#x27;provision&#x27;] → documents [5]
+[&#x27;method&#x27;, &#x27;quantitative&#x27;] → documents [4, 8]
+[&#x27;impact&#x27;, &#x27;market&#x27;] → documents [3, 7]
+[&#x27;optimization&#x27;, &#x27;portfolio&#x27;] → documents [2, 6, 8]
+cos(derivative, efficiency) = 0.017 → LSA coordinates can be negative, so cosines range over [−1, 1]</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections / reading notes</span>
+<ul>
+<li>"Impact and market are perfectly similar … synonymous" — they get <b>identical</b> LSA vectors only because both occur in exactly documents 3 and 7 (same for management/risk, liquidity/provision, financial/modeling, portfolio/optimization). That is co-occurrence, not synonymy — the limitation the notebook itself discusses later.</li>
+<li>"Cosine values range from 0 to 1" — true for non-negative count/TF-IDF vectors, but LSA coordinates can be negative, so cosines there range over [−1, 1].</li>
+<li>Region table: Taiwan is 82 and Israel 79 — not "79 each".</li>
+<li>NVDA's first spike is in the last week of <b>February</b> 2024 (results on 21 Feb), not "around March"; one year of data can't establish that TSLA "usually" peaks in April and July.</li>
+<li>Lemmatisation example "better → good" needs the adjective POS tag; WordNetLemmatizer defaults to nouns and returns "better".</li>
+<li>Google Trends via pytrends is an unofficial scraper: 429 errors are normal — space requests, cache results, and remember values are sampled and rescaled per query window.</li>
+<li>Typos: "generaly", "Suc high", "querie", "recommendatio", "termonology", "Fow our example", "Interpretting", "appply", "geting".</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
 
 <!-- ================= LESSON 3 ================= -->
@@ -486,7 +697,7 @@ cosine_similarity(tfidf_matrix)    # 8 × 8</code></pre>
   <h2>Lesson 3 — Applications of Alternative Data</h2>
   <div class="kw">🔑 Keywords: Twitter Data • JSON / CSV • API Limits • IEEE DataPort • Time Zones • Retweets • Weekly Resampling • Data Gaps • Cashtags &amp; Hashtags • Regex • StockTwits • Bullish / Bearish Tags • Unix ms Timestamps</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; datasets: "Stock Market Tweets Data" (IEEE DataPort) and "SPY StockTwits messages" (figshare), both CC BY 4.0.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Twitter data</h3>
 <ul>
@@ -610,6 +821,80 @@ px.bar(counts, barmode='group', color_discrete_map={'Bearish':'red','Neutral':'g
 <li>Judge the Twitter gap (10–27 May) against the total volume, and report any scaling you apply.</li>
 </ul>
 
+
+<h3>📓 Notebook walkthrough (VM) — figures, code and my checks</h3>
+<figure class="fig"><img src="img/m4/l3_daily_tweets.png" alt="daily tweets"><figcaption>Daily tweet counts (all 928,673 tweets): a weekly cycle (troughs on weekends) and the 10–27 May 2020 collection gap — the straight line across it is matplotlib joining two distant points, not data. Re-index on a full date range so the gap shows as missing.</figcaption></figure>
+<figure class="fig"><img src="img/m4/l3_twitter_vs_stocktwits.png" alt="Twitter vs StockTwits"><figcaption>SPY-related messages per day: StockTwits (564,588 in the window) dwarfs the SPY-filtered tweets (99,246); both dip every weekend, and StockTwits has no May gap.</figcaption></figure>
+<details class="code" id="code-l3"><summary>💻 Lesson 3 — notebook code &amp; outputs (Twitter + StockTwits loading, time zones, retweets, tickers, sentiment) + my regex checks</summary>
+<div class="cell">Twitter: unzip, read the two CSVs (sep=&#x27;;&#x27;), unify the text column</div>
+<pre>with zipfile.ZipFile(&#x27;tweets.zip&#x27;, &#x27;r&#x27;) as zip_ref:
+    zip_ref.extractall(&#x27;extracted_tweets&#x27;)
+tweets_folder = &#x27;extracted_tweets/tweets&#x27;
+dfs = []
+for csv_file in [f for f in os.listdir(tweets_folder) if f.endswith(&#x27;.csv&#x27;)]:
+    df = pd.read_csv(os.path.join(tweets_folder, csv_file), sep=&#x27;;&#x27;)
+    df = df.rename(columns={&#x27;full_text&#x27;: &#x27;tweet_text&#x27;, &#x27;text&#x27;: &#x27;tweet_text&#x27;})
+    dfs.append(df)
+twitter_df = pd.concat(dfs, ignore_index=True)        # 928,673 rows: id, created_at (UTC), tweet_text, sentiment (1,300 labelled)
+twitter_df[&#x27;created_at&#x27;] = pd.to_datetime(twitter_df[&#x27;created_at&#x27;]).dt.tz_convert(&#x27;America/New_York&#x27;)</pre>
+<div class="cell">Retweets vs original tweets; weekly counts reveal a gap</div>
+<pre>retweets_df  = twitter_df[twitter_df[&#x27;tweet_text&#x27;].str.startswith(&#x27;RT&#x27;)]     # 350,752
+remainder_df = twitter_df[~twitter_df[&#x27;tweet_text&#x27;].str.startswith(&#x27;RT&#x27;)]    # 577,921
+weekly_counts = twitter_df.set_index(&#x27;created_at&#x27;).resample(&#x27;W-MON&#x27;, label=&#x27;left&#x27;, closed=&#x27;left&#x27;).count()</pre>
+<pre class="out">weeks of 2020-05-11 and 2020-05-18: 0 tweets (collection gap ≈ 10–27 May); other weeks 33k–94k</pre>
+<div class="cell">Top cashtags/hashtags (lower-cased)</div>
+<pre>twitter_df[&#x27;cashtags_hashtags&#x27;] = twitter_df[&#x27;tweet_text&#x27;].str.findall(r&#x27;(?:\$|#)([a-zA-Z]+\.*[a-zA-Z]+)&#x27;)
+twitter_df.explode(&#x27;cashtags_hashtags&#x27;)[&#x27;cashtags_hashtags&#x27;].str.lower().value_counts().head(10)</pre>
+<pre class="out">stocks 262381 · spx 190857 · aapl 123629 · spy 115031 · amzn 108484 · fb 85685 · es 66068 · stockmarket 65091 · msft 62018 · trading 60261</pre>
+<div class="cell">SPY filter → 99,246 tweets</div>
+<pre>filtered_twitter_df = twitter_df[twitter_df[&#x27;tweet_text&#x27;].apply(contains_spy)]</pre>
+<div class="cell">StockTwits SPY messages (figshare): 3,261,867 rows, Mar 2020 – Apr 2022</div>
+<pre>stocktwits_df = pd.read_csv(&quot;SPY_stocktwits_messages.csv&quot;)              # Sentence, Timestamp (ms, UTC), DateTime (NY local), Sentiment
+stocktwits_df[&#x27;DateTime&#x27;] = pd.to_datetime(stocktwits_df[&#x27;DateTime&#x27;])
+filtered_stocktwits_df = stocktwits_df[(stocktwits_df[&#x27;DateTime&#x27;] &gt;= &#x27;2020-04-09&#x27;) &amp; (stocktwits_df[&#x27;DateTime&#x27;] &lt;= &#x27;2020-07-16&#x27;)].copy()   # 564,588
+filtered_stocktwits_df[&#x27;DateTime_from_Timestamp&#x27;] = (pd.to_datetime(filtered_stocktwits_df[&#x27;Timestamp&#x27;], unit=&#x27;ms&#x27;, utc=True)
+                                                       .dt.tz_convert(&#x27;America/New_York&#x27;))   # now equals DateTime</pre>
+<div class="cell">Daily Bullish / Bearish / Neutral counts (untagged → &quot;Neutral&quot;) and top tickers</div>
+<pre>filtered_stocktwits_df[&#x27;Sentiment&#x27;] = filtered_stocktwits_df[&#x27;Sentiment&#x27;].fillna(&#x27;Neutral&#x27;)
+sentiment_counts = (filtered_stocktwits_df.groupby([filtered_stocktwits_df[&#x27;DateTime_from_Timestamp&#x27;].dt.date, &#x27;Sentiment&#x27;])
+                    [&#x27;Sentiment&#x27;].count().unstack(fill_value=0)[[&#x27;Bearish&#x27;, &#x27;Neutral&#x27;, &#x27;Bullish&#x27;]])
+filtered_stocktwits_df[&#x27;tickers&#x27;] = filtered_stocktwits_df[&#x27;Sentence&#x27;].str.findall(r&#x27;\$[a-zA-Z]+\.*[a-zA-Z]+&#x27;)</pre>
+<pre class="out">$SPY 553357 · $QQQ 27869 · $spy 12975 · $SPX 11136 · $AAPL 10631 · $DJIA 8977 · $DIA 8949 · $ES 8062 · $TSLA 7627 · $BA 5368</pre>
+<div class="cell">My checks — the cashtag regex and contains_spy() on test strings</div>
+<pre>import re
+pat = r&#x27;(?:\$|#)([a-zA-Z]+\.*[a-zA-Z]+)&#x27;                   # the notebook&#x27;s cashtag/hashtag regex
+for s in [&quot;Buying $BRK.B and $F today&quot;, &quot;$SPY 420c&quot;, &quot;#ES_F flush&quot;, &quot;$T dividend&quot;, &quot;$BRK..B typo&quot;]:
+    print(f&quot;{s!r:30} → {re.findall(pat, s)}&quot;)
+stricter = r&#x27;(?&lt;![\w$#])[$#]([A-Za-z]{1,5}(?:\.[A-Za-z])?)\b&#x27;   # 1–5 letters, optional .X share class
+print(&quot;stricter:&quot;, [re.findall(stricter, s) for s in [&quot;Buying $BRK.B and $F today&quot;, &quot;$T dividend&quot;, &quot;#ES_F flush&quot;]])
+
+def contains_spy(text):                                       # notebook version (condensed)
+    text = re.sub(r&quot;[^a-zA-Z0-9 ]&quot;, &quot;&quot;, text.lower())        # ⚠ deletes $, #, &amp; BEFORE matching
+    patterns = [r&quot;\bspy\b&quot;, r&quot;\$spy&quot;, r&quot;#spy&quot;, r&quot;\bspdr\b&quot;, r&quot;\bs\&amp;p 500 etf\b&quot;,
+                r&quot;\bsp500 etf\b&quot; r&quot;\bspy etf\b&quot;]               # ⚠ missing comma → one concatenated pattern
+    return [p for p in patterns if re.search(p, text)]
+for s in [&quot;$SPY puts&quot;, &quot;Love the S&amp;P 500 ETF&quot;, &quot;#SPYetf&quot;, &quot;XLK is a SPDR fund&quot;]:
+    print(f&quot;{s!r:24} matched by → {contains_spy(s)}&quot;)</pre>
+<pre class="out">&#x27;Buying $BRK.B and $F today&#x27;   → [&#x27;BRK.B&#x27;]
+&#x27;$SPY 420c&#x27;                    → [&#x27;SPY&#x27;]
+&#x27;#ES_F flush&#x27;                  → [&#x27;ES&#x27;]
+&#x27;$T dividend&#x27;                  → []
+&#x27;$BRK..B typo&#x27;                 → [&#x27;BRK..B&#x27;]
+stricter: [[&#x27;BRK.B&#x27;, &#x27;F&#x27;], [&#x27;T&#x27;], []]
+&#x27;$SPY puts&#x27;              matched by → [&#x27;\\bspy\\b&#x27;]
+&#x27;Love the S&amp;P 500 ETF&#x27;   matched by → []
+&#x27;#SPYetf&#x27;                matched by → []
+&#x27;XLK is a SPDR fund&#x27;     matched by → [&#x27;\\bspdr\\b&#x27;]</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections</span>
+<ul>
+<li><b><code>contains_spy()</code> strips "$", "#" and "&amp;" before matching</b>, so the cashtag, hashtag and "s&amp;p 500 etf" patterns can never fire; a missing comma also glues two patterns into one. In practice only <code>\bspy\b</code> and <code>\bspdr\b</code> work — and "spdr" matches every SPDR fund (my test strings).</li>
+<li>The ticker regex needs ≥ 2 letters (misses $F, $T) and <code>\.*</code> means "zero or <b>more</b> dots", not "zero or one" (<code>\.?</code>). StockTwits tickers are not lower-cased, so $SPY and $spy are counted separately.</li>
+<li>Twitter is now X: the free API and the Academic Research Track ended in 2023; historical tweets now come from paid tiers or archived datasets like this one.</li>
+<li>StockTwits' "DateTime" column is New York local time and "Timestamp" is UTC milliseconds — the 4-hour gap is the EDT offset, as the notebook concludes.</li>
+<li>Typos: "colected", "Filterig", "followig", "ofers", "levereged", "lowecase vrsion", "startig", "suprising"; heading "X. Conclusion".</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
 
 <!-- ================= LESSON 4 ================= -->
@@ -617,7 +902,7 @@ px.bar(counts, barmode='group', color_discrete_map={'Bearish':'red','Neutral':'g
   <h2>Lesson 4 — Social Media</h2>
   <div class="kw">🔑 Keywords: Social Network Sites • APIs • YouTube Data API v3 • Quota • Keyword Counting • Reddit / PRAW • Subreddits • NLTK • VADER • Tokenisation • Bull − Bear Index</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; the code needs your own API keys, so cells are not pre-run.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. A little history</h3>
 <p>SixDegrees.com (1997) was the first recognisable social network → Friendster, MySpace → Facebook. Facebook's <b>News Feed (2006)</b> made behaviour data far richer. Today social data is used in marketing, public health, political science and finance, mostly through <b>APIs</b>.</p>
@@ -707,6 +992,114 @@ bull_minus_bear = (daily['bull_count'] - daily['bear_count']).rolling('7D').mean
 
 <h3>5. Conclusion</h3>
 <p>Free APIs (YouTube, Reddit) + simple methods (keyword counts, VADER) already let you <b>extract, quantify and visualise</b> sentiment. But good sentiment data is <b>hard to find and usually expensive</b>, so choose periods, channels and subreddits carefully.</p>
+
+
+<h3>📓 Notebook walkthrough (VM) — code and my demo</h3>
+<p>Both data sources need personal API credentials, so the saved notebook has no outputs. I demonstrate the two sentiment scores on a few made-up comments instead.</p>
+<svg class="dg" viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+<rect x="10" y="10" width="340" height="150" rx="10" fill="#ffebee" stroke="#c62828"/><rect x="370" y="10" width="340" height="150" rx="10" fill="#fff3e0" stroke="#e65100"/>
+<g text-anchor="middle"><text x="180" y="34" font-weight="bold">YouTube Data API v3</text><text x="180" y="56">channel → search.list (videos, 100 units/page)</text><text x="180" y="76">→ commentThreads.list (1 unit/page)</text><text x="180" y="96">→ count keyword comments per day</text><text x="180" y="116">→ 7-day rolling sum vs S&amp;P 500</text><text x="180" y="142" font-size="11">10,000 units/day default quota</text>
+<text x="540" y="34" font-weight="bold">Reddit API (PRAW)</text><text x="540" y="56">subreddit.new() → comments of each post</text><text x="540" y="76">→ VADER compound ∈ [−1, 1]</text><text x="540" y="96">→ bull − bear keyword counts</text><text x="540" y="116">→ 7-day mean vs BTC-USD</text><text x="540" y="142" font-size="11">only recent posts; listings cap at ~1,000</text></g>
+</svg>
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — notebook code (YouTube API, PRAW, VADER, keyword sentiment) + my demo</summary>
+<div class="cell">YouTube Data API v3: channel id → videos in a window → top-level comments (needs your API key; not pre-run)</div>
+<pre>API_KEY = &quot;YOUR_API_KEY&quot;
+def get_channel_id_by_name(channel_name, api_key):
+    url = f&quot;https://www.googleapis.com/youtube/v3/search?part=snippet&amp;type=channel&amp;q={channel_name}&amp;key={api_key}&quot;
+    return requests.get(url).json()[&#x27;items&#x27;][0][&#x27;snippet&#x27;][&#x27;channelId&#x27;]
+CHANNEL_IDs = {name: get_channel_id_by_name(name, API_KEY) for name in [&#x27;cnbc&#x27;]}
+
+KEYWORDS = [&#x27;recession&#x27;, &#x27;unemployment&#x27;, &#x27;crash&#x27;, &#x27;stimulus&#x27;, &#x27;crisis&#x27;, &#x27;inflation&#x27;]
+START_DATE, END_DATE = &#x27;2020-01-01T00:00:00Z&#x27;, &#x27;2020-05-30T23:59:59Z&#x27;
+youtube = build(&#x27;youtube&#x27;, &#x27;v3&#x27;, developerKey=API_KEY)
+
+def get_videos(youtube, channel_id, start_date, end_date):          # search.list: 100 quota units per page
+    request = youtube.search().list(part=&#x27;snippet&#x27;, channelId=channel_id, publishedAfter=start_date,
+                                    publishedBefore=end_date, maxResults=50, type=&#x27;video&#x27;)
+    videos = []
+    while request:
+        response = request.execute(); videos.extend(response[&#x27;items&#x27;])
+        request = youtube.search().list_next(request, response)
+    return videos
+
+def get_comments(youtube, video_id):                                 # commentThreads.list: 1 unit per page
+    comments, request = [], youtube.commentThreads().list(part=&#x27;snippet&#x27;, videoId=video_id, maxResults=100)
+    while request:
+        try:
+            response = request.execute(); comments.extend(response[&#x27;items&#x27;])
+            request = youtube.commentThreads().list_next(request, response)
+        except HttpError as e:
+            if e.resp.status == 403 and &#x27;commentsDisabled&#x27; in str(e): break
+            raise
+    return comments</pre>
+<div class="cell">Count daily comments mentioning any keyword; 7-day rolling sum vs the S&amp;P 500</div>
+<pre>def filter_and_count_comments(comments, keywords, start_date, end_date):
+    counts = defaultdict(int)                                         # pre-filled with zeros for every day in the window
+    for thread in comments:
+        c = thread[&#x27;snippet&#x27;][&#x27;topLevelComment&#x27;][&#x27;snippet&#x27;]
+        day = datetime.strptime(c[&#x27;publishedAt&#x27;], &#x27;%Y-%m-%dT%H:%M:%SZ&#x27;).strftime(&#x27;%Y-%m-%d&#x27;)
+        if any(k in c[&#x27;textDisplay&#x27;].lower() for k in keywords):      # substring match (&quot;crash&quot; also hits &quot;crashing&quot;)
+            counts[day] += 1
+    return counts
+rolling_sum = df_keywords.loc[:&quot;2020-05-30&quot;].rolling(&#x27;7D&#x27;).sum()
+gspc = yf.download(&#x27;^GSPC&#x27;, start=&#x27;2020-01-01&#x27;, end=&#x27;2020-05-30&#x27;, auto_adjust=False)[&#x27;Adj Close&#x27;]</pre>
+<div class="cell">Reddit with PRAW: comments of the newest r/cryptocurrency submissions from the last 30 days</div>
+<pre>reddit = praw.Reddit(client_id=&#x27;CLIENT_ID&#x27;, client_secret=&#x27;CLIENT_SECRET&#x27;, user_agent=&#x27;USER_AGENT&#x27;, check_for_async=False)
+bull_keywords = [&#x27;bull&#x27;, &#x27;bullish&#x27;, &#x27;moon&#x27;, &#x27;lambo&#x27;, &#x27;hodl&#x27;, &#x27;buy&#x27;, &#x27;long&#x27;, &#x27;uptrend&#x27;, &#x27;breakout&#x27;, &#x27;rally&#x27;]
+bear_keywords = [&#x27;bear&#x27;, &#x27;bearish&#x27;, &#x27;crash&#x27;, &#x27;dip&#x27;, &#x27;sell&#x27;, &#x27;short&#x27;, &#x27;downtrend&#x27;, &#x27;correction&#x27;, &#x27;dump&#x27;, &#x27;fud&#x27;]
+def get_comments(subreddit_name, start_ts):
+    out = []
+    for submission in reddit.subreddit(subreddit_name).new(limit=None):    # listings stop at ~1,000 items
+        if submission.created_utc &lt; start_ts: break
+        submission.comments.replace_more(limit=0)
+        for c in submission.comments.list():
+            out.append({&#x27;text&#x27;: c.body, &#x27;created_utc&#x27;: datetime.fromtimestamp(c.created_utc), &#x27;subreddit&#x27;: subreddit_name})
+    return out</pre>
+<div class="cell">Sentiment: VADER compound score and bull − bear keyword counts, both smoothed over 7 days</div>
+<pre>sia = SentimentIntensityAnalyzer()
+text_df = pd.DataFrame(all_comments)
+text_df[&#x27;tokenized&#x27;] = text_df[&#x27;text&#x27;].apply(word_tokenize).apply(lambda ws: [w.lower() for w in ws])
+text_df[&#x27;bull_count&#x27;] = text_df[&#x27;tokenized&#x27;].apply(lambda ws: sum(w in bull_keywords for w in ws))
+text_df[&#x27;bear_count&#x27;] = text_df[&#x27;tokenized&#x27;].apply(lambda ws: sum(w in bear_keywords for w in ws))
+text_df[&#x27;sia&#x27;] = text_df[&#x27;text&#x27;].apply(lambda x: sia.polarity_scores(x)[&#x27;compound&#x27;])
+smoothened_sia = text_df.set_index(&#x27;created_utc&#x27;)[[&#x27;sia&#x27;]].resample(&#x27;D&#x27;).mean().rolling(&#x27;7D&#x27;).mean()</pre>
+<div class="cell">My demo — VADER compound score vs bull/bear keyword counts on made-up comments</div>
+<pre>from vaderSentiment.vaderSentiment import SentimentIntensityAnalyzer   # same VADER lexicon as nltk&#x27;s
+import re, pandas as pd
+sia = SentimentIntensityAnalyzer()
+bull = [&#x27;bull&#x27;, &#x27;bullish&#x27;, &#x27;moon&#x27;, &#x27;lambo&#x27;, &#x27;hodl&#x27;, &#x27;buy&#x27;, &#x27;long&#x27;, &#x27;uptrend&#x27;, &#x27;breakout&#x27;, &#x27;rally&#x27;]
+bear = [&#x27;bear&#x27;, &#x27;bearish&#x27;, &#x27;crash&#x27;, &#x27;dip&#x27;, &#x27;sell&#x27;, &#x27;short&#x27;, &#x27;downtrend&#x27;, &#x27;correction&#x27;, &#x27;dump&#x27;, &#x27;fud&#x27;]
+comments = [                                         # made-up examples, not Reddit data
+    &quot;BTC to the moon, hodl and don&#x27;t sell!&quot;,
+    &quot;Long time lurker, this dip is scary, might sell&quot;,
+    &quot;Buy the dip? No, this is a crash, bearish af&quot;,
+    &quot;Short squeeze incoming, super bullish&quot;,
+    &quot;I lost so much money, I hate this market&quot;,
+    &quot;Not bullish at all.&quot;]
+rows = []
+for c in comments:
+    toks = re.findall(r&quot;[a-z&#x27;]+&quot;, c.lower())
+    rows.append({&#x27;comment&#x27;: c, &#x27;VADER compound&#x27;: sia.polarity_scores(c)[&#x27;compound&#x27;],
+                 &#x27;bull&#x27;: sum(t in bull for t in toks), &#x27;bear&#x27;: sum(t in bear for t in toks)})
+df = pd.DataFrame(rows); df[&#x27;bull − bear&#x27;] = df.bull - df.bear
+pd.set_option(&#x27;display.width&#x27;, 140); print(df.to_string(index=False))</pre>
+<pre class="out">                                        comment  VADER compound  bull  bear  bull − bear
+          BTC to the moon, hodl and don&#x27;t sell!          0.0000     2     1            1
+Long time lurker, this dip is scary, might sell         -0.4939     1     2           -1
+   Buy the dip? No, this is a crash, bearish af         -0.4019     1     3           -2
+          Short squeeze incoming, super bullish          0.5994     1     1            0
+       I lost so much money, I hate this market         -0.7184     0     0            0
+                            Not bullish at all.          0.0000     1     0            1</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections / pitfalls</span>
+<ul>
+<li><code>get_videos(youtube, channel_id, …)</code> uses <code>channel_id</code> left over from the earlier loop, and <code>comments[0]</code> shows the last video's comments — fine for one channel, wrong for several. Loop over <code>CHANNEL_IDs.items()</code>.</li>
+<li>Counting is by <b>comment</b> date. Old videos keep collecting comments for years, so comments posted after the window are also counted unless you filter them (the plot only hides them with <code>.loc[:"2020-05-30"]</code>).</li>
+<li>Reading the chart: the S&amp;P 500 bottomed on 23 March 2020; rising keyword counts in April–May coincide with the <b>rebound</b>, not with a continuing decline.</li>
+<li>Recent yfinance versions default to <code>auto_adjust=True</code> and drop "Adj Close" — pass <code>auto_adjust=False</code> (as other lessons do) or use "Close".</li>
+<li><code>datetime.fromtimestamp(created_utc)</code> converts to the <i>machine's</i> local time; use <code>datetime.fromtimestamp(ts, tz=timezone.utc)</code>. <code>subreddit.new(limit=None)</code> stops at about 1,000 posts, so "the last month" may be truncated on a busy subreddit.</li>
+<li>Keyword lists are blunt: "long" (long time lurker), "short" (short squeeze), "sell" (don't sell) and negation ("not bullish") all mislead — my demo shows both scores disagreeing on such comments.</li>
+</ul></div>
 
 <div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
 
