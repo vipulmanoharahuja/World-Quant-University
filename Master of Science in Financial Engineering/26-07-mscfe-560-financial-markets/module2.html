@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 2 — Stocks &amp; Cryptocurrencies | Register Notes</title>
+<title>MScFE 560 — Module 2: Return and Volatility | Register Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -103,6 +103,20 @@ tr:nth-child(even) td{background:#f4f8fb;}
   background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
 }
 .quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
 @media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
 @media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
 </style>
@@ -113,521 +127,529 @@ tr:nth-child(even) td{background:#f4f8fb;}
 <nav class="quicknav">
   <a href="#top">🏠 Top</a>
   <a href="#toc">📑 Index</a>
-  <a href="#l1">Lesson 1</a>
-  <a href="#l2">Lesson 2</a>
-  <a href="#l3">Lesson 3</a>
-  <a href="#l4">Lesson 4</a>
-  <a href="#r1">Reading 1</a>
-  <a href="#r2">Reading 2</a>
-  <a href="#r3">Reading 3</a>
+  <a href="#l1">L1</a>
+  <a href="#l2">L2</a>
+  <a href="#l3">L3</a>
+  <a href="#l4">L4</a>
+  <a href="#r1">📖 Readings</a>
   <a href="#cheat">⚡ Cheat Sheet</a>
 </nav>
 
-<!-- ================= COVER ================= -->
 <div class="cover" id="top">
-  <div class="sub">MScFE — Financial Markets ✦ Register Notes</div>
-  <h1>📈 MODULE 2 📉</h1>
-  <div class="sub">Stocks &amp; Cryptocurrencies</div>
-  <div>
-    <span class="badge">Lesson 1: Intro</span><span class="badge">Lesson 2: Types</span>
-    <span class="badge">Lesson 3: Measuring</span><span class="badge">Lesson 4: Modeling</span>
-    <span class="badge">+ Required Readings 📚</span>
-  </div>
-  <p class="doodle">"Compared to fixed income, stocks &amp; Bitcoin have more upside... and a lot more downside too!" ✍️</p>
+  <div class="sub">MScFE 560 — Financial Markets ✦ Register Notes (full version)</div>
+  <h1>📈 MODULE 2 🪙</h1>
+  <div class="sub">Return and Volatility — Stocks &amp; Cryptocurrencies</div>
+  <div><span class="badge">L1: Introducing Stocks &amp; Crypto</span><span class="badge">L2: Types of Stocks &amp; Crypto</span><span class="badge">L3: Measuring Performance</span><span class="badge">L4: Modeling Performance</span><span class="badge">+ 3 Readings 📚</span><span class="badge">+ Lesson spreadsheets 📊</span><span class="badge">+ Python checks 💻</span></div>
+  <p class="doodle">“Compared with bonds, stocks and Bitcoin have more upside — and a lot more downside.” 🎢</p>
 </div>
 
 <div class="toc" id="toc">
   <h3>🗂️ Index</h3>
   <ol>
-    <li><a href="#l1">Lesson 1 — Introducing Stocks &amp; Cryptocurrencies</a></li>
-    <li><a href="#l2">Lesson 2 — Types of Stocks &amp; Cryptocurrencies</a></li>
-    <li><a href="#l3">Lesson 3 — Measuring Performance (Returns &amp; Volatility)</a></li>
-    <li><a href="#l4">Lesson 4 — Modeling Performance (Normality, Skew, Kurtosis)</a></li>
-    <li><a href="#r1">📖 Reading 1 — Stellinga et al., <em>Money &amp; Debt</em>, Ch. 1</a></li>
-    <li><a href="#r2">📖 Reading 2 — Kjærland et al., <em>Bitcoin's Price Dynamics</em>, §2</a></li>
-    <li><a href="#r3">📖 Reading 3 — Levenkron, <em>Art as an Alternative Investment</em></a></li>
+    <li><a href="#l1">Lesson 1 — Introducing Stocks and Cryptocurrencies</a> — <a href="#l1-1">stocks</a> · <a href="#l1-2">benefits</a> · <a href="#l1-3">disadvantages</a> · <a href="#l1-4">valuation: GGM, multistage, H model</a> · <a href="#l1-5">stocks vs bonds</a> · <a href="#l1-6">cryptocurrency &amp; blockchain</a> · <a href="#code-l1">💻 checks</a></li>
+    <li><a href="#l2">Lesson 2 — Types of Stocks and Cryptocurrencies</a> — <a href="#l2-1">market cap</a> · <a href="#l2-2">growth vs income</a> · <a href="#l2-3">domestic vs foreign</a> · <a href="#l2-4">private vs public</a> · <a href="#l2-5">Bitcoin &amp; alternatives</a> · <a href="#l2-6">moats</a></li>
+    <li><a href="#l3">Lesson 3 — Measuring Performance</a> — <a href="#l3-1">arithmetic &amp; log returns</a> · <a href="#l3-2">which one?</a> · <a href="#l3-3">time-specific &amp; annualised returns</a> · <a href="#l3-4">volatility measures</a> · <a href="#l3-5">CV &amp; Sharpe</a> · <a href="#code-l3">💻 checks</a></li>
+    <li><a href="#l4">Lesson 4 — Modeling Performance</a> — <a href="#l4-1">prices &amp; returns</a> · <a href="#l4-2">symmetry &amp; skewness</a> · <a href="#l4-3">constant volatility? mixtures</a> · <a href="#l4-4">kurtosis &amp; normality</a> · <a href="#l4-5">AAPL sheet</a> · <a href="#code-l4">💻 checks</a></li>
+    <li><a href="#r1">📖 Reading 1 — Stellinga et al., Money and Debt, Ch. 1</a></li>
+    <li><a href="#r2">📖 Reading 2 — Kjærland et al., Bitcoin's Price Dynamics, §2</a></li>
+    <li><a href="#r3">📖 Reading 3 — Levenkron, Art as an Alternative Investment</a></li>
     <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
   </ol>
 </div>
 
+<div class="box reading"><span class="tag">📊 Labs in this module</span>Three Google Sheets: the <b>H model</b> (company STU), the <b>three-stage H model</b> (company PQR), and <b>Distribution of Returns</b> (live AAPL prices with a histogram). There are also two Shiny apps (normality explorer) and a screencast. Sheets are shown, explained and re-done in Python below.</div>
+
 <!-- ================= LESSON 1 ================= -->
 <div class="lesson-hd" id="l1">
-  <h2>Lesson 1 — Introducing Stocks &amp; Cryptocurrencies</h2>
-  <div class="kw">🔑 Keywords: Stock • Primary Market • Secondary Market • Capital Appreciation • Realized Gain/Loss • Going Public • Cryptocurrency</div>
+  <h2>Lesson 1 — Introducing Stocks and Cryptocurrencies</h2>
+  <div class="kw">⏱ 75 min • 🔑 Stock / equity • Primary &amp; secondary market • IPO • Capital appreciation • Realized gain/loss • Dividend discount model • Gordon growth • H model • Blockchain • Proof of work / stake • Smart contracts • Oracles</div>
 </div>
 
-<h3>1.1 The Drawback of Bonds → The Strength of Stocks</h3>
-<p><b>Bondholder recap:</b></p>
-<ul class="chk">
-  <li>Contractually <mark class="b">guaranteed fixed coupons</mark> at specified intervals till maturity (last coupon + principal together).</li>
-  <li>In default, bondholders get paid <b>before</b> equity holders.</li>
-  <li>Principal returned = investment value (barring default).</li>
+<h3 id="l1-1">1. From bonds to stocks</h3>
+<ul>
+<li>Bondholder privileges: <b>contractual</b> fixed coupons, paid <b>before</b> shareholders in default, principal back. Drawback: <b>no share of the upside</b> if the firm does very well.</li>
+<li><b>Stock</b> = fractional <b>ownership</b> of a corporation (+ share of profits + votes). Once paper certificates, now digital. Shareholders elect the <b>board</b> → board picks the CEO → management runs the firm. Most holders are too small to influence anything.</li>
 </ul>
-<div class="alert"><span class="tag">⚠️ The Drawback</span>
-Payments are <b>FIXED</b> — no matter how well the company performs, the bondholder gets <mark class="p">no share of the upside</mark>. Stocks exist to fix exactly this: <mark>participating in the company's upside is the strength of stocks.</mark></div>
-
-<div class="def"><span class="tag">📘 Definition — Stock</span>
-A security representing <b>fractional ownership</b> in a corporation. Stockholder (= shareholder) owns a fraction of the company + share of profits + <em>voting rights</em>. Earlier physical certificates; today digital. Another name: <mark class="b">Equities</mark> (because holders own the equity).</div>
-
-<div class="formula"><span class="tag">🧮 Fundamental Equation of Accounting</span>
-<div class="eq">Assets = Liabilities + Equity &nbsp;&nbsp;⟹&nbsp;&nbsp; <b>Equity = Assets − Liabilities</b></div>
-Greater assets / smaller liabilities ⟹ greater equity ⟹ stockholders effectively own more.</div>
-
-<p><b>Governance chain (representative democracy 🗳️):</b> Stockholders vote → <mark class="g">Board of Directors</mark> → selects CEO &amp; senior managers → staffing/ops decisions. Most holders own tiny fractions ⟹ negligible individual influence.</p>
-
-<p><b>2 ways to finance assets:</b> ① <em>Liabilities</em> (borrow / issue bonds) ② <em>Equity</em> (issue shares — can even be used to repay liabilities). Public companies sell shares via exchanges (NASDAQ, NYSE, FTSE…), investors trade via stockbrokers. A rise in value is <b>not guaranteed</b> — it can fall, or be wiped out in bankruptcy.</p>
-
-<div class="keypt"><span class="tag">⭐ "Good company" checklist</span>
-Productive assets + well-controlled liabilities + good management + projects where revenue &gt; costs ⟹ greater valuation.</div>
-
-<h3>Types of Stocks (memorize this terminology!)</h3>
-<table>
-<tr><th>Type</th><th>Behaviour</th><th>Why an Investor Buys It</th></tr>
-<tr><td><b>Value stocks</b></td><td>Value stable in all market conditions, may slowly rise</td><td>Perceived <mark>undervalued</mark>; stable; often reliable dividends (not guaranteed)</td></tr>
-<tr><td><b>Growth stocks</b></td><td>More volatile; growth outpaces market average</td><td><mark class="g">Rapid price appreciation</mark>, not dividend income</td></tr>
-<tr><td><b>Income stocks</b></td><td>Regular steady dividends, low risk/volatility, limited growth</td><td>Dividend yield <b>above 10-yr Treasury note coupon rate</b>; bolster fixed-income portfolios (bond-like)</td></tr>
-<tr><td><b>Dividend aristocrats</b></td><td>S&amp;P 500 firms that <mark class="p">increased dividends annually for 25 straight years</mark></td><td>Low volatility; earn 2 ways — price appreciation + dividend appreciation. Rare: only ~68 of ~6,000 listed (May 2024)</td></tr>
+<div class="formula"><span class="tag">🧮 Fundamental equation of accounting</span>
+<div class="eq">Assets = Liabilities + Equity &nbsp;⟹&nbsp; Equity = Assets − Liabilities</div></div>
+<p>Firms finance assets with <b>debt</b> (liabilities) or <b>equity</b> (shares); shares can even be issued to repay debt. Public firms list on exchanges (NYSE, NASDAQ, LSE/FTSE …); investors trade through brokers. Good companies: productive assets, controlled liabilities, good management, projects with revenue &gt; cost.</p>
+<table class="small">
+<tr><th>Type</th><th>Behaviour</th><th>Why investors buy</th></tr>
+<tr><td>Value</td><td>stable in all markets, may rise slowly</td><td>seen as <b>undervalued</b>; often reliable dividends</td></tr>
+<tr><td>Growth</td><td>more volatile, grows faster than the market</td><td>price appreciation, not dividends</td></tr>
+<tr><td>Income</td><td>steady dividends, low volatility, little growth</td><td>dividend yield above the 10-year Treasury; bond-like</td></tr>
+<tr><td>Dividend aristocrats</td><td>S&amp;P 500 firms raising dividends every year for 25+ years</td><td>low volatility, price + dividend growth (68 such stocks in May 2024)</td></tr>
 </table>
-
-<h3>Buying a stock — 2 markets</h3>
 <div class="split">
-<div class="def"><span class="tag">📘 Primary Market</span>
-Buy directly from issuer at issuance = at the <b>IPO</b>. IPO is <mark class="b">underwritten by investment banks / broker-dealers</mark> — they buy from the company &amp; resell in large blocks ⟹ shares mostly go to <b>large institutional investors</b> (faster/efficient for bankers) — difficult for small investors.</div>
-<div class="def"><span class="tag">📘 Secondary Market</span>
-Already-issued shares trade on exchanges. Buy = accept owner's offer price; sell = find willing buyer. Heavy trading ⟹ firm's shares seen as <mark>marketable &amp; liquid</mark> — a good thing for the company.</div>
+<div class="box def"><span class="tag">📌 Primary market</span>Buy new shares from the issuer at the <b>IPO</b>. Underwritten by investment banks/broker-dealers, who buy from the company and place large blocks — mostly with institutions.</div>
+<div class="box def"><span class="tag">📌 Secondary market</span>Existing shares trade on exchanges between investors at agreed prices. Active trading makes the shares <b>marketable and liquid</b> — good for the firm.</div>
 </div>
 
-<h3>1.2 Benefits of Stocks (investor side) — 6 points</h3>
-<ol>
-<li><b>Capital Appreciation</b> 💰 — "buy low, sell high"; profit = price difference on sale. Buy undervalued → hold → sell higher = essence of <em>value trading</em>. (The same feeling as selling a house once its price has gone up!)</li>
-<li><b>Dividend Payments</b> — from profits, company either (a) pays dividends proportional to shares, or (b) <mark class="b">retains earnings</mark> for projects/acquisitions that build long-term value.</li>
-<li><b>Voting Rights</b> — more shares = more votes → board → executives. No voice in day-to-day operations.</li>
-<li><b>Ease of Trading</b> — price publicly known, tradable at/near it during exchange hours (~5 days/week). Easy cash conversion. Contrast: <em>art, real estate</em> — no exchange, valuation hard.</li>
-<li><b>Extra Income via Securities Lending</b> — lend your shares to short sellers via broker; borrower pays a <mark>financing cost ("daily rent")</mark>. You keep dividends + financing income until short is covered; can still sell meanwhile.</li>
-<li><b>Centralized Depositories</b> — exchanges + clearing houses + custodians keep exact ownership records ⟹ virtually no mix-ups. Contrast real estate: deeds at thousands of local offices; duplicate title claims possible ⟹ which is why <em>title insurance</em> exists. (Note: benefit of exchanges/clearing, not stocks per se.)</li>
-</ol>
-
-<h4>Company side — raising capital</h4>
-<div class="split">
-<div class="alert"><span class="tag">Issue Bonds 😰</span>
-Raise whatever market supplies, BUT cash-flow obligations start at <b>first coupon date</b>. Funds tied in long-term infra ⟹ <mark class="p">default possible as early as the first interest payment</mark>. Timing &amp; size of obligations matter.</div>
-<div class="example"><span class="tag">Issue Stocks 😎</span>
-Cede ownership to public — <mark class="g">money NEVER has to be paid back</mark>. IPO price set by underwriting bank. Safer for long growth cycles (no coupons). Growth phase = no dividends expected. This is <b>"going public"</b> — dilutes founders' % by granting ownership to buyers.</div>
-</div>
-
-<h3>1.3 Disadvantages of Stocks</h3>
-<ul class="cross">
-<li><b>Capital depreciation</b> — a loss while holding is only <em>on paper</em>; selling at a lower price makes it a <mark class="p">REALIZED loss</mark>. (Key exam term!)</li>
-<li><b>Dividends may not occur</b> — no income, or earnings retained instead.</li>
-<li><b>Voting power negligible</b>; few/single big holders can control. <b>Activist investors</b> (e.g., Bill Ackman) buy big stakes → pressure management to "shape up or ship out" → adds volatility &amp; uncertainty.</li>
-<li><b>Market ≠ 24/7</b> — bad news while closed ⟹ can't sell for 1–3 days (weekends/holidays) ⟹ risk.</li>
-</ul>
-<div class="keypt"><span class="tag">⭐ Bankruptcy payout order (memorize this!)</span>
-<div class="eq">Secured creditors (incl. <b>bondholders</b>) → Employees → Tax agencies → Environmental claims → Preferred stockholders → <b>Common stockholders (LAST)</b></div></div>
-<p><b>Company side:</b> issuing stock can mean a possible <mark class="p">loss of control</mark>. Ford example: the family held a large voting block (~40% voting power over the board). If an activist acquired enough shares that the family lost control → new board → risk of poor leadership. Bonds avoid this ownership disruption.</p>
-
-<h3>1.4 How to Value a Stock</h3>
-<p>To judge capital appreciation, a <b>fair value</b> is needed. Techniques (corporate-finance rooted):</p>
-<ul>
-<li><b>DCF</b> — very general, needs deep company knowledge ⟹ beyond the reach of outsiders.</li>
-<li><b>Relative valuation</b> &amp; <b>Dividend Discount Models (DDM)</b> — accessible.</li>
-<li><b>Gordon Growth Model</b> — simple yet powerful, no specialized business knowledge needed. ⭐</li>
-</ul>
-
-<h4>1.4.1 Gordon Growth Model (GGM)</h4>
-<div class="def"><span class="tag">📘 Idea</span>
-Present price = sum of <b>all future dividends</b> discounted to today, growing at constant rate <b>in perpetuity</b> (forever). Computed price = <mark>fair value</mark>. Based on time value of money.</div>
-<div class="formula"><span class="tag">🧮 GGM Formula</span>
-<div class="eq">P₀ = <span class="frac"><span class="top">D₁</span><span class="bot">r − g</span></span>
-&nbsp;&nbsp;where&nbsp;&nbsp; D₁ = D₀(1 + g), &nbsp; and must have <b>r &gt; g</b></div>
-<b>Inputs (only 3):</b> D₁ = expected next dividend; g = dividend growth rate; r = cost of equity capital (market's compensation for risk).<br>
-<em>Derivation sketch:</em> P₀ = Σ D₁(1+g)<sup>t−1</sup>/(1+r)<sup>t</sup> — geometric series, ratio (1+g)/(1+r) &lt; 1 ⟹ sums to D₁/(r−g).</div>
-<div class="keypt"><span class="tag">⭐ Decision Rule</span>
-Market price <b>&lt;</b> GGM value ⟹ <mark class="g">undervalued → BUY</mark> &nbsp;|&nbsp; Market price <b>&gt;</b> GGM value ⟹ <mark class="p">overvalued → SELL / short</mark></div>
-
-<div class="example"><span class="tag">✏️ Solved Example 1</span>
-ABC: D₁ = $1.50, g = 2%, r = 8%. Current price $30.
-<div class="eq">P₀ = 1.50 / (0.08 − 0.02) = 1.50 / 0.06 = <b>$25.00</b></div>
-Fair $25 &lt; market $30 ⟹ <b>overvalued ⟹ SELL</b>.</div>
-
-<div class="example"><span class="tag">✏️ Solved Example 2 (trap! D₀ vs D₁)</span>
-ABC <em>just paid</em> D₀ = $1.40; g = 2.2%; r = 8%. Formula needs D₁:
-<div class="eq">D₁ = 1.40 × 1.022 = 1.4308 &nbsp;⟹&nbsp; P₀ = 1.4308 / (0.08 − 0.022) = 1.4308 / 0.058 ≈ <b>$24.67</b></div></div>
-<div class="alert"><span class="tag">⚠️ Exam Alert</span>
-"<b>expected to pay</b>" ⟹ use D₁ directly &nbsp;•&nbsp; "<b>just paid</b>" ⟹ multiply by (1+g) first! This is a classic quiz trap.</div>
-
-<p><b>GGM disadvantages (5):</b></p>
-<ol class="cross">
-<li>Needs dividend-paying company — stable/mature firms OK; <mark class="p">unreliable/inapplicable for start-ups</mark>.</li>
-<li>Constant g mostly fits mature firms; growth firms' growth is volatile.</li>
-<li>Assumes company exists forever, pays &amp; grows dividends forever.</li>
-<li>Mathematically needs r &gt; g.</li>
-<li>External market conditions ignored.</li>
-</ol>
-
-<h4>1.4.2 Multistage GGM (mGGM)</h4>
-<p>Fast-growth period + stable-growth period (young = fast, mature = slow &amp; stable). <b>Inputs:</b> D₁ (or D₀), fast rate g<sub>f</sub>, high-growth years n, stable rate g<sub>s</sub>, r.</p>
-<div class="formula"><span class="tag">🧮 2-stage formula</span>
-<div class="eq">P₀ = Σ<sub>t=1..n</sub> <span class="frac"><span class="top">D₀(1+g<sub>f</sub>)<sup>t</sup></span><span class="bot">(1+r)<sup>t</sup></span></span> + <span class="frac"><span class="top">D₀(1+g<sub>f</sub>)<sup>n</sup>(1+g<sub>s</sub>)</span><span class="bot">(r − g<sub>s</sub>)</span></span> × <span class="frac"><span class="top">1</span><span class="bot">(1+r)<sup>n</sup></span></span></div>
-= PV of explicit dividends + PV of terminal Gordon value. Easy in a spreadsheet; extends to N stages.</div>
-
-<h4>1.4.3 H-Model (linearly declining growth)</h4>
-<p>3 stages: ① high growth g<sub>H</sub> (1 period) ② growth declines <em>linearly</em> g<sub>H</sub> → g<sub>L</sub> over 2H periods ③ perpetuity at g<sub>L</sub>.</p>
-<div class="formula"><span class="tag">🧮 Closed form</span>
-<div class="eq">P₀ = <span class="frac"><span class="top">D₀(1 + g<sub>L</sub>) + D₀ · H · (g<sub>H</sub> − g<sub>L</sub>)</span><span class="bot">r − g<sub>L</sub></span></span>
-&nbsp;&nbsp; H = (decline years) ÷ 2 &nbsp;(= half-life)</div></div>
-<div class="example"><span class="tag">✏️ Solved Example — STU</span>
-Price $34; r = 9.5%; D₀ = $1.85; g<sub>H</sub> = 7%; g<sub>L</sub> = 3%; decline over 10 yrs ⟹ H = 5.
-<div class="eq">P₀ = [1.85(1.03) + 1.85 × 5 × 0.04] / 0.065 = [1.9055 + 0.37] / 0.065 ≈ <b>$35.01</b></div>
-$35.01 &gt; $34 ⟹ <mark class="g">mildly undervalued</mark>.</div>
-
-<h4>1.4.4 True Multistage H-Model</h4>
-<p>Stage 1 high growth now lasts <b>n periods</b> (not just 1) → linear decline → perpetuity. Formula is cumbersome ⟹ <mark>use a spreadsheet</mark> (project each dividend, discount, add terminal value).</p>
-<div class="example"><span class="tag">✏️ Solved Example — PQR</span>
-Price $27.14; D₀ = $0.55; 10% growth × 5 yrs, then linear decline to 5% over 10 yrs; r = 8.5% (CAPM). Spreadsheet ⟹ fair value <b>$24.75</b> ⟹ market <mark class="p">overvalued by ≈ 9.6%</mark> (27.14/24.75 − 1).</div>
-
-<h3>1.5 Stocks vs Bonds</h3>
-<table>
-<tr><th>Aspect</th><th>Bond buyer 🏦</th><th>Stock buyer 📈</th></tr>
-<tr><td>Nature</td><td>Loan with repayment (maturity) date</td><td>"Loan" with <b>no repayment date</b> — buys ownership directly</td></tr>
-<tr><td>Payments</td><td>Fixed coupons at fixed times + principal</td><td>Dividends only if <mark>solvent AND profitable AND board decides</mark></td></tr>
-<tr><td>Bankruptcy</td><td>Paid first</td><td>Paid last</td></tr>
-<tr><td>Risk</td><td>Safer (needs only solvency)</td><td>Riskier, no guarantees ⟹ more volatile</td></tr>
-<tr><td>Upside</td><td>Limited to yield</td><td>Unlimited — company must create <em>perception</em> (whether real or not) of greater value</td></tr>
+<h3 id="l1-2">2. Benefits of stocks</h3>
+<table class="small">
+<tr><th>Investor side</th><th>Meaning</th></tr>
+<tr><td>Capital appreciation</td><td>buy low, sell high; buying undervalued stocks = value investing</td></tr>
+<tr><td>Dividends</td><td>profits paid out per share — or <b>retained</b> to fund projects/acquisitions</td></tr>
+<tr><td>Voting rights</td><td>more shares = more votes, for the board (not daily operations)</td></tr>
+<tr><td>Ease of trading</td><td>known price, trade near it during exchange hours (unlike art or real estate)</td></tr>
+<tr><td>Securities-lending income</td><td>let your broker lend your shares to short sellers; you earn the financing fee ("daily rent") plus dividends, and can still sell</td></tr>
+<tr><td>Centralised depositories</td><td>exchanges, clearing houses and custodians keep exact ownership records (real-estate titles can be disputed ⟹ title insurance)</td></tr>
 </table>
-
-<div class="example"><span class="tag">✏️ Big Solved Example — Cindy's total return</span>
-Cindy buys <b>100 shares of ABC @ $12.44</b>. Over 1 yr, ABC pays <b>4 dividends of $0.60</b>/share; right after the 4th dividend she sells all @ <b>$15.13</b>. Dividends NOT reinvested (she spends them).<br><br>
-<b>Cash-flow scheme:</b>
-<ul>
-<li>t = 0: −100 × 12.44 = <b>−$1,244</b></li>
-<li>t = ¼, ½, ¾, 1: +$60 each (100 × 0.60) ⟹ total <b>+$240</b></li>
-<li>t = 1: sale +100 × 15.13 = <b>+$1,513</b> (commissions ignored)</li>
-</ul>
-<div class="eq">R = (1513 + 240 − 1244) / 1244 = 509 / 1244 ≈ <b>40.9%</b> 🎉</div>
-Split-up: Dividend yield = 2.40/12.44 = <b>19.29%</b> &nbsp;+&nbsp; Capital appreciation = 1513/1244 − 1 = <b>21.62%</b></div>
-
-<h3>2. Cryptocurrency 🪙</h3>
-<div class="keypt"><span class="tag">⭐ Timeline (memorize these dates)</span>
-<b>1991</b> — Haber &amp; Stornetta: blockchain technique → <b>2002</b> — Back: <em>proof of work</em> → <b>2008</b> — <mark>Satoshi Nakamoto combines these → Bitcoin</mark> (launched as world entered the Great Recession). &nbsp; <b>2015</b> — Vitalik Buterin: Ethereum.</div>
-
-<div class="def"><span class="tag">📘 Ledger</span>
-A (possibly digital) book of bookkeeping entries summarizing ALL of a company's financial transactions over a period — a <em>master document</em>.</div>
-<div class="def"><span class="tag">📘 Blockchain</span>
-A <mark>shared and immutable ledger</mark> that records transactions &amp; tracks assets = <b>distributed ledger technology / distributed database</b>. Traditional: central authority controls the DB. Nakamoto: single distributed DB <mark class="g">accessible to everyone, controlled by no one, permissionless</mark>. Everyone agrees on the DB state ⟹ all copies sync ⟹ saves time &amp; usually cost.</div>
-<p class="doodle">Figure 1 concept: Decentralization is a SPECTRUM — permissioned centralized (few big nodes) → node significance becomes uniform → permissionless decentralized (fully "Decentralized" endpoint = more conceptual than practical).</p>
-
-<div class="formula"><span class="tag">🧮 7 Blockchain properties (solving the challenges of a permissionless ledger)</span>
-<ol>
-<li>All nodes hold a copy of the same ledger</li>
-<li>Accepted ledger = <b>immutable</b>; validated transactions irreversible</li>
-<li>Transactions <b>time-stamped</b> (no double-adding)</li>
-<li>All nodes agree on validity of each block + whole chain (<b>consensus</b>)</li>
-<li>Participants <b>anonymous</b></li>
-<li>Everything <b>encrypted</b></li>
-<li><b>Programmable</b> (needed for smart contracts)</li>
-</ol></div>
-
-<h4>How Bitcoin works ⚙️</h4>
-<p>Bitcoin's blockchain = shared history of <em>every</em> BTC transaction; copies on network computers = <b>nodes</b>. Nodes validate transactions (does the payer actually have the coins?). Valid transactions → <b>blocks</b> → appended to chain. Node owners = <b>miners</b>; adding a block earns a <mark class="g">bitcoin reward</mark> — this is how new BTC are created!</p>
-
-<div class="keypt"><span class="tag">⭐ Security = 2 protections</span>
-① <b>Hash</b> — cryptographic fingerprint per block; costly to generate (computing + energy) ⟹ <mark>proof-of-work</mark>; then acts as a seal; verifying is easy. ② <b>Consensus protocol</b> — nodes agree on shared history, then update copies.<br><br>
-Hashes also <b>link</b> the chain (each block contains previous block's hash). To alter an old entry: recompute that hash + <em>every later block's hash</em>, FASTER than the network adds new blocks ⟹ needs more power than <b>all other nodes combined</b> — otherwise there's a conflict → the alteration is <mark class="p">rejected</mark>. Hard to attack, but <em>not completely unbreakable</em>.</div>
-
-<h4>Ethereum &amp; Smart Contracts</h4>
-<ul>
-<li><b>Ethereum</b> (2015, Vitalik Buterin) — decentralized blockchain running <mark>smart contracts</mark>: programs that create/transform data or tokens on the chain; control assets/data; define transactions ⟹ basis of <b>DeFi</b>. Native currency: <b>Ether (ETH)</b>.</li>
-<li><b>ERC standards:</b> <mark class="b">ERC-20 = fungible</mark> (1 EUR ≡ 1 EUR) &nbsp;•&nbsp; <mark class="p">ERC-721 = non-fungible</mark> (token tied to a particular asset).</li>
-<li><b>Consensus:</b> Bitcoin = <b>proof-of-work</b> vs Ethereum = <b>proof-of-stake</b> (any ETH holder can secure the network &amp; earn rewards by batching transactions + checking other validators).</li>
-<li><b>dApps</b> — permissionless decentralized applications, no central controller; governed by a <b>DAO</b> (Decentralized Autonomous Organization) with rules encoded in smart contracts.</li>
-<li><b>Wallets</b> — apps giving control over accounts (identity, balances, send transactions) = tools for interacting with Ethereum accounts.</li>
-</ul>
-<div class="def"><span class="tag">📘 Oracle</span>
-Bridge between the blockchain and the <b>external world</b> — brings off-chain data on-chain (chain only knows on-chain events). Example: soccer-betting dApp needs the true result; malicious actors want to feed false data. <b>Types:</b> centralized, decentralized, consensus-based, human-based — tradeoff: safety vs ease vs simplicity vs cost.</div>
-<p>Other cryptos: Tether, Solana, Litecoin, Bitcoin Cash, BNB, Dogecoin… Exchanges: e.g., Coinbase. BTC price can move substantially in a day; smaller coins even more volatile.</p>
-<div class="sticky"><b>💡 Why crypto appeals:</b> stock selection daunting; good company mil bhi jaye toh price already high; shorting stock = <b>UNLIMITED potential loss</b> (price rise without bound) ⟹ some investors choose to pick an entirely different asset class instead. Crypto: transcends borders, no central authority — trust in institutions replaced by "objective, rational, incorruptible mathematical calculations" (Stellinga et al.).</div>
-
-<h4>2.1 Crypto Benefits (3)</h4>
-<ol class="chk">
-<li><b>Extreme returns</b> — far more volatility than stocks; attractive if you're good at market timing.</li>
-<li><b>Exponential growth</b> — didn't exist ~20 yrs ago; now ≥10,000 active; total <b>$1–2 trillion</b>.</li>
-<li><b>24/7 trading</b> — no physical exchange/closing hours; react to news instantly. <mark>Peloton example:</mark> short into weekend → takeover news → Monday open +30% → short seller loses 30%. Crypto-style round-the-clock access would've prevented it.</li>
-</ol>
-
-<h4>2.2 Crypto Disadvantages</h4>
-<ul class="cross">
-<li><b>No dividends ⟹ stock-valuation mechanisms (DDM etc.) don't apply</b> — hard to judge value.</li>
-<li>Famous skeptics 🗣️: <b>Warren Buffett</b> — Bitcoin "probably rat poison squared", a gambling instrument; <b>Nassim Taleb (2021)</b> — worth zero, fails as hedge; <b>Jamie Dimon</b> — no intrinsic value, "you are basically buying a token".</li>
-<li>Only way to profit: <mark class="p">someone else later believes it's worth more</mark> (→ Greater Fool, Lesson 2). Stocks = companies making products/services; crypto = implied value recognized by holders.</li>
-<li>Distinguish from real-world currencies = <b>FX (foreign exchange)</b> (e.g., GBP/JPY).</li>
-</ul>
-
-<h4>2.3 Bitcoin vs Bonds — return spectrum's 2 ends</h4>
 <div class="split">
-<div class="def"><span class="tag">🏦 Risk-free bonds</span>
-Most conservative; principal + interest virtually guaranteed if issuer solvent. Held to maturity ⟹ earn <b>YTM</b>; bought at par ⟹ YTM = coupon rate. Returns modest (small fraction of principal).</div>
-<div class="alert"><span class="tag">🪙 Bitcoin</span>
-Little/no intrinsic value (no products/services). Value-add: publicly distributed ledger for many applications — but value <em>subjective</em>. $0 → tens of thousands (projected ~$100,000 while notes were written). +50% to +1000s% possible… <mark class="p">but losing 90% is equally easy</mark>; 40–50% corrections common. Athletes paid in BTC sometimes found much smaller amounts at withdrawal time.</div>
+<div class="box keypt"><span class="tag">🏢 Firm issues bonds</span>Raises what the market supplies but must pay coupons from the first coupon date — cash tied up in long projects ⟹ could default at the first payment.</div>
+<div class="box keypt"><span class="tag">🏢 Firm issues stock</span>Never repaid — ownership is <b>ceded</b> (dilution of founders = "going public"). Safer for long growth cycles; no dividends expected during growth.</div>
 </div>
+
+<h3 id="l1-3">3. Disadvantages of stocks</h3>
+<ul>
+<li>Prices can <b>fall</b>: a loss is on paper while you hold; selling makes it <b>realized</b>.</li>
+<li>Dividends may be cut or skipped (no income, or earnings retained).</li>
+<li>Votes are negligible; a few big holders may control. <b>Activist investors</b> (e.g. Bill Ackman) buy large stakes to push management ⟹ volatility.</li>
+<li><b>Bankruptcy</b>: shareholders are <b>last</b> in line.</li>
+<li>Markets close (nights, weekends, holidays) ⟹ you can't react to news until they reopen.</li>
+<li>Firm's side: issuing stock can mean <b>losing control</b> (the Ford family keeps ~40% of votes through special shares; selling too much to an activist could change the board).</li>
+</ul>
+
+<h3 id="l1-4">4. Valuing a stock — dividend discount models</h3>
+<p>DCF needs deep knowledge of the firm; relative valuation and <b>dividend discount models (DDM)</b> are more accessible. Fair value &gt; price ⟹ undervalued (buy); fair value &lt; price ⟹ overvalued (sell, maybe short).</p>
+<div class="formula"><span class="tag">🧮 Gordon growth model (constant growth for ever)</span>
+<div class="eq"><b>P<sub>0</sub> = D<sub>1</sub>/(k − g)</b>, &nbsp; D<sub>1</sub> = D<sub>0</sub>(1 + g), &nbsp; k = cost of equity &gt; g</div></div>
+<div class="sticky blue"><b>Examples.</b> (1) D<sub>1</sub> = $1.50, g = 2%, k = 8% ⟹ 1.5/0.06 = <b>$25</b>; price $30 ⟹ overvalued, sell. (2) Just paid D<sub>0</sub> = $1.40, g = 2.2%: D<sub>1</sub> = 1.4 × 1.022 = 1.4308 ⟹ 1.4308/0.058 = <b>$24.67</b> (lesson: 24.66 with D<sub>1</sub> rounded to 1.43). Watch D<sub>0</sub> vs D<sub>1</sub>!<br><i>Sensitivity:</i> with D<sub>1</sub> = 1.5, k = 8%: g = 0% → 18.75, 4% → 37.50, 6% → 75, 7% → 150 — the value explodes as g → k.</div>
+<p>GGM drawbacks: needs dividends (useless for start-ups), constant growth only fits mature firms, assumes the firm lasts and grows for ever, needs k &gt; g, ignores market conditions.</p>
+<div class="formula"><span class="tag">🧮 Two-stage (multistage) GGM: g<sub>H</sub> for n years, then g<sub>L</sub> for ever</span>
+<div class="eq">P<sub>0</sub> = Σ<sub>i=1..n</sub> D<sub>0</sub>(1 + g<sub>H</sub>)<sup>i</sup>/(1 + k)<sup>i</sup> + D<sub>0</sub>(1 + g<sub>H</sub>)<sup>n</sup>(1 + g<sub>L</sub>) / [(1 + k)<sup>n</sup>(k − g<sub>L</sub>)]</div></div>
+<div class="formula"><span class="tag">🧮 H model: growth falls linearly from g<sub>H</sub> to g<sub>L</sub> over H years</span>
+<div class="eq"><b>P<sub>0</sub> = D<sub>0</sub>/(k − g<sub>L</sub>) × [(1 + g<sub>L</sub>) + (H/2)(g<sub>H</sub> − g<sub>L</sub>)]</b></div>
+<div class="eq">= stable-growth value + value of the extra growth (H/2 = "half-life" of the high-growth period)</div></div>
+<svg class="dg" viewBox="0 0 860 210" xmlns="http://www.w3.org/2000/svg">
+  <text x="430" y="20" text-anchor="middle" font-size="16" fill="#1a4b8c" font-weight="700">My diagram — growth paths assumed by the dividend models</text>
+  <line x1="80" y1="180" x2="820" y2="180" stroke="#333"/><line x1="80" y1="180" x2="80" y2="35" stroke="#333"/>
+  <text x="450" y="202" text-anchor="middle" font-size="12">years →</text><text x="40" y="110" font-size="12" transform="rotate(-90 40 110)" text-anchor="middle">dividend growth g</text>
+  <line x1="80" y1="140" x2="810" y2="140" stroke="#999" stroke-dasharray="5,4"/><text x="815" y="144" font-size="11" fill="#666">g<tspan baseline-shift="sub" font-size="8">L</tspan></text>
+  <line x1="80" y1="60" x2="300" y2="60" stroke="#1976d2" stroke-width="3"/><line x1="300" y1="60" x2="300" y2="140" stroke="#1976d2" stroke-width="3"/><line x1="300" y1="140" x2="800" y2="140" stroke="#1976d2" stroke-width="3"/>
+  <line x1="80" y1="70" x2="420" y2="140" stroke="#c2185b" stroke-width="3"/>
+  <line x1="80" y1="80" x2="260" y2="80" stroke="#2e7d32" stroke-width="3"/><line x1="260" y1="80" x2="560" y2="140" stroke="#2e7d32" stroke-width="3"/>
+  <g font-size="12"><text x="120" y="52" fill="#1976d2">two-stage: jump down at n</text><text x="110" y="128" fill="#c2185b">H model: linear decline</text><text x="560" y="100" fill="#2e7d32">three-stage (PQR): flat, then linear, then g<tspan baseline-shift="sub" font-size="8">L</tspan></text></g>
+</svg>
+<div class="sticky blue"><b>STU (H model):</b> price $34, k = 9.5%, D<sub>0</sub> = 1.85, g<sub>H</sub> = 7%, g<sub>L</sub> = 3%, 10 years of decline (H/2 = 5): 1.85/0.065 × (1.03 + 5 × 0.04) = <b>$35.01</b> ⟹ mildly <b>undervalued</b> (3%). Split: 29.32 from stable growth + 5.69 from the extra growth.</div>
+<figure class="fig"><img src="img/m2/sheet_h_model.jpg" alt="H model sheet"><figcaption>Sheet "GGM H model": C9 = C4/(C3−C6)*((1+C6)+C7/2*(C5−C6)) = $35.01.</figcaption></figure>
+<div class="sticky blue"><b>PQR (true three-stage H model):</b> price $27.14, D<sub>0</sub> = 0.55, 10% for 5 years, then linear decline to 5% over 10 years, k = 8.5% (from CAPM). Discount D<sub>1</sub>…D<sub>5</sub> (0.6050 … 0.8858) and add the H-model value at year 5, V<sub>5</sub> = 0.8858/0.035 × (1.05 + 5 × 0.05) = 32.90 ⟹ P<sub>0</sub> = 2.87 + 21.88 = <b>$24.75</b>; the price is 9.7% above ⟹ <b>overvalued</b>.<br><i>My check:</i> summing dividends year by year with growth truly falling linearly gives $24.34 — the H model is an approximation (it slightly overstates value here).</div>
+<figure class="fig"><img src="img/m2/sheet_pqr.jpg" alt="PQR sheet"><figcaption>Sheet "3 stage full H model": inputs in column B, dividends D<sub>1</sub>–D<sub>5</sub> and V<sub>5</sub> in F, PVs in G, P<sub>0</sub> = $24.7465 (G19).</figcaption></figure>
+
+<h3 id="l1-5">5. Stocks vs bonds</h3>
+<ul>
+<li>Bond = loan with a repayment date; stock = funding <b>never repaid</b> — you get ownership instead.</li>
+<li>Bondholder needs the firm to be <b>solvent</b>; a dividend needs it solvent, <b>profitable</b> and <b>willing to pay</b>; capital gains need the market to <b>perceive</b> more value ⟹ stocks are more volatile and riskier.</li>
+</ul>
+<div class="sticky blue"><b>Cindy:</b> 100 shares at $12.44 (−$1,244), four dividends of $0.60 (4 × $60), sells at $15.13 ($1,513): return = (240 + 1513 − 1244)/1244 = <b>40.92%</b> = dividend yield 19.29% + capital gain 21.62%.</div>
+
+<h3 id="l1-6">6. Cryptocurrency and blockchain</h3>
+<ul>
+<li>History: blockchain idea — <b>Haber &amp; Stornetta (1991)</b>; proof of work — <b>Back (2002)</b>; Bitcoin — <b>Satoshi Nakamoto (2008)</b>.</li>
+<li><b>Ledger</b> = book of all transactions. <b>Blockchain</b> = a shared, immutable, <b>distributed</b> ledger. Bitcoin: anyone can see balances and submit transactions; no central owner, no permission needed.</li>
+<li>Requirements: every node has a copy; accepted blocks can't change (irreversible); <b>time-stamps</b> stop double-counting; nodes agree on validity; participants pseudonymous; records encrypted; <b>programmable</b> (smart contracts).</li>
+<li>Mechanics: nodes validate transactions → valid transactions form a <b>block</b> → <b>miners</b> add it and earn bitcoins. Security: each block's <b>hash</b> (cryptographic fingerprint) is costly to produce (<b>proof of work</b>) but easy to verify; each block contains the previous block's hash, so changing history means redoing every later block faster than the rest of the network.</li>
+<li><b>Ethereum</b> (Vitalik Buterin, 2015): runs <b>smart contracts</b>; native coin Ether; standards such as ERC-20 (fungible tokens) and ERC-721 (non-fungible tokens). Uses <b>proof of stake</b> (since 2022). Enables decentralised applications, <b>DAOs</b>, wallets, <b>DeFi</b>.</li>
+<li><b>dApps</b> (decentralised applications) are permissionless; upgrades are governed by a <b>DAO</b> (Decentralized Autonomous Organization) whose rules live in smart contracts. <b>Wallets</b> are apps that prove your identity and hold your assets (sign in, check balances, send transactions). Under proof of stake any ETH holder can help secure the network and earn rewards by running validator software that batches transactions into blocks and checks other validators' work.</li>
+<li>Bitcoin's two protections: (1) the block <b>hash</b>, (2) a <b>consensus protocol</b> by which nodes agree on the shared history before updating their copies. Hard to attack, but "not completely unbreakable".</li>
+<li><b>Oracles</b> bring off-chain data (e.g. a football result for a betting app) on-chain — centralised, decentralised, consensus- or human-based.</li>
+</ul>
+<figure class="fig"><img src="img/m2/l1_decentralization.jpg" alt="decentralization"><figcaption>Lesson Figure 1 — decentralisation is a spectrum: centralised → federated → centralised with competing nodes (permissioned) → sufficiently decentralised → fully decentralised (permissionless; the last is more conceptual than practical).</figcaption></figure>
+<svg class="dg" viewBox="0 0 860 150" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="a21" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1a4b8c"/></marker></defs>
+  <text x="430" y="20" text-anchor="middle" font-size="16" fill="#1a4b8c" font-weight="700">My diagram — why changing an old block is so hard</text>
+  <g font-size="12" text-anchor="middle">
+  <rect x="40" y="45" width="170" height="80" rx="8" fill="#e3f0fb" stroke="#1976d2"/><text x="125" y="68" font-weight="700">Block 101</text><text x="125" y="88">prev hash: 7a3f…</text><text x="125" y="108">txs · hash: c91e…</text>
+  <rect x="250" y="45" width="170" height="80" rx="8" fill="#fde7ee" stroke="#c2185b"/><text x="335" y="68" font-weight="700">Block 102 (edited ✗)</text><text x="335" y="88">prev hash: c91e…</text><text x="335" y="108">txs · hash changes!</text>
+  <rect x="460" y="45" width="170" height="80" rx="8" fill="#e3f0fb" stroke="#1976d2"/><text x="545" y="68" font-weight="700">Block 103</text><text x="545" y="88">prev hash no longer</text><text x="545" y="108">matches ⟹ redo</text>
+  <rect x="670" y="45" width="170" height="80" rx="8" fill="#e3f0fb" stroke="#1976d2"/><text x="755" y="68" font-weight="700">Block 104 …</text><text x="755" y="88">and every later block,</text><text x="755" y="108">faster than everyone else</text>
+  <line x1="210" y1="85" x2="247" y2="85" stroke="#1a4b8c" stroke-width="2" marker-end="url(#a21)"/><line x1="420" y1="85" x2="457" y2="85" stroke="#1a4b8c" stroke-width="2" marker-end="url(#a21)"/><line x1="630" y1="85" x2="667" y2="85" stroke="#1a4b8c" stroke-width="2" marker-end="url(#a21)"/>
+  </g>
+</svg>
+<table>
+<tr><th>Crypto benefits</th><th>Crypto disadvantages</th></tr>
+<tr><td>Extreme returns (BTC often moves ±10% in a day; smaller coins more)</td><td>No dividends ⟹ hard to value; Buffett: "rat poison squared"; Taleb (2021): worth zero, fails as a hedge; Dimon: "no intrinsic value"</td></tr>
+<tr><td>Exponential growth: 10,000+ active coins, $1–2 trillion market (at writing)</td><td>Profit only if someone later pays more (greater-fool logic)</td></tr>
+<tr><td>Trades <b>24/7</b> — react to weekend news (lesson: shorts in Peloton lost 30%+ when takeover news hit over a weekend)</td><td>Can lose 90%; 40–50% corrections are common</td></tr>
+</table>
+<p>Other cryptos: Tether, Solana, Litecoin, Bitcoin Cash, BNB, Dogecoin …; bought on exchanges such as Coinbase and spent on computers, games etc. Why investors look at crypto: stock picking is daunting, a good company may already be expensive, and shorting stocks risks <b>unlimited loss</b> — so some prefer a different asset class altogether.</p>
+<p>Crypto ≠ FX (real currencies such as GBP/JPY). Bitcoin vs bonds: the two ends of the spectrum — a held-to-maturity bond earns its YTM; Bitcoin can return 1,000%+ or lose most of its value. Stellinga et al.: Bitcoin swaps trust in central banks for trust in "objective, rational, incorruptible mathematical calculations" (Reading 1).</p>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>Bankruptcy order is muddled.</b> The lesson lists bondholders among secured creditors and then shareholders among "unsecured creditors". Roughly: secured creditors (up to their collateral) → administrative/priority claims (some wages, taxes) → unsecured creditors (most corporate bonds, suppliers) → <b>preferred</b> then <b>common</b> shareholders. Shareholders are owners, not creditors.</li>
+<li>"The stock buyer is effectively giving a <b>loan</b> to a company … with no repayment date" — buying stock is not a loan; it buys ownership with a residual claim.</li>
+<li>ERC = Ethereum Request for <b>Comments</b>: these are token <b>standards</b> that smart contracts implement, not smart contracts themselves. Ethereum switched from proof of work to proof of stake in September 2022 ("The Merge").</li>
+<li>Dated numbers: the crypto market was ~$1–2 tn when written; Bitcoin passed $100,000 in December 2024.</li>
+<li>Dividend aristocrats: 68 out of ~6,000 listed stocks mixes two universes — they are selected only from the S&amp;P 500.</li>
+<li>Formula 33 in the lesson: H in the H model is the <b>length</b> of the decline period and H/2 its half-life; the sheet uses C7/2 accordingly.</li>
+<li>Typos: "in by price by ±10%", "the most dividend paid" (→ most recent), "then you put in" (→ than).</li>
+</ul></div>
+
+<details class="code" id="code-l1"><summary>💻 Lesson 1 — Python: GGM, two-stage, H model (STU), three-stage H (PQR), Cindy</summary>
+<div class="cell">Gordon growth model — both ABC examples</div>
+<pre>def ggm(D1, k, g):
+    assert k &gt; g, &quot;need k &gt; g&quot;
+    return D1 / (k - g)
+print(&quot;ABC (D1 = 1.50, g = 2%, k = 8%):&quot;, round(ggm(1.5, .08, .02), 2), &quot;→ price $30 &gt; fair value ⇒ overvalued, sell&quot;)
+D1 = 1.4 * 1.022
+print(f&quot;ABC (D0 = 1.40, g = 2.2%): D1 = {D1:.4f}, fair value = {ggm(D1, .08, .022):.2f}  (lesson rounds D1 to 1.43 ⇒ {ggm(1.43, .08, .022):.2f})&quot;)
+for g in (.0, .02, .04, .06, .07):
+    print(f&quot;   sensitivity: g = {g:.0%} → value {ggm(1.5, .08, g):7.2f}&quot;)</pre>
+<pre class="out">ABC (D1 = 1.50, g = 2%, k = 8%): 25.0 → price $30 &gt; fair value ⇒ overvalued, sell
+ABC (D0 = 1.40, g = 2.2%): D1 = 1.4308, fair value = 24.67  (lesson rounds D1 to 1.43 ⇒ 24.66)
+   sensitivity: g = 0% → value   18.75
+   sensitivity: g = 2% → value   25.00
+   sensitivity: g = 4% → value   37.50
+   sensitivity: g = 6% → value   75.00
+   sensitivity: g = 7% → value  150.00</pre>
+<div class="cell">Two-stage GGM (lesson formula) — my own example</div>
+<pre>def two_stage(D0, gH, n, gL, k):
+    pv_high = sum(D0 * (1 + gH)**i / (1 + k)**i for i in range(1, n + 1))
+    terminal = D0 * (1 + gH)**n * (1 + gL) / ((1 + k)**n * (k - gL))
+    return pv_high, terminal, pv_high + terminal
+a, b, c = two_stage(1.00, .12, 5, .03, .09)
+print(f&quot;D0 = 1, 12% for 5 years then 3%, k = 9%: PV(stage 1) = {a:.3f}, PV(terminal) = {b:.3f}, value = {c:.3f}&quot;)
+print(f&quot;share of value from the terminal (stable) stage: {b / c:.1%}&quot;)</pre>
+<pre class="out">D0 = 1, 12% for 5 years then 3%, k = 9%: PV(stage 1) = 5.428, PV(terminal) = 19.663, value = 25.091
+share of value from the terminal (stable) stage: 78.4%</pre>
+<div class="cell">H model — company STU (sheet &#x27;GGM H model&#x27;, cell C9)</div>
+<pre>def h_model(D0, k, gH, gL, years):
+    H = years / 2                      # half-life of the decline
+    return D0 / (k - gL) * ((1 + gL) + H * (gH - gL))
+v = h_model(1.85, .095, .07, .03, 10)
+print(f&quot;fair value = {v:.4f} vs price 34.00 ⇒ {&#x27;under&#x27; if v &gt; 34 else &#x27;over&#x27;}valued by {(v - 34) / 34:.1%}&quot;)
+print(f&quot;  of which: stable-growth part {1.85 * 1.03 / .065:.4f} + extra-growth part {1.85 * 5 * .04 / .065:.4f}&quot;)</pre>
+<pre class="out">fair value = 35.0077 vs price 34.00 ⇒ undervalued by 3.0%
+  of which: stable-growth part 29.3154 + extra-growth part 5.6923</pre>
+<div class="cell">True three-stage H model — company PQR (sheet &#x27;3 stage full H model&#x27;)</div>
+<pre>D0, gH, m, gL, years, k = 0.55, .10, 5, .05, 10, .085
+D = [D0 * (1 + gH)**t for t in range(1, m + 1)]
+V5 = h_model(D[-1], k, gH, gL, years)           # H model started at year 5
+pv = sum(d / (1 + k)**t for t, d in enumerate(D, 1)) + V5 / (1 + k)**m
+for t, d in enumerate(D, 1): print(f&quot;D_{t} = {d:.4f}  PV = {d / (1 + k)**t:.4f}&quot;)
+print(f&quot;V_5 = {V5:.4f}  PV = {V5 / (1 + k)**m:.4f}&quot;)
+print(f&quot;P_0 = {pv:.4f}; price 27.14 is {(27.14 - pv) / pv:.1%} above fair value&quot;)
+# brute-force check: dividends year by year with growth falling linearly 10% → 5% over years 6–15
+d, val = D0, 0.0
+for t in range(1, 301):
+    g = gH if t &lt;= m else (gL if t &gt; m + years else gH - (gH - gL) * (t - m) / years)
+    d *= 1 + g; val += d / (1 + k)**t
+print(f&quot;explicit year-by-year sum (300 years, linear decline) = {val:.4f}  (the H model is an approximation)&quot;)</pre>
+<pre class="out">D_1 = 0.6050  PV = 0.5576
+D_2 = 0.6655  PV = 0.5653
+D_3 = 0.7321  PV = 0.5731
+D_4 = 0.8053  PV = 0.5811
+D_5 = 0.8858  PV = 0.5891
+V_5 = 32.9004  PV = 21.8803
+P_0 = 24.7465; price 27.14 is 9.7% above fair value
+explicit year-by-year sum (300 years, linear decline) = 24.3360  (the H model is an approximation)</pre>
+<div class="cell">Cindy&#x27;s one-year total return</div>
+<pre>buy, sell, divs = 100 * 12.44, 100 * 15.13, 4 * 60
+print(f&quot;total return = ({divs} + {sell:.0f} − {buy:.0f}) / {buy:.0f} = {(divs + sell - buy) / buy:.2%}&quot;)
+print(f&quot;dividend yield = {divs / buy:.2%}, capital gain = {sell / buy - 1:.2%}&quot;)</pre>
+<pre class="out">total return = (240 + 1513 − 1244) / 1244 = 40.92%
+dividend yield = 19.29%, capital gain = 21.62%</pre>
+</details>
 
 <div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
 
 <!-- ================= LESSON 2 ================= -->
 <div class="lesson-hd" id="l2">
-  <h2>Lesson 2 — Types of Stocks &amp; Cryptocurrencies</h2>
-  <div class="kw">🔑 Keywords: Capitalization • Dilution • Private Equity • Price Dynamics • Alternative Investments • Commodities • Art</div>
+  <h2>Lesson 2 — Types of Stocks and Cryptocurrencies</h2>
+  <div class="kw">⏱ 60 min • 🔑 Market capitalisation • Dilution • Treasury stock • Splits • Large/mid/small/micro cap • Blue chips • Growth vs income • Domestic vs foreign • Private vs public equity • Coins vs tokens • Alternative investments • Commodities • Art • Competitive moat</div>
 </div>
 
-<h3>1. Large Cap vs Small Cap</h3>
-<div class="formula"><span class="tag">🧮 Market Capitalization</span>
-<div class="eq"><b>Market Cap = (Shares Outstanding) × (Share Price)</b></div>
-Shares mostly created at IPO; more can be issued later. A company's own repurchased shares = <mark class="b">treasury stock</mark>. All shares together = 100% ownership (bonds/options ≠ ownership!).</div>
+<h3 id="l2-1">1. Large cap vs small cap</h3>
+<div class="formula"><div class="eq">Market capitalisation = number of shares outstanding × share price</div></div>
 <ul>
-<li><b>Merger example:</b> A buys B @ 1.2 A-shares per B-share ⟹ A issues new shares and/or uses treasury stock.</li>
-<li><b>Dilution:</b> new shares water down existing owners' % (1M shares → +1M more ⟹ originals halved). Existing holders often get <mark>antidilution provisions</mark> (maintain proportion — at a cost).</li>
-<li>Shares ≈ fixed; <b>price changes intraday</b> (exchanges publish price + volume). <b>Takeover</b> buyer needs ≈ shares × price <b>+ premium ~30%+</b> (holders sense the ambition) <b>+ net debt</b>.</li>
+<li>Shares are created at the IPO; more can be issued (e.g. A buys B paying 1.2 A-shares per B-share) ⟹ <b>dilution</b> of existing owners (anti-dilution rights protect them at a cost). Shares the company buys back = <b>treasury stock</b>.</li>
+<li>Price changes intraday. A takeover needs market cap + a <b>premium</b> (30%+) + net debt.</li>
+<li><b>Splits</b>: 1,000,000 shares × $40 = $40m; a 2-for-1 split ⟹ 2,000,000 × $20 = $40m (unchanged); a 100-share round lot now costs $2,000 instead of $4,000. Reverse splits do the opposite.</li>
 </ul>
-<div class="example"><span class="tag">✏️ Share Split</span>
-1,000,000 shares @ $40 = $40M cap → <b>2-for-1 split</b> → 2,000,000 @ $20. <mark class="g">Market cap UNCHANGED</mark>; stock more affordable (round lot of 100: $2,000 vs $4,000) ⟹ easier trading. Reverse splits happen too.</div>
-<table>
-<tr><th>Category</th><th>Market Cap</th></tr>
-<tr><td><b>Large cap</b> ("blue chips" — poker's most expensive chip!)</td><td>$10 billion +</td></tr>
-<tr><td><b>Mid cap</b></td><td>$2 – 10 billion</td></tr>
-<tr><td><b>Small cap</b></td><td>$0.3 – 2 billion</td></tr>
-<tr><td><b>Micro cap</b></td><td>up to $300 million</td></tr>
+<table class="small">
+<tr><th>Category</th><th>Market cap</th><th>Notes</th></tr>
+<tr><td>Large cap</td><td>≥ $10 bn</td><td>"blue chips" (most valuable poker chip); Microsoft, Apple, Amazon, Alphabet, Meta, Visa, Mastercard, J&amp;J; Apple first to $1 tn (2018)</td></tr>
+<tr><td>Mid cap</td><td>$2–10 bn</td><td>Apple's 1980 IPO valued it at ~$1.8 bn</td></tr>
+<tr><td>Small cap</td><td>$0.3–2 bn</td><td>newer firms, riskier</td></tr>
+<tr><td>Micro cap</td><td>&lt; $0.3 bn</td><td></td></tr>
 </table>
-<div class="keypt"><span class="tag">⭐ Facts</span>
-Large caps: established, do well in good AND poor economies — Microsoft, Apple, Amazon, Alphabet, Meta; older: Visa, Mastercard, J&amp;J. <mark>2018: Apple = first ever $1 trillion market cap.</mark> Safer: experienced management, existing revenue lines, market share. Small caps: usually newer. <mark class="b">Apple's 1980 IPO cap: $1.8 billion</mark> (mid-cap by that era's thresholds).</div>
 
-<h3>2. Growth vs Income Stocks</h3>
-<div class="split">
-<div class="def"><span class="tag">📘 Growth stock</span>
-Income → <b>retained earnings</b> to grow competitiveness: better products, new products, geographic expansion, new markets. No dividends ⟹ valuation hard; long-term capital-gain play. <mark>Microsoft: IPO 1986, first dividend 2003</mark> — growth stock until 2003, then an income stock. <em>Companies change categories as they evolve!</em></div>
-<div class="def"><span class="tag">📘 Income stock</span>
-Expected to pay dividends; has a historical <b>dividend yield</b> ($200 stock, $10/yr div = <b>5% yield</b>). Usually quarterly, based on earnings + industry peers. <mark class="p">Dividend skip ⟹ swift &amp; potentially extreme reaction</mark> — sharp price fall + negative sentiment.</div>
-</div>
-<p>vs bonds: income stocks look "fixed-income-like", but there's <b>no guaranteed amount/date</b> — in bonds, "fixed" = a (default-barring) guarantee.</p>
-
-<h3>3. Domestic vs Foreign Stocks</h3>
-<p><b>Domestic</b> = company domiciled in the investor's own country (same economy, same currency); <b>foreign</b> = other countries. Why hold foreign stocks? Exposure to other economies/markets/currencies — supply &amp; demand are local: a sector can fall at home and rise abroad.</p>
-<div class="example"><span class="tag">✏️ FX kicker</span>
-Foreign stock flat, but the home currency weakens <b>10%</b> against the foreign one ⟹ converting back looks like <mark class="g">+10% return</mark> — capital appreciation from <em>foreign exchange</em>, not equity! International PMs pick countries via equity forecasts <b>AND</b> FX-rate models.</div>
-
-<h3>4. Private Equity vs Public Equity</h3>
-<div class="split">
-<div class="def"><span class="tag">📘 Public equity</span>
-Shares available to anyone on the exchange. Issuing shares publicly = <b>"going public"</b>. Zuckerberg: Facebook's IPO day added billions to his wealth; public listing ⟹ net worth is easy to value.</div>
-<div class="def"><span class="tag">📘 Private equity</span>
-Shares issued <em>without</em> a public IPO. Advantages: <mark>fewer regulatory requirements</mark> (investors = high-net-worth individuals/businesses); few investors ⟹ easier management control; later public offering = early investors "ground floor" upside. <b>The Carlyle Group</b> stays private ⟹ no activist/hostile purchases; no quarterly-earnings/buyout pressures.</div>
-</div>
-
-<h3>5. Bitcoin — categories of crypto</h3>
-<p>"Do you like crypto?" = "Do you like jazz?" — too broad! (The same applies to stocks: blue chips vs <b>penny stocks</b> — priced in pennies, 1000%+ gains possible, 100% loss also possible.)</p>
-<div class="keypt"><span class="tag">⭐ Numbers + THE classification</span>
-Bitcoin ≈ <b>$800 billion ≈ 40%</b> of ~$2 trillion crypto class (as written). #2 = <b>Ethereum</b>. No domestic/foreign classification (borders transcend; 24/7; "the Bitcoin exchange never closes").<br><br>
-<mark class="b">Coins</mark> = built directly into their own blockchain (Bitcoin) &nbsp;vs&nbsp; <mark class="p">Tokens</mark> = built on top of an existing blockchain (Ethereum tokens).</div>
-
-<h3>6. Bitcoin vs Stocks</h3>
+<h3 id="l2-2">2. Growth vs income stocks</h3>
 <ul>
-<li>Stocks = <b>intrinsic value</b> (ownership of firms making goods/services). Crypto = currency with <mark>implied value through mutual trust</mark>.</li>
-<li>Required reading (Stellinga Box 1.2): money has <b>3 criteria</b> — Bitcoin does <b>NOT</b> fulfil them (details in reading notes 👇).</li>
-<li>BTC nearly impossible to <b>counterfeit</b> (creation protocols) — but it can be <mark class="p">stolen</mark> (digital account access).</li>
-<li><b>Greater Fool Theory:</b> you only make money when someone else is convinced it's worth even more and pays a premium. (Kjærland §2 notes 👇)</li>
+<li>Growth firms <b>retain earnings</b> to expand (better/new products, new regions/markets); no dividends ⟹ hard to value; long-term capital gains.</li>
+<li>Example: <b>Microsoft</b> IPO 1986, first dividend <b>2003</b> — growth then, income after. Companies change category as they mature.</li>
+<li>Income stock: judged by its <b>dividend yield</b> — $10 a year on a $200 stock = 5%. Usually paid quarterly; a skipped dividend ⟹ sharp price fall. Bond-like but <b>not guaranteed</b> ("fixed" is what makes bonds bonds).</li>
 </ul>
 
-<h3>7. Bitcoin vs Other Alternative Investments</h3>
-<div class="def"><span class="tag">📘 Alternative investments</span>
-Investments OUTSIDE mainstream equities / fixed income / traditional classes.</div>
-<ol>
-<li><b>Private equity</b> — long holds, build companies without quarterly whims/public-stockholder distraction; for high-net-worth folks who can forgo dividends &amp; absorb capital depreciation.</li>
-<li><b>Real estate</b> — homes, undeveloped land (later module: residential + commercial).</li>
-<li><b>Commodities</b> — agricultural, financial, natural-resource products. CFTC definition: agricultural goods (<mark>EXCEPT onions 🧅 — futures banned by law!</mark>), physical goods (gold, aluminium), natural resources (energy, oil, electricity), financial instruments (currency, interest rate). Supply/demand easily rattled by extreme weather, geopolitics, overproduction, pandemics ⟹ worldwide price effects.</li>
-<li><b>Art 🎨</b> — no periodic cash flows; intriguing for finding "value artists" who appreciate over time. (Levenkron notes 👇)</li>
-</ol>
-
-<h3>8. Bitcoin vs Other Cryptos + Moats</h3>
+<h3 id="l2-3">3. Domestic vs foreign stocks</h3>
 <ul>
-<li>Bitcoin dominates headlines daily. <b>Demographics (CNBC, Robert Frank):</b> most millennial millionaires store wealth in crypto; <mark>83% of millennial millionaires own crypto</mark>.</li>
-<li>BTC trading = stock investing "fast-forwarded" (a month's worth of volatility in a single day); market open <b>&gt;3× stock-market hours</b>; ~<b>20 social-media mentions/minute</b>.</li>
-<li>Since launch (~15 yrs): <b>&gt;15,000 cryptos created, ~10,000 active</b>. <mark class="g">Dogecoin — started as a joke (founder's dog image) → $18 billion market cap!</mark></li>
+<li>Domestic = same country/currency as the investor (even if the firm operates globally). Foreign adds exposure to other economies and currencies ⟹ diversification (a sector can fall at home and rise abroad).</li>
+<li><b>Currency effect</b>: if your currency loses 10% against the foreign one and the stock is flat, you still gain ≈ 10% in home currency (exactly 1/0.9 − 1 = 11.1% if "loses 10%" means its value falls 10%). International managers forecast FX as well as equities.</li>
 </ul>
-<div class="def"><span class="tag">📘 Competitive Moat 🏰</span>
-The water surrounding a medieval castle = a moat. In business: protection that new entrants <b>can't easily breach</b>. Crypto's barrier is just blockchain tech = LOW ⟹ that's why there are 10,000 coins.</div>
-<div class="split">
-<div class="alert"><span class="tag">✗ No moat — Peloton case</span>
-First in-home smart-tablet bike + live/recorded classes; pandemic highs (social distancing). Entrants copied: apps (<b>Zwift</b>), bikes (<b>Echelon</b>), combos — lower upfront + subscription costs ⟹ Peloton slashed prices → still lost customers → <mark class="p">ceased bike production</mark> (as written). The edge couldn't be protected.</div>
-<div class="example"><span class="tag">✓ Strong moat — Verizon</span>
-Fiber service = physical towers: land purchase + tech implementation + servicing ⟹ <mark class="g">very high barriers</mark> (cost, land access, infrastructure).</div>
-</div>
-<div class="sticky blue"><b>📌 Bottom line:</b> crypto is hard to trade/model — data volume + market newness + <b>no traditional valuation methods</b> (unlike equities/fixed income) ⟹ statistics are needed → Lesson 3!</div>
 
-<div class="back-to-top"><a href="#l1">← Lesson 1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+<h3 id="l2-4">4. Private vs public equity</h3>
+<div class="split">
+<div class="box def"><span class="tag">📌 Public</span>Anyone can buy on an exchange ("going public"). Founders' wealth becomes visible and liquid (Zuckerberg on Facebook's IPO). Exposed to quarterly earnings pressure, activists and takeovers.</div>
+<div class="box def"><span class="tag">📌 Private</span>Shares sold to a few (high-net-worth) investors: lighter regulation, easier control, no quarterly pressure; investors hope for a later public offering ("on the ground floor"). Lesson example: The Carlyle Group (see correction).</div>
+</div>
+
+<h3 id="l2-5">5. Bitcoin, other cryptos and alternative investments</h3>
+<ul>
+<li>"Do you like crypto?" is like "do you like jazz?" — many kinds. Like <b>penny stocks</b>: huge upside, can lose 100%.</li>
+<li>At writing: Bitcoin ≈ $800 bn ≈ 40% of a ~$2 tn crypto market; Ethereum second. No domestic/foreign split — crypto is borderless and trades 24/7.</li>
+<li><b>Coins</b> run on their own blockchain; <b>tokens</b> are built on top of an existing blockchain.</li>
+<li><b>Bitcoin vs stocks</b>: stocks have intrinsic value (ownership of a business); crypto's value rests on shared trust. Stellinga et al. Box 1.2: Bitcoin fails the three functions of money. Hard to counterfeit, but can be stolen from accounts. "Greater fool theory". Kjærland §2 (Reading 2) on price drivers.</li>
+<li><b>Alternative investments</b> (outside stocks, bonds, cash): private equity, <b>real estate</b>, <b>commodities</b> (CFTC: agricultural goods — except <b>onions</b>, whose futures are banned by law — metals, energy, financial instruments; prices hit by weather, geopolitics, pandemics), and <b>art</b> (Levenkron, Reading 3).</li>
+<li><b>Bitcoin vs other cryptos</b>: Bitcoin dominates headlines; 83% of millennial millionaires own crypto (CNBC survey, 2021); ~20 social-media mentions a minute; 15,000+ coins created, ~10,000 active; Dogecoin started as a joke and reached ~$18 bn. Bitcoin's market is open more than 3× the hours of the stock market (168 vs 32.5 hours a week).</li>
+</ul>
+
+<h3 id="l2-6">6. Barriers to entry and competitive moats</h3>
+<ul>
+<li>Crypto has <b>low barriers to entry</b> (copy the blockchain technology) ⟹ thousands of coins; some companies too.</li>
+<li><b>Peloton</b>: first connected bike with live classes; boomed in the pandemic; then cheaper rivals (Zwift app, Echelon bikes) ⟹ price cuts, fewer new customers, bike production halted.</li>
+<li><b>Moat</b>: a durable competitive advantage that keeps rivals out (castle analogy). Example: <b>Verizon</b> — towers, land, infrastructure ⟹ very high barriers.</li>
+<li>Crypto is hard to model: masses of data, a young market, no traditional valuation ⟹ back to statistics (Lessons 3–4).</li>
+</ul>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>"Bitcoin and Ethereum are examples of coins and tokens, respectively" is wrong.</b> Ether (ETH) is the <b>native coin</b> of the Ethereum blockchain; <b>tokens</b> are assets issued on top of it (e.g. ERC-20 tokens such as USDT or LINK on Ethereum).</li>
+<li><b>The Carlyle Group</b> is used as an example of a firm that stayed private, but Carlyle itself has been <b>publicly listed on NASDAQ since 2012</b> (ticker CG). It <i>manages</i> private-equity funds, which is probably what was meant.</li>
+<li><b>Peloton "ceased production"</b>: in early 2022 Peloton paused/cut bike production and later outsourced manufacturing; it still sells bikes.</li>
+<li>Market-cap figures for Bitcoin and crypto are dated (2022 numbers).</li>
+<li>"most companies will grow to over $2 billion" — most small caps never do; presumably "most <i>global brands</i>".</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
 
 <!-- ================= LESSON 3 ================= -->
 <div class="lesson-hd" id="l3">
-  <h2>Lesson 3 — Measuring Performance</h2>
-  <div class="kw">🔑 Keywords: Percent Return • Log Return • Holding Period Return • Price Range • Standard Deviation • Variance • Coefficient of Variation • Sharpe Ratio</div>
+  <h2>Lesson 3 — Measuring the Performance of Stocks and Cryptocurrencies</h2>
+  <div class="kw">⏱ 75 min • 🔑 Percent (arithmetic) return • Total return • Log return • Cumulative return • Rebalancing • Annualised vs actual return • GIPS • Holding-period return • Net return • Price range • Standard deviation • Variance • Coefficient of variation • Sharpe ratio</div>
 </div>
 
-<h3>1.1 Arithmetic (Percent) Returns</h3>
-<div class="formula"><span class="tag">🧮 Basic + Total Return</span>
-Buy @ P₁ (time t₁), sell @ P₂ (time t₂):
-<div class="eq">R = <span class="frac"><span class="top">P₂ − P₁</span><span class="bot">P₁</span></span> &nbsp;&nbsp;(no dividend)&nbsp;&nbsp;|&nbsp;&nbsp; R = <span class="frac"><span class="top">P₂ − P₁ + D</span><span class="bot">P₁</span></span> &nbsp;&nbsp;(dividend D paid in (t₁, t₂])</div>
-Dollar total return = P₂ − P₁ + D. Commissions/fees technically included, but small ⟹ ignore. No dividend ⟹ "return" = "total return".</div>
+<h3 id="l3-1">1. Arithmetic and logarithmic returns</h3>
+<div class="formula">
+<div class="eq">arithmetic (percent): r<sub>t1,t2</sub> = (S<sub>t2</sub> − S<sub>t1</sub>)/S<sub>t1</sub> = S<sub>t2</sub>/S<sub>t1</sub> − 1</div>
+<div class="eq">total return with a dividend D<sub>u</sub> paid at t1 &lt; u &lt; t2: (S<sub>t2</sub> + D<sub>u</sub> − S<sub>t1</sub>)/S<sub>t1</sub>; &nbsp; dollar total return = S<sub>t2</sub> + D<sub>u</sub> − S<sub>t1</sub></div>
+<div class="eq">logarithmic: r̃<sub>t1,t2</sub> = ln(S<sub>t2</sub>/S<sub>t1</sub>) &nbsp; (with dividend: ln((S<sub>t2</sub> + D<sub>u</sub>)/S<sub>t1</sub>))</div></div>
+<p>Example: bought 2 Jan 2024 at $125, worth $153 on 28 Feb ⟹ arithmetic 153/125 − 1 = <b>22.40%</b>, log ln(153/125) = <b>20.21%</b>. (Commissions and fees ignored.)</p>
 
-<h3>1.2 Logarithmic Returns</h3>
-<div class="formula"><span class="tag">🧮 Log Return</span>
-<div class="eq">R̃ = ln(P₂ / P₁) &nbsp;&nbsp;•&nbsp;&nbsp; with dividend: R̃ = ln((P₂ + D)/P₁)</div>
-Tilde (~) distinguishes log from arithmetic. Both are similar but NOT the same.</div>
-<div class="example"><span class="tag">✏️ Solved Example</span>
-Bought 2 Jan 2024 @ $125; 28 Feb 2024 worth $153.
-<div class="eq">Arithmetic: (153−125)/125 = <b>22.4%</b> &nbsp;&nbsp;vs&nbsp;&nbsp; Log: ln(153/125) = ln(1.224) ≈ <b>20.21%</b></div></div>
-
-<h3>1.3 Log or Arithmetic? (Derivation — an exam favourite!)</h3>
-<p>Invest V₀; arithmetic returns R₁,…,R_T over subperiods.</p>
-<div class="formula"><span class="tag">🧮 Continuous compounding (gains reinvested)</span>
-<div class="eq">V_T = V₀(1+R₁)(1+R₂)···(1+R_T) &nbsp;⟹&nbsp; 1 + R₀,T = Π(1+Rₜ)</div>
-Take log of both sides:
-<div class="eq">ln(1+R₀,T) = Σₜ ln(1+Rₜ) &nbsp;&nbsp;and&nbsp;&nbsp; ln(1+Rₜ) = ln(Pₜ/Pₜ₋₁) = R̃ₜ</div>
-<div class="eq">⭐ <b>R̃₀,T = R̃₁ + R̃₂ + ··· + R̃_T</b> — total log return = SUM of subperiod log returns!</div></div>
-<div class="keypt"><span class="tag">⭐ Why log returns win</span>
-① <mark>ADDITIVITY</mark> (property above) &nbsp;② Prices log-normal ⟹ <mark class="b">returns normal</mark> — key for quant models (Derivative Pricing course). &nbsp;③ Small returns: ln(1+x) ≈ x ⟹ log ≈ arithmetic.</div>
-<div class="def"><span class="tag">📘 Rebalancing version</span>
-At the start of every subperiod, reset back to V₀ (withdraw profit / top up loss):
-<div class="eq">R*₀,T = R₁ + R₂ + ··· + R_T &nbsp;&nbsp;(simple sum, no compounding)</div>
-A different symbol R* because the computation is different.</div>
-
-<h3>2. Time-Specific Returns</h3>
+<h3 id="l3-2">2. Log or arithmetic?</h3>
+<div class="formula"><span class="tag">🧮 Cumulative return over n sub-periods</span>
+<div class="eq">reinvesting (compounding): 1 + r<sub>0,tn</sub> = Π<sub>i=1..n</sub>(1 + r<sub>i</sub>) = S<sub>tn</sub>/S<sub>0</sub></div>
+<div class="eq">rebalancing to S<sub>0</sub> each period (take gains out / top up losses): R<sub>0,tn</sub> = Σ r<sub>i</sub></div>
+<div class="eq">take logs: ln(1 + r<sub>0,tn</sub>) = Σ ln(1 + r<sub>i</sub>) = Σ ln(S<sub>i</sub>/S<sub>i−1</sub>) &nbsp;⟹&nbsp; <b>r̃<sub>0,tn</sub> = Σ r̃<sub>i</sub></b></div></div>
 <ul>
-<li>Daily closes give: daily, weekly (Fri→Fri; any weekday works), monthly (last trading day), quarterly (Mar 31/Jun 30/Sep 30/Dec 31), annual (Dec 31 → Dec 31).</li>
-<li><mark class="p">⚠️ You can lengthen, not shorten</mark> — you can't get weekly/daily returns from monthly data.</li>
-<li>Weekends/holidays: providers fill Sat/Sun with Friday's price ⟹ daily data's <mark>volatility can look artificially low</mark> (less of an issue for weekly/monthly). <b>Crypto trades 24/7</b> ⟹ no such gap — keep this data-availability difference in mind when mixing stocks and crypto!</li>
-<li><b>n prices ⟹ n−1 daily returns</b> (day 1's return needs one more price before it). Weekly from n daily prices ⟹ ~n/5 returns. Models need lots of data points; yearly returns mean very long histories (over which the underlying models may have already changed).</li>
+<li><b>Log returns add up over time</b> — the total log return is the sum of the period log returns. Arithmetic returns compound (multiply).</li>
+<li>ln(1 + x) ≈ x for small x ⟹ similar for daily data, different for big moves (r = 50% ⟹ log 40.5%).</li>
+<li>If <b>prices are lognormal</b>, log returns are <b>normal</b> (used in derivative pricing).</li>
+<li>Arithmetic returns aggregate across assets in a portfolio (Module 3), log returns aggregate across time.</li>
+</ul>
+<div class="sticky blue"><b>My check:</b> returns +10%, −8%, +5%, −12%, +7% compound to only +0.05%, while their sum (the rebalancing total) is +2%; the sum of log returns, 0.000544, equals ln(1.000544) exactly.</div>
+
+<h3 id="l3-3">3. Time-specific and annualised returns</h3>
+<ul>
+<li>Weekly returns from daily closes: Friday to Friday, ln(P<sub>Fri,t+1</sub>/P<sub>Fri,t</sub>); monthly: last trading day to last trading day; quarterly: 31 Mar, 30 Jun, 30 Sep, 31 Dec; annual: 31 Dec to 31 Dec.</li>
+<li>You can go from daily to weekly/monthly, never the reverse. n prices ⟹ n − 1 returns; weekly from n daily prices ⟹ ≈ n/5 returns ⟹ fewer data points for estimation; long histories may span <b>regime changes</b>.</li>
+<li>Stocks trade Mon–Fri; filling weekends with Friday's price creates fake zero returns and <b>understates volatility</b>. Crypto trades 24/7 — be careful when mixing the two.</li>
+</ul>
+<table class="small">
+<tr><th>Situation</th><th>Annualised</th><th>Comment</th></tr>
+<tr><td>+10% in 6 months</td><td>20% (simple ×2) — compound 21%</td><td>extrapolation, not actual P&amp;L</td></tr>
+<tr><td>+10% in one day ($2 → $2.20)</td><td>"3,650%" (×365)</td><td>meaningless; tomorrow it may fall to $1.95</td></tr>
+<tr><td>+4% in 2 months (Nov–Dec 2023)</td><td>(1.04)<sup>6</sup> − 1 = 26.53%</td><td><b>GIPS</b>: show the 4% as a partial-year return; annualising forbidden (or must be labelled). De-annualise: (1.2653)<sup>2/12</sup> − 1 = 4%</td></tr>
+</table>
+<ul>
+<li><b>Holding-period return</b>: $100,000 → $170,000 = 70%, whatever the time taken (not annualised).</li>
+<li><b>Net return</b> = (money earned − money invested)/money invested: buy $100 + $2 commission, $7 dividend, sell $115 ⟹ (122 − 102)/102 = <b>19.6%</b>. Taxes (not covered) only lower it.</li>
+<li>Watch out for funds that report only their best years.</li>
 </ul>
 
-<h4>Annualizing ⏱️</h4>
-<div class="example"><span class="tag">✏️ Example</span>
-$100,000 (1 Jul) → $110,000 (31 Dec): 6-month return 10%. 12/6 = 2 periods/yr ⟹ annualized ≈ <b>20%</b> (simple extrapolation).</div>
-<div class="alert"><span class="tag">⚠️ The trap of annualization</span>
-$2 → $2.20 in ONE day = 10%/day ⟹ "3650% annualized — Warren Buffett who?" 🤡 Absurd: it won't repeat; tomorrow it could just as easily be $1.95. <b>Actual annual return</b> (points truly 1 yr apart) ≠ <b>annualized</b> (extrapolated).<br><br>
-<mark>GIPS (Global Investment Performance Standards)</mark>: presenting extrapolated annualized returns is FORBIDDEN — show a partial year as a partial year. Also watch out for funds that only report their best years!</div>
-<div class="example"><span class="tag">✏️ De-annualization</span>
-Firm starts 1 Nov 2023; 2-month return 4% ⟹ annualized 26.53% (compound). If a non-GIPS firm advertises 26.53%, a savvy investor checks:
-<div class="eq">(1 + 0.2653)^(2/12) − 1 = 1.2653^(1/6) − 1 ≈ <b>4%</b> ✓ actual 2-month performance</div></div>
+<h3 id="l3-4">4. Volatility</h3>
+<ul>
+<li>Expected return is just an average; we need the likely <b>distance from the average</b> ⟹ volatility.</li>
+<li>Volatility comes from many participants with different models, horizons, risk tolerances, taxes, reacting to <b>news</b> at different speeds (algorithms instantly, managers more slowly, value buyers after reflection).</li>
+<li><b>Price range</b> = daily high − daily low (in price units). Friday 105 − 99 = $6; Monday 106 − 104 = $2 ⟹ Friday more volatile. Needs high/low data, not just closes; it is the most a perfect day trader could have made.</li>
+<li><b>Standard deviation of returns</b> (return units): e.g. 20 daily returns from 21 trading days ≈ one month on the NYSE.</li>
+<li>Mean 0.2%, sd 0.5%, normal ⟹ 68% of days between −0.3% and +0.7%.</li>
+<li><b>Variance</b> = sd² (squared units; deviations squared so signs vanish — absolute values would be another option). Don't mix the two: sd 20% ⟹ variance 0.04.</li>
+</ul>
+
+<h3 id="l3-5">5. Combining return and volatility</h3>
 <div class="split">
-<div class="def"><span class="tag">📘 Holding Period Return</span>
-Total gain over the whole hold, <b>NOT annualized</b>; time is ignored. $100,000 → $170,000 ⟹ HPR = 70% (whether over 7 days or 7 years). It just tells you whether there was a profit or not.</div>
-<div class="def"><span class="tag">📘 Net Return</span>
-ALL incomes &amp; costs included:
-<div class="eq">Net R = <span class="frac"><span class="top">Inflows − Outflows</span><span class="bot">Outflows</span></span></div></div>
+<div class="formula"><span class="tag">🧮 Coefficient of variation</span><div class="eq">CV = volatility / return</div>"volatility spent per unit of return" — <b>lower is better</b>. Stock A 0.50 vs stock B 0.25 ⟹ B.</div>
+<div class="formula"><span class="tag">🧮 Sharpe ratio</span><div class="eq">S = (stock return − risk-free rate) / volatility</div>excess return per unit of risk — <b>higher is better</b>.</div>
 </div>
-<div class="example"><span class="tag">✏️ Net return example</span>
-Buy $100 + <b>$2 commission</b>; dividend $7; sell $115:
-<div class="eq">Net R = (115 + 7 − 102)/102 = 20/102 ≈ <b>19.61%</b></div>
-⚠️ Commission = <mark class="p">OUTFLOW</mark> (cost of entering). Taxes ignored (global audience, rates vary) — but they only LOWER actual returns.</div>
+<p>Stock C: 7%/10% = <b>0.70</b>; stock D: 8%/12% = <b>0.67</b> ⟹ prefer C even though D earns more. Works across asset classes. A rational investor won't hold a risky asset expected to earn less than the risk-free rate.</p>
 
-<h3>3–4. From Returns to Volatility</h3>
-<p>Expected return = an <b>average</b> (the expected value of a random distribution). We also need the <em>expected distance from the average</em> ⟹ <mark>standard deviation = central volatility measure</mark>. (Lottery: negative EV but tiny loss vs huge improbable win — an exception.)</p>
-<p><b>Markets = complex systems:</b> many participants, economies, models, risk tolerances, cash needs, taxes (LT vs ST capital gains taxed differently). <b>News</b> drives volatility: it arrives unevenly, importance varies, absorption differs — algorithms sell instantly on headline sentiment, professionals react slower, others pause &amp; buy ⟹ volatility changes.</p>
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>"Market premium = stock return − risk-free rate"</b> — that is the stock's <b>excess return</b> (risk premium). The <i>market</i> risk premium is the market's return minus the risk-free rate (CAPM).</li>
+<li>"Stock D … = 0.67 <b>or 67%</b>" — a Sharpe ratio is a pure number, not a percentage.</li>
+<li>"Standard deviation is the expected distance from the average" — that describes the <b>mean absolute deviation</b>; the sd is the square root of the expected <b>squared</b> distance (always ≥ the mean absolute deviation).</li>
+<li>"we are letting the returns compound <b>continuously</b>" — reinvesting each period is (discrete) compounding; continuous compounding is the limit from Module 1.</li>
+<li>"If you had a 20% standard deviation … you get a 4% variance" — 0.20² = 0.04 in squared-return units; calling it "4%" invites confusion.</li>
+<li>Typo: "risk-adverse" → risk-averse.</li>
+</ul></div>
 
-<h3>5. Volatility Measures</h3>
-<div class="def"><span class="tag">📘 (a) Price Range — units of PRICE</span>
-<div class="eq">Range = Day's High − Day's Low</div>
-Friday: high 105, low 99 ⟹ $6; Monday: 106/104 ⟹ $2 ⟹ Friday more volatile. Needs intraday high/low ("high/low-water marks"); closing prices insufficient. Perfectly lucky day trader (buy low, sell high) earns exactly the range.</div>
-<div class="def"><span class="tag">📘 (b) SD of returns — units of RETURN</span>
-SD of the last 20 daily returns (⟹ 21 trading days ≈ 1 NYSE month). SD = <mark>expected distance from the average</mark>.<br>
-Daily mean 0.2%, SD 0.5%, returns ~Normal ⟹ 68% of returns ∈ (0.2−0.5, 0.2+0.5) = <b>(−0.3%, +0.7%)</b>.</div>
-<div class="alert"><span class="tag">⚠️ (c) Variance = SD² — units of SQUARED returns</span>
-<mark class="p">Do NOT use variance and SD interchangeably!</mark> Deviations are ±; for volatility we need magnitude, not sign ⟹ square them (or take absolute value). Variance = average squared deviation; SD = √variance (units back to correct). 20% SD ⟹ variance 4%. In everyday conversation, "volatility" usually = SD.</div>
+<details class="code" id="code-l3"><summary>💻 Lesson 3 — Python: returns, compounding vs rebalancing, annualising, Sharpe</summary>
+<div class="cell">Arithmetic vs log returns; compounding vs rebalancing</div>
+<pre>import math
+print(f&quot;arithmetic 153/125 − 1 = {153/125 - 1:.4%}; log ln(153/125) = {math.log(153/125):.4%}&quot;)
+r = [0.10, -0.08, 0.05, -0.12, 0.07]
+cum = math.prod(1 + x for x in r) - 1
+print(f&quot;returns {r}: compounded {cum:.4%}, sum of arithmetic (rebalancing) {sum(r):.4%}&quot;)
+print(f&quot;sum of log returns {sum(math.log(1 + x) for x in r):.6f} = ln(1 + cumulative) {math.log(1 + cum):.6f}&quot;)
+for x in (.001, .01, .05, .2, .5):
+    print(f&quot;  r = {x:&gt;5}: ln(1 + r) = {math.log(1 + x):.5f}  (gap {x - math.log(1 + x):.5f})&quot;)</pre>
+<pre class="out">arithmetic 153/125 − 1 = 22.4000%; log ln(153/125) = 20.2124%
+returns [0.1, -0.08, 0.05, -0.12, 0.07]: compounded 0.0544%, sum of arithmetic (rebalancing) 2.0000%
+sum of log returns 0.000544 = ln(1 + cumulative) 0.000544
+  r = 0.001: ln(1 + r) = 0.00100  (gap 0.00000)
+  r =  0.01: ln(1 + r) = 0.00995  (gap 0.00005)
+  r =  0.05: ln(1 + r) = 0.04879  (gap 0.00121)
+  r =   0.2: ln(1 + r) = 0.18232  (gap 0.01768)
+  r =   0.5: ln(1 + r) = 0.40547  (gap 0.09453)</pre>
+<div class="cell">Annualising: simple vs compound, and the &#x27;de-annualising&#x27; example</div>
+<pre>print(f&quot;6-month 10%: simple ×2 = 20.00%, compound = {1.1**2 - 1:.2%}&quot;)
+print(f&quot;1-day 10%: simple ×365 = 3650%, ×252 trading days = 2520%, compound (1.1^252 − 1) = {1.1**252 - 1:.3e}&quot;)
+print(f&quot;2-month 4% annualised = {1.04**6 - 1:.2%}; back: (1.2653)^(2/12) − 1 = {1.2653**(2/12) - 1:.2%}&quot;)
+print(f&quot;net return = ((115 + 7) − (100 + 2)) / (100 + 2) = {(122 - 102) / 102:.2%}&quot;)</pre>
+<pre class="out">6-month 10%: simple ×2 = 20.00%, compound = 21.00%
+1-day 10%: simple ×365 = 3650%, ×252 trading days = 2520%, compound (1.1^252 − 1) = 2.697e+10
+2-month 4% annualised = 26.53%; back: (1.2653)^(2/12) − 1 = 4.00%
+net return = ((115 + 7) − (100 + 2)) / (100 + 2) = 19.61%</pre>
+<div class="cell">Volatility measures: range, variance units, CV and Sharpe</div>
+<pre>print(&quot;price ranges: Friday 105 − 99 =&quot;, 105 - 99, &quot;| Monday 106 − 104 =&quot;, 106 - 104)
+print(&quot;1-σ band for mean 0.2%, sd 0.5%: [&quot;, 0.2 - 0.5, &quot;%,&quot;, 0.2 + 0.5, &quot;%]&quot;)
+print(&quot;sd 20% ⇒ variance 0.20² =&quot;, round(0.2**2, 4), &quot;(= &#x27;4%&#x27; only in squared-return units)&quot;)
+for name, prem, sd in [(&quot;C&quot;, 7, 10), (&quot;D&quot;, 8, 12)]:
+    print(f&quot;stock {name}: Sharpe = {prem}/{sd} = {prem / sd:.3f}, CV-style sd/premium = {sd / prem:.3f}&quot;)</pre>
+<pre class="out">price ranges: Friday 105 − 99 = 6 | Monday 106 − 104 = 2
+1-σ band for mean 0.2%, sd 0.5%: [ -0.3 %, 0.7 %]
+sd 20% ⇒ variance 0.20² = 0.04 (= &#x27;4%&#x27; only in squared-return units)
+stock C: Sharpe = 7/10 = 0.700, CV-style sd/premium = 1.429
+stock D: Sharpe = 8/12 = 0.667, CV-style sd/premium = 1.500</pre>
+</details>
 
-<h3>6. Coefficient of Variation (CV)</h3>
-<div class="formula"><span class="tag">🧮 CV = volatility ÷ return</span>
-<div class="eq">CV = σ / R &nbsp;&nbsp;→&nbsp;&nbsp; "how much volatility you have to spend per unit of return" (like an exchange rate)</div>
-Stock A: 50 vol-units/return-unit; Stock B: 25 ⟹ <mark class="g">B is the bargain — LOWER CV better</mark>. Caveat: this assumes good representative samples and a correct calculation.</div>
-
-<h3>7. Sharpe Ratio</h3>
-<div class="formula"><span class="tag">🧮 Sharpe = return ÷ volatility (market premium version)</span>
-<div class="eq">Sharpe = <span class="frac"><span class="top">R − R_f</span><span class="bot">σ</span></span> &nbsp;&nbsp; (numerator = market premium)</div>
-<b>R_f = risk-free rate</b>: most conservative asset (risk-free bond) ka return. Stocks should earn MORE than R_f — otherwise a rational investor would just stay in the risk-free asset.</div>
-<div class="example"><span class="tag">✏️ Example</span>
-Stock C: premium 7%, σ 10% ⟹ 0.70 &nbsp;|&nbsp; Stock D: premium 8%, σ 12% ⟹ 0.667 ⟹ <b>prefer C</b> (more return per unit risk). Works across asset classes.</div>
-<div class="keypt"><span class="tag">⭐ Direction rule (memorize!)</span>
-<mark class="b">CV (vol per return) → LOWER better</mark> &nbsp;&nbsp;vs&nbsp;&nbsp; <mark class="g">Sharpe (return per vol) → HIGHER better</mark></div>
-
-<div class="back-to-top"><a href="#l2">← Lesson 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+<div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
 
 <!-- ================= LESSON 4 ================= -->
 <div class="lesson-hd" id="l4">
-  <h2>Lesson 4 — Modeling Performance</h2>
-  <div class="kw">🔑 Keywords: Normal (Gaussian) Distribution • Skewness • Kurtosis • Student's t • Lognormal</div>
+  <h2>Lesson 4 — Modeling the Performance of Stocks and Cryptocurrencies</h2>
+  <div class="kw">⏱ 60 min • 🔑 Normal (Gaussian) distribution • Central limit theorem • i.i.d. • Skewness • Kurtosis / excess kurtosis • Mixture of normals • Volatility of volatility • Student's t • Lognormal • Nonparametric methods</div>
 </div>
 
-<h3>1. Prices over Time</h3>
+<h3 id="l4-1">1. Prices over time, returns over time</h3>
 <ul>
-<li>Time-series plot: price (y) vs time (x). <mark>Stock prices NEVER go below zero</mark>; bond <em>yields</em> can go negative.</li>
-<li>You can't read return directly off a price chart (it's entry/exit dependent); volatility can be eyeballed (range). (Text figure: Netflix COVID-19 rally.)</li>
-<li>Chart questions: how high/low? oscillation frequency? trend? volatility clustering? does it rise more abruptly than it falls?</li>
+<li>Price chart questions: how high/low, how often it swings, trend?, more fluctuation at some times?, rises faster than it falls?</li>
+<li>Prices can't be negative (bond <i>yields</i> can) ⟹ prices can't be normal; <b>lognormal prices ⟹ normal log returns</b>.</li>
+<li>Return chart: centred near 0, positive and negative days mixed. Match the frequency to the purpose — daily for trading properties, monthly/quarterly for economic cycles. Keep the highest-frequency data you can; you can always aggregate.</li>
+<li>Collapse the time order ⟹ a <b>sample</b> ⟹ study its <b>distribution</b>.</li>
 </ul>
-<div class="alert"><span class="tag">⚠️ Classic exam Q&amp;A</span>
-<b>Q: Why CAN'T stock prices be normally distributed?</b><br>
-<b>A:</b> The normal distribution allows negative values — prices can't go negative! ✔️ If prices are <mark class="b">log-normal</mark> ⟹ <mark class="g">returns are normal</mark> (consistent with Lesson 3).</div>
-
-<h3>2. Distribution of Returns</h3>
+<figure class="fig"><img src="img/m2/l4_nflx.jpg" alt="Netflix"><figcaption>Lesson Figure 1 — Netflix adjusted close 2020–2021: crash in March 2020, pandemic rally to ~$690 in late 2021.</figcaption></figure>
 <ul>
-<li>Prices → daily returns: y-axis return units, center ≈ 0, signs alternate. Different from a cumulative return chart (which tracks trades from a fixed start).</li>
-<li><b>Time scale ↔ purpose:</b> intraday/daily = financial properties/trading detail (but idiosyncratic-news noise); monthly/quarterly = economic cycles (but trading opportunities missed). <mark>Always collect the highest frequency — aggregating up is always possible, disaggregating down never is</mark> (Econometrics: some properties only show up in daily data).</li>
-<li>Drop the time order and collapse the returns ⟹ analyze them as a <b>sample/distribution</b> — this lesson's focus.</li>
+<li>Why we hope for normality: two numbers (mean, sd) summarise millions of points ("a zip file"), and give percentiles: <b>68%</b> within ±1σ, <b>95.5%</b> within ±2σ, <b>99.7%</b> within ±3σ.</li>
+<li><b>Central limit theorem</b>: sums of <b>i.i.d.</b> variables → normal. But market behaviour changes from day to day (participants adapt) ⟹ returns aren't i.i.d. ⟹ normality must be <b>checked</b>, not assumed.</li>
 </ul>
-<div class="keypt"><span class="tag">⭐ Normal distribution = "powerful zip file" 🗜️</span>
-Billions of points → <b>2 parameters</b> (mean + SD) — like voters electing 2 representatives! These let you easily estimate percentiles/probabilities ⟹ trading strategies, portfolio optimization, risk management.</div>
-<div class="alert"><span class="tag">⚠️ But we can't just assume it — CLT fails here</span>
-<b>Central Limit Theorem:</b> i.i.d. random variables ka sum → Gaussian. Is Monday's stock behaviour i.i.d. with Tuesday's? <mark class="p">NO</mark> — participants adapt/change behaviour ⟹ trading days neither independent nor identically distributed ⟹ <b>TEST for normality, don't assume it</b>.</div>
 
-<h3>3. Symmetry &amp; Skewness</h3>
+<h3 id="l4-2">2. Are returns symmetric? — skewness</h3>
+<div class="figrow">
+<figure class="fig"><img src="img/m2/l4_skewness.jpg" alt="skewness"><figcaption>Lesson Figure 2 — positive skew (long right tail), symmetric (mean = median), negative skew (long left tail).</figcaption></figure>
+<div>
 <ul>
-<li>Normal ⟹ symmetric by construction (standard normal: mean 0, SD 1; place a mirror on the y-axis — perfect match).</li>
-<li><mark class="p">Negatively skewed = longer LEFT tail</mark> (large losses possible) &nbsp;|&nbsp; <mark class="g">positively skewed = longer RIGHT tail</mark>.</li>
-<li><b>Practical danger:</b> negatively-skewed returns + normal assumption = <b>grossly underestimated loss potential</b> (left tail ignored). Equity markets' common pattern: panic days with large drops, without matching large up-days. (Behavioral finance: humans remember painful events more.)</li>
-<li class="doodle">Finance ≠ physics — more like evolutionary biology + cognitive biases + socially influenced decisions.</li>
+<li><b>Negative skew</b> = a long left tail = rare but large losses. Equity markets: panic crashes without matching euphoric jumps. Assuming normality then <b>underestimates</b> losses.</li>
+<li>Behavioural angle: people remember pain more than pleasure (later in the programme).</li>
+<li>Checks: histogram (equal bars on both sides?), density plot ("drop sand on each point").</li>
 </ul>
-<p><b>Visual checks:</b> ① histogram (are the bars equal on both sides?) ② density plot ("mound of sand" per point — is the shape normal-like?).</p>
-<div class="formula"><span class="tag">🧮 Skewness formulas</span>
-<div class="eq">Pearson's 1st coefficient: Skew = <span class="frac"><span class="top">Mean − Mode</span><span class="bot">σ</span></span> &nbsp;&nbsp;(symmetric ⟹ mean = median ⟹ skew = 0)</div>
-<div class="eq">Sample: Skew ≈ (1/n) Σ (xᵢ − x̄)³ / s³</div>
-(The course won't lean heavily on the math — remember the CONCEPTS: symmetric / +ve / −ve skew + risk implications.)</div>
-<div class="keypt"><span class="tag">⭐ Rule</span>
-Symmetric distribution ⟹ SD acceptable risk measure. <mark class="p">Skewed ⟹ generally NOT.</mark></div>
+</div>
+</div>
+<div class="formula">
+<div class="eq">median-based (Pearson) skewness = 3 × (mean − median)/sd</div>
+<div class="eq">sample skewness = [(1/n)Σ(x<sub>i</sub> − x̄)<sup>3</sup>] / [(1/(n−1))Σ(x<sub>i</sub> − x̄)<sup>2</sup>]<sup>3/2</sup></div></div>
+<p>For a symmetric distribution the sd can be an acceptable risk measure; for skewed ones generally not. (The course won't make you compute these — understand the ideas.)</p>
 
-<h3>4. Constant Volatility? — Mixture of Normals</h3>
-<div class="example"><span class="tag">✏️ The mixture experiment</span>
-Mix: <b>80% × N(0, 1)</b> + <b>20% × N(0, 4)</b> ⟹ mixture SD ≈ <b>2</b>. Reliable? Check <mark>excess kurtosis = quality check on the variance ("variance of the variance")</mark>. Pure normal: variance known with certainty ⟹ excess kurtosis 0. Each component alone: ≈ 0. <b>Mixture: excess kurtosis ≈ 7</b> (≈ 10 in the text's other example) ⟹ <mark class="p">NON-Gaussian!</mark><br>
-Later in the program: "vol of vol" (in option pricing).</div>
-<div class="alert"><span class="tag">⚠️ Danger</span>
-A wrong SD ⟹ wrong percentiles + a <b>false sense of security</b>. The art of financial engineering = knowing <em>where models work &amp; where they break down</em>.</div>
+<h3 id="l4-3">3. Is volatility constant? — a mixture of normals</h3>
+<p>Mix 80% N(0, 1) with 20% N(0, 4²). Its sd is exactly <b>2</b> (variance 0.8 × 1 + 0.2 × 16 = 4) — but describing it as "normal with sd 2" is badly wrong:</p>
+<div class="figrow">
+<figure class="fig"><img src="img/m2/l4_mixture.jpg" alt="mixture"><figcaption>Lesson Figure 3 — the mixture (green) is taller in the middle and has fatter tails than either "parent" alone suggests.</figcaption></figure>
+<figure class="fig"><img src="img/m2/my_mixture_tails.png" alt="mixture tails"><figcaption>My chart — mixture vs a normal with the same sd 2; on a log scale the tail gap is obvious.</figcaption></figure>
+</div>
+<div class="sticky blue"><b>My numbers.</b> Kurtosis = 3(0.8 × 1 + 0.2 × 256)/4² = <b>9.75</b>, excess kurtosis <b>6.75</b> (2 million simulated draws: 6.78). Beyond 3 sd: 2.67% of mixture draws vs 0.27% for a normal (10× more); beyond 4 sd: 0.91% vs 0.006% (≈ 145×). Meanwhile fewer points sit between 1 and 2 sd — the "variance of the variance" (vol of vol).</div>
 
-<h3>5. Normal coverage rules (memorize!)</h3>
-<div class="formula"><span class="tag">🧮 Gaussian coverage</span>
-<div class="eq">±1σ → <b>68%</b> &nbsp;&nbsp;•&nbsp;&nbsp; ±2σ → <b>95.5%</b> &nbsp;&nbsp;•&nbsp;&nbsp; ±3σ → <b>99.7%</b></div>
-Excess kurtosis significantly &gt; 0 ⟹ normality likely violated ⟹ SD is no longer a reliable expected-distance measure.</div>
-
-<h3>6. Normal or Not?</h3>
+<h3 id="l4-4">4. Kurtosis and "normal or not?"</h3>
+<div class="formula"><div class="eq">sample kurtosis = [(1/n)Σ(x<sub>i</sub> − x̄)<sup>4</sup>] / [(1/(n−1))Σ(x<sub>i</sub> − x̄)<sup>2</sup>]<sup>2</sup>; &nbsp; normal = 3 &nbsp;⟹&nbsp; excess kurtosis = kurtosis − 3</div></div>
 <ul>
-<li><b>Distributions that allow skewness:</b> F, skew-normal, log-normal + others (Financial Data course). Formal tests exist; robust measures: ranks, or one-sided returns (<b>semi-variance</b> — only negative returns).</li>
-<li><b>Kurtosis:</b> peaked vs flat? Peaked ⟹ lighter tails; flat ⟹ <mark class="p">heavier tails</mark> (relevant for risk).</li>
+<li>Excess kurtosis &gt; 0 ⟹ <b>heavier tails</b> than normal (leptokurtic); &lt; 0 ⟹ thinner tails. Significantly &gt; 0 ⟹ normality violated; the sd then misstates percentiles and gives false confidence.</li>
+<li><b>Student's t</b>: symmetric (skewed versions exist), heavier tails, governed by degrees of freedom ν; excess kurtosis 6/(ν − 4) for ν &gt; 4; → normal as ν → ∞.</li>
+<li>Skewed alternatives (Financial Data course): skew-normal, lognormal, F … Robust tools: rank-based measures, <b>semi-variance</b> (downside only), nonparametric methods (use the data itself).</li>
+<li>Financial engineering = knowing where a model works and where it breaks. Volatility = the fluctuation an investor is willing to tolerate.</li>
 </ul>
-<div class="formula"><span class="tag">🧮 Kurtosis</span>
-<div class="eq">Kurt ≈ (1/n) Σ (xᵢ − x̄)⁴ / s⁴ &nbsp;&nbsp;•&nbsp;&nbsp; Standard normal kurtosis ≈ 3 &nbsp;⟹&nbsp; <b>Excess kurtosis = Kurt − 3</b></div>
-Excess &gt; 0 ⟹ <mark class="p">heavier tails than normal</mark> &nbsp;|&nbsp; Excess &lt; 0 ⟹ thinner tails.</div>
-<div class="def"><span class="tag">📘 Student's t-distribution</span>
-Symmetric (asymmetric versions exist); HAS excess kurtosis; described by ONE parameter — <b>degrees of freedom (df)</b>. Small df (e.g., 4) ⟹ high excess kurtosis; <mark class="b">df → ∞ ⟹ t → normal</mark>.</div>
-<div class="keypt"><span class="tag">⭐ Decision framework</span>
-If skew or excess kurtosis is present ⟹ normal is discredited. Returns normal ⟹ life is easy (mean + SD suffice). Not normal ⟹ ① switch to a skew/kurtosis-reflecting distribution (needs more modeling skill) or ② go <b>nonparametric</b> (raw data, no distribution). Tool: a Shiny app — select high-volatility date ranges and watch the distribution change.<br><br>
-<b>Volatility takeaway:</b> volatility = the fluctuation investors tolerate; the preference is investor-specific. The job of Financial Engineering: metrics/models that represent volatility even when it's dynamic. Next lesson: <b>correlation</b> (pairs of securities).</div>
 
-<div class="back-to-top"><a href="#l3">← Lesson 3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Reading 1 →</a></div>
+<h3 id="l4-5">5. The AAPL "Distribution of Returns" sheet</h3>
+<p>The sheet pulls AAPL closes with GOOGLEFINANCE (3 Jan 2022 – 24 May 2024, 602 prices) and plots a histogram of daily returns; change the ticker or dates to explore (remember to update the chart range). I took its data and computed the statistics:</p>
+<div class="figrow">
+<figure class="fig"><img src="img/m2/my_aapl_price.png" alt="AAPL price"><figcaption>My chart — the sheet's AAPL closes (every 5th day): $182 → $137 (2022 bear market) → $198 → $190.</figcaption></figure>
+<figure class="fig"><img src="img/m2/my_aapl_hist.png" alt="AAPL histogram"><figcaption>My chart — histogram of the 601 daily returns vs a normal with the same mean and sd.</figcaption></figure>
+</div>
+<table class="small">
+<tr><th>601 daily returns</th><th>mean</th><th>median</th><th>sd</th><th>skew</th><th>excess kurtosis</th><th>Jarque–Bera</th><th>min / max</th><th>within ±1σ / ±2σ / ±3σ</th></tr>
+<tr><td>arithmetic</td><td>0.023%</td><td>0.016%</td><td>1.77%</td><td>+0.22</td><td><b>2.19</b></td><td>125.3</td><td>−5.87% / +8.90%</td><td><b>73.2%</b> / 93.8% / 98.8%</td></tr>
+<tr><td>log</td><td>0.007%</td><td>0.016%</td><td>1.77%</td><td>+0.12</td><td><b>2.01</b></td><td>102.9</td><td>−6.05% / +8.52%</td><td>73.2% / 93.8% / 98.7%</td></tr>
+</table>
+<div class="sticky blue"><b>Reading it.</b> Excess kurtosis ≈ 2 and Jarque–Bera ≈ 100+ (5% critical value 5.99) ⟹ <b>not normal</b>: too many quiet days (73% within 1σ vs 68%) and more extreme days than a normal predicts (1.2% beyond 3σ vs 0.3%). Sum of log returns = 0.0429 = ln(189.98/182.01) — the additive property from Lesson 3; the arithmetic cumulative return is 4.38%. Skew is mildly positive here (the biggest day was +8.9% on 10 Nov 2022, the soft-CPI rally; the worst −5.9% on 13 Sep 2022, the hot-CPI day), not the textbook negative — skew is sample-dependent.</div>
+<p>The Shiny app (worldquantuniversity.shinyapps.io) does the same for other securities — pick volatile periods (e.g. March 2020) to see the tails grow.</p>
 
-<!-- ================= READINGS ================= -->
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>Two different kurtosis numbers for the same mixture</b>: the lesson says excess kurtosis "around 7", then "around 10". The exact value is <b>6.75</b> (kurtosis 9.75) — "around 10" is the kurtosis, not the excess.</li>
+<li><b>"A peaked distribution exhibits lighter tails, while a flat distribution tends to have heavier tails" — backwards.</b> High kurtosis (leptokurtic, e.g. the mixture or the t) is both more peaked <i>and</i> heavier-tailed; kurtosis is really about the tails (Westfall 2014), not peakedness.</li>
+<li>"Pearson's <b>first</b> skewness coefficient" = (mean − <b>mode</b>)/sd; 3(mean − median)/sd is Pearson's <b>second</b> (median) skewness coefficient. And symmetric ⟹ mean = median, but mean = median does <b>not</b> imply symmetry.</li>
+<li>In the sample formulas the 1/(n − 1) belongs <b>inside</b> the power: [(1/(n−1))Σ(x − x̄)²]<sup>3/2</sup> and [(1/(n−1))Σ(x − x̄)²]², i.e. the sample sd cubed / to the fourth.</li>
+<li>Student's t with <b>4</b> degrees of freedom has <b>infinite</b> kurtosis (finite only for ν &gt; 4); the t is described by its location and scale <b>and</b> ν, not ν alone.</li>
+<li>"the kurtosis [of a standard normal] is <b>approximately</b> 3" — it is exactly 3.</li>
+<li>"See Figure 2" for the mixture → Figure 3. "In our example … the excess kurtosis is around 10" — see first bullet.</li>
+<li>Typos: "Is the distribution … if we assume" (capital), "a norm of a standard normal", "that there returns that can be from zero".</li>
+</ul></div>
+
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — Python: mixture moments &amp; tail probabilities, Student's t kurtosis</summary>
+<div class="cell">80/20 mixture of N(0,1) and N(0,4²): exact moments and a simulation</div>
+<pre>import numpy as np
+w, s1, s2 = .8, 1.0, 4.0
+var = w * s1**2 + (1 - w) * s2**2
+m4 = 3 * (w * s1**4 + (1 - w) * s2**4)
+print(f&quot;variance = {var:.4f}, sd = {var**.5:.4f}, kurtosis = {m4 / var**2:.4f}, excess kurtosis = {m4 / var**2 - 3:.4f}&quot;)
+rng = np.random.default_rng(560)
+x = np.where(rng.random(2_000_000) &lt; w, rng.normal(0, s1, 2_000_000), rng.normal(0, s2, 2_000_000))
+z = (x - x.mean()) / x.std()
+print(f&quot;simulated: sd {x.std():.4f}, excess kurtosis {np.mean(z**4) - 3:.4f}&quot;)
+from scipy.stats import norm
+for k in (1, 2, 3, 4):
+    print(f&quot;P(|X| &gt; {k}·sd): mixture {np.mean(np.abs(z) &gt; k):.4%} vs normal {2 * norm.sf(k):.4%}&quot;)</pre>
+<pre class="out">variance = 4.0000, sd = 2.0000, kurtosis = 9.7500, excess kurtosis = 6.7500
+simulated: sd 1.9997, excess kurtosis 6.7771
+P(|X| &gt; 1·sd): mixture 15.9743% vs normal 31.7311%
+P(|X| &gt; 2·sd): mixture 6.3540% vs normal 4.5500%
+P(|X| &gt; 3·sd): mixture 2.6720% vs normal 0.2700%
+P(|X| &gt; 4·sd): mixture 0.9129% vs normal 0.0063%</pre>
+<div class="cell">Student&#x27;s t: excess kurtosis = 6/(ν − 4), only for ν &gt; 4</div>
+<pre>for nu in (4.5, 5, 6, 8, 10, 30, 100):
+    print(f&quot;ν = {nu:&gt;5}: excess kurtosis {6 / (nu - 4):.3f}&quot;)
+print(&quot;ν ≤ 4: fourth moment infinite (kurtosis undefined)&quot;)</pre>
+<pre class="out">ν =   4.5: excess kurtosis 12.000
+ν =     5: excess kurtosis 6.000
+ν =     6: excess kurtosis 3.000
+ν =     8: excess kurtosis 1.500
+ν =    10: excess kurtosis 1.000
+ν =    30: excess kurtosis 0.231
+ν =   100: excess kurtosis 0.062
+ν ≤ 4: fourth moment infinite (kurtosis undefined)</pre>
+</details>
+
+<div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
 <div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
   <h2>📖 Reading 1 — Stellinga et al., <em>Money &amp; Debt: The Public Role of Banks</em> (Springer 2021), Ch. 1</h2>
   <div class="kw">Authors: Bart Stellinga, Josta de Hoog, Arthur van Riel, Casper de Vries (Netherlands Scientific Council for Government Policy — WRR) • Names + numbers preserved for assignment citations!</div>
@@ -697,7 +719,10 @@ Current system: money created with loans; bank deposits ARE bank debt to account
 <div class="back-to-top"><a href="#l4">← Lesson 4</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r2">Next: Reading 2 →</a></div>
 
 <!-- ================= READING 2 ================= -->
-<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#4a148c,#7b1fa2);">
+
+
+<!-- ================= READING 2 ================= -->
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
   <h2>📖 Reading 2 — Kjærland et al., "An Analysis of Bitcoin's Price Dynamics" (JRFM 2018)</h2>
   <div class="kw">Authors: Frode Kjærland, Aras Khazal, Erlend A. Krogstad, Frans B. G. Nordstrøm, Are Oust • J. Risk &amp; Financial Mgmt 11(4):63 • Required: Section 2 (pp. 2–3)</div>
 </div>
@@ -754,68 +779,52 @@ Supply is deterministic ⟹ adding processing power does NOT increase output ⟹
 <div class="alert"><span class="tag">✗ Insignificant</span>
 <b>VIX</b> (except 2017–18 sub-period: NEGATIVE relation ⟹ <mark>Bitcoin does NOT show safe-haven properties</mark> — inconsistent with Bouri et al. 2017a/b), <b>oil, gold</b> (⟹ BTC lacks commodity properties; in line with Bouri et al. 2018b), <b>transaction volume</b> (in ARDL; significant negative in GARCH). GARCH: ARCH+GARCH effects ≈ 87.7–90.5% ⟹ <b>strong volatility persistence</b>.</div>
 
+
+
+<div class="reading"><span class="tag">📘 Re-check against the paper (Dec 2026)</span>Data: weekly averages of daily BTC/USD, 1 Jan 2013 – 20 Feb 2018; ARDL + GARCH; full sample and sub-periods 2013–16 and 2017–early 2018. Bitcoin supply is deterministic (difficulty adjusts so a block arrives about every 10 minutes whatever the price) ⟹ hashrate is the wrong regressor.</div>
 <div class="back-to-top"><a href="#r1">← Reading 1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r3">Next: Reading 3 →</a></div>
 
 <!-- ================= READING 3 ================= -->
-<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#880e4f,#c2185b);">
-  <h2>📖 Reading 3 — Levenkron, <em>There's More Than Meets the Eye: Looking at Art as an Alternative Investment</em></h2>
-  <div class="kw">Hannah Levenkron • Emory University Honors Thesis (Economics), 2011 • Required: Abstract only</div>
+<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading 3 — Art as an Alternative Investment (abstract)</h2>
+  <div class="kw">Levenkron, Hannah. There's More Than Meets the Eye: Looking at Art as an Alternative Investment. Honors thesis, Emory University (Economics), 2011 — abstract only (5–10 min)</div>
 </div>
-
-<div class="reading"><span class="tag">🧭 Study design</span>
-Index of prices/returns of paintings by the <b>world's top 500 artists</b>, compared with the <b>S&amp;P 500, 10-year government bonds, 3-month Treasury bills</b>, over <mark>1960–2010</mark> — fine art as an alternative investment.</div>
-<div class="formula"><span class="tag">🧮 Findings — MEMORIZE THESE NUMBERS</span>
-<ul>
-<li>Art's annual return = <mark class="g">12% — the HIGHEST of all compared assets</mark></li>
-<li>BUT: <b>high standard deviation</b> + <mark class="p">LOW Sharpe ratio</mark> ⟹ art = very risky asset</li>
-<li>CAPM regression: art's <b>market beta = 0.79</b></li>
-<li>Correlates <b>positively with equities</b>: correlation coefficient = <mark>13.9%</mark></li>
-<li>⟹ Art is <b>NOT an attractive alternative to stocks</b></li>
-<li>Autoregression: <mark class="b">art index LEADS the S&amp;P 500</mark>; art market recovered <em>quicker</em> from the (2008) financial crisis than equities ⟹ art might be a good <b>predictor of the future state of the world's economy</b></li>
-<li><b>Conclusion:</b> despite high returns, high risk makes art an <mark class="p">unappealing investment</mark></li>
+<div class="reading"><ul>
+<li>Data: an index of paintings by the world's <b>top 500 artists</b>, <b>1960–2010</b>, compared with the S&amp;P 500, 10-year government bonds and 3-month T-bills.</li>
+<li>Art earned about <b>12% a year</b> — the highest of all — but with a <b>high standard deviation</b> and a <b>low Sharpe ratio</b> ⟹ very risky.</li>
+<li>CAPM: <b>beta 0.79</b>; positive correlation with equities (<b>13.9%</b>).</li>
+<li>Autoregression: the <b>art index leads the S&amp;P 500</b>; the art market recovered from the 2008 crisis <b>faster</b> than equities.</li>
+<li>Conclusion: despite the high return, art is <b>not an attractive alternative</b> to stocks because of its risk.</li>
 </ul></div>
-<div class="sticky blue"><b>🔗 Lesson link:</b> Lesson 2 §7 (alternative assets, no periodic cash flows) + Lesson 3's Sharpe logic — <b>"highest return" ≠ "best investment"</b>; it's essential to check return PER UNIT of volatility. Positive equity correlation ⟹ diversification benefit is also limited!</div>
+<div class="sticky blue"><b>Link to Lesson 3:</b> a textbook use of the Sharpe ratio — the highest return is not the best investment once volatility is counted. Art also lacks an exchange (Lesson 1's "ease of trading"), so its prices are illiquid and infrequent.</div>
 
-<div class="back-to-top"><a href="#r2">← Reading 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+<div class="back-to-top"><a href="#r2">← Reading 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat sheet →</a></div>
 
 <!-- ================= CHEAT SHEET ================= -->
-<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#f57c00);">
-  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#ffa726);">
+  <h2>⚡ Quick Revision Sheet — Module 2</h2>
+  <div class="kw">Everything on one page</div>
 </div>
-<div class="formula"><span class="tag">🧮 Formulas</span>
-<div class="eq">Equity = Assets − Liabilities</div>
-<div class="eq">GGM: P₀ = D₁/(r − g), &nbsp; D₁ = D₀(1+g), &nbsp; need r &gt; g &nbsp;|&nbsp; Price&lt;P₀ BUY, Price&gt;P₀ SELL</div>
-<div class="eq">H-model: P₀ = [D₀(1+g_L) + D₀·H·(g_H − g_L)]/(r − g_L), &nbsp; H = decline yrs ÷ 2</div>
-<div class="eq">Market Cap = Shares × Price &nbsp;(splits change NOTHING)</div>
-<div class="eq">R = (P₂ − P₁ + D)/P₁ &nbsp;|&nbsp; R̃ = ln(P₂/P₁) &nbsp;|&nbsp; R̃₀,T = Σ R̃ₜ (ADDITIVE!) &nbsp;|&nbsp; rebalanced: R* = Σ Rₜ</div>
-<div class="eq">Net R = (inflows − outflows)/outflows &nbsp;(commission = outflow)</div>
-<div class="eq">De-annualize: (1 + R_ann)^(t/12) − 1 &nbsp;|&nbsp; GIPS: extrapolated annualized returns FORBIDDEN</div>
-<div class="eq">CV = σ/R (LOWER better) &nbsp;|&nbsp; Sharpe = (R − R_f)/σ (HIGHER better)</div>
-<div class="eq">Skew (Pearson) = (mean − mode)/σ &nbsp;|&nbsp; Excess kurtosis = kurtosis − 3 (&gt;0 ⟹ fat tails)</div>
-<div class="eq">Normal coverage: ±1σ 68% • ±2σ 95.5% • ±3σ 99.7%</div>
-</div>
-<div class="keypt"><span class="tag">⭐ One-liners</span>
-<ol>
-<li>ln(1+x) ≈ x for small x ⟹ log ≈ arithmetic for small returns.</li>
-<li>n prices ⟹ n−1 returns; returns aggregate UP, not DOWN.</li>
-<li>Prices lognormal ⟺ returns normal; prices can never be normal (no negatives).</li>
-<li>Variance = σ² — never confuse it with SD.</li>
-<li>CLT fails for markets: trading days NOT i.i.d. ⟹ test for normality, don't assume it.</li>
-<li>Negative skew ⟹ hidden left-tail loss risk; skewed data makes SD unreliable.</li>
-<li>Student's t: one parameter (df); df↑ ⟹ closer to normal.</li>
-<li>Money's 3 functions: payment, store of value, unit of account — <b>Bitcoin fails all 3</b> (Stellinga Box 1.2).</li>
-<li>BTC supply is deterministic ⟹ <b>Hashrate irrelevant</b>; drivers: S&amp;P 500, Google Trends, lagged return ⟹ EMH fails; Momentum + Greater Fool (Kjærland).</li>
-<li>Art (Levenkron): 12% return (highest) but high σ, low Sharpe, β = 0.79, +13.9% equity correlation ⟹ unappealing; art index LEADS S&amp;P 500.</li>
-<li>Bankruptcy order: secured creditors (bondholders) → employees → tax → environmental → preferred → common (LAST).</li>
-<li>"Expected to pay" = D₁; "just paid" = D₀ ⟹ multiply by (1+g) first!</li>
-<li>Coins = own blockchain (BTC); Tokens = on existing blockchain (ETH tokens). ERC-20 fungible, ERC-721 non-fungible. BTC = PoW, ETH = PoS.</li>
-<li>Dividend aristocrats: 25 straight years of dividend increases (S&amp;P 500, ~68 firms).</li>
-<li>Commercial banks create most money via lending (Stellinga); cash is money but NOT debt.</li>
+<div class="box keypt"><ol>
+<li>Stock = ownership; Equity = Assets − Liabilities. Value / growth / income / dividend aristocrats. Primary (IPO) vs secondary market.</li>
+<li>Benefits: appreciation, dividends, votes, liquidity, lending income, central records. Risks: losses (realized when sold), dividend cuts, last in bankruptcy, market hours.</li>
+<li>GGM P<sub>0</sub> = D<sub>1</sub>/(k − g); D<sub>1</sub> = D<sub>0</sub>(1 + g); k &gt; g. ABC: 25 and 24.67.</li>
+<li>H model P<sub>0</sub> = D<sub>0</sub>/(k − g<sub>L</sub>)[(1 + g<sub>L</sub>) + (H/2)(g<sub>H</sub> − g<sub>L</sub>)]: STU 35.01 (undervalued). Three-stage PQR 24.75 (overvalued 9.7%).</li>
+<li>Total return Cindy 40.92% = 19.29% dividends + 21.62% capital.</li>
+<li>Blockchain: distributed immutable ledger; hashes chain blocks; proof of work (Bitcoin) vs proof of stake (Ethereum); smart contracts, DAOs, oracles. Crypto: 24/7, extreme returns, no intrinsic value.</li>
+<li>Market cap = shares × price; large ≥ $10bn, mid 2–10, small 0.3–2, micro &lt; 0.3. Splits don't change market cap. Coins (own chain: BTC, ETH) vs tokens (on another chain).</li>
+<li>Arithmetic r = S<sub>2</sub>/S<sub>1</sub> − 1 (adds across assets); log r̃ = ln(S<sub>2</sub>/S<sub>1</sub>) (adds across time); ln(1 + x) ≈ x.</li>
+<li>Annualising ≠ actual return; GIPS forbids presenting annualised partial-year returns. Net return counts all costs (19.6%).</li>
+<li>Volatility: range (price units), sd (return units), variance = sd². CV = σ/μ (lower better); Sharpe = (r − r<sub>f</sub>)/σ (higher better; C 0.70 &gt; D 0.67).</li>
+<li>Normal: 68 / 95.5 / 99.7%. CLT needs i.i.d. — returns aren't.</li>
+<li>Skew: negative = long left tail (crash risk). Excess kurtosis &gt; 0 = fat tails. Mixture 80/20: sd 2, excess kurtosis 6.75. t: excess 6/(ν − 4).</li>
+<li>AAPL 2022–24: sd 1.77%/day, excess kurtosis ≈ 2.2, JB ≈ 125 ⟹ not normal.</li>
+<li>Readings: Bitcoin fails money's 3 functions (Stellinga); Bitcoin price driven by S&amp;P 500 and Google searches, not hashrate (Kjærland); art 12%/yr but low Sharpe (Levenkron).</li>
 </ol></div>
 
-<div class="back-to-top"><a href="#r3">← Reading 3</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+<div class="back-to-top"><a href="#r3">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
 
-<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 2 register • All the best! 🍀 Next up: correlation —</p>
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 2 register • Next: Correlation 🔗 —</p>
 </div>
 </body>
 </html>
