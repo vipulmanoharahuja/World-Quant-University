@@ -1,0 +1,1459 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 610 — Module 4: Time Series Modeling I — ARMA | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">L1</a>
+  <a href="#l2">L2</a>
+  <a href="#l3">L3</a>
+  <a href="#l4">L4</a>
+  <a href="#r1">📖 Readings</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE 610 — Financial Econometrics ✦ Register Notes (full version)</div>
+  <h1>⏳ MODULE 4 📈</h1>
+  <div class="sub">Time Series Modeling I: ARMA</div>
+  <div><span class="badge">L1: Time Series &amp; Autocorrelation</span><span class="badge">L2: WN, RW &amp; MA</span><span class="badge">L3: AR Model</span><span class="badge">L4: ARIMA &amp; Box–Jenkins</span><span class="badge">+ Readings 📚</span><span class="badge">+ Full lab code 💻</span></div>
+  <p class="doodle">“Make it stationary first, read the ACF/PACF, fit the simplest ARMA that leaves white-noise residuals.” 🎯</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Time Series &amp; Autocorrelation</a> — <a href="#l1-1">patterns</a> · <a href="#l1-2">definition &amp; lags</a> · <a href="#l1-3">mean / autocov / ACF</a> · <a href="#l1-4">conditional prob.</a> · <a href="#l1-5">PACF</a> · <a href="#l1-6">stationarity</a> · <a href="#l1-7">ACF/PACF plots</a> · <a href="#code-l1">💻 code</a></li>
+    <li><a href="#l2">Lesson 2 — Time Series Statistical Models</a> — <a href="#l2-1">detrending</a> · <a href="#l2-2">difference &amp; backshift</a> · <a href="#l2-3">white noise</a> · <a href="#l2-4">random walk</a> · <a href="#l2-5">MA(q)</a> · <a href="#l2-6">MA on Google</a> · <a href="#code-l2">💻 code</a></li>
+    <li><a href="#l3">Lesson 3 — Autoregressive Model</a> — <a href="#l3-1">AR(p)</a> · <a href="#l3-2">AR(1) moments</a> · <a href="#l3-3">examples</a> · <a href="#l3-4">invertible MA</a> · <a href="#l3-5">ACF/PACF rule</a> · <a href="#l3-6">estimation</a> · <a href="#l3-7">application</a> · <a href="#code-l3">💻 code</a></li>
+    <li><a href="#l4">Lesson 4 — ARIMA Model</a> — <a href="#l4-1">ARMA</a> · <a href="#l4-2">parsimony</a> · <a href="#l4-3">ARIMA</a> · <a href="#l4-4">AIC/BIC</a> · <a href="#l4-5">Box–Jenkins</a> · <a href="#l4-6">Google application</a> · <a href="#code-l4">💻 code</a></li>
+    <li><a href="#r1">📖 Readings L1 — Conditional Probability, Independence &amp; Bayes (MIT 18.05, Reading 3)</a></li>
+    <li><a href="#r2">📖 Readings L3 — Maximum Likelihood Estimates (MIT 18.05, Class 10)</a></li>
+    <li><a href="#r3">📖 Readings L4 — Time Series Analysis I (MIT 18.S096, Lecture 8)</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<div class="box reading"><span class="tag">🗃️ The data</span>
+<table class="small">
+<tr><th>File</th><th>Rows</th><th>Columns</th><th>Period</th></tr>
+<tr><td>M4. goog_eur_10.csv</td><td>1505 days</td><td>Date, Year, <b>GOOGLE</b> (adj. close, 668 → 3014), Volume, EURUSD, <b>UST10Y</b> (10-year yield, 0.50% → 3.23%)</td><td>4 Jan 2016 – 30 Dec 2021</td></tr>
+<tr><td>M4. dxy_r_data.csv</td><td>1508 days</td><td>Date, <b>DXY_R</b> (US Dollar Index daily return: mean ≈ 0, SD 0.39%)</td><td>5 Jan 2016 – 30 Dec 2021</td></tr>
+</table></div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Time Series and Autocorrelation</h2>
+  <div class="kw">⏱ 60 min • 🔑 Time series data • Lag • Differencing • Mean function • Autocovariance • Autocorrelation (ACF) • Conditional probability • Partial autocorrelation (PACF) • Weak / strict stationarity</div>
+</div>
+
+<h3 id="l1-1">1. What time series look like</h3>
+<figure class="fig"><img src="img/m4/l1_dxy_returns.jpg" alt="DXY daily return"><figcaption>Lesson Figure 1 — Dollar Index daily return: moves around 0, but with <b>volatility clusters</b> (2016 busy, early 2020 calm then the COVID spike).</figcaption></figure>
+<div class="figrow">
+<figure class="fig"><img src="img/m4/l1_goog_price.jpg" alt="Google price"><figcaption>Lesson Figure 2 — Google price: an <b>upward trend</b> with dips along the way.</figcaption></figure>
+<figure class="fig"><img src="img/m4/l1_ust10_yield.jpg" alt="10Y yield"><figcaption>Lesson Figure 3 — 10-year yield: no clear trend, but moves <b>persist</b> (a fall today tends to follow falls).</figcaption></figure>
+</div>
+<p>Five typical features: <b>(a) trend, (b) cycles/seasonality, (c) volatility clusters, (d) correlation between observations, (e) outliers.</b></p>
+
+<h3 id="l1-2">2. Definition, lags and differences</h3>
+<div class="box def"><span class="tag">📌 Time series</span>{x<sub>1</sub>, x<sub>2</sub>, …, x<sub>t</sub>} is a time series if (a) t is an <b>ordered time stamp</b> and (b) each x<sub>t</sub> is a realisation of its own random variable X<sub>t</sub>. Observations need <b>not</b> be independent or identically distributed — only <b>ordered</b>. Here t is discrete and X<sub>t</sub> continuous. Upper case {X<sub>t</sub>} = the series; lower case x<sub>t</sub> = one observation.</div>
+<table>
+<tr><th>Series</th><th colspan="5">Data points</th></tr>
+<tr><td>X<sub>5</sub></td><td>x<sub>5</sub></td><td>x<sub>4</sub></td><td>x<sub>3</sub></td><td>x<sub>2</sub></td><td>x<sub>1</sub></td></tr>
+<tr><td>X<sub>4</sub> (lag 1)</td><td>x<sub>4</sub></td><td>x<sub>3</sub></td><td>x<sub>2</sub></td><td>x<sub>1</sub></td><td></td></tr>
+<tr><td>X<sub>3</sub> (lag 2)</td><td>x<sub>3</sub></td><td>x<sub>2</sub></td><td>x<sub>1</sub></td><td></td><td></td></tr>
+<tr><td>X<sub>5</sub> − X<sub>4</sub> (one difference)</td><td>x<sub>5</sub>−x<sub>4</sub></td><td>x<sub>4</sub>−x<sub>3</sub></td><td>x<sub>3</sub>−x<sub>2</sub></td><td>x<sub>2</sub>−x<sub>1</sub></td><td></td></tr>
+<tr><td>X<sub>5</sub> − X<sub>3</sub> (lag-2 difference)</td><td>x<sub>5</sub>−x<sub>3</sub></td><td>x<sub>4</sub>−x<sub>2</sub></td><td>x<sub>3</sub>−x<sub>1</sub></td><td></td><td></td></tr>
+</table>
+<p>x<sub>t</sub> and x<sub>t−k</sub> are <b>k lags</b> apart. Each difference of lag k costs k observations.</p>
+
+<h3 id="l1-3">3. Mean function, autocovariance, ACF</h3>
+<div class="formula"><span class="tag">🧮 Definitions</span>
+<div class="eq">μ<sub>X</sub>(t) = E(X<sub>t</sub>) = ∫ x f<sub>t</sub>(x) dx &nbsp; (f<sub>t</sub> = marginal density of X<sub>t</sub>)</div>
+<div class="eq">γ<sub>X</sub>(s, t) = Cov(X<sub>s</sub>, X<sub>t</sub>) = E[(X<sub>s</sub> − μ<sub>s</sub>)(X<sub>t</sub> − μ<sub>t</sub>)]</div>
+<div class="eq">ρ<sub>X</sub>(s, t) = γ<sub>X</sub>(s, t) / √(γ<sub>X</sub>(s, s) γ<sub>X</sub>(t, t)) &nbsp; ∈ [−1, 1]</div></div>
+<ul>
+<li>Autocovariance = covariance of a series <b>with itself</b> at two times. Linear only; symmetric γ(s,t) = γ(t,s); γ(t,t) = Var(X<sub>t</sub>).</li>
+<li>Large |γ| between distant points ⟹ a <b>smooth</b> path; γ ≈ 0 ⟹ a <b>choppy</b> path.</li>
+<li>Autocorrelation breaks OLS assumption 3 (independent errors, Module 2) — the core difficulty of time series.</li>
+</ul>
+
+<h3 id="l1-4">4. Conditional probability (needed for PACF)</h3>
+<table class="small">
+<tr><th></th><th>Dark choc.</th><th>Milk choc.</th><th>White choc.</th><th>Total</th></tr>
+<tr><td>With nuts</td><td>6</td><td>4</td><td>2</td><td>12</td></tr>
+<tr><td>No nuts</td><td>3</td><td>4</td><td>1</td><td>8</td></tr>
+</table>
+<p>P(nuts | dark) = 6/9 = 0.667 — conditioning <b>shrinks the sample space</b> from 20 cookies to the 9 dark ones. (Unconditionally P(nuts) = 12/20 = 0.6.) Full theory in <a href="#r1">Reading 1</a>.</p>
+
+<h3 id="l1-5">5. Partial autocorrelation (PACF)</h3>
+<div class="formula"><span class="tag">🧮 PACF at lag 3</span>
+<div class="eq">ρ(t, t−3) = Cov(x<sub>t</sub>, x<sub>t−3</sub>) / √(Var x<sub>t</sub> · Var x<sub>t−3</sub>) &nbsp; ← includes the path through x<sub>t−1</sub>, x<sub>t−2</sub></div>
+<div class="eq">φ(t, t−3 | t−1, t−2) = Cov(x<sub>t</sub>, x<sub>t−3</sub> | x<sub>t−1</sub>, x<sub>t−2</sub>) / √(Var(x<sub>t</sub> | ·) Var(x<sub>t−3</sub> | ·))</div></div>
+<svg class="dg" viewBox="0 0 820 175" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="m41" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1976d2"/></marker>
+  <marker id="m42" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#c2185b"/></marker></defs>
+  <text x="410" y="20" text-anchor="middle" font-size="16" fill="#1a4b8c" font-weight="700">My diagram — ACF counts every path from x(t−3) to x(t); PACF only the direct one</text>
+  <g font-size="14" text-anchor="middle">
+  <circle cx="120" cy="115" r="30" fill="#e3f0fb" stroke="#1976d2"/><text x="120" y="120">x(t−3)</text>
+  <circle cx="320" cy="115" r="30" fill="#f2f2f2" stroke="#888"/><text x="320" y="120">x(t−2)</text>
+  <circle cx="520" cy="115" r="30" fill="#f2f2f2" stroke="#888"/><text x="520" y="120">x(t−1)</text>
+  <circle cx="720" cy="115" r="30" fill="#e9f6ea" stroke="#2e7d32"/><text x="720" y="120">x(t)</text>
+  <line x1="150" y1="115" x2="287" y2="115" stroke="#1976d2" stroke-width="2" marker-end="url(#m41)"/>
+  <line x1="350" y1="115" x2="487" y2="115" stroke="#1976d2" stroke-width="2" marker-end="url(#m41)"/>
+  <line x1="550" y1="115" x2="687" y2="115" stroke="#1976d2" stroke-width="2" marker-end="url(#m41)"/>
+  <path d="M140,90 Q420,10 700,90" fill="none" stroke="#c2185b" stroke-width="2.5" marker-end="url(#m42)"/>
+  <text x="420" y="40" fill="#c2185b">PACF(3): direct link, middle terms held fixed</text>
+  <text x="420" y="167" fill="#1976d2">ACF(3): direct link + the chain through x(t−2), x(t−1)</text>
+  </g>
+</svg>
+
+<h3 id="l1-6">6. Stationarity</h3>
+<div class="split">
+<div class="box def"><span class="tag">📌 Weak (covariance) stationarity</span>
+(a) μ(t) = E(X<sub>t</sub>) is constant; (b) γ(t−h, t) depends only on h, not t.<br>⟹ h = 0 gives a <b>constant variance</b> (no heteroskedasticity).<br>Write μ<sub>t</sub> = μ, γ(t−h, t) = γ(h), ACF ρ(h), PACF φ<sub>hh</sub>.</div>
+<div class="box keypt"><span class="tag">📌 Strict stationarity</span>
+Every finite joint distribution is unchanged by a time shift h:<br>P{x<sub>t1</sub> ≤ c<sub>1</sub>, …, x<sub>tk</sub> ≤ c<sub>k</sub>} = P{x<sub>t1+h</sub> ≤ c<sub>1</sub>, …, x<sub>tk+h</sub> ≤ c<sub>k</sub>}.<br>Strict ⟹ weak (if the variance is finite); not the reverse. Most methods need only weak.</div>
+</div>
+<p>Why it matters: if ACF/PACF depend only on the lag, any window of data estimates them — so the estimates are stable and usable for modelling. Most models in this module require a stationary series.</p>
+
+<h3 id="l1-7">7. Reading ACF and PACF plots</h3>
+<figure class="fig"><img src="img/m4/l1_acf3.jpg" alt="ACF plots"><figcaption>Lesson Figure 8 — ACF, 30 lags (shaded band = 95% CI around 0). Google and the 10Y yield: huge, <b>slowly decaying</b> ACF ⟹ trend / non-stationary. DXY return: almost nothing, except lags 17 and 26.</figcaption></figure>
+<figure class="fig"><img src="img/m4/l1_pacf3.jpg" alt="PACF plots"><figcaption>Lesson Figure 9 — PACF. Google and the 10Y yield: one giant spike at lag 1 (≈ 1.0) then near 0 — the signature of a <b>random walk</b>. DXY: lags 17 (−) and 26 (+).</figcaption></figure>
+<table>
+<tr><th>Series</th><th>ACF lag 1 / lag 30</th><th>Significant PACF lags (my check)</th><th>ADF p-value</th><th>Verdict</th></tr>
+<tr><td>Google</td><td>0.997 / 0.901</td><td>1 (0.997), 18 (+0.063)</td><td>0.998</td><td>non-stationary</td></tr>
+<tr><td>UST 10Y</td><td>0.998 / 0.936</td><td>1 (0.999), 4, 6 (−), 8 (+0.101), 19 (−0.141)</td><td>0.729</td><td>non-stationary</td></tr>
+<tr><td>DXY return</td><td>0.031 / 0.026</td><td>17 (−0.066), 26 (+0.088)</td><td>≈ 0</td><td>stationary</td></tr>
+</table>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>DXY PACF:</b> the significant negative spike is at <b>lag 17</b>, not lag 16 — the same lag as the ACF spike (the plot starts at lag 0, so it is easy to read one bar off).</li>
+<li>The text skips the most important PACF feature: for Google and the 10Y yield, <b>lag 1 ≈ 1</b>. That (plus the slow ACF decay) says "random walk" — it's why we difference in Lesson 2.</li>
+<li>Section numbers jump (1.1 → 2.2 → 3); "2.2 Time Series Definition" is just section 2.</li>
+<li>Strict ⟹ weak only if the second moments exist (a strictly stationary Cauchy series has no variance).</li>
+<li>With 30 lags and a 95% band, about 1–2 bars cross the band <b>by chance</b> even for pure noise — DXY's lags 17 and 26 may be exactly that. Use a joint test (Ljung–Box, Lesson 4).</li>
+<li>The plots use the PACF default method 'yw'; statsmodels warns it will move to 'ywm'. Results barely change here.</li>
+</ul></div>
+
+<details class="code" id="code-l1"><summary>💻 Lesson 1 — full lab code &amp; outputs (+ ACF/PACF numbers and ADF test)</summary>
+<div class="cell">[4]–[5] Libraries and data</div>
+<pre># Load packages
+import matplotlib.pyplot as plt
+import pandas as pd
+import statsmodels.api as sm
+
+plt.rcParams[&quot;figure.figsize&quot;] = (16, 9) # Figure size and width
+
+# Download datasets
+m4_data = pd.read_csv(&quot;M4. goog_eur_10.csv&quot;)
+dxyr_data = pd.read_csv(&quot;M4. dxy_r_data.csv&quot;)
+
+# Convert date variable to date format
+m4_data[&quot;Date2&quot;] = pd.to_datetime(m4_data[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+dxyr_data[&quot;Date2&quot;] = pd.to_datetime(dxyr_data[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+
+# Selecting columns and setting index
+goog = m4_data.loc[:, [&quot;Date2&quot;, &quot;GOOGLE&quot;]].set_index(&quot;Date2&quot;)
+ust10 = m4_data.loc[:, [&quot;Date2&quot;, &quot;UST10Y&quot;]].set_index(&quot;Date2&quot;)
+dxy = dxyr_data[[&quot;Date2&quot;, &quot;DXY_R&quot;]].set_index(&quot;Date2&quot;)</pre>
+<div class="cell">[10] Figure 1 — Dollar index daily return</div>
+<pre>dxy[&quot;DXY_R&quot;].plot(
+    marker=&quot;o&quot;,
+    markersize=4,
+    markerfacecolor=&quot;none&quot;,
+    linestyle=&quot;-&quot;,
+    linewidth=0.8,
+    xlabel=&quot;Year&quot;,
+    ylabel=&quot;Dollar Index Daily Return&quot;,
+)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[13] Figure 2 — Google adjusted close</div>
+<pre>goog[&quot;GOOGLE&quot;].plot(
+    marker=&quot;o&quot;,
+    markersize=4,
+    markerfacecolor=&quot;none&quot;,
+    linestyle=&quot;-&quot;,
+    linewidth=1,
+    xlabel=&quot;Year&quot;,
+    ylabel=&quot;Google Stock Price Daily Adj Close&quot;,
+)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[16] Figure 3 — US 10-year yield</div>
+<pre>ust10[&quot;UST10Y&quot;].plot(
+    marker=&quot;o&quot;,
+    markersize=4,
+    markerfacecolor=&quot;none&quot;,
+    linestyle=&quot;-&quot;,
+    linewidth=1,
+    xlabel=&quot;Year&quot;,
+    ylabel=&quot;UST 10 Year Yield Daily close&quot;,
+)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[45] Figure 8 — ACF plots (30 lags)</div>
+<pre>fig, ax = plt.subplots(1, 3, figsize=(18, 7))
+sm.graphics.tsa.plot_acf(goog[&quot;GOOGLE&quot;], title=&quot;Google stock ACF&quot;, lags=30, ax=ax[0])
+sm.graphics.tsa.plot_acf(
+    ust10[&quot;UST10Y&quot;], title=&quot;US 10-Year Treasury Bond Yield ACF&quot;, lags=30, ax=ax[1]
+)
+sm.graphics.tsa.plot_acf(
+    dxy[&quot;DXY_R&quot;], title=&quot;US Dollar Index Daily Return ACF&quot;, lags=30, ax=ax[2]
+)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[48] Figure 9 — PACF plots (30 lags)</div>
+<pre>fig, ax = plt.subplots(1, 3, figsize=(18, 7))
+sm.graphics.tsa.plot_pacf(goog[&quot;GOOGLE&quot;], title=&quot;Google stock PACF&quot;, lags=30, ax=ax[0])
+sm.graphics.tsa.plot_pacf(
+    ust10[&quot;UST10Y&quot;], title=&quot;US 10-Year Treasury Bond Yield PACF&quot;, lags=30, ax=ax[1]
+)
+sm.graphics.tsa.plot_pacf(
+    dxy[&quot;DXY_R&quot;], title=&quot;US Dollar Index Daily Return PACF&quot;, lags=30, ax=ax[2]
+)
+plt.show()</pre>
+<pre class="out">FutureWarning: The default method &#x27;yw&#x27; can produce PACF values outside of the [-1,1] interval.
+After 0.13, the default will change to unadjusted Yule-Walker (&#x27;ywm&#x27;).
+[figure]</pre>
+<div class="cell">My check — numbers behind the plots (+ ADF stationarity test)</div>
+<pre>from statsmodels.tsa.stattools import acf, pacf, adfuller
+import numpy as np
+for nm, s in [(&quot;GOOG&quot;, m4_data.GOOGLE), (&quot;UST&quot;, m4_data.UST10Y), (&quot;DXY&quot;, dxyr_data.DXY_R)]:
+    a = acf(s, nlags=30); p = pacf(s, nlags=30, method=&quot;yw&quot;); b = 1.96 / np.sqrt(len(s))
+    print(nm, len(s), &quot;acf1-3&quot;, a[1:4].round(3), &quot;acf30&quot;, round(a[30], 3))
+    print(&quot;   significant PACF lags:&quot;, [(i, round(p[i], 3)) for i in range(1, 31) if abs(p[i]) &gt; b])
+    print(&quot;   ADF p-value:&quot;, round(adfuller(s)[1], 4))</pre>
+<pre class="out">GOOG 1505 acf1-3 [0.997 0.993 0.99 ] acf30 0.901
+   significant PACF lags: [(1, 0.997), (18, 0.063)]
+   ADF p-value: 0.9982
+UST 1505 acf1-3 [0.998 0.996 0.994] acf30 0.936
+   significant PACF lags: [(1, 0.999), (4, 0.052), (6, -0.076), (8, 0.101), (19, -0.141)]
+   ADF p-value: 0.7293
+DXY 1508 acf1-3 [ 0.031  0.021 -0.01 ] acf30 0.026
+   significant PACF lags: [(17, -0.066), (26, 0.088)]
+   ADF p-value: 0.0</pre>
+</details>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Time Series Statistical Models</h2>
+  <div class="kw">⏱ 60 min • 🔑 Trend variable • First difference ∇ • Backshift operator B • White noise • Random walk • Random walk with drift • Moving average MA(q) • MA operator θ(B)</div>
+</div>
+
+<h3 id="l2-1">1. Removing a trend — method 1: a trend variable</h3>
+<div class="split">
+<figure class="fig"><img src="img/m4/l2_trend_variable.jpg" alt="trend variable"><figcaption>Lesson Figure 1 — a trend variable is just t = 1, 2, 3, … (a straight line in time).</figcaption></figure>
+<div><div class="formula"><span class="tag">🧮 Regression on time</span><div class="eq">Google<sub>t</sub> = 413.40 + 1.2136·t + e<sub>t</sub></div></div>
+<p>R² = 0.767, t = 70.4 — looks great, but <b>Durbin–Watson = 0.006</b> (residuals almost perfectly autocorrelated). The residuals still wander in a big "V" ⟹ <b>not stationary</b> (my ADF p = 0.86).</p></div>
+</div>
+<figure class="fig"><img src="img/m4/l2_trend_resid.jpg" alt="trend residuals"><figcaption>Lesson Figure 3 — residuals of the trend regression: a V-shape, so the mean is not constant.</figcaption></figure>
+
+<h3 id="l2-2">2. Method 2: differencing — notation</h3>
+<div class="formula"><span class="tag">🧮 Difference and backshift operators</span>
+<div class="eq">∇x<sub>t</sub> = x<sub>t</sub> − x<sub>t−1</sub>, &nbsp; ∇²x<sub>t</sub> = ∇(∇x<sub>t</sub>) = x<sub>t</sub> − 2x<sub>t−1</sub> + x<sub>t−2</sub></div>
+<div class="eq">Bx<sub>t</sub> = x<sub>t−1</sub>, &nbsp; B<sup>k</sup>x<sub>t</sub> = x<sub>t−k</sub></div>
+<div class="eq">∇x<sub>t</sub> = (1 − B)x<sub>t</sub>, &nbsp; ∇² = (1 − B)² = 1 − 2B + B², &nbsp; ∇<sup>d</sup> = (1 − B)<sup>d</sup></div></div>
+<div class="figrow">
+<figure class="fig"><img src="img/m4/l2_goog_diff.jpg" alt="first difference"><figcaption>Lesson Figure 4 — first difference of Google: centred on 0, but the spread <b>grows over time</b>.</figcaption></figure>
+<figure class="fig"><img src="img/m4/l2_goog_diff_acf.jpg" alt="ACF of difference"><figcaption>Lesson Figure 5 — ACF of the difference: a few significant lags (1, 7, 8, 9, 13, 16 …).</figcaption></figure>
+</div>
+<div class="sticky blue"><b>My check — why the spread grows.</b> SD of the daily $ change by year: 9.3, 9.1, 19.3, 17.7, 32.6, 35.6 (2016 → 2021) — a $10 move on a $700 stock is not the same as on a $3000 stock. In <b>log returns</b> it is much flatter: 1.27%, 0.97%, 1.78%, 1.51%, 2.42%, 1.48%. That's why Lesson 4 takes logs before differencing. (ADF on the plain difference already rejects a unit root, p ≈ 0 — "stationary in mean"; the variance problem is what remains.)</div>
+
+<h3 id="l2-3">3. White noise</h3>
+<div class="split">
+<div><div class="formula"><span class="tag">🧮 W<sub>t</sub> ~ WN(0, σ²)</span>
+<div class="eq">γ<sub>W</sub>(h) = σ² for h = 0; &nbsp; 0 for |h| &gt; 0</div>
+<div class="eq">iid(0, σ²): also independent &amp; identical; &nbsp; iid N(0, σ²): normal white noise</div></div>
+<p>Mean and autocovariance don't depend on t ⟹ <b>stationary</b>. It plays the role of the OLS error term: a series = trend + seasonality + residual; if the residual is white noise, the model has captured everything predictable.</p></div>
+<figure class="fig"><img src="img/m4/l2_white_noise.jpg" alt="white noise"><figcaption>Lesson Figure 6 — normal white noise, mean 0, variance 9 (SD 3): choppy, around 0.</figcaption></figure>
+</div>
+
+<h3 id="l2-4">4. Random walk (with and without drift)</h3>
+<div class="formula"><span class="tag">🧮 Random walk, X<sub>0</sub> = 0</span>
+<div class="eq">X<sub>t</sub> = X<sub>t−1</sub> + W<sub>t</sub> &nbsp;⟹ (back-substitution) &nbsp; X<sub>t</sub> = Σ<sub>i=1..t</sub> W<sub>i</sub></div>
+<div class="eq">E(X<sub>t</sub>) = 0, &nbsp; Var(X<sub>t</sub>) = tσ², &nbsp; Cov(X<sub>t+h</sub>, X<sub>t</sub>) = tσ², &nbsp; Corr = √(t/(t+h))</div>
+<div class="eq">With drift D: X<sub>t</sub> = D + X<sub>t−1</sub> + W<sub>t</sub> = Dt + Σ W<sub>i</sub>; &nbsp; E(X<sub>t</sub>) = Dt, Var = tσ²</div></div>
+<div class="split">
+<figure class="fig"><img src="img/m4/l2_random_walks.jpg" alt="random walks"><figcaption>Lesson Figure 7 — four random walks from the same model: no common pattern, not confined to a band.</figcaption></figure>
+<figure class="fig"><img src="img/m4/l2_rw_drift.jpg" alt="random walk with drift"><figcaption>Lesson Figure 8 — drift +0.1 (clear uptrend) and −0.1 (rises first, then drifts down).</figcaption></figure>
+</div>
+<p>Both are <b>non-stationary</b> (variance grows with t; with drift the mean also grows). Random walk with drift = a natural model for trending prices. Differencing a random walk gives back white noise: ∇X<sub>t</sub> = W<sub>t</sub> (+ D).</p>
+
+<h3 id="l2-5">5. Moving average MA(q)</h3>
+<div class="formula"><span class="tag">🧮 MA(q) — a shock that fades out after q periods</span>
+<div class="eq">X<sub>t</sub> = W<sub>t</sub> + θ<sub>1</sub>W<sub>t−1</sub> + … + θ<sub>q</sub>W<sub>t−q</sub> = θ(B)W<sub>t</sub>, &nbsp; θ(B) = 1 + θ<sub>1</sub>B + … + θ<sub>q</sub>B<sup>q</sup></div>
+<div class="eq">MA(1): E = 0; &nbsp; γ(0) = (1 + θ²)σ², γ(1) = θσ², γ(h) = 0 for h &gt; 1; &nbsp; ρ(1) = θ/(1 + θ²)</div></div>
+<div class="figrow">
+<figure class="fig"><img src="img/m4/l2_ma1_03.jpg" alt="MA1 0.3"><figcaption>MA(1), θ = 0.3: neighbours move together a little.</figcaption></figure>
+<figure class="fig"><img src="img/m4/l2_ma1_m07.jpg" alt="MA1 -0.7"><figcaption>MA(1), θ = −0.7: zig-zag (neighbours move opposite ways).</figcaption></figure>
+</div>
+<figure class="fig"><img src="img/m4/l2_ma1_acf.jpg" alt="MA1 ACF"><figcaption>Lesson Figure 10 — ACF of MA(1): only lag 1 sticks out, then <b>cuts off</b>. Theory: ρ(1) = 0.3/1.09 = <b>0.275</b> and −0.7/1.49 = <b>−0.470</b>; the samples show ≈ 0.25 and ≈ −0.42.</figcaption></figure>
+<p>MA processes are always <b>stationary</b> (finite sum of white noise terms). Note |ρ(1)| ≤ 0.5 for any MA(1).</p>
+
+<h3 id="l2-6">6. MA(1) on Google</h3>
+<table>
+<tr><th>Model</th><th>Estimates</th><th>In-sample RMSE (my check)</th></tr>
+<tr><td>MA(1) on the price level — ARIMA(0,0,1)</td><td>const 1327.67, θ = 0.9698, σ² = 96592</td><td>311.2</td></tr>
+<tr><td>MA(1) on the first difference — ARIMA(0,1,1)</td><td>θ = −0.0790 (se 0.017), σ² = 532.9, no constant</td><td>23.09</td></tr>
+<tr><td>Naive: tomorrow = today (random walk)</td><td>—</td><td>23.16</td></tr>
+</table>
+<div class="figrow">
+<figure class="fig"><img src="img/m4/l2_ma1_level_fit.jpg" alt="MA1 level fit"><figcaption>Lesson Figure 12 — MA(1) on the level: fitted line (orange) can't follow the trend.</figcaption></figure>
+<figure class="fig"><img src="img/m4/l2_arima011_fit.jpg" alt="ARIMA011 fit"><figcaption>Lesson Figure 14 — ARIMA(0,1,1): fitted line sits on top of the price.</figcaption></figure>
+</div>
+<div class="sticky blue"><b>My check — don't be fooled by Figure 14.</b> ARIMA(0,1,1)'s fitted value is basically yesterday's price plus a tiny correction, so of course it "follows" the price. Its RMSE (23.09) is only 0.3% better than the naive forecast "tomorrow = today" (23.16). The real lesson: <b>model the stationary (differenced) series</b>; the MA term itself adds little.</div>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>Figure 9/10 titles</b> say "MA(2): θ = −0.7" — both series are <b>MA(1)</b> (θ = 0.3 and θ = −0.7).</li>
+<li>White-noise autocovariance is printed as "σ<sub>2</sub>" — it's <b>σ²</b>.</li>
+<li>Random walk: the lesson shows only Cov = tσ². Its <b>correlation</b> √(t/(t+h)) is close to 1 for large t — that's why the ACF of a random walk decays so slowly.</li>
+<li>The "Fig. 11" text says the intercept is 1327.617; the output shows <b>1327.669</b>.</li>
+<li>The MA1 helper has <b>no random seed</b>, so its plots change every run (the lesson's theory values are the stable reference).</li>
+<li>Section numbers: "2.2 Removing Trend Using Differencing" sits under section 1, and "5. Application" repeats number 5.</li>
+<li>A trend regression with DW ≈ 0 is a classic <b>spurious regression</b>: the t = 70 is meaningless because the errors are not independent.</li>
+</ul></div>
+
+<details class="code" id="code-l2"><summary>💻 Lesson 2 — full lab code &amp; outputs (+ stationarity and naive-forecast checks)</summary>
+<div class="cell">[4]–[5] Libraries and data</div>
+<pre>import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import statsmodels
+import statsmodels.api as sm
+from statsmodels.tsa.arima_process import arma_generate_sample
+
+plt.rcParams[&quot;figure.figsize&quot;] = (16, 9) # Figure size and width
+
+m4_data = pd.read_csv(&quot;M4. goog_eur_10.csv&quot;)
+dxyr_data = pd.read_csv(&quot;M4. dxy_r_data.csv&quot;)
+m4_data[&quot;Date2&quot;] = pd.to_datetime(m4_data[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+dxyr_data[&quot;Date2&quot;] = pd.to_datetime(dxyr_data[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+goog = m4_data.loc[:, [&quot;Date2&quot;, &quot;GOOGLE&quot;]].set_index(&quot;Date2&quot;)</pre>
+<div class="cell">[13] Figure 2 — regress Google price on a time trend</div>
+<pre>timeTrend = np.linspace(1, len(goog.GOOGLE), len(goog.GOOGLE))
+timeTrend = sm.add_constant(timeTrend)
+
+model = sm.OLS(goog.GOOGLE, timeTrend)
+fit_g = model.fit()
+fit_g.summary()</pre>
+<pre class="out">Dep. Variable: GOOGLE   R-squared: 0.767   Adj. R-squared: 0.767   F-statistic: 4956.   No. Observations: 1505
+                 coef    std err          t      P&gt;|t|      [0.025      0.975]
+const        413.4033     14.988     27.583      0.000     384.004     442.802
+x1             1.2136      0.017     70.396      0.000       1.180       1.247
+Omnibus: 101.043   Durbin-Watson: 0.006   Jarque-Bera (JB): 120.227   Skew: 0.678   Kurtosis: 3.277   Cond. No. 1.74e+03</pre>
+<div class="cell">[15] Figure 3 — residuals of the trend regression</div>
+<pre>goog_res = fit_g.resid
+goog_res.plot(linewidth=1.3, xlabel=&quot;Year&quot;, ylabel=&quot;Residuals&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[24] Figure 4 — first difference of Google</div>
+<pre>goog.diff().plot(
+    linewidth=1.3, xlabel=&quot;Year&quot;, ylabel=&quot;First difference of Google stock price&quot;
+)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[27] Figure 5 — ACF of the first difference</div>
+<pre># [1:] skips the first element (NaN) lost by differencing
+fig, ax = plt.subplots(figsize=(12, 9))
+sm.graphics.tsa.plot_acf(
+    goog.diff()[1:],
+    title=&quot;ACF of First Difference of Google Stock Price&quot;,
+    lags=30,
+    ax=ax,
+)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[32] Figure 6 — normal white noise</div>
+<pre>plt.plot(np.random.normal(0, 3, 300))
+plt.title(&quot;Normal White Noise with Mean=0 and Variance=9&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[37] Figure 7 — four random walks</div>
+<pre>def RandWalkPlot(seed):
+    np.random.seed(seed)
+    wn = np.random.normal(0, 1, 300)
+    rw = np.cumsum(wn)
+    plt.plot(rw)
+    plt.title(&quot;Random Walk&quot;)
+
+ax1 = plt.subplot(221)
+RandWalkPlot(12345) # RW example 1
+ax2 = plt.subplot(222)
+RandWalkPlot(54321) # RW example 2
+ax3 = plt.subplot(223)
+RandWalkPlot(222) # RW example 3
+ax4 = plt.subplot(224)
+RandWalkPlot(333) # RW example 4
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[40] Figure 8 — random walks with drift ±0.1</div>
+<pre>np.random.seed(99999)
+wnd = np.random.normal(0, 1, 500)
+
+plt.figure(figsize=(16, 5))
+ax1 = plt.subplot(121)
+plt.plot(np.cumsum(wnd + 0.1))
+plt.title(&quot;Random Walk With a Positive Drift&quot;)
+
+ax2 = plt.subplot(122)
+plt.plot(np.cumsum(wnd - 0.1))
+plt.title(&quot;Random Walk With a Negative Drift&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[45] Figure 9 — simulated MA(1) with θ = 0.3 and θ = −0.7</div>
+<pre>def MA1(theta):
+    arparams = np.array([0.0])
+    ar = np.r_[1, -arparams]
+    maparams = np.array([theta])
+    ma = np.r_[1, maparams] # add zero-lag
+    y = arma_generate_sample(ar, ma, nsample=300)
+    return y
+
+plt.figure(figsize=(16, 4))
+plt.plot(MA1(0.3))
+plt.title(&quot;MA(1): $\\theta=0.3$&quot;)
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;X&quot;)
+plt.show()
+
+plt.figure(figsize=(16, 4))
+plt.plot(MA1(-0.7))
+plt.title(&quot;MA(1): $\\theta=-0.7$&quot;)
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;X&quot;)
+plt.show()</pre>
+<pre class="out">[figure] [figure]</pre>
+<div class="cell">[48] Figure 10 — ACF of the two MA(1) series</div>
+<pre>plt.figure(figsize=(16, 5))
+ax1 = plt.subplot(121)
+sm.graphics.tsa.plot_acf(MA1(0.3), title=&quot;ACF MA(1): $\\theta=0.3$&quot;, lags=10, ax=ax1)
+plt.xlabel(&quot;Lag&quot;)
+plt.ylabel(&quot;ACF&quot;)
+
+ax2 = plt.subplot(122)
+sm.graphics.tsa.plot_acf(MA1(-0.7), title=&quot;ACF MA(1): $\\theta=-0.7$&quot;, lags=10, ax=ax2)
+plt.xlabel(&quot;Lag&quot;)
+plt.ylabel(&quot;ACF&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[54] Figure 11 — MA(1) on the price level, ARIMA(0,0,1)</div>
+<pre>goog_ma1 = statsmodels.tsa.arima.model.ARIMA(goog.GOOGLE, order=(0, 0, 1)).fit()
+print(goog_ma1.params)</pre>
+<pre class="out">ValueWarning: A date index has been provided, but it has no associated frequency information ... (×3)
+const     1327.669054
+ma.L1        0.969844
+sigma2   96592.222445
+dtype: float64</pre>
+<div class="cell">[57] Figure 12 — actual vs fitted (level MA(1))</div>
+<pre>goog_ma1_res = goog_ma1.resid
+goog_ma1_fit = goog[&quot;GOOGLE&quot;] - goog_ma1_res
+
+goog[&quot;GOOGLE&quot;].plot(linewidth=0.8, label=&quot;Original Google stock price&quot;)
+goog_ma1_fit.plot(linewidth=0.8, label=&quot;Fitted Google stock price&quot;)
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;Price&quot;)
+plt.legend()
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[61] Figure 13 — MA(1) on the first difference, ARIMA(0,1,1)</div>
+<pre>goog_ma2 = statsmodels.tsa.arima.model.ARIMA(goog.GOOGLE, order=(0, 1, 1)).fit()
+print(goog_ma2.params)</pre>
+<pre class="out">ma.L1     -0.078980
+sigma2   532.948967
+dtype: float64</pre>
+<div class="cell">[64] Figure 14 — actual vs fitted (ARIMA(0,1,1))</div>
+<pre>goog_ma2_res = goog_ma2.resid
+goog_ma2_fit = goog[&quot;GOOGLE&quot;] - goog_ma2_res
+
+goog_ma2_res = goog_ma2_res[1:]  # skip first element (lost by differencing)
+goog_ma2_fit = goog_ma2_fit[1:]
+
+goog[&quot;GOOGLE&quot;].plot(linewidth=0.8, label=&quot;Original Google stock price&quot;)
+goog_ma2_fit.plot(
+    linewidth=0.8, label=&quot;Fitted Google stock price using first differencing&quot;
+)
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;Price&quot;)
+plt.legend()
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">My check — is the differenced series stationary, and is ARIMA(0,1,1) better than &quot;yesterday&#x27;s price&quot;?</div>
+<pre>import warnings; warnings.filterwarnings(&quot;ignore&quot;)
+from statsmodels.tsa.stattools import acf, adfuller
+from statsmodels.tsa.arima.model import ARIMA
+from statsmodels.stats.diagnostic import acorr_ljungbox
+g = m4_data.GOOGLE.values; d = np.diff(g); yrs = m4_data.Year.values[1:]
+print(&quot;ADF p: trend residuals&quot;, round(adfuller(fit_g.resid)[1], 4), &quot;| first difference&quot;, round(adfuller(d)[1], 4))
+print(&quot;SD of daily change by year&quot;, {y: round(d[yrs == y].std(), 1) for y in range(2016, 2022)})
+r = np.diff(np.log(g))
+print(&quot;SD of log return (%) by year&quot;, {y: round(r[yrs == y].std() * 100, 2) for y in range(2016, 2022)})
+a = acf(d, nlags=30); b = 1.96 / np.sqrt(len(d))
+print(&quot;significant ACF lags of the difference&quot;, [(i, round(a[i], 3)) for i in range(1, 31) if abs(a[i]) &gt; b])
+print(&quot;Ljung-Box (10 lags) on the difference:&quot;, acorr_ljungbox(d, lags=[10]).round(4).values)
+f1 = ARIMA(g, order=(0, 0, 1)).fit(); f2 = ARIMA(g, order=(0, 1, 1)).fit()
+print(&quot;RMSE  MA(1) level:&quot;, round(np.sqrt(np.mean(f1.resid**2)), 1),
+      &quot;| ARIMA(0,1,1):&quot;, round(np.sqrt(np.mean(f2.resid[1:]**2)), 3),
+      &quot;| naive (tomorrow = today):&quot;, round(np.sqrt(np.mean(d**2)), 3))
+print(&quot;ARIMA(0,1,1) theta&quot;, round(f2.params[0], 4), &quot;se&quot;, round(f2.bse[0], 4))</pre>
+<pre class="out">ADF p: trend residuals 0.8605 | first difference 0.0
+SD of daily change by year {2016: 9.3, 2017: 9.1, 2018: 19.3, 2019: 17.7, 2020: 32.6, 2021: 35.6}
+SD of log return (%) by year {2016: 1.27, 2017: 0.97, 2018: 1.78, 2019: 1.51, 2020: 2.42, 2021: 1.48}
+significant ACF lags of the difference [(1, -0.087), (7, 0.103), (8, -0.059), (9, 0.073), (13, -0.082), (14, 0.053), (16, 0.12), (18, 0.06), (26, -0.056)]
+Ljung-Box (10 lags) on the difference: [[51.4307  0.    ]]
+RMSE  MA(1) level: 311.2 | ARIMA(0,1,1): 23.086 | naive (tomorrow = today): 23.161
+ARIMA(0,1,1) theta -0.079 se 0.0166</pre>
+</details>
+
+<div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Autoregressive Model</h2>
+  <div class="kw">⏱ 90 min • 🔑 AR(p) • Autoregressive operator α(B) • Characteristic equation • AR(1) mean, variance, ACF, PACF • Invertible MA • Uniqueness • Method of moments • Yule–Walker • Maximum likelihood (Box–Jenkins)</div>
+</div>
+
+<h3 id="l3-1">1. From OLS to AR(p)</h3>
+<p>Regressing a series on its own lag, X<sub>t</sub> = C + b<sub>1</sub>X<sub>t−1</sub> + ε<sub>t</sub> (|b<sub>1</sub>| &lt; 1), is already an <b>autoregressive</b> model — "auto" = the regressors are the series' own past.</p>
+<div class="formula"><span class="tag">🧮 AR(p)</span>
+<div class="eq">X<sub>t</sub> = α<sub>1</sub>X<sub>t−1</sub> + α<sub>2</sub>X<sub>t−2</sub> + … + α<sub>p</sub>X<sub>t−p</sub> + W<sub>t</sub>, &nbsp; X<sub>t</sub> stationary, W<sub>t</sub> normal white noise</div>
+<div class="eq">α(B)X<sub>t</sub> = W<sub>t</sub>, &nbsp; α(B) = 1 − α<sub>1</sub>B − α<sub>2</sub>B² − … − α<sub>p</sub>B<sup>p</sup> &nbsp; (autoregressive operator)</div></div>
+<table>
+<tr><th>Order</th><th>Stationarity condition</th></tr>
+<tr><td>AR(1)</td><td>−1 &lt; α<sub>1</sub> &lt; 1</td></tr>
+<tr><td>AR(2)</td><td>α<sub>1</sub> + α<sub>2</sub> &lt; 1, &nbsp; α<sub>2</sub> − α<sub>1</sub> &lt; 1, &nbsp; −1 &lt; α<sub>2</sub> &lt; 1 (which also forces −2 &lt; α<sub>1</sub> &lt; 2)</td></tr>
+<tr><td>AR(p)</td><td>solve the <b>characteristic equation</b> 1 − α<sub>1</sub>B − … − α<sub>p</sub>B<sup>p</sup> = 0; every root must have <b>|B| &gt; 1</b> (outside the unit circle)</td></tr>
+</table>
+<p>A random walk is AR(1) with α<sub>1</sub> = 1: root B = 1, on the circle ⟹ not stationary ("unit root").</p>
+<svg class="dg" viewBox="0 0 820 260" xmlns="http://www.w3.org/2000/svg">
+  <text x="410" y="22" text-anchor="middle" font-size="16" fill="#1a4b8c" font-weight="700">My diagram — the AR(2) stationarity triangle (α1 horizontal, α2 vertical)</text>
+  <g transform="translate(410,140)" font-size="12" text-anchor="middle">
+   <line x1="-230" y1="0" x2="230" y2="0" stroke="#999"/><line x1="0" y1="110" x2="0" y2="-110" stroke="#999"/>
+   <polygon points="-200,100 200,100 0,-100" fill="#e9f6ea" stroke="#2e7d32" stroke-width="2"/>
+   <text x="215" y="-5">α1</text><text x="12" y="-100">α2</text>
+   <text x="-200" y="118">(−2, −1)</text><text x="200" y="118">(2, −1)</text><text x="38" y="-95">(0, 1)</text>
+   <text x="140" y="-30" fill="#2e7d32">α1 + α2 &lt; 1</text><text x="-140" y="-30" fill="#2e7d32">α2 − α1 &lt; 1</text><text x="0" y="92" fill="#2e7d32">α2 &gt; −1</text>
+   <circle cx="60" cy="-30" r="5" fill="#c62828"/><text x="-10" y="-42" fill="#c62828">(0.6, 0.3)</text>
+   <circle cx="30" cy="-10" r="5" fill="#1976d2"/><text x="48" y="12" fill="#1976d2">(0.3, 0.1)</text>
+   <path d="M-200,100 Q0,-100 200,100" fill="none" stroke="#7b1fa2" stroke-dasharray="5,4"/>
+   <text x="0" y="50" fill="#7b1fa2" font-size="11">below the dashed curve (α1² + 4α2 &lt; 0):</text><text x="0" y="64" fill="#7b1fa2" font-size="11">complex roots ⟹ damped cycles</text>
+  </g>
+</svg>
+<p>Both lesson examples sit inside the triangle. (0.6, 0.3) is close to the edge α<sub>1</sub> + α<sub>2</sub> = 1: its roots are 1.082 and −3.08, so one root is <b>just</b> outside the unit circle ⟹ very persistent.</p>
+
+<h3 id="l3-2">2. AR(1) moments</h3>
+<div class="formula"><span class="tag">🧮 X<sub>t</sub> = C + αX<sub>t−1</sub> + W<sub>t</sub>, W ~ WN(0, σ²), |α| &lt; 1</span>
+<div class="eq">μ = C/(1 − α) &nbsp;(= 0 if C = 0)</div>
+<div class="eq">Var = γ(0) = σ²/(1 − α²), &nbsp; γ(h) = [σ²/(1 − α²)]·α<sup>|h|</sup></div>
+<div class="eq">ρ(h) = α<sup>|h|</sup> &nbsp;(geometric decay — "tails off")</div>
+<div class="eq">φ<sub>11</sub> = α, &nbsp; φ<sub>hh</sub> = 0 for h &gt; 1 &nbsp;("cuts off" after lag 1)</div></div>
+
+<h3 id="l3-3">3. Examples</h3>
+<figure class="fig"><img src="img/m4/l3_ar1_pm04.jpg" alt="AR1 ±0.4"><figcaption>Lesson Figure 1 — AR(1), α = 0.4 (smoother) and α = −0.4 (choppier: neighbours move opposite ways since ρ(1) = α &lt; 0).</figcaption></figure>
+<figure class="fig"><img src="img/m4/l3_ar1_acf_pacf.jpg" alt="AR1 ACF PACF"><figcaption>Lesson Figure 2 — sample ACF and PACF of the AR(1), α = 0.4, n = 100: lag 1 ≈ 0.53 in both (true value 0.4 — sampling noise).</figcaption></figure>
+<div class="figrow">
+<figure class="fig"><img src="img/m4/l3_ar2_series.jpg" alt="AR2 series"><figcaption>AR(2), α = (0.6, 0.3), n = 100.</figcaption></figure>
+<figure class="fig"><img src="img/m4/l3_ar2_acf_pacf.jpg" alt="AR2 ACF PACF"><figcaption>Lesson Figure 3 — ACF decays slowly; PACF large at lag 1 only.</figcaption></figure>
+</div>
+
+<h3 id="l3-4">4. Writing an MA as an infinite AR — invertibility</h3>
+<div class="formula"><span class="tag">🧮 MA(1) → AR(∞) when |θ| &lt; 1</span>
+<div class="eq">X<sub>t</sub> = (1 + θB)W<sub>t</sub> &nbsp;⟹&nbsp; W<sub>t</sub> = X<sub>t</sub>/(1 + θB) = (1 − θB + θ²B² − θ³B³ + …)X<sub>t</sub> &nbsp;(geometric series, ratio −θB)</div>
+<div class="eq">⟹ X<sub>t</sub> = θX<sub>t−1</sub> − θ²X<sub>t−2</sub> + θ³X<sub>t−3</sub> − … + W<sub>t</sub></div></div>
+<ul>
+<li><b>Invertible</b> = |θ| &lt; 1, so the infinite AR converges and the shocks W<sub>t</sub> can be recovered from the observed past.</li>
+<li><b>Uniqueness:</b> MA<sub>A</sub>: X<sub>t</sub> = W<sub>t</sub> + 5W<sub>t−1</sub>, Var(W) = 1 and MA<sub>B</sub>: X<sub>t</sub> = W<sub>t</sub> + 0.2W<sub>t−1</sub>, Var(W) = 25 have the <b>same</b> autocovariances: γ(0) = 26, γ(1) = 5, γ(h&gt;1) = 0. The data can't tell them apart ⟹ by convention pick the invertible one (MA<sub>B</sub>).</li>
+</ul>
+
+<h3 id="l3-5">5. The identification rule — ACF vs PACF</h3>
+<div class="split">
+<div>
+<table>
+<tr><th></th><th>ACF</th><th>PACF</th></tr>
+<tr><td><b>AR(p)</b></td><td>tails off</td><td><b>cuts off after lag p</b></td></tr>
+<tr><td><b>MA(q)</b></td><td><b>cuts off after lag q</b></td><td>tails off</td></tr>
+<tr><td>ARMA(p,q)</td><td>tails off</td><td>tails off</td></tr>
+</table>
+</div>
+<figure class="fig"><img src="img/m4/l3_ar2_vs_ma2.jpg" alt="AR2 vs MA2"><figcaption>Lesson Figure 4 — top: AR(2) ACF/PACF; bottom: MA(2) ACF/PACF (n = 100 each).</figcaption></figure>
+</div>
+<svg class="dg" viewBox="0 0 860 430" xmlns="http://www.w3.org/2000/svg">
+<text x="430.0" y="22" text-anchor="middle" font-size="17" fill="#1a4b8c" font-weight="700">My plot — THEORETICAL ACF (blue) and PACF (purple), lags 1–10</text>
+<text x="345" y="44" text-anchor="middle" font-size="13" fill="#1976d2" font-weight="700">ACF</text><text x="655" y="44" text-anchor="middle" font-size="13" fill="#7b1fa2" font-weight="700">PACF</text>
+<text x="10" y="97" font-size="13" font-weight="700">AR(1): α = 0.7</text>
+<line x1="200" y1="105" x2="490" y2="105" stroke="#999"/>
+<line x1="226" y1="105" x2="226" y2="73.5" stroke="#1976d2" stroke-width="6"/>
+<line x1="252" y1="105" x2="252" y2="83.0" stroke="#1976d2" stroke-width="6"/>
+<line x1="278" y1="105" x2="278" y2="89.6" stroke="#1976d2" stroke-width="6"/>
+<line x1="304" y1="105" x2="304" y2="94.2" stroke="#1976d2" stroke-width="6"/>
+<line x1="330" y1="105" x2="330" y2="97.4" stroke="#1976d2" stroke-width="6"/>
+<line x1="356" y1="105" x2="356" y2="99.7" stroke="#1976d2" stroke-width="6"/>
+<line x1="382" y1="105" x2="382" y2="101.3" stroke="#1976d2" stroke-width="6"/>
+<line x1="408" y1="105" x2="408" y2="102.4" stroke="#1976d2" stroke-width="6"/>
+<line x1="434" y1="105" x2="434" y2="103.2" stroke="#1976d2" stroke-width="6"/>
+<line x1="460" y1="105" x2="460" y2="103.7" stroke="#1976d2" stroke-width="6"/>
+<text x="226" y="133" font-size="10" fill="#666" text-anchor="middle">1</text><text x="460" y="133" font-size="10" fill="#666" text-anchor="middle">10</text>
+<line x1="510" y1="105" x2="800" y2="105" stroke="#999"/>
+<line x1="536" y1="105" x2="536" y2="73.5" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="562" y1="105" x2="562" y2="105.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="588" y1="105" x2="588" y2="105.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="614" y1="105" x2="614" y2="105.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="640" y1="105" x2="640" y2="105.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="666" y1="105" x2="666" y2="105.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="692" y1="105" x2="692" y2="105.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="718" y1="105" x2="718" y2="105.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="744" y1="105" x2="744" y2="105.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="770" y1="105" x2="770" y2="105.0" stroke="#7b1fa2" stroke-width="6"/>
+<text x="536" y="133" font-size="10" fill="#666" text-anchor="middle">1</text><text x="770" y="133" font-size="10" fill="#666" text-anchor="middle">10</text>
+<text x="10" y="187" font-size="13" font-weight="700">AR(2): α = 0.6, 0.3</text>
+<line x1="200" y1="195" x2="490" y2="195" stroke="#999"/>
+<line x1="226" y1="195" x2="226" y2="156.4" stroke="#1976d2" stroke-width="6"/>
+<line x1="252" y1="195" x2="252" y2="158.4" stroke="#1976d2" stroke-width="6"/>
+<line x1="278" y1="195" x2="278" y2="161.4" stroke="#1976d2" stroke-width="6"/>
+<line x1="304" y1="195" x2="304" y2="163.9" stroke="#1976d2" stroke-width="6"/>
+<line x1="330" y1="195" x2="330" y2="166.3" stroke="#1976d2" stroke-width="6"/>
+<line x1="356" y1="195" x2="356" y2="168.4" stroke="#1976d2" stroke-width="6"/>
+<line x1="382" y1="195" x2="382" y2="170.4" stroke="#1976d2" stroke-width="6"/>
+<line x1="408" y1="195" x2="408" y2="172.3" stroke="#1976d2" stroke-width="6"/>
+<line x1="434" y1="195" x2="434" y2="174.0" stroke="#1976d2" stroke-width="6"/>
+<line x1="460" y1="195" x2="460" y2="175.6" stroke="#1976d2" stroke-width="6"/>
+<text x="226" y="223" font-size="10" fill="#666" text-anchor="middle">1</text><text x="460" y="223" font-size="10" fill="#666" text-anchor="middle">10</text>
+<line x1="510" y1="195" x2="800" y2="195" stroke="#999"/>
+<line x1="536" y1="195" x2="536" y2="156.4" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="562" y1="195" x2="562" y2="181.5" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="588" y1="195" x2="588" y2="195.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="614" y1="195" x2="614" y2="195.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="640" y1="195" x2="640" y2="195.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="666" y1="195" x2="666" y2="195.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="692" y1="195" x2="692" y2="195.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="718" y1="195" x2="718" y2="195.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="744" y1="195" x2="744" y2="195.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="770" y1="195" x2="770" y2="195.0" stroke="#7b1fa2" stroke-width="6"/>
+<text x="536" y="223" font-size="10" fill="#666" text-anchor="middle">1</text><text x="770" y="223" font-size="10" fill="#666" text-anchor="middle">10</text>
+<text x="10" y="277" font-size="13" font-weight="700">MA(1): θ = 0.7</text>
+<line x1="200" y1="285" x2="490" y2="285" stroke="#999"/>
+<line x1="226" y1="285" x2="226" y2="263.9" stroke="#1976d2" stroke-width="6"/>
+<line x1="252" y1="285" x2="252" y2="285.0" stroke="#1976d2" stroke-width="6"/>
+<line x1="278" y1="285" x2="278" y2="285.0" stroke="#1976d2" stroke-width="6"/>
+<line x1="304" y1="285" x2="304" y2="285.0" stroke="#1976d2" stroke-width="6"/>
+<line x1="330" y1="285" x2="330" y2="285.0" stroke="#1976d2" stroke-width="6"/>
+<line x1="356" y1="285" x2="356" y2="285.0" stroke="#1976d2" stroke-width="6"/>
+<line x1="382" y1="285" x2="382" y2="285.0" stroke="#1976d2" stroke-width="6"/>
+<line x1="408" y1="285" x2="408" y2="285.0" stroke="#1976d2" stroke-width="6"/>
+<line x1="434" y1="285" x2="434" y2="285.0" stroke="#1976d2" stroke-width="6"/>
+<line x1="460" y1="285" x2="460" y2="285.0" stroke="#1976d2" stroke-width="6"/>
+<text x="226" y="313" font-size="10" fill="#666" text-anchor="middle">1</text><text x="460" y="313" font-size="10" fill="#666" text-anchor="middle">10</text>
+<line x1="510" y1="285" x2="800" y2="285" stroke="#999"/>
+<line x1="536" y1="285" x2="536" y2="263.9" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="562" y1="285" x2="562" y2="297.7" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="588" y1="285" x2="588" y2="276.6" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="614" y1="285" x2="614" y2="290.7" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="640" y1="285" x2="640" y2="281.1" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="666" y1="285" x2="666" y2="287.7" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="692" y1="285" x2="692" y2="283.1" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="718" y1="285" x2="718" y2="286.3" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="744" y1="285" x2="744" y2="284.1" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="770" y1="285" x2="770" y2="285.6" stroke="#7b1fa2" stroke-width="6"/>
+<text x="536" y="313" font-size="10" fill="#666" text-anchor="middle">1</text><text x="770" y="313" font-size="10" fill="#666" text-anchor="middle">10</text>
+<text x="10" y="367" font-size="13" font-weight="700">ARMA(1,1): α = 0.7, θ = 0.4</text>
+<line x1="200" y1="375" x2="490" y2="375" stroke="#999"/>
+<line x1="226" y1="375" x2="226" y2="338.2" stroke="#1976d2" stroke-width="6"/>
+<line x1="252" y1="375" x2="252" y2="349.2" stroke="#1976d2" stroke-width="6"/>
+<line x1="278" y1="375" x2="278" y2="356.9" stroke="#1976d2" stroke-width="6"/>
+<line x1="304" y1="375" x2="304" y2="362.4" stroke="#1976d2" stroke-width="6"/>
+<line x1="330" y1="375" x2="330" y2="366.2" stroke="#1976d2" stroke-width="6"/>
+<line x1="356" y1="375" x2="356" y2="368.8" stroke="#1976d2" stroke-width="6"/>
+<line x1="382" y1="375" x2="382" y2="370.7" stroke="#1976d2" stroke-width="6"/>
+<line x1="408" y1="375" x2="408" y2="372.0" stroke="#1976d2" stroke-width="6"/>
+<line x1="434" y1="375" x2="434" y2="372.9" stroke="#1976d2" stroke-width="6"/>
+<line x1="460" y1="375" x2="460" y2="373.5" stroke="#1976d2" stroke-width="6"/>
+<text x="226" y="403" font-size="10" fill="#666" text-anchor="middle">1</text><text x="460" y="403" font-size="10" fill="#666" text-anchor="middle">10</text>
+<line x1="510" y1="375" x2="800" y2="375" stroke="#999"/>
+<line x1="536" y1="375" x2="536" y2="338.2" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="562" y1="375" x2="562" y2="388.2" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="588" y1="375" x2="588" y2="369.8" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="614" y1="375" x2="614" y2="377.1" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="640" y1="375" x2="640" y2="374.2" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="666" y1="375" x2="666" y2="375.3" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="692" y1="375" x2="692" y2="374.9" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="718" y1="375" x2="718" y2="375.1" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="744" y1="375" x2="744" y2="375.0" stroke="#7b1fa2" stroke-width="6"/>
+<line x1="770" y1="375" x2="770" y2="375.0" stroke="#7b1fa2" stroke-width="6"/>
+<text x="536" y="403" font-size="10" fill="#666" text-anchor="middle">1</text><text x="770" y="403" font-size="10" fill="#666" text-anchor="middle">10</text>
+</svg>
+<p>My plot shows the <b>theoretical</b> patterns (no sampling noise): AR ⟹ PACF stops at p; MA ⟹ ACF stops at q; ARMA(1,1) ⟹ both decay.</p>
+
+<h3 id="l3-6">6. Estimating an AR model</h3>
+<h4>Moments</h4>
+<p>1st moment: mean E(X). 2nd: variance E(X²) − E(X)², covariance, autocovariance, ACF. 3rd: skewness. 4th: kurtosis. <b>Method of moments (MOM):</b> set sample moments = theoretical moments and solve for the parameters.</p>
+<div class="formula"><span class="tag">🧮 MOM for AR(1) (mean 0)</span>
+<div class="eq">γ(1)/γ(0) = α &nbsp;⟹&nbsp; α̂ = γ̂(1)/γ̂(0) = sample ACF at lag 1</div></div>
+<div class="formula"><span class="tag">🧮 Yule–Walker equations — MOM for AR(p) (p + 1 equations)</span>
+<div class="eq">γ(k) = α<sub>1</sub>γ(k−1) + α<sub>2</sub>γ(k−2) + … + α<sub>p</sub>γ(k−p), &nbsp; k = 1, …, p &nbsp; (γ(−j) = γ(j))</div>
+<div class="eq">σ² = γ(0) − α<sub>1</sub>γ(1) − … − α<sub>p</sub>γ(p)</div>
+<div class="eq">matrix form: Γ<sub>p</sub>α = γ<sub>p</sub> &nbsp;⟹&nbsp; α̂ = Γ̂<sub>p</sub><sup>−1</sup>γ̂<sub>p</sub></div></div>
+<div class="formula"><span class="tag">🧮 Maximum likelihood (used by Box–Jenkins)</span>
+<div class="eq">L(α, σ²) = f(x<sub>1</sub>, …, x<sub>n</sub> | α, σ²) → maximise (in practice log L); see <a href="#r2">Reading 2</a></div></div>
+<table>
+<tr><th></th><th>Yule–Walker</th><th>MLE</th></tr>
+<tr><td>Uses</td><td>sample autocovariances (moments)</td><td>the whole likelihood of the data</td></tr>
+<tr><td>Models</td><td>AR only (for MA the equations are non-linear and inefficient)</td><td>almost any (AR, MA, ARMA, GARCH …)</td></tr>
+<tr><td>Computation</td><td>a linear system — easy</td><td>numerical optimisation</td></tr>
+<tr><td>Precision</td><td colspan="2">For pure AR, both (and OLS) are asymptotically equally efficient; they differ in small samples and near the unit circle, where YW is biased toward 0.</td></tr>
+</table>
+
+<h3 id="l3-7">7. Application — a simulated AR(2)</h3>
+<p>Simulate n = 1000 from α<sub>1</sub> = 0.3, α<sub>2</sub> = 0.1, scale = 0.032 (that is the <b>SD</b> of W). Fit ARIMA(2,0,0) with no constant.</p>
+<div class="figrow">
+<figure class="fig"><img src="img/m4/l3_sim_ar2.jpg" alt="sim AR2"><figcaption>Lesson Figure 6 — the simulated series.</figcaption></figure>
+<figure class="fig"><img src="img/m4/l3_qq.jpg" alt="QQ"><figcaption>Lesson Figure 10 — residual QQ plot: on the line ⟹ normal.</figcaption></figure>
+</div>
+<figure class="fig"><img src="img/m4/l3_sim_acf_pacf.jpg" alt="sim ACF PACF"><figcaption>Lesson Figure 7 — ACF decays (0.36, 0.21, 0.12 …); PACF significant at lags 1–2, then stops ⟹ AR(2).</figcaption></figure>
+<table>
+<tr><th>Estimator (my check)</th><th>α̂<sub>1</sub></th><th>α̂<sub>2</sub></th><th>σ̂</th></tr>
+<tr><td>True</td><td>0.30</td><td>0.10</td><td>0.032</td></tr>
+<tr><td>MLE — ARIMA(2,0,0)</td><td>0.3289 (se 0.033, z 10.0)</td><td>0.0966 (se 0.033, z 2.96)</td><td>√0.00103 = 0.0321</td></tr>
+<tr><td>Yule–Walker</td><td>0.3260</td><td>0.0956</td><td>0.0320</td></tr>
+<tr><td>OLS on two lags</td><td>0.3289</td><td>0.0966</td><td>—</td></tr>
+</table>
+<ul>
+<li>Diagnostics: Ljung–Box(1) p = 0.89, my Ljung–Box(10) p = 0.77; Jarque–Bera p = 0.93; skew −0.03, kurtosis 2.98 ⟹ residuals ≈ normal white noise.</li>
+</ul>
+<div class="figrow">
+<figure class="fig"><img src="img/m4/l3_std_resid.jpg" alt="std residuals"><figcaption>Lesson Figure 9 — standardized residuals: flat band around 0.</figcaption></figure>
+<figure class="fig"><img src="img/m4/l3_fitted.jpg" alt="fitted"><figcaption>Lesson Figure 11 — data (blue) vs fitted (orange): the fit explains only ~14% of the variance.</figcaption></figure>
+</div>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>"σ² = 0.032"</b> in the Figure 6 title: <code>scale</code> is the <b>standard deviation</b>, so σ = 0.032 and σ² = 0.001024 — exactly what the fit reports (sigma2 ≈ 0.0010).</li>
+<li>Several formulas write <b>α<sub>t</sub></b> (with subscript t) — the coefficient is a constant α.</li>
+<li>PACF of AR(1) is written "α for |h| ≤ 1": φ<sub>00</sub> = 1 by definition; it's φ<sub>11</sub> = α.</li>
+<li>Infinite-AR derivation: the first line ends with "− W<sub>t</sub>" — it should be <b>+ W<sub>t</sub></b> (as in the final line).</li>
+<li><b>Small samples blur the cut-offs:</b> for the AR(2) (0.6, 0.3) with n = 100, the sample PACF at lag 2 is only 0.128 (band ±0.196) — <i>not</i> significant — and the sample ACF(1) is 0.61 vs the theoretical <b>0.857</b>. The MA(2) sample likewise shows ACF lag 2 ≈ 0.07 (theory 0.21) and a significant lag 3. Read the rule on large samples or on theory, not on 100 points.</li>
+<li>"Yule–Walker estimates have larger variance than MLE when the sample is larger" — for <b>pure AR</b> models they are asymptotically equivalent; YW's weakness shows in <b>small</b> samples and near the unit circle.</li>
+<li>Figure 11: "black line" — the data line is <b>blue</b>; the fit doesn't capture a "trend" (there is none), only the predictable part (~14% of variance).</li>
+</ul></div>
+
+<details class="code" id="code-l3"><summary>💻 Lesson 3 — full lab code &amp; outputs (+ YW vs OLS vs MLE)</summary>
+<div class="cell">[4]–[5] Libraries and data</div>
+<pre>import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import pylab
+import statsmodels.api as sm
+from statsmodels.tsa.arima.model import ARIMA
+from statsmodels.tsa.arima_process import arma_generate_sample
+
+plt.rcParams[&quot;figure.figsize&quot;] = (16, 9) # Figure size and width
+
+m4_data = pd.read_csv(&quot;M4. goog_eur_10.csv&quot;)
+dxyr_data = pd.read_csv(&quot;M4. dxy_r_data.csv&quot;)
+m4_data[&quot;Date2&quot;] = pd.to_datetime(m4_data[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+dxyr_data[&quot;Date2&quot;] = pd.to_datetime(dxyr_data[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+goog = m4_data.loc[:, [&quot;Date2&quot;, &quot;GOOGLE&quot;]].set_index(&quot;Date2&quot;)
+ust10 = m4_data.loc[:, [&quot;Date2&quot;, &quot;UST10Y&quot;]].set_index(&quot;Date2&quot;)
+dxy = dxyr_data[[&quot;Date2&quot;, &quot;DXY_R&quot;]].set_index(&quot;Date2&quot;)</pre>
+<div class="cell">[16] Figure 1 — simulated AR(1) with α = 0.4 and α = −0.4</div>
+<pre># arma_generate_sample wants the AR polynomial 1 − α1·B − … , hence the minus signs
+np.random.seed(12345)
+maparams = np.r_[1, np.array([0.0])]
+arparams = np.r_[1, -np.array([0.4])]
+arparams_neg = np.r_[1, -np.array([-0.4])]
+ar1_p4 = arma_generate_sample(arparams, maparams, 100) # AR(1): alpha=0.4
+ar1_n4 = arma_generate_sample(arparams_neg, maparams, 100) # AR(1): alpha=-0.4
+
+plt.figure(figsize=(16, 5))
+ax1 = plt.subplot(121)
+plt.plot(ar1_p4)
+plt.title(&quot;AR(1): $\\alpha=0.4$&quot;)
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;X&quot;)
+
+ax2 = plt.subplot(122)
+ax2.plot(ar1_n4)
+plt.title(&quot;AR(1): $\\alpha=-0.4$&quot;)
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;X&quot;)
+plt.plot()</pre>
+<pre class="out">[]
+[figure]</pre>
+<div class="cell">[19] Figure 2 — ACF and PACF of the AR(1), α = 0.4</div>
+<pre>fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 5))
+sm.graphics.tsa.plot_acf(ar1_p4, title=&quot;ACF of AR(1): $\\alpha=0.4$&quot;, lags=20, ax=ax1)
+sm.graphics.tsa.plot_pacf(ar1_p4, title=&quot;PACF of AR(1): $\\alpha=0.4$&quot;, lags=20, ax=ax2)
+plt.show()</pre>
+<pre class="out">FutureWarning: The default method &#x27;yw&#x27; can produce PACF values outside of the [-1,1] interval ...
+[figure]</pre>
+<div class="cell">[22] Figure 3 — AR(2) with α1 = 0.6, α2 = 0.3: series, ACF, PACF</div>
+<pre>np.random.seed(77777)
+arparams1 = np.r_[1, -np.array([0.6, 0.3])]
+maparams1 = np.r_[1, np.array([0.0, 0.0])]
+ar2 = arma_generate_sample(arparams1, maparams1, 100)
+
+plt.figure(figsize=(16, 4))
+plt.plot(ar2)
+plt.title(&quot;AR(2): $\\alpha_1=0.6$, $\\alpha_2=0.3$&quot;)
+plt.ylabel(&quot;X&quot;)
+plt.show()
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 5))
+sm.graphics.tsa.plot_acf(
+    ar2, title=&quot;ACF of AR(2): $\\alpha_1=0.6$, $\\alpha_2=0.3$&quot;, lags=20, ax=ax1
+)
+sm.graphics.tsa.plot_pacf(
+    ar2, title=&quot;PACF of AR(2): $\\alpha_1=0.6$, $\\alpha_2=0.3$&quot;, lags=20, ax=ax2
+)
+plt.show()</pre>
+<pre class="out">[figure] [figure]</pre>
+<div class="cell">[29] Figure 4 — ACF/PACF of AR(2) vs MA(2)</div>
+<pre>np.random.seed(77777)
+arparams2 = np.r_[1, -np.array([0.0, 0.0])]
+maparams2 = np.r_[1, np.array([0.6, 0.3])]
+ma2 = arma_generate_sample(arparams2, maparams2, 100)
+
+fig, ((ax1, ax2), (ax3, ax4)) = plt.subplots(2, 2)
+sm.graphics.tsa.plot_acf(
+    ar2, title=&quot;ACF of AR(2): $\\alpha_1=0.6$, $\\alpha_2=0.3$&quot;, lags=20, ax=ax1
+)
+sm.graphics.tsa.plot_pacf(
+    ar2, title=&quot;PACF of AR(2): $\\alpha_1=0.6$, $\\alpha_2=0.3$&quot;, lags=20, ax=ax2
+)
+sm.graphics.tsa.plot_acf(
+    ma2, title=&quot;ACF of MA(2): $\\theta_1=0.6$, $\\theta_2=0.3$&quot;, lags=20, ax=ax3
+)
+sm.graphics.tsa.plot_pacf(
+    ma2, title=&quot;PACF of MA(2): $\\theta_1=0.6$, $\\theta_2=0.3$&quot;, lags=20, ax=ax4
+)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[45] Figure 6 — simulated AR(2): α1 = 0.3, α2 = 0.1, n = 1000</div>
+<pre>np.random.seed(123)
+nobs = 1000
+arparams3 = np.r_[1, -np.array([0.3, 0.1])]
+maparams3 = np.r_[1, np.array([0.0, 0.0])]
+sim0 = arma_generate_sample(
+    arparams3, maparams3, nobs, scale=0.032
+) # scale=standard deviation
+
+plt.plot(sim0)
+plt.title(&quot;AR(2): $\\alpha_1=0.3$, $\\alpha_2=0.1$, $\\sigma^2=0.032$&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[47] Figure 7 — ACF and PACF of the simulated AR(2)</div>
+<pre>fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 5))
+sm.graphics.tsa.plot_acf(
+    sim0, title=&quot;ACF of AR(2): $\\alpha_1=0.3$, $\\alpha_2=0.1$&quot;, lags=20, ax=ax1
+)
+sm.graphics.tsa.plot_pacf(
+    sim0, title=&quot;PACF of AR(2): $\\alpha_1=0.3$, $\\alpha_2=0.1$&quot;, lags=20, ax=ax2
+)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[50] Figure 8 — fit AR(2) by maximum likelihood (no constant)</div>
+<pre>sim0_fit = ARIMA(sim0, order=(2, 0, 0), trend=&quot;n&quot;).fit()
+print(sim0_fit.summary())</pre>
+<pre class="out">Dep. Variable: y   No. Observations: 1000   Model: ARIMA(2, 0, 0)   Log Likelihood 2021.897
+AIC -4037.795   BIC -4023.072   HQIC -4032.199   Covariance Type: opg
+                 coef    std err          z      P&gt;|z|      [0.025      0.975]
+ar.L1          0.3289      0.033      9.995      0.000       0.264       0.393
+ar.L2          0.0966      0.033      2.960      0.003       0.033       0.161
+sigma2         0.0010   4.62e-05     22.217      0.000       0.001       0.001
+Ljung-Box (L1) (Q): 0.02   Prob(Q): 0.89   Jarque-Bera (JB): 0.14   Prob(JB): 0.93
+Heteroskedasticity (H): 1.00   Prob(H): 0.98   Skew: -0.03   Kurtosis: 2.98</pre>
+<div class="cell">[53] Figure 9 — standardized residuals</div>
+<pre>sim0_fit_res = sim0_fit.resid
+sim0_fit_res_sta = sim0_fit_res / np.std(sim0_fit_res, ddof=1)
+plt.plot(sim0_fit_res_sta)
+plt.ylabel(&quot;Standardized Residuals&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[56] Figure 10 — QQ plot of the residuals</div>
+<pre>f = sm.qqplot(sim0_fit_res, line=&quot;q&quot;, fit=True)
+f.set_size_inches(10, 7)
+pylab.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[59] Figure 11 — simulated vs fitted</div>
+<pre>plt.plot(sim0)
+sim0_ar2_fit = sim0 - sim0_fit_res
+plt.plot(sim0_ar2_fit)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">My check — sample vs theory, and three estimators of the same AR(2)</div>
+<pre>from statsmodels.tsa.stattools import acf, pacf
+from statsmodels.regression.linear_model import yule_walker
+from statsmodels.stats.diagnostic import acorr_ljungbox
+from scipy import stats
+print(&quot;AR(1) α=0.4 sample: acf1&quot;, round(acf(ar1_p4, nlags=1)[1], 3), &quot;pacf1&quot;, round(pacf(ar1_p4, nlags=1)[1], 3))
+print(&quot;roots of 1 − 0.6B − 0.3B²:&quot;, np.roots([-0.3, -0.6, 1]).round(3), &quot;| sample PACF lags 1-3 of ar2:&quot;, pacf(ar2, nlags=3)[1:].round(3))
+print(&quot;theory AR(2) ρ1 = α1/(1−α2) =&quot;, round(0.6 / 0.7, 3), &quot; ρ2 = α1ρ1 + α2 =&quot;, round(0.6 * 0.6 / 0.7 + 0.3, 3))
+yw, s = yule_walker(sim0, order=2, method=&quot;mle&quot;); print(&quot;Yule-Walker&quot;, yw.round(4), &quot;sigma&quot;, round(s, 4))
+X = np.column_stack([sim0[1:-1], sim0[:-2]]); o = sm.OLS(sim0[2:], X).fit(); print(&quot;OLS&quot;, o.params.round(4), &quot;se&quot;, o.bse.round(4))
+print(&quot;MLE&quot;, sim0_fit.params.round(5), &quot;se&quot;, sim0_fit.bse.round(4))
+print(&quot;Ljung-Box(10) on residuals&quot;, acorr_ljungbox(sim0_fit.resid, lags=[10]).values.round(3), &quot;JB p&quot;, round(stats.jarque_bera(sim0_fit.resid).pvalue, 3))
+print(&quot;share of variance explained by the fit&quot;, round(1 - np.var(sim0_fit.resid) / np.var(sim0), 3))</pre>
+<pre class="out">AR(1) α=0.4 sample: acf1 0.529 pacf1 0.535
+roots of 1 − 0.6B − 0.3B²: [-3.082  1.082] | sample PACF lags 1-3 of ar2: [ 0.615  0.128 -0.159]
+theory AR(2) ρ1 = α1/(1−α2) = 0.857  ρ2 = α1ρ1 + α2 = 0.814
+Yule-Walker [0.326  0.0956] sigma 0.032
+OLS [0.3289 0.0966] se [0.0315 0.0315]
+MLE [0.32887 0.09661 0.00103] se [0.0329 0.0326 0.    ]
+Ljung-Box(10) on residuals [[6.477 0.774]] JB p 0.93
+share of variance explained by the fit 0.138</pre>
+</details>
+
+<div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — ARIMA Model</h2>
+  <div class="kw">⏱ 60 min • 🔑 ARMA(p,q) • ARIMA(p,d,q) • Causality • Invertibility • Principle of parsimony • AIC • BIC • Box–Jenkins method • Ljung–Box test • Forecast intervals</div>
+</div>
+
+<h3 id="l4-1">1. ARMA(p, q)</h3>
+<div class="formula"><span class="tag">🧮 Definition (X<sub>t</sub> stationary)</span>
+<div class="eq">X<sub>t</sub> = α<sub>1</sub>X<sub>t−1</sub> + … + α<sub>p</sub>X<sub>t−p</sub> + W<sub>t</sub> + θ<sub>1</sub>W<sub>t−1</sub> + … + θ<sub>q</sub>W<sub>t−q</sub>, &nbsp; α<sub>p</sub> ≠ 0, θ<sub>q</sub> ≠ 0</div>
+<div class="eq">α(B)X<sub>t</sub> = θ(B)W<sub>t</sub>, &nbsp; α(B) = 1 − α<sub>1</sub>B − … − α<sub>p</sub>B<sup>p</sup>, &nbsp; θ(B) = 1 + θ<sub>1</sub>B + … + θ<sub>q</sub>B<sup>q</sup></div>
+<div class="eq">q = 0 ⟹ AR(p); &nbsp; p = 0 ⟹ MA(q)</div></div>
+<ul>
+<li>Roots of <b>α(B) = 0</b> all |B| &gt; 1 ⟹ <b>causal</b> (stationary): X<sub>t</sub> depends only on past and present shocks, never future ones.</li>
+<li>Roots of <b>θ(B) = 0</b> all |B| &gt; 1 ⟹ <b>invertible</b>: W<sub>t</sub> can be written as an infinite AR in past X's.</li>
+</ul>
+
+<h3 id="l4-2">2. Principle of parsimony — a worked example</h3>
+<div class="formula"><span class="tag">🧮 An ARMA(2,2) that is really ARMA(1,1)</span>
+<div class="eq">X<sub>t</sub> = 0.2X<sub>t−1</sub> + 0.35X<sub>t−2</sub> + W<sub>t</sub> + W<sub>t−1</sub> + 0.25W<sub>t−2</sub></div>
+<div class="eq">(1 − 0.2B − 0.35B²)X<sub>t</sub> = (1 + B + 0.25B²)W<sub>t</sub></div>
+<div class="eq">(1 − 0.7B)(1 + 0.5B)X<sub>t</sub> = (1 + 0.5B)²W<sub>t</sub> &nbsp;— check: (1 − 0.7B)(1 + 0.5B) = 1 − 0.2B − 0.35B² ✓</div>
+<div class="eq">cancel the common factor (1 + 0.5B) ⟹ <b>(1 − 0.7B)X<sub>t</sub> = (1 + 0.5B)W<sub>t</sub></b> = ARMA(1,1)</div></div>
+<p>Parsimony: among models that fit equally well, prefer the one with the <b>fewest parameters</b>. Common AR/MA factors mean the model is over-specified.</p>
+
+<h3 id="l4-3">3. ARIMA(p, d, q)</h3>
+<div class="formula"><span class="tag">🧮 X<sub>t</sub> is ARIMA(p,d,q) if ∇<sup>d</sup>X<sub>t</sub> = (1 − B)<sup>d</sup>X<sub>t</sub> is ARMA(p,q)</span>
+<div class="eq">α(B)(1 − B)<sup>d</sup>X<sub>t</sub> = θ(B)W<sub>t</sub></div></div>
+<p>"I" = <b>integrated</b>: differencing is built in, so ARIMA handles non-stationary (trending) series.</p>
+<table>
+<tr><th>Model</th><th>ARIMA form</th></tr>
+<tr><td>White noise</td><td>ARIMA(0,0,0)</td></tr>
+<tr><td>Random walk</td><td>ARIMA(0,1,0), no constant</td></tr>
+<tr><td>Random walk with drift</td><td>ARIMA(0,1,0) + constant</td></tr>
+<tr><td>AR(p)</td><td>ARIMA(p,0,0)</td></tr>
+<tr><td>MA(q)</td><td>ARIMA(0,0,q)</td></tr>
+</table>
+
+<h3 id="l4-4">4. Choosing between models: AIC and BIC</h3>
+<div class="formula"><span class="tag">🧮 Information criteria (lower = better)</span>
+<div class="eq">AIC = −2 ln L + 2k, &nbsp; BIC (= SIC) = −2 ln L + k ln n &nbsp; (k = number of parameters)</div>
+<div class="eq">ARMA version (Reading 3): AIC = ln σ̃² + 2(p+q)/n, &nbsp; BIC = ln σ̃² + (p+q) ln n / n</div></div>
+<ul>
+<li>Both reward fit and penalise parameters; BIC's penalty (ln n per parameter, vs 2) is heavier once n ≥ 8 ⟹ BIC picks <b>smaller</b> models.</li>
+<li>Usually they agree; if not, report both. The lab uses AIC.</li>
+</ul>
+
+<h3 id="l4-5">5. The Box–Jenkins method</h3>
+<svg class="dg" viewBox="0 0 860 170" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="m43" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1a4b8c"/></marker></defs>
+  <text x="430" y="20" text-anchor="middle" font-size="16" fill="#1a4b8c" font-weight="700">My diagram — Box–Jenkins loop</text>
+  <g font-size="12.5" text-anchor="middle">
+  <rect x="10" y="40" width="190" height="90" rx="10" fill="#e3f0fb" stroke="#1976d2"/><text x="105" y="62" font-weight="700">1. Identification</text><text x="105" y="80">plot, log/difference → d</text><text x="105" y="96">ACF/PACF → p, q</text><text x="105" y="112">candidate list</text>
+  <rect x="230" y="40" width="190" height="90" rx="10" fill="#fff8dc" stroke="#e8a317"/><text x="325" y="62" font-weight="700">2. Estimation</text><text x="325" y="80">maximum likelihood</text><text x="325" y="96">compare AIC / BIC</text><text x="325" y="112">(auto_arima)</text>
+  <rect x="450" y="40" width="190" height="90" rx="10" fill="#fde7ee" stroke="#c2185b"/><text x="545" y="62" font-weight="700">3. Diagnostics</text><text x="545" y="80">residual plot, QQ</text><text x="545" y="96">residual ACF</text><text x="545" y="112">Ljung–Box</text>
+  <rect x="670" y="40" width="180" height="90" rx="10" fill="#e9f6ea" stroke="#2e7d32"/><text x="760" y="62" font-weight="700">4. Forecast</text><text x="760" y="80">point forecast</text><text x="760" y="96">80% / 95% intervals</text>
+  <line x1="200" y1="85" x2="227" y2="85" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m43)"/>
+  <line x1="420" y1="85" x2="447" y2="85" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m43)"/>
+  <line x1="640" y1="85" x2="667" y2="85" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m43)"/>
+  <path d="M545,130 Q545,165 300,160 Q105,160 105,133" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#m43)"/>
+  <text x="330" y="155" fill="#c62828">residuals not white noise ⟹ back to identification</text>
+  </g>
+</svg>
+<div class="box def"><span class="tag">📌 Ljung–Box test</span>Tests whether the first h residual autocorrelations are <b>jointly</b> zero, for h = 1, 2, …, n (one test per group).<br>Q = n(n + 2) Σ<sub>k=1..h</sub> ρ̂<sub>k</sub>²/(n − k) ~ χ²<sub>h − (p+q)</sub>. &nbsp; H₀: residuals independent (no autocorrelation); H₁: some autocorrelation. p &gt; 0.05 ⟹ can't reject H₀ ⟹ residuals look like white noise.</div>
+
+<h3 id="l4-6">6. Application — Google, 2016–2021</h3>
+<div class="figrow">
+<figure class="fig"><img src="img/m4/l4_goog_price.jpg" alt="Google price"><figcaption>Lesson Figure 2a — price: strong uptrend.</figcaption></figure>
+<figure class="fig"><img src="img/m4/l4_goog_diff.jpg" alt="Google diff"><figcaption>Lesson Figure 3 — first difference: mean 0 but variance grows.</figcaption></figure>
+</div>
+<figure class="fig"><img src="img/m4/l4_goog_acf_pacf50.jpg" alt="ACF PACF 50"><figcaption>Lesson Figure 2b — ACF decays very slowly (0.84 even at lag 50); PACF ≈ 1 at lag 1 ⟹ difference it.</figcaption></figure>
+<div class="figrow">
+<figure class="fig"><img src="img/m4/l4_goog_logdiff.jpg" alt="log diff"><figcaption>Lesson Figure 4 — ∇ln(price) ≈ daily return: steadier variance (still bursts in 2020).</figcaption></figure>
+<figure class="fig"><img src="img/m4/l4_logdiff_acf_pacf.jpg" alt="log diff ACF PACF"><figcaption>Lesson Figure 5 — ACF/PACF of log returns: lag 1 ≈ −0.12, plus lags 6–9, 16.</figcaption></figure>
+</div>
+<h4>Identification + estimation with <code>auto_arima</code> on ln(price)</h4>
+<table>
+<tr><th>Model (d = 1)</th><th>AIC, no intercept</th><th>AIC, with intercept</th></tr>
+<tr><td>(0,1,0)</td><td>−8091.97</td><td>−8094.61</td></tr>
+<tr><td><b>(1,1,0)</b></td><td>−8109.12</td><td><b>−8112.96 ✓ best</b></td></tr>
+<tr><td>(0,1,1)</td><td>−8108.30</td><td>−8112.24</td></tr>
+<tr><td>(2,1,0)</td><td>−8107.51</td><td>−8111.19</td></tr>
+<tr><td>(1,1,1)</td><td>−8107.47</td><td>−8111.18</td></tr>
+<tr><td>(2,1,1)</td><td>−8105.50</td><td>−8109.17</td></tr>
+</table>
+<div class="formula"><span class="tag">🧮 Fitted ARIMA(1,1,0) with drift — r<sub>t</sub> = ∇ln P<sub>t</sub></span>
+<div class="eq">r<sub>t</sub> = 0.0010 − 0.1160·r<sub>t−1</sub> + W<sub>t</sub>, &nbsp; σ̂² = 0.00026 (σ̂ ≈ 1.6% a day)</div>
+<div class="eq">intercept z = 2.39 (p 0.017); &nbsp; AR(1) z = −7.50; &nbsp; implied mean return c/(1 − α) = 0.00091/day ≈ 23% a year</div></div>
+<p>Negative α: a mild <b>reversal</b> of yesterday's move.</p>
+<h4>Diagnostics</h4>
+<div class="split">
+<figure class="fig"><img src="img/m4/l4_diagnostics.jpg" alt="diagnostics"><figcaption>Lesson Figure 8 — standardized residuals (calm then stormy periods), histogram vs N(0,1), QQ plot with <b>fat tails</b>, residual correlogram (lags 6–9 poke out).</figcaption></figure>
+<div>
+<figure class="fig"><img src="img/m4/l4_ljungbox.jpg" alt="Ljung-Box"><figcaption>Ljung–Box p-values by lag: above 0.05 only for small lags.</figcaption></figure>
+<ul>
+<li>Summary output: Jarque–Bera 2010 (p ≈ 0), kurtosis 8.62, skew −0.35 ⟹ <b>not normal</b>.</li>
+<li>Heteroskedasticity H = 2.98 (p ≈ 0) and my ARCH-LM p ≈ 0 ⟹ <b>volatility clustering</b> → GARCH, Module 5.</li>
+<li>My Ljung–Box p-values, lags 1–12: 0.96, 0.90, 0.96, 0.87, 0.85, 0.12, then ≈ 0 from lag 7 ⟹ leftover autocorrelation at weekly-ish lags.</li>
+</ul></div>
+</div>
+<h4>Forecast</h4>
+<figure class="fig"><img src="img/m4/l4_forecast.jpg" alt="forecast"><figcaption>Lesson Figure 9 — 100-day forecast with 80% (dark) and 95% (light) bands, back-transformed with exp().</figcaption></figure>
+<div class="sticky blue"><b>My checks on the forecast.</b> Last price $2920. Day-100 point forecast exp(mean of log) = <b>$3199</b> (this is the <i>median</i>; the lognormal mean would be $3234). Day-100 <b>80% band $2654 – $3857</b>; 95% band $2403 – $4259. The band fans out like √h because the model is a random walk in logs. <br><b>Out-of-sample test:</b> parameters fitted on all but the last 250 days, then one-step-ahead forecasts of daily returns: RMSE 1.5012% for ARIMA(1,1,0) vs 1.4991% for simply forecasting 0. The AR term earns its AIC points <b>in-sample only</b> — consistent with weak-form market efficiency.</div>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>80% interval:</b> the lesson says "80% chance between 2400 and 3600 over the next 100 days". At day 100 the 80% band is about <b>2650 – 3860</b>; 2400 is the lower end of the <b>95%</b> band. And it is a band for each day, not a guarantee for the whole path.</li>
+<li>Section title "5.3 Forecast of ARIMA(0,1,1)" — the model is <b>ARIMA(1,1,0)</b>.</li>
+<li>θ(B) is printed as "… + θ<sub>p</sub>B<sup>q</sup>" — should be θ<sub>q</sub>B<sup>q</sup>.</li>
+<li>The general ARIMA equation omits the constant; the fitted model has one (the drift).</li>
+<li>"AIC is preferred when the sample is small" — for small samples the usual advice is the corrected <b>AICc</b>; in large samples BIC is consistent (picks the true order if it's in the list), AIC tends to over-fit.</li>
+<li><code>with_intercept=False</code> but the stepwise search still tries intercept models (pmdarima's default is "auto") — the winner has an intercept.</li>
+<li>AIC differences of &lt; 1 (−8112.96 vs −8112.24 for (0,1,1)) are negligible: ARIMA(1,1,0) and ARIMA(0,1,1) are practically tied (they're nearly the same model when the coefficient is ≈ −0.1).</li>
+<li>"Box–Jenkins uses maximum likelihood and back-testing to estimate" — the estimation is ML; "backcasting" (not back-testing) is an old way to get starting values.</li>
+<li>Exponentiating a log-forecast gives the <b>median</b> price, not the mean.</li>
+<li>The lesson reads the Ljung–Box chart as "lags ≤ 5 fine, from lag 6 problems"; with the df adjustment the plot's x-axis is shifted — in my plain check the break is after lag 6.</li>
+</ul></div>
+<div class="sticky blue"><b>Module wrap-up.</b> Plot → make stationary (log, difference) → ACF/PACF to guess p, q → fit by MLE, compare AIC/BIC → check that residuals are white noise (Ljung–Box) → forecast with intervals. Here the mean dynamics are weak; the obvious leftover is <b>changing volatility</b> — the subject of Module 5 (GARCH). A Shiny app in the module lets you transform Google prices and fit ARIMA models interactively.</div>
+
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — full lab code &amp; outputs (+ forecast band, ARCH test, out-of-sample check)</summary>
+<div class="cell">[4]–[5] Libraries and data</div>
+<pre>import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+from pmdarima.arima import auto_arima
+from statsmodels.tsa.statespace.sarimax import SARIMAX
+
+plt.rcParams[&quot;figure.figsize&quot;] = (16, 9) # Figure size and width
+
+m4_data = pd.read_csv(&quot;M4. goog_eur_10.csv&quot;)
+dxyr_data = pd.read_csv(&quot;M4. dxy_r_data.csv&quot;)
+m4_data[&quot;Date2&quot;] = pd.to_datetime(m4_data[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+dxyr_data[&quot;Date2&quot;] = pd.to_datetime(dxyr_data[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+goog = m4_data.loc[:, [&quot;Date2&quot;, &quot;GOOGLE&quot;]].set_index(&quot;Date2&quot;)
+ust10 = m4_data.loc[:, [&quot;Date2&quot;, &quot;UST10Y&quot;]].set_index(&quot;Date2&quot;)
+dxy = dxyr_data[[&quot;Date2&quot;, &quot;DXY_R&quot;]].set_index(&quot;Date2&quot;)</pre>
+<div class="cell">[30] Figure 2 — Google price, ACF and PACF (50 lags)</div>
+<pre>plt.plot(goog)
+plt.xlabel(&quot;Year&quot;)
+plt.ylabel(&quot;Google Stock Price&quot;)
+plt.show()
+
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 5))
+sm.graphics.tsa.plot_acf(goog, title=&quot;Google stock ACF&quot;, lags=50, ax=ax1)
+sm.graphics.tsa.plot_pacf(goog, title=&quot;Google stock PACF&quot;, lags=50, ax=ax2)
+plt.show()</pre>
+<pre class="out">[figure] [figure]</pre>
+<div class="cell">[33] Figure 3 — first difference</div>
+<pre>plt.plot(goog.diff().dropna())
+plt.ylabel(&quot;First Difference of Google Stock&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[36] Figure 4 — first difference of log price (≈ daily return)</div>
+<pre>plt.plot(np.log(goog).diff().dropna())
+plt.ylabel(&quot;First Difference of Log of Google Stock&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[39] Figure 5 — ACF and PACF of the log-differences</div>
+<pre>fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 5))
+sm.graphics.tsa.plot_acf(
+    np.log(goog).diff().dropna(),
+    title=&quot;First Difference of Logged Google stock ACF&quot;,
+    lags=30,
+    ax=ax1,
+)
+sm.graphics.tsa.plot_pacf(
+    np.log(goog).diff().dropna(),
+    title=&quot;First Difference of Logged Google stock PACF&quot;,
+    lags=30,
+    ax=ax2,
+)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[42] Figure 6 — auto_arima stepwise search on log price</div>
+<pre>mod_can_auto = auto_arima(
+    np.log(goog).dropna(), # stepwise=False,
+    start_p=0,
+    start_d=0,
+    start_q=0,
+    max_p=3,
+    max_d=3,
+    max_q=3,
+    trace=True,
+    with_intercept=False,
+    return_valid_fits=True,
+)</pre>
+<pre class="out">Performing stepwise search to minimize aic
+ ARIMA(0,1,0)(0,0,0)[0]             : AIC=-8091.969, Time=0.10 sec
+ ARIMA(1,1,0)(0,0,0)[0]             : AIC=-8109.119, Time=0.05 sec
+ ARIMA(0,1,1)(0,0,0)[0]             : AIC=-8108.303, Time=0.03 sec
+ ARIMA(2,1,0)(0,0,0)[0]             : AIC=-8107.506, Time=0.15 sec
+ ARIMA(1,1,1)(0,0,0)[0]             : AIC=-8107.472, Time=0.04 sec
+ ARIMA(2,1,1)(0,0,0)[0]             : AIC=-8105.502, Time=0.04 sec
+ ARIMA(1,1,0)(0,0,0)[0] intercept   : AIC=-8112.960, Time=0.04 sec
+ ARIMA(0,1,0)(0,0,0)[0] intercept   : AIC=-8094.611, Time=0.06 sec
+ ARIMA(2,1,0)(0,0,0)[0] intercept   : AIC=-8111.185, Time=0.19 sec
+ ARIMA(1,1,1)(0,0,0)[0] intercept   : AIC=-8111.181, Time=0.07 sec
+ ARIMA(0,1,1)(0,0,0)[0] intercept   : AIC=-8112.242, Time=0.14 sec
+ ARIMA(2,1,1)(0,0,0)[0] intercept   : AIC=-8109.167, Time=0.17 sec
+
+Best model:  ARIMA(1,1,0)(0,0,0)[0] intercept
+Total fit time: 1.088 seconds</pre>
+<div class="cell">[45] Figure 7 — fit ARIMA(1,1,0) with drift by MLE</div>
+<pre>mod_can_a = SARIMAX(
+    np.log(goog), order=(1, 1, 0), trend=&quot;c&quot;).fit() # This is the best model in Python implementation
+print(mod_can_a.summary())</pre>
+<pre class="out">(L-BFGS-B optimiser log omitted)  CONVERGENCE: REL_REDUCTION_OF_F_&lt;=_FACTR*EPSMCH
+Dep. Variable: GOOGLE   No. Observations: 1505   Model: SARIMAX(1, 1, 0)   Log Likelihood 4059.480
+AIC -8112.960   BIC -8097.013   HQIC -8107.020   Covariance Type: opg
+                 coef    std err          z      P&gt;|z|      [0.025      0.975]
+intercept      0.0010      0.000      2.394      0.017       0.000       0.002
+ar.L1         -0.1160      0.015     -7.500      0.000      -0.146      -0.086
+sigma2         0.0003   5.19e-06     51.035      0.000       0.000       0.000
+Ljung-Box (L1) (Q): 0.00   Prob(Q): 0.96   Jarque-Bera (JB): 2009.96   Prob(JB): 0.00
+Heteroskedasticity (H): 2.98   Prob(H) (two-sided): 0.00   Skew: -0.35   Kurtosis: 8.62</pre>
+<div class="cell">[49] Figure 8 — built-in diagnostic plots</div>
+<pre>mod_can_a.plot_diagnostics()
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[50] Ljung-Box p-values by lag</div>
+<pre>lb_test = mod_can_a.test_serial_correlation(
+    method=&quot;ljungbox&quot;, df_adjust=True, lags=None
+)
+
+plt.figure(figsize=(14, 2))
+plt.plot(lb_test[0][1], linestyle=&quot;&quot;, marker=&quot;o&quot;)
+plt.axhline(y=0.05, color=&quot;blue&quot;, linestyle=&quot;--&quot;)
+plt.title(&quot;p-values for Ljung-Box statistic&quot;)
+plt.grid()
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[55] Figure 9 — 100-day forecast with 80% and 95% intervals</div>
+<pre>ffx = goog.copy()
+ffx.index = [i for i in range(len(ffx))] # Set numeric index
+ffx.plot(ylabel=&quot;Google Stock Price&quot;, title=&quot;Forecast from ARIMA(1,1,0)&quot;, color=&quot;k&quot;)
+
+forecast = mod_can_a.get_forecast(steps=100)
+forecast_mean = np.exp(forecast.predicted_mean) # mean of forecast data
+conf_int95 = forecast.conf_int(alpha=0.05) # 95% confidence interval
+conf_int80 = forecast.conf_int(alpha=0.2) # 80% confidence interval
+
+plt.plot(forecast_mean, c=&quot;b&quot;)
+plt.fill_between(
+    conf_int95.index,
+    np.exp(conf_int95[&quot;lower GOOGLE&quot;]),
+    np.exp(conf_int95[&quot;upper GOOGLE&quot;]),
+    color=&quot;b&quot;,
+    alpha=0.3,
+)
+plt.fill_between(
+    conf_int80.index,
+    np.exp(conf_int80[&quot;lower GOOGLE&quot;]),
+    np.exp(conf_int80[&quot;upper GOOGLE&quot;]),
+    color=&quot;b&quot;,
+    alpha=0.5,
+)
+plt.grid()
+plt.show()</pre>
+<pre class="out">FutureWarning: No supported index is available ... return get_prediction_index(
+[figure]</pre>
+<div class="cell">My check — drift, residual tests, the actual 100-day band, and an out-of-sample test</div>
+<pre>import warnings; warnings.filterwarnings(&quot;ignore&quot;)
+from statsmodels.stats.diagnostic import acorr_ljungbox, het_arch
+y = np.log(m4_data.GOOGLE.values)
+f = SARIMAX(y, order=(1, 1, 0), trend=&quot;c&quot;).fit(disp=False)
+print(&quot;params&quot;, f.params.round(5), &quot;se&quot;, f.bse.round(5))
+print(&quot;implied mean daily log-return c/(1−α)&quot;, round(f.params[0] / (1 - f.params[1]), 5),
+      &quot;| sample mean&quot;, round(np.diff(y).mean(), 5), &quot;| ≈ % per year&quot;, round(252 * np.diff(y).mean() * 100, 1))
+print(&quot;Ljung-Box p-values, lags 1–12:&quot;, acorr_ljungbox(f.resid[1:], lags=12).lb_pvalue.round(3).values)
+print(&quot;ARCH-LM p-value (5 lags):&quot;, round(het_arch(f.resid[1:], nlags=5)[1], 6))
+fc = f.get_forecast(100); mu = fc.predicted_mean
+print(&quot;last price&quot;, m4_data.GOOGLE.values[-1], &quot;| day-100 median&quot;, round(np.exp(mu[-1])),
+      &quot;| day-100 mean (lognormal)&quot;, round(np.exp(mu[-1] + fc.var_pred_mean[-1] / 2)))
+print(&quot;day-100 80% band&quot;, np.exp(fc.conf_int(alpha=0.2)[-1]).round(), &quot;| 95% band&quot;, np.exp(fc.conf_int(alpha=0.05)[-1]).round())
+for o in [(0, 1, 0), (1, 1, 0), (0, 1, 1)]:
+    g = SARIMAX(y, order=o, trend=&quot;c&quot;).fit(disp=False); print(o, &quot;AIC&quot;, round(g.aic, 3), &quot;BIC&quot;, round(g.bic, 3))
+# one-step-ahead test on the last 250 days, parameters estimated on the earlier data only
+n = len(y); tr = n - 250; d = np.diff(y)
+fit = SARIMAX(y[:tr], order=(1, 1, 0), trend=&quot;c&quot;).fit(disp=False); c, a = fit.params[0], fit.params[1]
+e_ar = [d[t - 1] - (c + a * d[t - 2]) for t in range(tr, n)]; e_0 = [d[t - 1] for t in range(tr, n)]
+print(&quot;out-of-sample RMSE (% daily): ARIMA(1,1,0)&quot;, round(np.sqrt(np.mean(np.square(e_ar))) * 100, 4),
+      &quot;vs forecast-zero&quot;, round(np.sqrt(np.mean(np.square(e_0))) * 100, 4))</pre>
+<pre class="out">params [ 0.00101 -0.11597  0.00026] se [0.00042 0.01546 0.00001]
+implied mean daily log-return c/(1−α) 0.00091 | sample mean 0.00091 | ≈ % per year 23.0
+Ljung-Box p-values, lags 1–12: [0.956 0.9   0.964 0.874 0.853 0.121 0.    0.    0.    0.    0.    0.   ]
+ARCH-LM p-value (5 lags): 0.0
+last price 2920.050049 | day-100 median 3199 | day-100 mean (lognormal) 3234
+day-100 80% band [2654. 3857.] | 95% band [2403. 4259.]
+(0, 1, 0) AIC -8094.611 BIC -8083.979
+(1, 1, 0) AIC -8112.96 BIC -8097.013
+(0, 1, 1) AIC -8112.242 BIC -8096.295
+out-of-sample RMSE (% daily): ARIMA(1,1,0) 1.5012 vs forecast-zero 1.4991</pre>
+</details>
+
+<div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READINGS L1 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 1: Conditional Probability, Independence and Bayes' Theorem</h2>
+  <div class="kw">Orloff &amp; Bloom, MIT 18.05 Introduction to Probability and Statistics, Spring 2022 — Reading 3 (entire reading, ≈ 2 h)</div>
+</div>
+<div class="reading"><span class="tag">📘 Conditional probability, multiplication rule, total probability</span>
+<div class="formula"><div class="eq">P(A | B) = P(A ∩ B) / P(B), &nbsp; P(B) ≠ 0 &nbsp; — the share of B that is also A</div>
+<div class="eq">Multiplication rule: P(A ∩ B) = P(A | B)·P(B)</div>
+<div class="eq">Law of total probability (B<sub>1</sub>, B<sub>2</sub>, … a partition of Ω): P(A) = Σ P(A | B<sub>i</sub>)P(B<sub>i</sub>)</div></div>
+<table class="small">
+<tr><th>Example</th><th>Working</th><th>Answer</th></tr>
+<tr><td>3 coin tosses: P(3 heads | 1st is H)</td><td>reduced space = 4 outcomes; or (1/8)/(1/2)</td><td>1/4</td></tr>
+<tr><td>2 cards: P(2nd spade | 1st spade)</td><td>P(S1∩S2) = 13·12/(52·51) = 3/51; ÷ 1/4</td><td>12/51 (and P(S2 | not S1) = 13/51)</td></tr>
+<tr><td>Urn 5 red, 2 green, draw 2 without replacement: P(R2)</td><td>(4/6)(5/7) + (5/6)(2/7) = 30/42</td><td>5/7</td></tr>
+<tr><td>Modified urn (draw red ⟹ add a green; draw green ⟹ add a red)</td><td>(4/7)(5/7) + (6/7)(2/7)</td><td>32/49</td></tr>
+</table>
+<p><b>Trees:</b> each level = one stage; multiply along a path (multiplication rule), add the paths that end in the event (total probability). Shorthand labels like "R2" on the second level mean R1 ∩ R2 etc.</p></div>
+<div class="reading"><span class="tag">📘 Independence</span>
+<ul>
+<li>Definition: <b>P(A ∩ B) = P(A)P(B)</b> (symmetric, works even if P(B) = 0). Equivalent: P(A | B) = P(A) when P(B) ≠ 0.</li>
+<li>Two tosses: P(H1 ∩ H2) = 1/4 = (1/2)(1/2) ⟹ independent. Three tosses: P(exactly 2 heads) = 3/8 but P(exactly 2 heads | H1) = 2/4 ⟹ <b>not</b> independent.</li>
+<li>One card: ace &amp; heart independent (1/13 both ways); ace &amp; red independent; heart &amp; red <b>not</b> (P(H) = 1/4 but P(H | R) = 1/2).</li>
+<li>Paradox: an event is independent of itself only if P(A) = 0 or 1. In real data, independence must be <b>checked</b>, not assumed.</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Bayes' theorem and the base-rate fallacy</span>
+<div class="formula"><div class="eq">P(B | A) = P(A | B)·P(B) / P(A), &nbsp; with P(A) from the law of total probability</div></div>
+<p>Don't confuse P(A | B) with P(B | A): with 5 tosses, P(1st H | all H) = 1 but P(all H | 1st H) = 1/16.</p>
+<table class="small">
+<tr><th colspan="2">Screening test example</th></tr>
+<tr><td>Base rate P(D+)</td><td>0.005</td></tr>
+<tr><td>False positive P(T+ | D−) / true positive P(T+ | D+)</td><td>0.05 / 0.90</td></tr>
+<tr><td>P(T+) = 0.995·0.05 + 0.005·0.9</td><td>0.05425</td></tr>
+<tr><td><b>P(D+ | T+)</b> = 0.9·0.005/0.05425</td><td><b>≈ 8.3%</b></td></tr>
+<tr><td>Same with 10,000 people</td><td>50 sick → 45 test +; 9,950 healthy → 498 test + ⟹ 45/543</td></tr>
+</table>
+<p>"95% of tests are accurate" ≠ "95% of positive tests are accurate" — with a tiny base rate most positives are false. Link to the module: PACF is a <b>conditional</b> correlation (given the in-between lags), and MLE / Bayesian thinking both rest on P(data | parameter).</p></div>
+
+<div class="back-to-top"><a href="#l4">← Lessons</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r2">Next: Readings L3 →</a></div>
+
+<!-- ================= READINGS L3 ================= -->
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 3: Maximum Likelihood Estimates</h2>
+  <div class="kw">Orloff &amp; Bloom, MIT 18.05, Spring 2022 — Class 10 slides "Introduction to Statistics; Maximum Likelihood Estimates" (entire lecture)</div>
+</div>
+<div class="reading"><span class="tag">📘 Statistics vocabulary</span>
+<ul>
+<li>Data collection: informal investigation, observational study, formal experiment. Descriptive statistics (mean, median, histograms…) vs <b>inferential</b> statistics (drawing conclusions — the focus).</li>
+<li><b>Statistic</b> = anything computable from the data (must be observable). Point statistics (x̄, s) and interval statistics (x̄ ± s). A statistic is itself a <b>random variable</b> — new data, new value.</li>
+<li>Bulb lifetimes ~ Exp(λ): x̄ is a statistic; 1/λ and x̄ − 1/λ are <b>not</b> (they need the unknown λ).</li>
+<li>Notation: X<sub>i</sub> random variables, x<sub>i</sub> observed values; a <b>parameter</b> (p, λ) is fixed but unknown; an <b>estimate</b> wears a hat (p̂).</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Likelihood and MLE</span>
+<div class="formula"><div class="eq">Likelihood L(θ) = P(data | θ) — data fixed, θ varies &nbsp; (continuous data: use the pdf; independent obs. ⟹ product)</div>
+<div class="eq">MLE θ̂ = argmax L(θ) = argmax ln L(θ) &nbsp; (log turns products into sums)</div></div>
+<p>Three ways to find the max: (1) calculus, dL/dθ = 0 and check it's a maximum; (2) if the derivative is never 0, an <b>endpoint</b>; (3) a finite set of θ's — compute each and pick the biggest.</p>
+<table class="small">
+<tr><th>Example</th><th>Log-likelihood</th><th>MLE</th></tr>
+<tr><td>Cilantro: 55 of 100 say "soap"</td><td>ln C(100,55) + 55 ln p + 45 ln(1−p)</td><td>p̂ = 0.55</td></tr>
+<tr><td>Three coins p ∈ {1/3, 1/2, 2/3}, 49 H in 80 (board question — my working)</td><td>L ≈ 2.1×10⁻⁷, 0.0118, <b>0.0545</b></td><td>the 2/3 coin</td></tr>
+<tr><td>Bent coin, 49 H in 80 (my working)</td><td>49 ln p + 31 ln(1−p) + const</td><td>p̂ = 49/80 = 0.6125</td></tr>
+<tr><td>Bulbs ~ Exp(λ): lifetimes 2, 3, 1, 3, 4 (my working)</td><td>5 ln λ − 13λ</td><td>λ̂ = 5/13 ≈ 0.385 (in general n/Σx<sub>i</sub>)</td></tr>
+</table>
+<p>Link to Lesson 3: ARIMA software maximises the Gaussian likelihood of the observed series over (α, θ, σ²) — the same idea with a time-series density.</p></div>
+
+<div class="back-to-top"><a href="#r1">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r3">Next: Readings L4 →</a></div>
+
+<!-- ================= READINGS L4 ================= -->
+<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 4: Time Series Analysis I</h2>
+  <div class="kw">Kempthorne et al., MIT 18.S096 Topics in Mathematics with Applications in Finance, Fall 2013 — Lecture 8 notes (entire lecture)</div>
+</div>
+<div class="reading"><span class="tag">📘 Stationarity and the Wold theorem</span>
+<ul>
+<li><b>Strict</b>: joint distributions unchanged by any time shift. <b>Covariance</b>: E(X<sub>t</sub>) = μ, Var(X<sub>t</sub>) = σ²<sub>X</sub>, Cov(X<sub>t</sub>, X<sub>t+τ</sub>) = γ(τ); ρ(τ) = γ(τ)/γ(0).</li>
+<li><b>Wold representation:</b> any zero-mean covariance-stationary series = deterministic part V<sub>t</sub> + S<sub>t</sub>, with S<sub>t</sub> = Σ<sub>i≥0</sub> ψ<sub>i</sub>η<sub>t−i</sub>, ψ<sub>0</sub> = 1, Σψ<sub>i</sub>² &lt; ∞, η = white-noise <b>innovations</b> (uncorrelated with V). ⟹ an MA(∞) always exists; ARMA is a <b>parsimonious</b> approximation of it.</li>
+<li>Practical recipe: regress X<sub>t</sub> on p lags, model the residuals as an MA, raise p until the innovations look like white noise.</li>
+<li>Lag operator L (= the lesson's B). Impulse response IR(j) = ∂X<sub>t</sub>/∂η<sub>t−j</sub> = ψ<sub>j</sub>; long-run cumulative response ψ(1) = Σψ<sub>i</sub>.</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 ARMA, AR(1), MA(q), Yule–Walker</span>
+<div class="formula">
+<div class="eq">ARMA(p,q): φ(L)(X<sub>t</sub> − μ) = θ(L)η<sub>t</sub> ⟹ X<sub>t</sub> = μ + ψ(L)η<sub>t</sub>, ψ(L) = θ(L)/φ(L)</div>
+<div class="eq">stationary: roots of φ(z) = 0 outside the unit circle; &nbsp; invertible: roots of θ(z) = 0 outside the unit circle</div>
+<div class="eq">AR(p) as a regression: X<sub>t</sub> = c + Σφ<sub>j</sub>X<sub>t−j</sub> + η<sub>t</sub>, &nbsp; c = μ(1 − Σφ<sub>j</sub>)</div>
+<div class="eq">AR(1): Var = σ²/(1 − φ²), γ(j) = φ<sup>j</sup>σ²/(1 − φ²), ρ(j) = φ<sup>j</sup>, Wold: X<sub>t</sub> = μ + Σφ<sup>j</sup>η<sub>t−j</sub></div>
+<div class="eq">MA(q): γ(0) = σ²(1 + θ<sub>1</sub>² + … + θ<sub>q</sub>²), γ(j) = σ²(θ<sub>j</sub> + θ<sub>j+1</sub>θ<sub>1</sub> + … + θ<sub>q</sub>θ<sub>q−j</sub>) for 1 ≤ j ≤ q, 0 beyond</div>
+<div class="eq">Yule–Walker: γ(j) = φ<sub>1</sub>γ(j−1) + … + φ<sub>p</sub>γ(j−p) (j ≥ 1); γ(0) = Σφ<sub>i</sub>γ(i) + σ²</div></div>
+<p>AR(1) behaviour: 0 &lt; φ &lt; 1 exponential mean reversion; −1 &lt; φ &lt; 0 reversion with oscillation; φ = 1 random walk; φ &gt; 1 explosive. Finance examples: interest rates, spreads, real exchange rates, valuation ratios.</p></div>
+<div class="reading"><span class="tag">📘 Non-stationarity, estimation, model choice, unit-root tests</span>
+<ul>
+<li>∆ = 1 − L; ∆<sup>k</sup> = (1 − L)<sup>k</sup>. One difference removes a linear trend, two a quadratic one.</li>
+<li><b>Trend-stationary</b> X<sub>t</sub> = a + bt + η<sub>t</sub> (η AR(1)) vs <b>difference-stationary</b> (random walk, I(1)): Var = tσ², Corr(X<sub>t</sub>, X<sub>t−j</sub>) = √((t−j)/t). ARIMA(p,d,q): ∆<sup>d</sup>X<sub>t</sub> is ARMA(p,q).</li>
+<li>Estimation: Gaussian ML via state-space form and the prediction-error decomposition — <b>conditional</b> (condition on the first p values, first q shocks = 0) or <b>exact</b> (use the stationary distribution of the first values); least squares / Yule–Walker for AR.</li>
+<li>Model selection for ARMA(p,q), with σ̃² the ML error variance:
+ AIC = ln σ̃² + 2(p+q)/n, &nbsp; BIC = ln σ̃² + ln(n)(p+q)/n, &nbsp; Hannan–Quinn = ln σ̃² + 2 ln(ln n)(p+q)/n.</li>
+<li><b>Dickey–Fuller:</b> X<sub>t</sub> = φX<sub>t−1</sub> + η<sub>t</sub>, H₀: φ = 1 (unit root) vs H₁: |φ| &lt; 1; t = (φ̂ − 1)/se(φ̂) follows a <b>non-standard</b> DF distribution (φ̂ is super-consistent, rate 1/T). Under H₁, √T(φ̂ − φ) → N(0, 1 − φ²).</li>
+<li>Other tests — H₀ non-stationary: ADF (Said–Dickey 1984), Phillips–Perron (1988), ERS (2001). H₀ <b>stationary</b>: KPSS (1992; the notes misprint "1922").</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#r2">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#ffa726);">
+  <h2>⚡ Quick Revision Sheet — Module 4</h2>
+  <div class="kw">Everything on one page</div>
+</div>
+<div class="box keypt"><span class="tag">🔑 Key facts</span>
+<ol>
+<li>Time series = ordered realisations of random variables X<sub>t</sub>; need not be independent or identically distributed.</li>
+<li>γ(s,t) = Cov(X<sub>s</sub>, X<sub>t</sub>); ρ = γ(s,t)/√(γ(s,s)γ(t,t)). PACF = correlation with the in-between lags held fixed.</li>
+<li>Weak stationarity: constant mean, autocovariance depends only on the lag (⟹ constant variance). Strict ⟹ weak (finite variance).</li>
+<li>Non-stationary signs: slowly decaying ACF, PACF(1) ≈ 1, ADF can't reject. Google &amp; 10Y yield: yes; DXY returns: no.</li>
+<li>∇ = 1 − B, B<sup>k</sup>x<sub>t</sub> = x<sub>t−k</sub>, ∇<sup>d</sup> = (1 − B)<sup>d</sup>. Trend regression on Google: R² 0.77 but DW 0.006 — spurious.</li>
+<li>White noise: γ(0) = σ², else 0. Random walk: Var = tσ², non-stationary; with drift mean = Dt. ∇(random walk) = white noise.</li>
+<li>MA(1): ρ(1) = θ/(1 + θ²) (|ρ(1)| ≤ 0.5), 0 beyond. MA always stationary; invertible if |θ| &lt; 1 (pick the invertible of two equivalent models).</li>
+<li>AR(1): μ = C/(1 − α), Var = σ²/(1 − α²), ρ(h) = α<sup>h</sup>, PACF cuts after 1. AR(p) stationary ⟺ all roots of 1 − α<sub>1</sub>B − … − α<sub>p</sub>B<sup>p</sup> have |B| &gt; 1.</li>
+<li><b>Identification:</b> AR(p) — PACF cuts off at p; MA(q) — ACF cuts off at q; ARMA — both tail off.</li>
+<li>Estimation: MOM / Yule–Walker (AR only, linear system), OLS on lags, MLE (any model; Box–Jenkins). Simulated AR(2): 0.329 / 0.097 vs true 0.3 / 0.1.</li>
+<li>ARMA(p,q): α(B)X<sub>t</sub> = θ(B)W<sub>t</sub>; ARIMA: α(B)(1 − B)<sup>d</sup>X<sub>t</sub> = θ(B)W<sub>t</sub>. Cancel common factors (parsimony): the ARMA(2,2) example is ARMA(1,1).</li>
+<li>AIC = −2lnL + 2k, BIC = −2lnL + k ln n — lower is better; BIC prefers smaller models.</li>
+<li>Box–Jenkins: identify → estimate (ML) → diagnose (residual plot, QQ, ACF, Ljung–Box: p &gt; 0.05 = white noise) → forecast.</li>
+<li>Google: ARIMA(1,1,0) + drift on ln price: r<sub>t</sub> = 0.0010 − 0.116 r<sub>t−1</sub>; residuals fat-tailed (kurt 8.6) with volatility clustering ⟹ GARCH next. Day-100 80% band ≈ $2650–3860. Out-of-sample, no better than forecasting a zero return.</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r3">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 4 register • Next: Time Series Modeling II — Volatility (GARCH) 🌪️ —</p>
+</div>
+</body>
+</html>
