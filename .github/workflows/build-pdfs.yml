@@ -46,6 +46,7 @@ jobs:
             const page = await browser.newPage();
             await page.goto('file://' + path.resolve(f), { waitUntil: 'networkidle0', timeout: 90000 });
             await page.evaluate(() => document.fonts.ready);
+            await page.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));
             await page.pdf({
               path: f.replace(/\.html$/, '.pdf'),
               format: 'A4',
