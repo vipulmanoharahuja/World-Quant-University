@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 3 — Correlation | Register Notes</title>
+<title>MScFE 560 — Module 3: Correlation | Register Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -103,6 +103,20 @@ tr:nth-child(even) td{background:#f4f8fb;}
   background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
 }
 .quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
 @media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
 @media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
 </style>
@@ -113,341 +127,390 @@ tr:nth-child(even) td{background:#f4f8fb;}
 <nav class="quicknav">
   <a href="#top">🏠 Top</a>
   <a href="#toc">📑 Index</a>
-  <a href="#l1">Lesson 1</a>
-  <a href="#l2">Lesson 2</a>
-  <a href="#l3">Lesson 3</a>
-  <a href="#l4">Lesson 4</a>
-  <a href="#r1">Reading 1</a>
-  <a href="#r2">Reading 2</a>
-  <a href="#r3">Reading 3</a>
-  <a href="#r4">Reading 4</a>
+  <a href="#l1">L1</a>
+  <a href="#l2">L2</a>
+  <a href="#l3">L3</a>
+  <a href="#l4">L4</a>
+  <a href="#r1">📖 Readings</a>
   <a href="#cheat">⚡ Cheat Sheet</a>
 </nav>
 
-<!-- ================= COVER ================= -->
 <div class="cover" id="top">
-  <div class="sub">MScFE — Financial Markets ✦ Register Notes</div>
-  <h1>🔗 MODULE 3 🔗</h1>
+  <div class="sub">MScFE 560 — Financial Markets ✦ Register Notes (full version)</div>
+  <h1>🔗 MODULE 3 🧺</h1>
   <div class="sub">Correlation</div>
-  <div>
-    <span class="badge">Lesson 1: Portfolio Return &amp; SD</span><span class="badge">Lesson 2: Correlation</span>
-    <span class="badge">Lesson 3: ETFs</span><span class="badge">Lesson 4: Volatility &amp; Correlations</span>
-    <span class="badge">+ Required Readings 📚</span>
-  </div>
-  <p class="doodle">"Returns add up in a straight line... risk doesn't. Correlation decides how much." ✍️</p>
+  <div><span class="badge">L1: Portfolio Returns &amp; SDs</span><span class="badge">L2: Correlation</span><span class="badge">L3: Exchange-Traded Funds</span><span class="badge">L4: Volatility &amp; Correlations</span><span class="badge">+ 4 Readings 📚</span><span class="badge">+ Kendall sheet 📊</span><span class="badge">+ Python checks 💻</span></div>
+  <p class="doodle">“Returns add up in a straight line. Risk doesn't — and correlation decides by how much.” 📐</p>
 </div>
 
 <div class="toc" id="toc">
   <h3>🗂️ Index</h3>
   <ol>
-    <li><a href="#l1">Lesson 1 — Portfolio Returns &amp; Standard Deviations</a></li>
-    <li><a href="#l2">Lesson 2 — Correlation (Diversification, Pearson / Spearman / Kendall)</a></li>
-    <li><a href="#l3">Lesson 3 — Exchange-Traded Funds</a></li>
-    <li><a href="#l4">Lesson 4 — Volatility &amp; Correlations</a></li>
-    <li><a href="#r1">📖 Reading 1 — Robison et al., <em>Managing Risk</em> (Ch. 4)</a></li>
+    <li><a href="#l1">Lesson 1 — Portfolio Returns and Standard Deviations</a> — <a href="#l1-1">portfolio return</a> · <a href="#l1-2">portfolio sd</a> · <a href="#l1-3">CV &amp; Sharpe</a> · <a href="#l1-4">weights &amp; marking</a> · <a href="#l1-5">linear vs non-linear</a> · <a href="#code-l1">💻 checks</a></li>
+    <li><a href="#l2">Lesson 2 — Correlation</a> — <a href="#l2-1">diversification</a> · <a href="#l2-2">five correlations</a> · <a href="#l2-3">diversification benefit</a> · <a href="#l2-4">Pearson</a> · <a href="#l2-5">Spearman</a> · <a href="#l2-6">Kendall</a> · <a href="#code-l2">💻 checks</a></li>
+    <li><a href="#l3">Lesson 3 — Exchange-Traded Funds</a> — <a href="#l3-1">what an ETF is</a> · <a href="#l3-2">sector SPDRs</a> · <a href="#l3-3">benefits &amp; drawbacks</a> · <a href="#l3-4">passive vs active</a> · <a href="#l3-5">sector vs stock selection</a></li>
+    <li><a href="#l4">Lesson 4 — Volatility and Correlations</a> — <a href="#l4-1">asset-allocation ETFs</a> · <a href="#l4-2">early-2022 hits</a> · <a href="#l4-3">correlations rise with volatility</a> · <a href="#code-l4">💻 checks</a></li>
+    <li><a href="#r1">📖 Reading 1 — Robison et al., Financial Management for Small Businesses (risk)</a></li>
     <li><a href="#r2">📖 Reading 2 — OpenIntro Statistics, Ch. 2 &amp; Ch. 8</a></li>
-    <li><a href="#r3">📖 Reading 3 — Amirtahmasebi, <em>Can Cities Be Publicly Traded?</em> + Khan Academy ETFs</a></li>
-    <li><a href="#r4">📖 Reading 4 — Loretan &amp; English, <em>Correlations in High Volatility</em> (BIS 2000)</a></li>
+    <li><a href="#r3">📖 Reading 3 — World Bank blog &amp; Khan Academy (ETFs)</a></li>
+    <li><a href="#r4">📖 Reading 4 — Loretan &amp; English (BIS, 2000)</a></li>
     <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
   </ol>
 </div>
 
 <!-- ================= LESSON 1 ================= -->
 <div class="lesson-hd" id="l1">
-  <h2>Lesson 1 — Portfolio Returns &amp; Standard Deviations</h2>
-  <div class="kw">🔑 Keywords: Portfolio Weights • Leverage • Dollar-Neutral • Mark-to-Market • Mark-to-Model • Linearity • Non-linearity</div>
+  <h2>Lesson 1 — Portfolio Returns and Standard Deviations</h2>
+  <div class="kw">⏱ 75 min • 🔑 Portfolio • Weights • Leverage • Dollar-neutral • Portfolio variance • Correlation • CV &amp; Sharpe of a portfolio • Mark-to-market • Mark-to-model • Linearity vs non-linearity</div>
 </div>
 
-<p>Module 2 measured return &amp; volatility of <b>one</b> security. Now we upgrade to a <mark class="b">portfolio</mark> = a collection of securities (here: just 2, A and B, to keep the algebra clean). Teaser: some <em>single</em> securities are themselves baskets — <b>ETFs</b> (Lesson 3) and <b>MBS</b> (Module 5).</p>
+<h3 id="l1-1">1. Portfolio return</h3>
+<p>Security = one asset; portfolio = a collection. (An ETF or a mortgage-backed security is a single security that is itself a collection.) Running example: <b>A: r = 5%, σ = 3%; B: r = 11%, σ = 8%</b>.</p>
+<div class="formula"><div class="eq"><b>r<sub>P</sub> = w<sub>A</sub>r<sub>A</sub> + w<sub>B</sub>r<sub>B</sub></b>, &nbsp; w<sub>A</sub> + w<sub>B</sub> = 1</div>
+<div class="eq">w<sub>A</sub> = MV<sub>A</sub>/(MV<sub>A</sub> + MV<sub>B</sub>) = q<sub>A</sub>p<sub>A</sub>/(q<sub>A</sub>p<sub>A</sub> + q<sub>B</sub>p<sub>B</sub>) &nbsp; — weights are shares of <b>market value</b>, not of share counts</div></div>
+<table class="small">
+<tr><th>w<sub>A</sub> / w<sub>B</sub></th><th>r<sub>P</sub></th><th>Comment</th></tr>
+<tr><td>50 / 50</td><td>8.0%</td><td>the simple average — only right for equal weights</td></tr>
+<tr><td>60 / 40</td><td>7.4%</td><td>overweight the lower-return asset</td></tr>
+<tr><td>40 / 60</td><td>8.6%</td><td>overweight the higher-return asset</td></tr>
+<tr><td>−20 / 120</td><td>12.2%</td><td><b>leverage</b>: short A to buy more B — beats both assets, but magnifies losses if B falls; many clients forbid shorting</td></tr>
+<tr><td>w<sub>A</sub> + w<sub>B</sub> = 0</td><td>—</td><td><b>dollar-neutral</b> (equal long and short); "investing without your own money" (some hedge funds)</td></tr>
+</table>
 
-<h3>1. Portfolio Return — weighted, not simple average</h3>
-<div class="alert"><span class="tag">⚠️ Trap</span>
-r<sub>A</sub> = 5%, r<sub>B</sub> = 11% ⟹ simple average 8% is <b>wrong</b> unless you hold them 50/50. If you hold 99% A, the portfolio behaves almost like A.</div>
-<div class="formula"><span class="tag">🧮 Portfolio expected return</span>
-<div class="eq">r<sub>P</sub> = w<sub>A</sub>·r<sub>A</sub> + w<sub>B</sub>·r<sub>B</sub>, &nbsp;&nbsp; w<sub>A</sub> + w<sub>B</sub> = 1</div></div>
-<div class="example"><span class="tag">✏️ Solved</span>
+<h3 id="l1-2">2. Portfolio variance and standard deviation</h3>
+<div class="formula"><div class="eq"><b>σ<sub>P</sub><sup>2</sup> = w<sub>A</sub><sup>2</sup>σ<sub>A</sub><sup>2</sup> + w<sub>B</sub><sup>2</sup>σ<sub>B</sub><sup>2</sup> + 2ρ<sub>A,B</sub>w<sub>A</sub>w<sub>B</sub>σ<sub>A</sub>σ<sub>B</sub></b>, &nbsp; σ<sub>P</sub> = √(…)</div></div>
 <ul>
-<li>60% A / 40% B: 0.6×5% + 0.4×11% = <mark>7.4%</mark> (below 8% — overweight the low-return asset)</li>
-<li>40% A / 60% B: 0.4×5% + 0.6×11% = <mark>8.6%</mark> (above 8%)</li>
-<li>w<sub>A</sub> = −0.2, w<sub>B</sub> = 1.2: −0.2×5% + 1.2×11% = <mark class="g">12.2%</mark> — higher than <em>both</em> assets!</li>
-</ul></div>
+<li>Terms 1 and 2: squared weights × variances — always ≥ 0.</li>
+<li>Term 3: the <b>interaction</b>, built from five inputs (ρ, two weights, two sds). In a long-only portfolio <b>ρ is the only thing that can be negative</b> ⟹ correlation drives portfolio risk.</li>
+</ul>
+<div class="sticky blue"><b>50/50, ρ = 0.7:</b> σ<sub>P</sub> = √(0.25 × 0.0009 + 0.25 × 0.0064 + 2 × 0.7 × 0.25 × 0.03 × 0.08) = √0.002665 = <b>5.162%</b> — between 3% and 8%, but not the average (5.5%).</div>
 
-<div class="split">
-<div class="def"><span class="tag">📘 Negative weight = short = leverage</span>
-Weights still sum to 1, but one is negative: short A, use the cash to buy extra B. This <b>levers</b> the portfolio — it magnifies gains <em>and</em> losses. Many clients/mandates forbid shorting.</div>
-<div class="def"><span class="tag">📘 Dollar-neutral portfolio</span>
-Weights sum to <b>0</b>: long $X of one asset, short $X of the other ⟹ "investing without using your own money". Some hedge funds get close to this; not used further in this course.</div>
-</div>
+<h3 id="l1-3">3. Coefficient of variation and Sharpe ratio of a portfolio</h3>
+<table class="small">
+<tr><th></th><th>Return</th><th>SD</th><th>CV = σ/r (lower better)</th><th>Sharpe = (r − 1%)/σ (higher better)</th></tr>
+<tr><td>A</td><td>5%</td><td>3%</td><td>0.600</td><td>1.333</td></tr>
+<tr><td>B</td><td>11%</td><td>8%</td><td>0.727</td><td>1.250</td></tr>
+<tr><td>50/50, ρ = 0.7</td><td>8%</td><td>5.162%</td><td>0.645</td><td><b>1.356</b></td></tr>
+</table>
+<p>The portfolio beats B on CV and <b>beats both</b> on Sharpe — mixing assets improved the risk-return trade-off ("the magic of portfolios"). (On CV, A alone at 0.600 is still better than the portfolio.)</p>
 
-<div class="formula"><span class="tag">🧮 Weights = share of MARKET VALUE (not share count!)</span>
-<div class="eq">w<sub>A</sub> = MV<sub>A</sub>/(MV<sub>A</sub> + MV<sub>B</sub>) = q<sub>A</sub>p<sub>A</sub>/(q<sub>A</sub>p<sub>A</sub> + q<sub>B</sub>p<sub>B</sub>)</div>
-<div class="eq">r<sub>P</sub> = (q<sub>A</sub>p<sub>A</sub>r<sub>A</sub> + q<sub>B</sub>p<sub>B</sub>r<sub>B</sub>)/(q<sub>A</sub>p<sub>A</sub> + q<sub>B</sub>p<sub>B</sub>)</div>
-q = number of shares, p = price per share, MV = q × p.</div>
-
-<h3>2. Portfolio Variance &amp; Standard Deviation</h3>
-<div class="formula"><span class="tag">🧮 Two-asset variance — MEMORIZE</span>
-<div class="eq">σ<sub>P</sub>² = w<sub>A</sub>²σ<sub>A</sub>² + w<sub>B</sub>²σ<sub>B</sub>² + <mark class="p">2ρ<sub>A,B</sub>w<sub>A</sub>w<sub>B</sub>σ<sub>A</sub>σ<sub>B</sub></mark></div>
-<div class="eq">σ<sub>P</sub> = √(σ<sub>P</sub>²)</div></div>
+<h3 id="l1-4">4. Getting the weights right: marking to market or to model</h3>
 <ul>
-<li>Terms 1 &amp; 2: <b>squared</b> weights × variances ⟹ always ≥ 0.</li>
-<li>Term 3: the <mark>interaction term</mark> — 5 inputs (ρ, two weights, two σ's). For a long-only portfolio, <b>ρ is the only input that can be negative</b> ⟹ correlation decides whether diversification helps a little or a lot.</li>
+<li>The formulas work for <b>any asset class</b> — but you need consistent prices.</li>
+<li><b>Mark-to-market</b>: value positions at the market's official close (stocks, ETFs).</li>
+<li><b>Mark-to-model</b>: for assets that rarely trade (real estate, some OTC products), a model (the firm's, or a regulator's) provides the price — needed to compute returns and volatilities at all.</li>
+<li>Global markets close at different times ⟹ pick a common snapshot time (e.g. London close).</li>
 </ul>
 
-<div class="example"><span class="tag">✏️ Solved — the running example (used all module)</span>
-50/50, r<sub>A</sub>=5%, r<sub>B</sub>=11%, σ<sub>A</sub>=3%, σ<sub>B</sub>=8%, ρ=0.7:
-<div class="eq">σ<sub>P</sub> = √(0.5²·0.03² + 0.5²·0.08² + 2·0.7·0.5·0.5·0.03·0.08) = <b>5.162%</b></div>
-r<sub>P</sub> = 8%. Looks like σ<sub>P</sub> just sits "between" 3% and 8% like the return does — <mark class="p">that interpretation is WRONG</mark> (see §6).</div>
-
-<h3>3. Coefficient of Variation &amp; 4. Sharpe Ratio for a portfolio</h3>
+<h3 id="l1-5">5. Linear vs non-linear — the key idea</h3>
 <div class="split">
-<div class="formula"><span class="tag">🧮 CV (lower = better)</span>
-<div class="eq">CV<sub>P</sub> = σ<sub>P</sub>/r<sub>P</sub></div>
-Portfolio: 5.162/8 = <b>0.645</b><br>B alone: 8/11 = <b>0.727</b><br>⟹ adding A gave less vol per unit of return than B alone.</div>
-<div class="formula"><span class="tag">🧮 Sharpe (higher = better)</span>
-<div class="eq">SR<sub>P</sub> = (r<sub>P</sub> − r<sub>f</sub>)/σ<sub>P</sub></div>
-r<sub>f</sub>=1%: Portfolio (8−1)/5.162 = <b>1.356</b><br>A: (5−1)/3 = 1.333 &nbsp;•&nbsp; B: (11−1)/8 = 1.25<br>⟹ portfolio beats <mark class="g">both</mark> assets.</div>
+<div class="box def"><span class="tag">📈 Return is linear</span>With weights in [0, 1]: r<sub>P</sub> always lies between r<sub>A</sub> and r<sub>B</sub>; w<sub>A</sub> = 0 ⟹ r<sub>P</sub> = r<sub>B</sub>. With leverage it can go outside the range — but it's still linear in the weights.</div>
+<div class="box def"><span class="tag">📉 SD is non-linear</span>A square root over a sum, plus a cross term whenever ρ ≠ 0. Negative correlation ⟹ assets offset each other ⟹ <b>hedging</b>.</div>
 </div>
-<div class="sticky"><b>💡 The "magic":</b> combining two assets gave a better risk/return trade-off than either one alone. The hidden hero is ρ &lt; 1.</div>
+<div class="sticky blue"><b>ρ = −0.8, 50/50:</b> σ<sub>P</sub> = √(0.000225 + 0.0016 − 0.00096) = <b>2.94%</b> — lower than <i>both</i> A (3%) and B (8%).</div>
+<div class="formula"><span class="tag">🧮 N assets</span>
+<div class="eq">r<sub>P</sub> = Σ<sub>i</sub> w<sub>i</sub>r<sub>i</sub>; &nbsp; σ<sub>P</sub> = √(Σ<sub>i</sub>Σ<sub>j</sub> w<sub>i</sub>w<sub>j</sub>σ<sub>i</sub>σ<sub>j</sub>ρ<sub>i,j</sub>) &nbsp; (matrix form in Portfolio Management: σ<sub>P</sub><sup>2</sup> = w′Σw)</div></div>
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>"Negative correlation is the only way that the variance of a long-only portfolio can be less than [each asset's] variance" — false.</b> It is enough that ρ &lt; σ<sub>A</sub>/σ<sub>B</sub> (here 3/8 = 0.375). With ρ = 0, putting 87.7% in A gives σ<sub>P</sub> = 2.81% &lt; 3%; with ρ = 0.3, 96.9% in A gives 2.99%. (See my check below.)</li>
+<li>"Greenwich Mean Time … the close of business London time" — GMT is a time standard, not a market close; London closes at 16:30 local time (GMT in winter, BST in summer).</li>
+<li>"CV<sub>O</sub>" in the formula → CV<sub>P</sub>; "SP<sub>P</sub>" → SR<sub>P</sub>. The second "Portfolio Return and Variance" heading should read "Weights".</li>
+<li>"It's typically not possible to decrease risk without accepting a reduction in return" — diversification can lower risk <b>without</b> lowering return (Lesson 2's −0.77 example raises return at equal risk).</li>
+</ul></div>
 
-<h3>5. Getting the weights right in practice</h3>
-<div class="split">
-<div class="def"><span class="tag">📘 Mark-to-market</span>
-Value a position at the market's official close. Easy for exchange-traded stocks.</div>
-<div class="def"><span class="tag">📘 Mark-to-model</span>
-For rarely traded assets (e.g., real estate) there is no close ⟹ value from a model (firm's own or regulator-prescribed), ideally daily — otherwise you can't compute returns, let alone volatility.</div>
-</div>
-<p>Global portfolios also need <b>one agreed snapshot time</b> for all prices (e.g., London close / GMT), since exchanges close at different hours.</p>
-
-<h3>6. Linearity vs Non-linearity ⭐ (core idea of the module)</h3>
-<table>
-<tr><th>Return</th><th>Standard deviation</th></tr>
-<tr><td><mark class="g">LINEAR</mark> in the asset returns. Long-only ⟹ r<sub>P</sub> always lies between r<sub>A</sub> and r<sub>B</sub>; set a weight to 0 ⟹ r<sub>P</sub> = the other asset's return. Shorting can push it outside the range, but it stays linear.</td>
-<td><mark class="p">NON-LINEAR</mark>: (i) the sum sits under a square root, (ii) the cross term appears whenever ρ ≠ 0.</td></tr>
-</table>
-<div class="example"><span class="tag">✏️ Solved — same portfolio, ρ = −0.8</span>
-<div class="eq">σ<sub>P</sub> = √(0.5²·0.03² + 0.5²·0.08² + 2·(−0.8)·0.5·0.5·0.03·0.08) = <b>2.94%</b></div>
-Lower than <mark>both</mark> σ<sub>A</sub> = 3% and σ<sub>B</sub> = 8%!</div>
-<div class="keypt"><span class="tag">⭐ Hedging</span>
-Strong negative correlation ⟹ one asset <b>hedges</b> the other. For a long-only portfolio, <mark class="p">negative correlation is the ONLY way</mark> to get portfolio variance below every individual asset's variance. Price: you usually give up some return too.</div>
-
-<div class="formula"><span class="tag">🧮 Generalising to N assets (needed in Portfolio Management course)</span>
-<div class="eq">r<sub>P</sub> = Σ<sub>i=1..N</sub> w<sub>i</sub>r<sub>i</sub></div>
-<div class="eq">σ<sub>P</sub> = √( Σ<sub>i=1..N</sub> Σ<sub>j=1..N</sub> w<sub>i</sub>w<sub>j</sub>σ<sub>i</sub>σ<sub>j</sub>ρ<sub>i,j</sub> ) &nbsp;&nbsp;(ρ<sub>i,i</sub> = 1)</div>
-Later written with vectors &amp; matrices: σ<sub>P</sub>² = wᵀΣw.</div>
+<details class="code" id="code-l1"><summary>💻 Lesson 1 — Python: returns, sds, CV, Sharpe, and the min-variance check</summary>
+<div class="cell">Portfolio return, volatility, CV and Sharpe (A: 5%, 3% — B: 11%, 8%)</div>
+<pre>import numpy as np
+rA, rB, sA, sB, rf = .05, .11, .03, .08, .01
+def port(wA, rho):
+    wB = 1 - wA
+    r = wA * rA + wB * rB
+    s = np.sqrt(wA**2 * sA**2 + wB**2 * sB**2 + 2 * rho * wA * wB * sA * sB)
+    return r, s
+for wA in (.6, .4, -.2):
+    print(f&quot;wA = {wA:+.1f}, wB = {1 - wA:+.1f}: expected return {port(wA, .7)[0]:.2%}&quot;)
+r, s = port(.5, .7)
+print(f&quot;50/50, rho = 0.7: return {r:.2%}, sd {s:.3%}, CV {s / r:.3f}, Sharpe {(r - rf) / s:.3f}&quot;)
+print(f&quot;stock A: CV {sA / rA:.3f}, Sharpe {(rA - rf) / sA:.3f} | stock B: CV {sB / rB:.3f}, Sharpe {(rB - rf) / sB:.3f}&quot;)
+print(f&quot;50/50, rho = -0.8: sd {port(.5, -.8)[1]:.3%}&quot;)</pre>
+<pre class="out">wA = +0.6, wB = +0.4: expected return 7.40%
+wA = +0.4, wB = +0.6: expected return 8.60%
+wA = -0.2, wB = +1.2: expected return 12.20%
+50/50, rho = 0.7: return 8.00%, sd 5.162%, CV 0.645, Sharpe 1.356
+stock A: CV 0.600, Sharpe 1.333 | stock B: CV 0.727, Sharpe 1.250
+50/50, rho = -0.8: sd 2.941%</pre>
+<div class="cell">Can a long-only portfolio beat BOTH volatilities with POSITIVE correlation? Yes, if rho &lt; sA/sB</div>
+<pre>def min_var_weight(rho):
+    return (sB**2 - rho * sA * sB) / (sA**2 + sB**2 - 2 * rho * sA * sB)
+print(f&quot;threshold sA/sB = {sA / sB:.3f}&quot;)
+for rho in (0.7, 0.375, 0.3, 0.0, -0.5, -1.0):
+    w = min(max(min_var_weight(rho), 0), 1)
+    print(f&quot;rho = {rho:+.3f}: min-variance wA = {w:.4f}, sd = {port(w, rho)[1]:.4%}  (sA = 3%)&quot;)</pre>
+<pre class="out">threshold sA/sB = 0.375
+rho = +0.700: min-variance wA = 1.0000, sd = 3.0000%  (sA = 3%)
+rho = +0.375: min-variance wA = 1.0000, sd = 3.0000%  (sA = 3%)
+rho = +0.300: min-variance wA = 0.9693, sd = 2.9908%  (sA = 3%)
+rho = +0.000: min-variance wA = 0.8767, sd = 2.8090%  (sA = 3%)
+rho = -0.500: min-variance wA = 0.7835, sd = 2.1104%  (sA = 3%)
+rho = -1.000: min-variance wA = 0.7273, sd = 0.0000%  (sA = 3%)</pre>
+</details>
 
 <div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
 
 <!-- ================= LESSON 2 ================= -->
 <div class="lesson-hd" id="l2">
   <h2>Lesson 2 — Correlation</h2>
-  <div class="kw">🔑 Keywords: Diversification • Hedging • Perfect Hedge • Variance Reduction • Pearson • Spearman • Kendall</div>
+  <div class="kw">⏱ 45 min • 🔑 Diversification • Perfect hedge • Minimum-variance portfolio • Variance reduction • Pearson (linear) • Spearman (rank) • Kendall (concordance) • Monotonic association • Ordinal data</div>
 </div>
 
-<h3>1. Diversification = absence of perfect correlation</h3>
-<div class="def"><span class="tag">📘 Diversification</span>
-A <b>risk-management</b> strategy: spread money across companies, industries, sectors and asset classes that <mark>don't move in lockstep</mark>. It is <b>not</b> a return-maximising strategy — a concentrated bet can win over a short window, but over time a diversified portfolio usually beats most concentrated ones. Classic pair: when stocks rise, bond yields tend to fall (negative correlation).</div>
-<div class="sticky blue"><b>🎬 10 movie critics analogy:</b> if all 10 always agree (ρ = 1), you only need one of them. Perfect correlation = zero diversity of opinion = zero diversification.</div>
-<div class="keypt"><span class="tag">⭐ The rule</span>
-ρ ranges −1 … +1. <b>ρ = 1 ⟹ no benefit.</b> <mark class="g">Any ρ &lt; 1 — even 0.99 — gives some benefit</mark>. The lower ρ goes, the bigger the benefit; maximum at ρ = −1.</div>
+<h3 id="l2-1">1. Diversification = absence of perfect correlation</h3>
+<ul>
+<li>Spread money across companies, industries, sectors and asset classes. It is a <b>risk</b> strategy, not a return-maximising one: a concentrated investor may win over some period, but diversified portfolios beat most concentrated ones over time.</li>
+<li>Own things that behave differently in the same market (stocks up ⟹ bond yields tend to fall — the lesson calls stocks and bonds negatively correlated).</li>
+<li><b>10 movie critics</b> who always agree (ρ = 1) are no better than one critic. Any ρ &lt; 1 — even 0.99 — gives some benefit; the lower ρ, the bigger it is; ρ = −1 maximises it.</li>
+</ul>
 
-<h3>2. Same portfolio, five correlations</h3>
-<p>50/50 A &amp; B, σ<sub>A</sub>=3%, σ<sub>B</sub>=8% (r<sub>A</sub>=5%, r<sub>B</sub>=11%):</p>
+<h3 id="l2-2">2. The same 50/50 portfolio with five correlations</h3>
 <table>
-<tr><th>ρ<sub>A,B</sub></th><th>σ<sub>P</sub></th><th>Comment</th></tr>
-<tr><td>+1.0</td><td><b>5.50%</b></td><td>Exactly the midpoint of 3% &amp; 8% — the only case where σ behaves linearly</td></tr>
-<tr><td>+0.5</td><td>4.92%</td><td></td></tr>
-<tr><td>0</td><td>4.27%</td><td>Between 3% and 8% but <mark>below</mark> the 5.5% midpoint ⟹ σ is non-linear. Knowing one return's sign tells you nothing about the other's</td></tr>
-<tr><td>−0.5</td><td>3.50%</td><td></td></tr>
-<tr><td>−0.77</td><td>3.00%</td><td>Same risk as A alone, but <b>higher return</b> (B adds return) ⟹ higher Sharpe than A</td></tr>
-<tr><td>−1.0</td><td><b>2.50%</b></td><td><mark class="p">Perfect hedge</mark> — minimum-variance mix for these weights (long-only)</td></tr>
+<tr><th>ρ</th><th>+1</th><th>+0.5</th><th>0</th><th>−0.5</th><th>−0.77</th><th>−1</th></tr>
+<tr><td>σ<sub>P</sub></td><td>5.50%</td><td>4.92%</td><td>4.27%</td><td>3.50%</td><td>3.00% (= σ<sub>A</sub>)</td><td>2.50%</td></tr>
 </table>
+<figure class="fig"><img src="img/m3/my_rho_curves.png" alt="rho curves"><figcaption>My chart — left: portfolio sd against the weight in A for five correlations (the lesson's table is the dotted 50/50 line); right: the same portfolios in risk-return space — lower ρ bends the curve to the left. ρ = −1 reaches zero risk.</figcaption></figure>
 <ul>
-<li>σ<sub>P</sub> vs ρ is a <b>curve, not a straight line</b>. (Optimal portfolios trace a curve called the <em>Efficient Frontier</em> — Portfolio Management course.)</li>
-<li>Long-only: σ<sub>P</sub> can fall <em>below</em> the lower σ, but can never exceed the higher σ.</li>
-<li>Perfect hedges (ρ = −1) basically don't exist in real data — but they appear <b>in theory</b> when we derive option prices (a derivative hedged by its underlying ⟹ a risk-free combination).</li>
-</ul>
-<div class="keypt"><span class="tag">⭐ Takeaway</span>
-Adding a security with <b>low correlation and higher expected return</b> can improve a portfolio: more return for the same (or less) risk.</div>
-
-<h3>3. Quantifying the diversification benefit</h3>
-<div class="formula"><span class="tag">🧮 Variance reduction vs the ρ = 1 case</span>
-<div class="eq">Reduction = σ<sub>P</sub>²(ρ=1) − σ<sub>P</sub>²(ρ) = <mark>(1 − ρ) · 2w<sub>A</sub>w<sub>B</sub>σ<sub>A</sub>σ<sub>B</sub></mark></div>
-ρ = 1 ⟹ reduction 0. ρ = 0 ⟹ large. ρ &lt; 0 ⟹ largest. Lower σ<sub>P</sub> ⟹ better Sharpe.</div>
-
-<div class="formula"><span class="tag">🧮 When does adding asset B to a portfolio of only A help?</span>
-Need σ<sub>Q</sub>² &lt; σ<sub>A</sub>² with w<sub>B</sub> = 1 − w<sub>A</sub>:
-<div class="eq">ρ<sub>A,B</sub> &lt; [ (1 − w<sub>A</sub>²)σ<sub>A</sub>² − (1 − w<sub>A</sub>)²σ<sub>B</sub>² ] / [ 2w<sub>A</sub>(1 − w<sub>A</sub>)σ<sub>A</sub>σ<sub>B</sub> ]</div>
-Only works for 2 assets — with 3+ assets just compute the portfolio σ and compare.</div>
-<p class="doodle">Figure in lesson: 3-D surface of σ<sub>P</sub> against weight and ρ for σ<sub>A</sub>=0.15, σ<sub>B</sub>=0.20 — the valley deepens as ρ → −1.</p>
-
-<h3>4. Three ways to measure correlation</h3>
-<h4>4.1 Pearson — linear association</h4>
-<div class="formula"><span class="tag">🧮 Pearson</span>
-<div class="eq">ρ<sub>AB</sub> = σ<sub>AB</sub> / (σ<sub>A</sub>σ<sub>B</sub>) &nbsp;&nbsp; (σ<sub>AB</sub> = covariance)</div></div>
-<ul>
-<li>Picture: fit the best straight line through the X–Y scatter; ρ measures <b>how tightly the points hug that line</b>. All on an upward line ⟹ +1; downward ⟹ −1; shapeless cloud ⟹ ≈ 0.</li>
-<li>Assumptions: pairs independent, <mark>(bivariate) normal</mark>, no outliers ⟹ a <b>parametric</b> measure.</li>
-<li>Why normality matters (optional): the full −1…+1 range is only reachable for bivariate normal data. Bivariate lognormal ⟹ range ≈ [−0.37, 1]; one normal + one lognormal ⟹ ≈ [−0.76, 0.76].</li>
+<li>ρ = +1: σ<sub>P</sub> = 0.5 × 3% + 0.5 × 8% = 5.5% — with perfect correlation <b>standard deviations</b> combine linearly.</li>
+<li>ρ = 0: 4.27% &lt; 5.5% — sd is not linear. Zero correlation: knowing the direction of one return says nothing (linearly) about the other.</li>
+<li>ρ = −0.77: portfolio risk equals A's 3%, but expected return is 8% vs 5% ⟹ <b>same risk, more return</b>, higher Sharpe. Adding an asset with low correlation and higher return can improve the portfolio.</li>
+<li>ρ = −1: a <b>perfect hedge</b> — almost never seen in real markets (historical correlations rarely approach ±1) but it appears in theory: option pricing builds a riskless hedge this way.</li>
+<li>Shiny app: optimal portfolios lie on the <b>efficient frontier</b> (Portfolio Management course).</li>
 </ul>
 
-<h4>4.2 Spearman ρ<sup>S</sup> — monotonic association (ranks)</h4>
-<div class="example"><span class="tag">✏️ Why we need it</span>
-X = 0…10, Y = X³. Perfect relationship, yet Pearson = <b>0.9095</b> (penalised for not being a line). Spearman on ranks = <mark class="g">1</mark>.</div>
-<div class="formula"><span class="tag">🧮 Spearman</span>
-Replace each value with its rank (ties get the average rank), then apply Pearson to the ranks. Shortcut:
-<div class="eq">d<sub>i</sub> = rank(X<sub>i</sub>) − rank(Y<sub>i</sub>), &nbsp;&nbsp; ρ<sup>S</sup> = 1 − 6Σd<sub>i</sub>² / [ n(n² − 1) ]</div></div>
-<p>Good for traders asking "does B go up when A goes up?" — cares only about <b>order</b>, robust to outliers &amp; skew (non-parametric).</p>
-<div class="alert"><span class="tag">⚠️ Neither is magic</span>
-X = −3…3, Y = X² (perfect relationship): <b>Pearson = 0 AND Spearman = 0</b>. Quadratic isn't linear (Pearson blind) and isn't monotonic over this range (Spearman blind).</div>
+<h3 id="l2-3">3. Quantifying the diversification benefit</h3>
+<div class="formula">
+<div class="eq">variance reduction vs ρ = 1: &nbsp; (w<sub>A</sub>²σ<sub>A</sub>² + w<sub>B</sub>²σ<sub>B</sub>² + 2w<sub>A</sub>w<sub>B</sub>σ<sub>A</sub>σ<sub>B</sub>) − σ<sub>P</sub>² = <b>(1 − ρ)·2w<sub>A</sub>w<sub>B</sub>σ<sub>A</sub>σ<sub>B</sub></b></div>
+<div class="eq">adding B (weight w<sub>B</sub> = 1 − w<sub>A</sub>) to a portfolio of only A lowers variance iff &nbsp; ρ<sub>A,B</sub> &lt; [(1 − w<sub>A</sub>²)σ<sub>A</sub>² − (1 − w<sub>A</sub>)²σ<sub>B</sub>²] / [2w<sub>A</sub>(1 − w<sub>A</sub>)σ<sub>A</sub>σ<sub>B</sub>]</div></div>
+<p>Zero at ρ = 1, largest at ρ = −1. Example (σ<sub>A</sub> = 15%, σ<sub>B</sub> = 20%): adding 10% of B helps if ρ &lt; 0.718; 50% of B helps if ρ &lt; 0.458. With 3+ assets such simple rules break down — compute and compare.</p>
+<figure class="fig"><img src="img/m3/my_surface.png" alt="surface"><figcaption>My redraw of the lesson's Figure 1 — portfolio sd over (w<sub>A</sub>, ρ) with σ<sub>A</sub> = 15%, σ<sub>B</sub> = 20%: a straight edge at ρ = 1, a valley that hits zero only at ρ = −1, w<sub>A</sub> = 20/35 = 4/7.</figcaption></figure>
 
-<h4>4.3 Kendall τ — concordant vs discordant pairs</h4>
+<h3 id="l2-4">4. Pearson correlation — linear association</h3>
+<div class="formula"><div class="eq">ρ<sub>AB</sub> = σ<sub>AB</sub>/(σ<sub>A</sub>σ<sub>B</sub>) = Cov(A, B)/(sd A · sd B) &nbsp; ∈ [−1, 1]</div></div>
+<ul>
+<li>Fit the best straight line: how tightly do the points hug it? All on an upward line ⟹ +1; downward ⟹ −1; a shapeless cloud ⟹ 0.</li>
+<li>Finance cares about <b>co-movement</b>, which need not be linear ⟹ <b>monotonic</b> measures (Spearman, Kendall) are more general. Pearson is called <b>parametric</b>, the other two <b>non-parametric</b>.</li>
+<li>Why normality matters (optional note): for bivariate normal data ±1 are attainable; for two <b>lognormals</b> (σ = 1) Pearson can only range over [−0.37, 1]; for one normal and one lognormal about [−0.76, 0.76] — so a "low" Pearson value may just reflect the distributions.</li>
+</ul>
+
+<h3 id="l2-5">5. Spearman correlation — correlation of ranks</h3>
+<div class="formula"><div class="eq">d<sub>i</sub> = rank(X<sub>i</sub>) − rank(Y<sub>i</sub>), &nbsp; <b>ρ<sub>S</sub> = 1 − 6Σd<sub>i</sub>² / [n(n² − 1)]</b> &nbsp; (ties get the average rank, e.g. 1.5)</div></div>
+<ul>
+<li><b>Y = X³</b>, X = 0…10: Pearson ≈ 0.91 (penalises the curve) but the ranks match exactly ⟹ d = 0 ⟹ ρ<sub>S</sub> = 1 − 0/(11 × 120) = <b>1</b>.</li>
+<li>Spearman = Pearson applied to ranks; robust to outliers and skew; answers "do they move together?" — what a trader usually wants.</li>
+<li><b>Y = X²</b>, X = −3…3: a perfect relationship, yet Pearson = Spearman = <b>0</b> — the relation is neither linear nor monotonic. No single coefficient detects every dependence.</li>
+</ul>
+
+<h3 id="l2-6">6. Kendall's τ — concordant and discordant pairs</h3>
 <ol>
-<li>Rank X and Y; sort rows by rank of X.</li>
-<li>For each Y-rank, count later Y-ranks that are higher (concordant, c<sub>i</sub>) and lower (discordant, d<sub>i</sub>).</li>
-<li>C = Σc<sub>i</sub>, D = Σd<sub>i</sub>.</li>
+<li>Rank both variables; sort the pairs by rank(X).</li>
+<li>For each row count the later rows whose Y-rank is <b>above</b> it (concordant, c<sub>i</sub>) and <b>below</b> it (discordant, d<sub>i</sub>).</li>
+<li>C = Σc<sub>i</sub>, D = Σd<sub>i</sub>, <b>τ = (C − D)/(C + D)</b>.</li>
 </ol>
-<div class="formula"><span class="tag">🧮 Kendall</span><div class="eq">τ = (C − D)/(C + D)</div></div>
-<div class="example"><span class="tag">✏️ Two analysts ranking 15 stocks (A…O)</span>
-Analyst 1: A B C D E F G H I J K L M N O<br>Analyst 2: A C D B E F G J M H I K L N O<br>
-τ = <b>0.8476</b> ⟹ strong agreement. (Data are letters ⟹ Pearson impossible; ranks work fine.)</div>
-<table>
-<tr><th>Measure</th><th>Detects</th><th>Data</th><th>Notes</th></tr>
-<tr><td>Pearson ρ</td><td>Linear</td><td>Quantitative, normal</td><td>Parametric; outlier-sensitive</td></tr>
-<tr><td>Spearman ρ<sup>S</sup></td><td>Monotonic</td><td>Quantitative or ordinal</td><td>Usually larger than τ</td></tr>
-<tr><td>Kendall τ</td><td>Monotonic</td><td>Quantitative or ordinal</td><td><mark>Preferred</mark>: more efficient, more robust to outliers &amp; <b>tied ranks</b></td></tr>
-</table>
-<div class="alert"><span class="tag">⚠️ Sample caution</span>
-Computed from a <b>sample</b>, ρ, ρ<sup>S</sup> and τ are random variables — you need a formal significance test before trusting them (beyond this course).</div>
+<div class="sticky blue"><b>Two analysts rank 15 stocks</b> (worst → best): Analyst 1 A, B, C, …, O; Analyst 2 A, C, D, B, E, F, G, J, M, H, I, K, L, N, O. C = 97, D = 8 ⟹ τ = 89/105 = <b>0.8476</b> — strong agreement. Pearson can't be used on letters (ordinal data); Spearman would give 0.936 (usually |ρ<sub>S</sub>| &gt; |τ|).</div>
+<figure class="fig"><img src="img/m3/sheet_kendall.jpg" alt="Kendall sheet"><figcaption>Sheet "Kendall tau": stocks ordered by Analyst 1 (column D), Analyst 2's ranks in E, concordant pairs F and discordant G (e.g. stock G, rank 7: 8 later stocks ranked higher), totals 97 and 8, τ = 0.8476.</figcaption></figure>
+<p>Kendall vs Spearman: Kendall is more robust (outliers, many tied ranks — common in ordinal data) and has better statistical properties. Both work with <b>ordinal</b> data; Pearson needs quantitative data. With <b>samples</b>, any of the three is a random estimate — use a significance test before trusting it.</p>
 
-<div class="back-to-top"><a href="#l1">← Lesson 1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>"When there is perfect positive correlation, then the variances combine with each other. 8% + 3% = 11%"</b> — it is the <b>standard deviations</b> that combine linearly (σ<sub>P</sub> = w<sub>A</sub>σ<sub>A</sub> + w<sub>B</sub>σ<sub>B</sub>), not the variances.</li>
+<li><b>"When the correlation is −1, we obtain the minimum variance portfolio"</b> — for the fixed 50/50 weights, yes (2.5%). But with ρ = −1 the true minimum-variance portfolio has <b>zero</b> risk: w<sub>A</sub> = σ<sub>B</sub>/(σ<sub>A</sub> + σ<sub>B</sub>) = 8/11 = 72.7%, earning a riskless 6.64%.</li>
+<li>"To be able to use Pearson's correlation, we need the observations … to be independent and normally distributed" — you can <i>compute</i> Pearson for any quantitative data; normality matters for <b>inference</b> (tests, confidence intervals) and for interpreting its range.</li>
+<li>"Zero correlation means … the other security can have a positive or negative return with equal probability" — zero correlation only rules out a <b>linear</b> relationship (see Y = X²).</li>
+<li>Pearson for Y = X³ is 0.909 (lesson 0.9095); the X list is printed "8.9" for "8, 9". "1 refers to the largest data point" — either ranking direction works if used consistently.</li>
+<li>"stocks and bonds are negatively correlated" — the stock-bond correlation changes sign over time (it was positive in 2022, Lesson 4).</li>
+<li>Typos: "$\rho_{A,B} = 0.5" (unrendered LaTeX), "Sperman", "log=normal".</li>
+</ul></div>
+
+<details class="code" id="code-l2"><summary>💻 Lesson 2 — Python: five correlations, variance reduction, Pearson/Spearman/Kendall, lognormal bounds</summary>
+<div class="cell">50/50 portfolio for rho = 1 … -1, and the diversification benefit</div>
+<pre>for rho in (1, .5, 0, -.5, -.77, -1):
+    s = port(.5, rho)[1]
+    red = (1 - rho) * 2 * .25 * sA * sB
+    print(f&quot;rho = {rho:+.2f}: sd {s:.3%} | variance reduction vs rho = 1: {red:.6f}&quot;)
+print(&quot;perfect correlation ⇒ sd is the weighted average of sds: 0.5·3% + 0.5·8% =&quot;, f&quot;{.5 * .03 + .5 * .08:.2%}&quot;)
+w = sB / (sA + sB)
+print(f&quot;rho = -1 with wA = sB/(sA+sB) = {w:.4f}: sd = {port(w, -1)[1]:.6f}, return = {port(w, -1)[0]:.4%} (risk-free!)&quot;)</pre>
+<pre class="out">rho = +1.00: sd 5.500% | variance reduction vs rho = 1: 0.000000
+rho = +0.50: sd 4.924% | variance reduction vs rho = 1: 0.000600
+rho = +0.00: sd 4.272% | variance reduction vs rho = 1: 0.001200
+rho = -0.50: sd 3.500% | variance reduction vs rho = 1: 0.001800
+rho = -0.77: sd 3.002% | variance reduction vs rho = 1: 0.002124
+rho = -1.00: sd 2.500% | variance reduction vs rho = 1: 0.002400
+perfect correlation ⇒ sd is the weighted average of sds: 0.5·3% + 0.5·8% = 5.50%
+rho = -1 with wA = sB/(sA+sB) = 0.7273: sd = 0.000000, return = 6.6364% (risk-free!)</pre>
+<div class="cell">Condition for adding B to a one-asset portfolio to cut variance (lesson formula)</div>
+<pre>def rho_max(wA, sA, sB):
+    wB = 1 - wA
+    return ((1 - wA**2) * sA**2 - wB**2 * sB**2) / (2 * wA * wB * sA * sB)
+for wA in (.9, .8, .7, .5):
+    print(f&quot;sA = 15%, sB = 20%, wA = {wA}: diversifies if rho &lt; {rho_max(wA, .15, .20):+.3f}&quot;)</pre>
+<pre class="out">sA = 15%, sB = 20%, wA = 0.9: diversifies if rho &lt; +0.718
+sA = 15%, sB = 20%, wA = 0.8: diversifies if rho &lt; +0.677
+sA = 15%, sB = 20%, wA = 0.7: diversifies if rho &lt; +0.625
+sA = 15%, sB = 20%, wA = 0.5: diversifies if rho &lt; +0.458</pre>
+<div class="cell">Pearson vs Spearman vs Kendall</div>
+<pre>from scipy.stats import pearsonr, spearmanr, kendalltau
+X = np.arange(11); Y = X**3
+print(f&quot;Y = X^3, X = 0..10: Pearson {pearsonr(X, Y)[0]:.4f}, Spearman {spearmanr(X, Y)[0]:.1f}, Kendall {kendalltau(X, Y)[0]:.1f}&quot;)
+X2 = np.arange(-3, 4); Y2 = X2**2
+print(f&quot;Y = X^2, X = -3..3: Pearson {pearsonr(X2, Y2)[0]:.3f}, Spearman {spearmanr(X2, Y2)[0]:.3f}, Kendall {kendalltau(X2, Y2)[0]:.3f}&quot;)
+a1 = list(&quot;ABCDEFGHIJKLMNO&quot;); a2 = list(&quot;ACDBEFGJMHIKLNO&quot;)
+r1 = [a1.index(s) + 1 for s in a1]; r2 = [a2.index(s) + 1 for s in a1]
+C = sum(1 for i in range(15) for j in range(i + 1, 15) if (r2[j] - r2[i]) &gt; 0)
+D = sum(1 for i in range(15) for j in range(i + 1, 15) if (r2[j] - r2[i]) &lt; 0)
+print(f&quot;analysts: concordant {C}, discordant {D}, tau = (C - D)/(C + D) = {(C - D) / (C + D):.4f}; scipy {kendalltau(r1, r2)[0]:.4f}; Spearman {spearmanr(r1, r2)[0]:.4f}&quot;)
+s = 1.0
+lo, hi = (np.exp(-s * s) - 1) / (np.exp(s * s) - 1), 1.0
+print(f&quot;two standard lognormals (sigma = 1): Pearson can only lie in [{lo:.3f}, {hi:.0f}]&quot;)</pre>
+<pre class="out">Y = X^3, X = 0..10: Pearson 0.9090, Spearman 1.0, Kendall 1.0
+Y = X^2, X = -3..3: Pearson 0.000, Spearman 0.000, Kendall 0.000
+analysts: concordant 97, discordant 8, tau = (C - D)/(C + D) = 0.8476; scipy 0.8476; Spearman 0.9357
+two standard lognormals (sigma = 1): Pearson can only lie in [-0.368, 1]</pre>
+</details>
+
+<div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
 
 <!-- ================= LESSON 3 ================= -->
 <div class="lesson-hd" id="l3">
-  <h2>Lesson 3 — Exchange-Traded Funds (ETFs)</h2>
-  <div class="kw">🔑 Keywords: ETF • NAV • Benchmark • Select SPDRs • Expense Ratio • Tracking Error • Passive vs Active Management • Robo-advisors</div>
+  <h2>Lesson 3 — Exchange-Traded Funds</h2>
+  <div class="kw">⏱ 60 min • 🔑 ETF • Benchmark • Net asset value (NAV) • Sector ETFs (Select SPDRs) • Correlation matrix • Expense ratio • Tracking error • Passive vs active management • Robo-advisors • Sector rotation</div>
 </div>
 
-<h3>1–2. What an ETF is</h3>
-<div class="def"><span class="tag">📘 ETF</span>
-A <b>basket of securities</b> that trades on an <b>exchange</b> (not OTC) like a stock. It holds a whole portfolio, yet counts as <mark>one single security</mark> ⟹ diversification in one click.</div>
+<h3 id="l3-1">1. Stocks vs ETFs</h3>
 <ul>
-<li><b>First ETF: SPY</b> (~30 years ago), tracks the S&amp;P 500 (500 largest US stocks by market cap). Still trading.</li>
-<li>Early ETFs tracked benchmarks: NASDAQ-100 (QQQQ), Dow Jones Industrial Average (DIA).</li>
-<li>Why they caught on: with only $10,000 and no fractional shares, a small investor couldn't buy the whole index — an ETF lets them own "the market" without picking stocks.</li>
+<li>Diversifying means owning many stocks (or coins) — an <b>exchange-traded fund</b> gives a whole basket in <b>one security</b>, traded on an exchange (not OTC).</li>
+<li>First ETF: <b>SPY</b> (1993), tracking the <b>S&amp;P 500</b> (500 large US companies by market cap). Then the NASDAQ-100 (QQQ) and the Dow Jones Industrial Average (DIA).</li>
+<li>Purpose: cheap broad-market exposure — with $10,000 you couldn't buy 100 shares of each index member (no fractional shares then) ⟹ own the market instead of picking stocks.</li>
 </ul>
-<div class="formula"><span class="tag">🧮 Net Asset Value</span>
-<div class="eq">NAV = (Assets − Liabilities) / ETF shares outstanding</div>
-Computed once a day after the tracked markets close (US equity ETF: after 4:00 pm ET).</div>
-<div class="alert"><span class="tag">⚠️ Stale NAV</span>
-A US-listed ETF tracking the FTSE 100: London closes ~11:30 am ET, so the NAV is fixed then, but the ETF keeps trading in the US until 4:00 pm ⟹ its traded price can drift away from the (stale) NAV for those hours.</div>
+<div class="formula"><div class="eq">NAV = (value of the fund's assets − liabilities) / number of ETF shares outstanding</div></div>
+<p>NAV is computed at the close of the tracked market (4:00 pm ET for US equities). A US-listed ETF on the <b>FTSE 100</b> gets its NAV after London closes (11:30 am ET) but keeps trading until 4:00 pm ⟹ the NAV is <b>stale</b> and the ETF's price can drift from it in between.</p>
 
-<h3>Sector ETFs — the 11 Select SPDRs</h3>
-<table>
-<tr><th>Ticker</th><th>Sector</th><th>Ticker</th><th>Sector</th></tr>
-<tr><td>XLC</td><td>Communication Services</td><td>XLI</td><td>Industrials</td></tr>
-<tr><td>XLY</td><td>Consumer Discretionary</td><td>XLK</td><td>Information Technology</td></tr>
-<tr><td>XLP</td><td>Consumer Staples</td><td>XLB</td><td>Materials</td></tr>
-<tr><td>XLE</td><td>Energy</td><td>XLRE</td><td>Real Estate</td></tr>
-<tr><td>XLF</td><td>Financials</td><td>XLU</td><td>Utilities</td></tr>
-<tr><td>XLV</td><td>Health Care</td><td></td><td></td></tr>
+<h3 id="l3-2">2. Sector ETFs — the 11 Select SPDRs</h3>
+<table class="small">
+<tr><th>XLC</th><th>XLY</th><th>XLP</th><th>XLE</th><th>XLF</th><th>XLV</th><th>XLI</th><th>XLK</th><th>XLB</th><th>XLRE</th><th>XLU</th></tr>
+<tr><td>Communication services</td><td>Consumer discretionary</td><td>Consumer staples</td><td>Energy</td><td>Financials</td><td>Health care</td><td>Industrials</td><td>Information technology</td><td>Materials</td><td>Real estate</td><td>Utilities</td></tr>
 </table>
-<div class="keypt"><span class="tag">⭐ Correlation matrix of the 11 sectors (2021)</span>
+<div class="figrow">
+<figure class="fig"><img src="img/m3/l3_sector_corr.jpg" alt="sector correlations"><figcaption>Lesson Figure 1 — correlation matrix of the 11 sector ETFs, 2021. Diagonal = 1. Lowest: XLU–XLE <b>0.0056</b>; highest: XLI–XLF and XLI–XLB <b>0.86</b>.</figcaption></figure>
+<div>
 <ul>
-<li>Diagonal = 1 (self-correlation); off-diagonals −1…+1.</li>
-<li><b>Lowest:</b> <mark class="g">Utilities (XLU) vs Energy (XLE) ≈ 0.56%</mark> — utilities' prices are regulated by governments, so they don't follow the market much; XLU also has the lowest correlation with the whole market.</li>
-<li><b>Highest:</b> <mark class="p">≈ 86%</mark> for Industrials–Financials and Industrials–Materials.</li>
-<li>Every other pair is positively correlated.</li>
-</ul></div>
-<p>Other issuers (Invesco, Vanguard, Fidelity, State Street, iShares) offer their own sector ETFs, e.g., XSW, RYT, VGT, XSD, IGM, FTXL, QTEC.</p>
-<div class="example"><span class="tag">✏️ Inside XLK (tech) — top holdings, June 2024</span>
-MSFT 22.58% • AAPL 21.05% • NVDA 5.87% • AVGO 4.76% • AMD 2.64% • CRM 2.39% • QCOM 2.38% • ADBE 2.12% • ORCL 2.03% • AMAT 1.94%<br>
-⟹ ~44% in just two stocks! A "diversified" ETF can still be top-heavy.</div>
-
-<h3>3. Benefits ✅ vs 4. Disadvantages ❌</h3>
-<div class="split">
-<div>
-<ul class="chk">
-<li><b>Broad diversification</b> with one purchase (incl. crypto ETFs: BITW, BLOK, BLCN, LEGR, KOIN).</li>
-<li><b>Professional management</b> — active pickers or passive index trackers; handles rebalancing for you.</li>
-<li><b>Trading flexibility</b> — trades all day like a stock and <mark>can be shorted</mark>. An open-ended mutual fund only trades once a day at the close.</li>
-<li><b>Low fees / low transaction costs</b> (commission + market impact). Note: the top ~50 S&amp;P names are far cheaper to trade than the bottom 100.</li>
-</ul></div>
-<div>
-<ul class="cross">
-<li><b>Broker commissions</b> (mutual-fund buyers usually buy direct from the fund). Thinly traded ETFs ⟹ wide <b>bid–ask spread</b>.</li>
-<li><b>Expense ratio</b> is charged regardless of performance: flat year ⟹ negative net return.</li>
-<li><mark class="p">Tracking error</mark> — the fund can deviate from its benchmark ⟹ extra cost + underperformance.</li>
-<li><b>Limited diversification</b> — sector ETFs remove company (idiosyncratic) risk but keep <b>industry risk</b>.</li>
-<li><b>Index-inclusion effects</b> — a stock in many ETFs enjoys extra demand; dropped from an index / downgraded ⟹ demand falls ⟹ volatility around rebalancing dates.</li>
-</ul></div>
+<li>A <b>correlation matrix</b> shows all pairwise correlations; symmetric, 1s on the diagonal.</li>
+<li>Utilities: prices often <b>regulated</b> by state/local governments ⟹ least correlated with other sectors and the market.</li>
+<li>Other issuers' sector ETFs: XSW, RYT, VGT, XSD, IGM, FTXL, QTEC (Invesco, Vanguard, Fidelity, State Street, iShares …).</li>
+<li><b>XLK top holdings (10 Jun 2024)</b>: MSFT 22.58%, AAPL 21.05%, NVDA 5.87%, AVGO 4.76%, AMD 2.64%, CRM 2.39%, QCOM 2.38%, ADBE 2.12%, ORCL 2.03%, AMAT 1.94% — two stocks are ~44% of the fund.</li>
+</ul>
+</div>
 </div>
 
-<h3>5. Passive vs 6. Active management</h3>
+<h3 id="l3-3">3. Benefits and drawbacks</h3>
 <table>
-<tr><th></th><th>Passive ETF</th><th>Active ETF</th></tr>
-<tr><td>Goal</td><td><b>Track</b> an index</td><td><b>Beat</b> a benchmark / peers</td></tr>
-<tr><td>Transparency</td><td>High — holdings mirror the index</td><td>Lower; manager may deviate</td></tr>
-<tr><td>Turnover &amp; costs</td><td>Low turnover ⟹ low transaction costs, low fee, few capital gains</td><td>Specialist teams, infrastructure, analytics ⟹ <mark class="p">higher fees</mark></td></tr>
-<tr><td>Depends on</td><td>Index</td><td>Manager skill</td></tr>
-<tr><td>Who buys</td><td>Small investors wanting market exposure; <b>robo-advisors</b></td><td>Investors betting on manager skill</td></tr>
+<tr><th>✅ Benefits</th><th>❌ Drawbacks</th></tr>
+<tr><td><b>Diversification</b> across a market or sector in one purchase (even crypto ETFs: BITW, BLOK, BLCN, LEGR, KOIN)</td><td><b>Broker commissions/fees</b> and possibly a wide <b>bid-ask spread</b> for thinly traded ETFs</td></tr>
+<tr><td><b>Professional management</b> (active, or tracking a benchmark) — no DIY rebalancing</td><td><b>Expense ratio</b> charged whatever the performance (flat year ⟹ negative net return)</td></tr>
+<tr><td><b>Trading flexibility</b>: trades intraday like a stock and can be <b>shorted</b> — unlike an open-end mutual fund, priced once a day at the close</td><td><b>Tracking error</b>: may deviate from its benchmark</td></tr>
+<tr><td><b>Low costs</b>: small transaction costs and market impact (though the S&amp;P's top 50 names trade far more easily than the bottom 100)</td><td><b>Concentration</b>: a sector ETF removes company risk but keeps <b>industry risk</b>; index inclusion/exclusion and rebalancing move the underlying stocks</td></tr>
 </table>
-<div class="alert"><span class="tag">⚠️ Reality check</span>
-Only about <mark>1% of active ETF managers outperformed the S&amp;P 500</mark> (Chen, 2022). An underperforming active manager = higher cost <b>and</b> lower return. (Lesson chart: active ETFs' expense ratios sit well above passive ones.)</div>
-<div class="def"><span class="tag">📘 Robo-advisors (FinTech)</span>
-AI/algorithmic platforms, among the <b>largest ETF investors</b>. Mostly use cheap passive ETFs; their added value is <b>timing</b> — <mark class="b">sector rotation</mark> (when to enter, hold, exit a sector), tailored to the client's risk, cash flow and taxes.</div>
 
-<h3>7. Sector selection vs stock selection</h3>
+<h3 id="l3-4">4. Passive vs active management</h3>
 <div class="split">
-<div class="def"><span class="tag">📘 Sector selection</span>
-Top-down / macro: business cycles, monetary policy, employment, housing, FX. Rotate across sectors &amp; regions, then pick an ETF. No single-company risk.</div>
-<div class="def"><span class="tag">📘 Stock selection</span>
-Far more choices; compare with peers (relative analysis) or the industry. Carries <b>idiosyncratic risk</b>. Tools: fundamental, technical, behavioral, sentiment, statistical analysis. Harder — but the right stock (or crypto) can return thousands of %, impossible for a sector ETF.</div>
+<div class="box def"><span class="tag">📌 Passive</span>Tracks an index: transparent, low turnover ⟹ low costs, low fees, few capital gains. Buyers: small investors wanting broad exposure, and <b>robo-advisors</b> (algorithmic/AI FinTech) that build low-cost ETF portfolios tailored to the client's risk, cash flow and taxes (the lesson stresses <b>sector rotation</b>).</div>
+<div class="box def"><span class="tag">📌 Active</span>Tries to beat a benchmark or peers; specialist teams and analytics ⟹ higher fees; free to deviate. Success depends on the manager — an underperforming active fund has higher costs <b>and</b> lower returns. The lesson cites that only 1% of active ETF managers beat the S&amp;P 500 (Chen, 2022).</div>
 </div>
-<div class="sticky"><b>📌 Asset classes so far:</b> bonds, equities, cryptocurrencies, and now ETFs (treated as a separate class in this program, even though they hold the other three).</div>
+<figure class="fig"><img src="img/m3/l3_expense_ratios.jpg" alt="expense ratios"><figcaption>Lesson Figure 2 — expense ratios in % a year: passive (purple) SPY ~0.09, VTI ~0.02, IEFA ~0.07, QQQ ~0.20; active (green) ARKK ~0.75, JEPI ~0.35, FBCG ~0.59, SPHD ~0.30.</figcaption></figure>
 
-<div class="back-to-top"><a href="#l2">← Lesson 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+<h3 id="l3-5">5. Sector selection vs stock selection</h3>
+<ul>
+<li><b>Sector selection</b>: macro view — business cycles, monetary policy, employment, housing, FX; rotate among sectors and regions; then choose among ETFs.</li>
+<li><b>Stock selection</b>: far more choices; compare with peers or the industry; carries <b>idiosyncratic</b> risk; methods: fundamental, technical, behavioural, sentiment, statistical (later module). Harder, but the payoff can be thousands of percent — impossible for a sector fund.</li>
+<li>Asset classes so far: bonds, equities, crypto, and ETFs (treated as a separate class).</li>
+</ul>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>"ETFs have a price that is given by their net asset value"</b> — an ETF trades at its own <b>market price</b>; authorised participants keep it close to NAV through <b>creation/redemption arbitrage</b> (premiums/discounts appear when the arbitrage is hard, as in the stale-NAV case).</li>
+<li>"keeps trading in the U.S. until <b>4:30am</b>" → 4:00 pm ET.</li>
+<li>NASDAQ-100 ETF ticker: <b>QQQ</b> (it was QQQQ only from 2004 to 2011). SPY launched in January 1993 — now over 30 years ago.</li>
+<li>"The first round of these were called select SPDRs" — the first nine Select Sector SPDRs (1998) did not include <b>XLRE</b> (2015) or <b>XLC</b> (2018).</li>
+<li>Figure 2 shows <b>SPHD</b> as active, but it is a passive index ETF (S&amp;P 500 Low Volatility High Dividend index).</li>
+<li>"These fees do not exist for the mutual fund buyer" — many mutual funds charge loads, and many brokers now trade ETFs commission-free; compare total costs.</li>
+<li>Most robo-advisors run <b>strategic</b> allocations with periodic rebalancing rather than market timing.</li>
+<li>Typos: "mangers" (managers).</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
 
 <!-- ================= LESSON 4 ================= -->
 <div class="lesson-hd" id="l4">
-  <h2>Lesson 4 — Volatility &amp; Correlations</h2>
-  <div class="kw">🔑 Keywords: Asset Allocation ETF • Fund-of-Funds • "Taking a hit" • VIX • Correlation breakdown in stress</div>
+  <h2>Lesson 4 — Volatility and Correlations</h2>
+  <div class="kw">⏱ 30 min • 🔑 Asset-allocation ETF • Fund of funds • "Take a hit" • Gilts • Correlation within and across asset classes • VIX • Correlations rise with volatility</div>
 </div>
 
-<h3>1. Asset allocation ETFs</h3>
-<div class="def"><span class="tag">📘 Fund-of-funds</span>
-An ETF holding <b>different asset classes</b> by owning other ETFs. Example: <b>AOR</b> — iShares Core Growth Allocation ETF (equities + fixed income, via other iShares ETFs, tracking a proprietary index). One security = a portfolio of portfolios.</div>
-<p><b>Trade-off:</b> an extra layer of diversification, but also an <mark class="p">extra layer of management fees</mark>. DIY asset allocation avoids that fee but needs skill to select and manage.</p>
+<h3 id="l4-1">1. Asset-allocation ETFs</h3>
+<p><b>AOR</b> (iShares Core Growth Allocation ETF) holds other iShares ETFs (equities + fixed income) and tracks a proprietary index — a <b>fund of funds</b>: a security that is a portfolio of portfolios. Benefit: an extra layer of diversification without DIY skill; cost: an extra layer of fees. But does holding several asset classes really protect you?</p>
 
-<h3>Early 2022 — everything "took a hit" 📉</h3>
+<h3 id="l4-2">2. Early 2022 — everything "took a hit"</h3>
 <table>
-<tr><th>Asset class</th><th>What happened</th></tr>
-<tr><td><b>Bonds</b> (UK gilts)</td><td>18 Jan 2022: gilt yields hit their highest since COVID began, on expected Bank of England rate hikes. Rates ↑ ⟹ cash flows discounted more ⟹ <b>bond prices ↓</b>.</td></tr>
-<tr><td><b>Bitcoin</b></td><td>18 Jan close $42,390 → 22 Jan $35,103: return = 35,103/42,390 − 1 = <mark class="p">−17.2%</mark> in 4 days. Then 22 Jan → 6 Feb ($42,423): <mark class="g">+20.9%</mark> in ~2 weeks. (Lesson's text says "lost 18.9%", but its own numbers give −17.2%. Also note: to recover from −17.2% you need +20.9% — losses and gains aren't symmetric.)</td></tr>
-<tr><td><b>Tech sector</b></td><td>3 Feb 2022: tech ETFs (Invesco, SMH, ARKW) −2.4% in a day, NASDAQ −3%, XLK fell. Many stocks, one sector ⟹ <b>industry risk</b> remains.</td></tr>
-<tr><td><b>Meta</b></td><td>3 Feb 2022: −26%, ≈ <b>$251 bn</b> of market cap wiped out (≈ Finland's annual GDP) — the largest one-day market-cap loss ever at that time.</td></tr>
+<tr><th>Asset</th><th>What happened</th></tr>
+<tr><td>UK gilts</td><td>18 Jan 2022: 10-year yield at its highest since the pandemic began, on expected Bank of England hikes ⟹ prices fall (higher rates = deeper discounting).</td></tr>
+<tr><td>Bitcoin</td><td>Jan 2020 had been its best January close in 7 years (+30%). 2022: $42,390 (18 Jan) → $35,103 (22 Jan) = <b>−17.2%</b>; then → $42,423 (6 Feb) = <b>+20.9%</b>. Four days to lose it, two weeks to win it back.</td></tr>
+<tr><td>Tech sector</td><td>3 Feb 2022: tech ETFs (SMH, ARKW …) −2.4% in a day, NASDAQ −3%, XLK tumbled — many stocks, one industry risk.</td></tr>
+<tr><td>Meta</td><td>3 Feb 2022: −26%, about $251 bn of value (≈ Finland's annual GDP; population 5.5 m) — the largest one-day market-cap loss on record at the time.</td></tr>
 </table>
 
-<h3>2. Correlations — within and across asset classes</h3>
+<h3 id="l4-3">3. Correlations rise when volatility rises</h3>
 <ul>
-<li><b>Within an asset class:</b> high. E.g., bonds of nearby maturities move together — later exploited by <mark class="b">PCA</mark> (principal component analysis) in Financial Econometrics.</li>
-<li><b>Within a sector:</b> high when a common factor hits — the March 2020 pandemic shock hammered all travel stocks at once.</li>
-<li><b>Across asset classes:</b> less obvious, but in early 2022 three different classes fell within weeks — during a period of high volatility.</li>
+<li><b>Within</b> an asset class correlations are high (bond maturities close together — later: <b>principal component analysis</b> in Econometrics); within a sector, a common shock hits all (travel stocks in March 2020).</li>
+<li><b>Across</b> classes it's less obvious — yet in early 2022 bonds, crypto and tech fell within weeks, while volatility was high.</li>
+<li>Volatility changes over time (the <b>VIX</b>); excess kurtosis says the sd alone describes it poorly.</li>
+<li>Covariance depends on scale (Bitcoin vs bonds); correlation is scaled to [−1, 1] but <b>changes over time</b>. Loretan &amp; English: measured correlations are higher when volatility is high ⟹ <b>diversification can vanish exactly when you need it</b>.</li>
 </ul>
+<figure class="fig"><img src="img/m3/l4_corr_two_periods.jpg" alt="two periods"><figcaption>Lesson Figure 1 — sector correlation matrices for 2021 and 2022 with the S&amp;P 500 and its 30-day rolling volatility. <b>Answer to the lesson's question:</b> Matrix 2 is identical to Lesson 3's 2021 matrix (XLU–XLE 0.0056) ⟹ <b>Matrix 2 = 2021</b> (calm); <b>Matrix 1 = 2022</b> (volatility roughly doubled, correlations mostly 0.6–0.9).</figcaption></figure>
+<div class="figrow">
+<figure class="fig"><img src="img/m3/my_loretan.png" alt="Loretan simulation"><figcaption>My chart — two assets with the <b>same</b> true correlation 0.5 everywhere; the volatile days show 0.75, the calm days 0.30.</figcaption></figure>
+<div class="sticky blue"><b>Why — Loretan &amp; English's point.</b> Selecting days by volatility mechanically changes the measured correlation: ρ* = ρ/√(ρ² + (1 − ρ²)/δ), where δ = variance in the subsample / overall variance. My simulation: calm (δ = 0.29) ⟹ 0.297; volatile (δ = 3.9) ⟹ 0.752 — matching the formula. So a rise in correlation in a crisis is partly a <b>statistical artefact</b>, not proof that the relationship changed — but your diversification still shrinks.</div>
+</div>
 
-<h3>2.2–2.3 Volatility and correlation are linked</h3>
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
 <ul>
-<li>Volatility <b>changes over time</b>; the <b>VIX</b> index tracks expected volatility (lesson: of S&amp;P 100 members). Excess kurtosis reminds us that σ alone is a poor summary for non-normal returns.</li>
-<li>Variance belongs to <b>one</b> distribution; correlation needs <b>two</b>. Covariance = correlation × σ × σ ⟹ scale depends on the assets (Bitcoin vs bonds); correlation is scale-free (−1…+1).</li>
-<li>Correlations also <b>change over time</b>, and (Loretan &amp; English) are typically <mark>higher when volatility is high</mark>.</li>
-</ul>
-<div class="alert"><span class="tag">⚠️ The sobering lesson of the module</span>
-Diversification — the whole promise of low correlation — can be <mark class="p">taken away exactly when you need it most</mark>: in highly volatile, falling markets.</div>
-<p class="doodle">Lesson exercise: two sector-correlation heatmaps (2021 vs 2022). The "hotter" (higher-correlation) matrix should be 2022, the more volatile year.</p>
-<div class="sticky blue"><b>➡️ Next module:</b> another source of volatile returns — <b>leverage</b> — plus a new asset class: <b>options</b>.</div>
+<li><b>"It took four days to lose 18.9%"</b> — the simple return is −17.2% (as computed just above); 18.9% is the size of the <b>log</b> return (−0.1886). Getting back needed +20.9% (simple) — gains and losses aren't symmetric in simple returns.</li>
+<li><b>VIX</b> measures the 30-day <b>implied</b> volatility of <b>S&amp;P 500 index options</b>, not the volatility "of members of the S&amp;P 100" (that was the old VXO).</li>
+<li>"technology ETFs, like <b>Invesco</b>, SMH, and ARKW" — Invesco is an issuer, not a ticker (perhaps QQQ was meant).</li>
+<li>Meta's one-day loss is usually reported as ≈ $230–250 bn; Nvidia has since set larger one-day losses (≈ $590 bn on 27 Jan 2025).</li>
+<li>"when volatility is low, correlations tend to be lower" — the reading stresses that this pattern can appear <b>even if the true correlation is constant</b> (see box).</li>
+</ul></div>
 
-<div class="back-to-top"><a href="#l3">← Lesson 3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — Python: Bitcoin returns and the Loretan–English simulation</summary>
+<div class="cell">Bitcoin, 18 Jan – 6 Feb 2022</div>
+<pre>p18, p22, p6 = 42390, 35103, 42423
+print(f&quot;18→22 Jan: {p22 / p18 - 1:.2%};  22 Jan→6 Feb: {p6 / p22 - 1:.2%};  log returns {np.log(p22 / p18):.4f} + {np.log(p6 / p22):.4f} = {np.log(p6 / p18):.4f}&quot;)</pre>
+<pre class="out">18→22 Jan: -17.19%;  22 Jan→6 Feb: 20.85%;  log returns -0.1886 + 0.1894 = 0.0008</pre>
+<div class="cell">Loretan &amp; English in one simulation: same true correlation, higher measured correlation when volatile</div>
+<pre>rng = np.random.default_rng(3)
+n, rho = 200_000, 0.5
+x = rng.standard_normal(n); y = rho * x + np.sqrt(1 - rho**2) * rng.standard_normal(n)
+for label, mask in [(&quot;all days&quot;, np.ones(n, bool)), (&quot;calm |x| &lt; 1&quot;, np.abs(x) &lt; 1), (&quot;volatile |x| &gt; 1.5&quot;, np.abs(x) &gt; 1.5), (&quot;extreme |x| &gt; 2&quot;, np.abs(x) &gt; 2)]:
+    print(f&quot;{label:&lt;20}: share {mask.mean():.1%}, sd(x) {x[mask].std():.2f}, measured corr {np.corrcoef(x[mask], y[mask])[0, 1]:.3f}&quot;)
+theory = lambda d: rho / np.sqrt(rho**2 + (1 - rho**2) / d)     # d = var(x | subsample) / var(x)
+for label, mask in [(&quot;calm |x| &lt; 1&quot;, np.abs(x) &lt; 1), (&quot;volatile |x| &gt; 1.5&quot;, np.abs(x) &gt; 1.5)]:
+    d = x[mask].var() / x.var()
+    print(f&quot;Loretan-English formula, {label}: delta = {d:.2f} → rho* = {theory(d):.3f}&quot;)</pre>
+<pre class="out">all days            : share 100.0%, sd(x) 1.00, measured corr 0.501
+calm |x| &lt; 1        : share 68.2%, sd(x) 0.54, measured corr 0.296
+volatile |x| &gt; 1.5  : share 13.3%, sd(x) 1.97, measured corr 0.753
+extreme |x| &gt; 2     : share 4.5%, sd(x) 2.40, measured corr 0.814
+Loretan-English formula, calm |x| &lt; 1: delta = 0.29 → rho* = 0.297
+Loretan-English formula, volatile |x| &gt; 1.5: delta = 3.90 → rho* = 0.752</pre>
+</details>
 
-<!-- ================= READING 1 ================= -->
+<div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
 <div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
   <h2>📖 Reading 1 — Robison et al., <em>Financial Management for Small Businesses</em>, Ch. 4 "Managing Risk"</h2>
   <div class="kw">Lindon Robison • MSU Open Textbook, 2nd OER ed. (2021) • Lesson 1: Intro → Sharing Risky Outcomes • Lesson 2: Insurance, Diversification, Risk-Reducing Investments</div>
@@ -596,44 +659,31 @@ For bivariate normal x, y with unconditional correlation ρ, the correlation con
 
 <div class="back-to-top"><a href="#l4">← Lesson 4</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
 
+
+
+
 <!-- ================= CHEAT SHEET ================= -->
-<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#f57c00);">
-  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#ffa726);">
+  <h2>⚡ Quick Revision Sheet — Module 3</h2>
+  <div class="kw">Everything on one page</div>
 </div>
-<div class="formula"><span class="tag">🧮 Formulas</span>
-<div class="eq">r<sub>P</sub> = w<sub>A</sub>r<sub>A</sub> + w<sub>B</sub>r<sub>B</sub> &nbsp;|&nbsp; w<sub>A</sub> = MV<sub>A</sub>/(MV<sub>A</sub>+MV<sub>B</sub>), MV = q·p</div>
-<div class="eq">σ<sub>P</sub>² = w<sub>A</sub>²σ<sub>A</sub>² + w<sub>B</sub>²σ<sub>B</sub>² + 2ρw<sub>A</sub>w<sub>B</sub>σ<sub>A</sub>σ<sub>B</sub></div>
-<div class="eq">N assets: σ<sub>P</sub>² = ΣΣ w<sub>i</sub>w<sub>j</sub>σ<sub>i</sub>σ<sub>j</sub>ρ<sub>ij</sub></div>
-<div class="eq">CV<sub>P</sub> = σ<sub>P</sub>/r<sub>P</sub> (lower better) &nbsp;|&nbsp; SR<sub>P</sub> = (r<sub>P</sub> − r<sub>f</sub>)/σ<sub>P</sub> (higher better)</div>
-<div class="eq">Variance reduction vs ρ=1: (1 − ρ)·2w<sub>A</sub>w<sub>B</sub>σ<sub>A</sub>σ<sub>B</sub></div>
-<div class="eq">Pearson ρ = σ<sub>AB</sub>/(σ<sub>A</sub>σ<sub>B</sub>) &nbsp;|&nbsp; Spearman ρ<sup>S</sup> = 1 − 6Σd²/[n(n²−1)] &nbsp;|&nbsp; Kendall τ = (C−D)/(C+D)</div>
-<div class="eq">NAV = (Assets − Liabilities)/shares outstanding</div>
-<div class="eq">Loretan–English: ρ<sub>A</sub> = ρ[ρ² + (1−ρ²)σ<sub>x</sub>²/Var(x|A)]<sup>−1/2</sup></div>
-<div class="eq">Pooling n independent risks: σ → σ/√n &nbsp;|&nbsp; β = Cov(r<sub>j</sub>,r<sub>p</sub>)/Var(r<sub>p</sub>)</div>
-</div>
-<div class="keypt"><span class="tag">⭐ One-liners</span>
-<ol>
-<li>Running example (σ 3% &amp; 8%, 50/50): ρ = 1 → 5.50%, 0.7 → 5.16%, 0.5 → 4.92%, 0 → 4.27%, −0.5 → 3.50%, −0.77 → 3.00%, −0.8 → 2.94%, −1 → 2.50%.</li>
-<li>Return is LINEAR in weights; σ is NON-LINEAR (square root + cross term).</li>
-<li>Any ρ &lt; 1 diversifies; ρ = −1 = perfect hedge (theory only — e.g., option-pricing hedge).</li>
-<li>Long-only: only negative ρ can push σ<sub>P</sub> below every asset's σ.</li>
-<li>Negative weight = short = leverage; weights summing to 0 = dollar-neutral.</li>
-<li>Mark-to-market (exchange close) vs mark-to-model (illiquid assets); agree one snapshot time (e.g., London close/GMT).</li>
-<li>Pearson needs normality &amp; no outliers; Spearman/Kendall use ranks (ordinal OK); Kendall preferred with ties/outliers.</li>
-<li>Y = X³: Pearson 0.91, Spearman 1. Y = X² on −3…3: both 0.</li>
-<li>First ETF: SPY (S&amp;P 500). 11 Select SPDRs (XLK, XLF, XLU…). Lowest sector ρ: XLU–XLE; highest ≈ 86% (XLI–XLF, XLI–XLB).</li>
-<li>ETF vs mutual fund: ETF trades intraday and can be shorted; mutual fund once a day at the close.</li>
-<li>ETF cons: commissions, bid–ask spread, expense ratio, tracking error, industry risk, index-rebalancing effects.</li>
-<li>Only ~1% of active ETF managers beat the S&amp;P 500; robo-advisors favour passive ETFs + sector rotation.</li>
-<li>Fund-of-funds (AOR) = extra diversification + extra fee layer.</li>
-<li>High volatility ⟹ higher measured correlation ⟹ diversification vanishes when needed; stress tests must use conditional (higher) correlations.</li>
-<li>Roy's safety-first: minimise Pr(income &lt; survival level).</li>
+<div class="box keypt"><ol>
+<li>r<sub>P</sub> = Σw<sub>i</sub>r<sub>i</sub> (linear; weights = market-value shares, sum to 1; negative = short/leverage; sum 0 = dollar-neutral).</li>
+<li>σ<sub>P</sub>² = w<sub>A</sub>²σ<sub>A</sub>² + w<sub>B</sub>²σ<sub>B</sub>² + 2ρw<sub>A</sub>w<sub>B</sub>σ<sub>A</sub>σ<sub>B</sub> (non-linear); N assets: ΣΣw<sub>i</sub>w<sub>j</sub>σ<sub>i</sub>σ<sub>j</sub>ρ<sub>ij</sub>.</li>
+<li>Example A (5%, 3%), B (11%, 8%), 50/50: ρ = 1 → 5.50%, 0.7 → 5.16%, 0.5 → 4.92%, 0 → 4.27%, −0.5 → 3.50%, −0.77 → 3.00%, −0.8 → 2.94%, −1 → 2.50%.</li>
+<li>Portfolio CV 0.645, Sharpe 1.356 (A 1.333, B 1.25) at ρ = 0.7.</li>
+<li>Long-only portfolio can beat both sds whenever ρ &lt; σ<sub>A</sub>/σ<sub>B</sub>; ρ = −1 allows zero risk at w<sub>A</sub> = σ<sub>B</sub>/(σ<sub>A</sub> + σ<sub>B</sub>).</li>
+<li>Variance reduction vs ρ = 1: (1 − ρ)·2w<sub>A</sub>w<sub>B</sub>σ<sub>A</sub>σ<sub>B</sub>.</li>
+<li>Mark-to-market vs mark-to-model.</li>
+<li>Pearson = linear (Cov/σσ); Spearman = Pearson on ranks, 1 − 6Σd²/(n(n² − 1)); Kendall τ = (C − D)/(C + D). Y = X³ → 0.91 / 1 / 1; Y = X² → 0 / 0 / 0. Analysts τ = 0.8476.</li>
+<li>ETFs: one security, a basket; NAV; SPY 1993; 11 Select SPDRs; XLU–XLE ≈ 0, XLI–XLF 0.86. Pros: diversification, management, intraday trading &amp; shorting, low cost. Cons: fees/spreads, expense ratio, tracking error, sector concentration.</li>
+<li>Passive (index, cheap, robo-advisors) vs active (beat benchmark, costly, often fails).</li>
+<li>Early 2022: gilts, Bitcoin (−17.2%, +20.9%), tech, Meta (−26%) all hit; correlations jump when volatility jumps (2022 matrix ≫ 2021) — partly a conditioning effect (Loretan &amp; English).</li>
 </ol></div>
 
-<div class="back-to-top"><a href="#r4">← Reading 4</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+<div class="back-to-top"><a href="#r4">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
 
-<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 3 register • All the best! 🍀 Next up: leverage &amp; options —</p>
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 3 register • Next: Leverage &amp; Non-linearity ⚙️ —</p>
 </div>
 </body>
 </html>
-
