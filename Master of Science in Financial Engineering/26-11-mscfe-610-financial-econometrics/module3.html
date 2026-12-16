@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 610 — Module 3: Bivariate Dependence — Correlation &amp; Copulas | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">L1</a>
+  <a href="#l2">L2</a>
+  <a href="#l3">L3</a>
+  <a href="#l4">L4</a>
+  <a href="#r1">📖 Readings</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE — Financial Econometrics ✦ Register Notes</div>
+  <h1>🎲 MODULE 3 🔗</h1>
+  <div class="sub">Bivariate Dependence in Normal and Non-Normal Distributions: Correlation &amp; Copulas</div>
+  <div><span class="badge">Lesson 1: Random Variables &amp; Distributions</span><span class="badge">Lesson 2: Skew-Normal &amp; Skew-t</span><span class="badge">Lesson 3: Correlation</span><span class="badge">Lesson 4: Joint, Marginal &amp; Copulas</span><span class="badge">+ Required Readings 📚</span></div>
+  <p class="doodle">“Marginals tell you how each variable behaves on its own; the copula tells you how they move together. Sklar says you can glue any two of them.” 🧩</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Random Variables &amp; Distributions (Bernoulli, binomial, normal, QQ plot, Shapiro–Wilk, ECDF)</a></li>
+    <li><a href="#l2">Lesson 2 — Skewness, Kurtosis, Skew-Normal &amp; Skew-t (CP vs DP, skew regressions)</a></li>
+    <li><a href="#l3">Lesson 3 — Correlation (Pearson, Spearman, Kendall's τ, concordance correlation)</a></li>
+    <li><a href="#l4">Lesson 4 — Joint &amp; Marginal Distributions and Copulas (Sklar, bounds, tail dependence, Gaussian / t / Clayton / Gumbel)</a></li>
+    <li><a href="#r1">📖 Readings L1 — Binomial probabilities (MIT RES.6-012 video; MIT 15.063 Lecture 7)</a></li>
+    <li><a href="#r4">📖 Readings L4 — Joint distributions, uniform &amp; exponential, probability integral transform (MIT 18.05 &amp; 14.30)</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<p class="doodle">Running data for the whole module: <b>"M3. bond_and_stock_data.csv"</b> — 1,507 daily returns, Jan 2016 – Dec 2021: 13W_TB, 5Y_TBY, 10Y_TBY, 30Y_TBY (Treasury yield changes) and DWJ (Dow Jones Industrial Average). The two stars of the module: <b>10Y_TBY</b> and <b>DWJ</b>. Lessons 1, 3, 4 are in Python; the second half of Lesson 2 is in <b>R</b> (package <code>sn</code>).</p>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Random Variables &amp; Distributions</h2>
+  <div class="kw">🔑 Keywords: Random variable • Sample space • Discrete / continuous • PMF • PDF • CDF • Expected value • Variance • SD • Bernoulli • Binomial • Normal • Empirical rule • QQ plot • Shapiro–Wilk • Empirical distribution (ECDF)</div>
+</div>
+
+<h3>1. Random variables — the basics</h3>
+<ul>
+<li><b>Random variable</b> = the numeric outcome of an experiment; the set of all possible outcomes = <b>sample space</b>. A probability distribution gives the chance of each outcome.</li>
+<li>Two rules for any distribution: every probability is in [0, 1], and they <b>add up to 1</b>.</li>
+<li><b>CDF</b> F(x) = P(X ≤ x) — "probability of getting x or less".</li>
+<li><b>Discrete</b> (countable outcomes, finite or infinite — dice faces, number of defective tyres) ⟹ <b>probability mass function (PMF)</b>.</li>
+<li><b>Continuous</b> (any real number in a range — height) ⟹ <b>probability density function (PDF)</b>.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Mean, variance, SD</span>
+<div class="eq">E(Y) = Σ y<sub>i</sub> f(y<sub>i</sub>)</div>
+<div class="eq">V(Y) = E[(Y − E(Y))²] = Σ (y<sub>i</sub> − E(Y))² f(y<sub>i</sub>) = Σ y<sub>i</sub>² f(y<sub>i</sub>) − [E(Y)]²</div>
+<div class="eq">SD(Y) = √V(Y) &nbsp; (same units as Y)</div></div>
+<div class="box example"><span class="tag">✏️ Example — one fair die</span>
+<table>
+<tr><th>x</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
+<tr><td>f(x)</td><td>1/6</td><td>1/6</td><td>1/6</td><td>1/6</td><td>1/6</td><td>1/6</td></tr>
+<tr><td>F(x)</td><td>1/6</td><td>2/6</td><td>3/6</td><td>4/6</td><td>5/6</td><td>1</td></tr>
+<tr><td>(x − 3.5)²</td><td>6.25</td><td>2.25</td><td>0.25</td><td>0.25</td><td>2.25</td><td>6.25</td></tr>
+</table>
+<p>E(X) = <b>3.5</b>, V(X) = 17.5/6 = 35/12 = <b>2.92</b>, SD = <b>1.71</b>. Interval 3.5 ± 1.71 = (1.79, 5.21) contains faces 2, 3, 4, 5 ⟹ probability 4/6.</p></div>
+
+<h3>2. Bernoulli &amp; binomial</h3>
+<div class="split">
+<div class="box def"><span class="tag">🪙 Bernoulli (one trial)</span>
+<ul><li>Two outcomes: success (1) / failure (0). "Success" is just a label.</li>
+<li>With 1/0 coding it is the <b>indicator</b> distribution.</li>
+<li>f(1) = p, f(0) = 1 − p = q</li>
+<li>E(X) = p, V(X) = p(1 − p)</li></ul></div>
+<div class="box keypt"><span class="tag">🪙🪙🪙 Binomial (n independent trials)</span>
+<ul><li>X = number of successes in n independent trials, same p each time.</li>
+<li>B(x; n, p) = C(n, x) p<sup>x</sup> q<sup>n−x</sup>, x = 0…n</li>
+<li>CDF: F(m) = Σ<sub>i=0..m</sub> C(n, i) p<sup>i</sup> q<sup>n−i</sup></li>
+<li>E(X) = np, V(X) = npq</li></ul></div>
+</div>
+<ul>
+<li><b>3 fair coin tosses</b> (X = number of heads): P = 0.125, 0.375, 0.375, 0.125 for X = 0, 1, 2, 3 ⟹ E = 1.5, V = 3 × 0.5 × 0.5 = 0.75.</li>
+<li><b>Shape depends on p:</b> p = 0.5 symmetric; p &lt; 0.5 right-skewed (long tail to the right); p &gt; 0.5 left-skewed.</li>
+</ul>
+
+<h3>3. Normal distribution</h3>
+<div class="formula"><span class="tag">🧮 Normal &amp; standard normal</span>
+<div class="eq">f(x) = <span class="frac"><span class="top">1</span><span class="bot">σ√(2π)</span></span> exp[ −½((x − μ)/σ)² ], &nbsp; X ~ N(μ, σ²)</div>
+<div class="eq">Z = (X − μ)/σ ~ N(0, 1), &nbsp; f(z) = <span class="frac"><span class="top">1</span><span class="bot">√(2π)</span></span> e<sup>−z²/2</sup></div></div>
+<ul>
+<li>Bell-shaped, symmetric, peak (maximum density) at the mean.</li>
+<li><b>Empirical rule (68–95–99.7):</b> μ ± 1σ, ± 2σ, ± 3σ. Example N(25, 2²): 68% in (23, 27), 95% in (21, 29), 99.7% in (19, 31).</li>
+<li><b>Standardizing</b> any variable gives mean 0 and variance 1 (it's what ridge/lasso needed in Module 2).</li>
+</ul>
+
+<h3>4. Testing for normality</h3>
+<h4>a. QQ plot (quantile–quantile)</h4>
+<ul>
+<li>Sort the data; for each point find the matching theoretical normal quantile (x-axis) and plot it against the observed value (y-axis).</li>
+<li>Normal data ⟹ points sit on a <b>straight line</b>. Curving away at both ends (an "S") ⟹ <b>fatter tails</b> than normal.</li>
+</ul>
+<pre><code>np.random.seed(12345)
+y = np.random.normal(loc=25, scale=2, size=70)
+stats.probplot(y, dist="norm", plot=pylab)</code></pre>
+<h4>b. Shapiro–Wilk test</h4>
+<ul>
+<li>A formal test. Its <b>W</b> statistic measures how well the ordered sample matches the expected normal order statistics (like a correlation). W close to 1 ⟹ looks normal; small W ⟹ reject. H₀: data are normal.</li>
+<li>70 simulated points: <b>W = 0.985, p = 0.583</b> ⟹ do not reject normality.</li>
+</ul>
+
+<h3>5. Empirical distribution (ECDF)</h3>
+<div class="box def"><span class="tag">📌 Definition</span>When you don't know the true distribution, build one from the data: <b>F<sub>n</sub>(t) = (1/n) Σ 1(X<sub>j</sub> ≤ t)</b> — the share of observations at or below t. It is a <b>step function</b>: it jumps by (count/n) at each observed value and is flat in between.</div>
+<div class="box example"><span class="tag">✏️ Example — X = 8, 9, 9, 0, 2, 4, 5, 5, 5, 9</span>
+<p>Sorted: 0, 2, 4, 5, 5, 5, 8, 9, 9, 9 (n = 10).</p>
+<table>
+<tr><th>t range</th><th>&lt; 0</th><th>[0, 2)</th><th>[2, 4)</th><th>[4, 5)</th><th>[5, 8)</th><th>[8, 9)</th><th>≥ 9</th></tr>
+<tr><td>F<sub>n</sub>(t)</td><td>0</td><td>0.1</td><td>0.2</td><td>0.3</td><td>0.6</td><td>0.7</td><td>1.0</td></tr>
+</table>
+<p>Mean of the empirical distribution = x̄ = 5.6; its variance uses <b>1/n</b>: (1/n)Σ(x<sub>j</sub> − x̄)².</p></div>
+<pre><code>ecd_function = ECDF(M)          # statsmodels
+plt.plot(ecd_function.x[1:], ecd_function.y[1:], drawstyle="steps-post")
+stats.norm.cdf(x, np.mean(M), np.std(M))   # overlay a fitted normal CDF</code></pre>
+<p>Overlaying a fitted normal CDF on the ECDF is a visual check. Shapiro–Wilk on these 10 points (the notebook doesn't print it): <b>W = 0.897, p = 0.205</b> ⟹ normality not rejected.</p>
+
+<h3>6. Are asset returns normal?</h3>
+<table>
+<tr><th>Series</th><th>Shapiro–Wilk W</th><th>p-value</th><th>Verdict</th></tr>
+<tr><td>10Y_TBY</td><td>0.763</td><td>4.0 × 10⁻⁴²</td><td>not normal</td></tr>
+<tr><td>DWJ</td><td>0.788</td><td>1.8 × 10⁻⁴⁰</td><td>not normal</td></tr>
+</table>
+<p>Both QQ plots bend away at both ends ⟹ far more extreme days than a normal distribution allows (fat tails). (The notebook doesn't print these numbers — I ran the cells.)</p>
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>"p &gt; 0.05, hence they are normally distributed"</b> — not quite. A large p-value means we <b>cannot reject</b> normality; it is not proof of normality. With only 10 points (the ECDF example) the test has very little power — W = 0.897 is quite low, yet not rejected.</li>
+<li>In the QQ-plot recipe the x-axis is the <b>theoretical</b> normal quantile and the y-axis the ordered data (that's what <code>stats.probplot</code> draws). "N(25, 2)" means SD = 2, not variance 2 (<code>scale=2</code>).</li>
+<li>"Expected value / variance of the empirical CDF" is loose wording — they are the mean and (1/n) variance of the <b>empirical distribution</b>, i.e. the sample mean and the biased sample variance.</li>
+<li>The text's sum "Σ<sub>n=1..6</sub> Pr[X = i]" mixes the index letters — should be Σ<sub>i=1..6</sub>.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Skew-Normal &amp; Skew-t Distributions</h2>
+  <div class="kw">🔑 Keywords: Skewness • Mean / median / mode • Fisher–Pearson coefficient • Kurtosis • Excess kurtosis • Leptokurtic / mesokurtic / platykurtic • Skew-normal • Skew-t • Shape parameter α • Centred (CP) vs direct (DP) parameters • selm()</div>
+</div>
+
+<h3>1. Skewness</h3>
+<ul>
+<li><b>Right-skewed</b> (positive): long tail to the right, peak on the left ⟹ usually <b>mode &lt; median &lt; mean</b>.</li>
+<li><b>Left-skewed</b> (negative): long tail to the left ⟹ usually <b>mean &lt; median &lt; mode</b>.</li>
+<li>Symmetric: mean = median = mode.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Fisher–Pearson skewness</span>
+<div class="eq">g<sub>1</sub> = <span class="frac"><span class="top">(1/n) Σ (X<sub>i</sub> − X̄)³</span><span class="bot">s³</span></span> &nbsp;&nbsp; adjusted: G<sub>1</sub> = g<sub>1</sub> · √(n(n−1)) / (n−2)</div></div>
+<p>0 = symmetric, &lt; 0 = left skew, &gt; 0 = right skew. The size adjustment → 1 for large n.</p>
+
+<h3>2. Kurtosis — tails, not the peak</h3>
+<div class="formula"><span class="tag">🧮 Kurtosis</span>
+<div class="eq">Kurt = <span class="frac"><span class="top">(1/n) Σ (X<sub>i</sub> − X̄)⁴</span><span class="bot">s⁴</span></span>, &nbsp; normal = 3, &nbsp; <b>excess kurtosis = Kurt − 3</b></div></div>
+<table>
+<tr><th>Name</th><th>Kurtosis</th><th>Tails</th><th>Example (Fig. 3)</th></tr>
+<tr><td>Mesokurtic</td><td>= 3</td><td>normal</td><td>N(0, 1)</td></tr>
+<tr><td>Leptokurtic</td><td>&gt; 3</td><td>fat / heavy</td><td>Laplace (6), Student-t</td></tr>
+<tr><td>Platykurtic</td><td>&lt; 3</td><td>thin / light</td><td>Uniform(−2, 2) (1.8)</td></tr>
+</table>
+<ul>
+<li>Fat tails ≠ tall peak: Laplace has fat tails <i>and</i> a tall peak; t(df = 2) has fat tails but a <i>lower</i> peak than the normal.</li>
+<li>Software differs: scipy's <code>kurtosis()</code> returns <b>excess</b> kurtosis by default (that's why the notebook adds 3); R's <code>moments::kurtosis()</code> returns plain kurtosis. Always check which one you get.</li>
+<li>Skewness and kurtosis describe the shape; for a real normality decision use Shapiro–Wilk.</li>
+</ul>
+
+<h3>3. Skew-normal distribution</h3>
+<div class="formula"><span class="tag">🧮 Azzalini's skew-normal</span>
+<div class="eq">f(x) = 2 φ(x) Φ(αx)</div>
+<div class="eq">φ = standard normal PDF, &nbsp; Φ = standard normal CDF, &nbsp; α = shape parameter</div></div>
+<ul>
+<li>α = 0 ⟹ standard normal. α &gt; 0 ⟹ right skew; α &lt; 0 ⟹ left skew. Bigger |α| ⟹ more asymmetric.</li>
+<li>Use it when the data look "normal-ish but lopsided" and you don't want to transform them (Module 1 Box–Cox) — you keep the original scale.</li>
+</ul>
+<table>
+<tr><th>Parameterization</th><th>Parameters</th><th>Meaning</th></tr>
+<tr><td><b>CP</b> (centred)</td><td>SN(μ, σ, γ<sub>1</sub>), &nbsp; −0.995 &lt; γ<sub>1</sub> &lt; 0.995</td><td>mean, SD, skewness — easy to interpret</td></tr>
+<tr><td><b>DP</b> (direct)</td><td>SN(ξ, ω, α)</td><td>location, scale, shape — what's in the density formula</td></tr>
+</table>
+<p>DP is what the density is written in; CP is better behaved for maximum likelihood and easier to read. Software converts (<code>cp2dp()</code>, <code>dp2cp()</code> in R's <code>sn</code>). <b>Check which one a function wants.</b></p>
+
+<h3>4. 10-year yield returns — normal vs skew-normal (R)</h3>
+<table>
+<tr><th>Statistic (10Y_TBY)</th><th>Mean</th><th>SD</th><th>Skewness</th><th>Kurtosis</th></tr>
+<tr><td>Value</td><td>0.0004</td><td>0.0362</td><td><b>2.038</b></td><td><b>42.72</b> (excess ≈ 39.7)</td></tr>
+</table>
+<p>Strong right skew and extremely fat tails ⟹ normal QQ plot bends at both ends. A skew-normal intercept-only fit (<code>selm(X10Y_TBY ~ 1, family="SN")</code>) fixes the left side, but big positive outliers on the right remain.</p>
+<pre><code>ex_lm &lt;- lm(X10Y_TBY ~ DWJ, data=data_set)
+ex_sn &lt;- selm(X10Y_TBY ~ DWJ, data=data_set, family="SN");  summary(ex_sn, param.type="DP")
+ex_st &lt;- selm(X10Y_TBY ~ DWJ, data=data_set, family="ST");  summary(ex_st, param.type="DP")</code></pre>
+
+<h3>5. Skew-t distribution</h3>
+<div class="formula"><span class="tag">🧮 Skew-t</span>
+<div class="eq">f(x) = 2 t(x; ν) T(αx; ν) &nbsp; (t = Student-t PDF, T = its CDF, ν = degrees of freedom)</div>
+<div class="eq">CP: ST(μ, σ, γ<sub>1</sub>, γ<sub>2</sub>) &nbsp;|&nbsp; DP: ST(ξ, ω, α, ν)</div></div>
+<ul>
+<li>α = 0 ⟹ Student-t. &nbsp; ν → ∞ ⟹ skew-normal. &nbsp; α = 0 and ν → ∞ ⟹ standard normal.</li>
+<li>ν controls tail heaviness (small ν = fat tails); α controls skewness. One family that handles <b>both</b> skewness and kurtosis.</li>
+</ul>
+
+<h3>6. Regression of 10Y_TBY on DWJ — three error assumptions</h3>
+<table>
+<tr><th>Model</th><th>Slope on DWJ</th><th>SE</th><th>Shape / tails</th><th>Log-lik</th></tr>
+<tr><td>OLS (normal)</td><td>1.216</td><td>0.071</td><td>R² = 0.163, resid. SE 0.0331</td><td>—</td></tr>
+<tr><td>Skew-normal</td><td>1.247</td><td>0.066</td><td>ω = 0.0421, α = 1.360 (SE 0.091)</td><td>3053.3</td></tr>
+<tr><td><b>Skew-t</b></td><td><b>1.091</b></td><td>0.079</td><td>ω = 0.0167, α = 0.174 (SE 0.114), <b>ν = 2.60</b></td><td><b>3419.0</b></td></tr>
+</table>
+<ul>
+<li>Positive α ⟹ the dependent variable is skewed right. Stocks up ⟹ yields up (risk-on days).</li>
+<li>Residual QQ plots: OLS curves at both ends; skew-normal fixes the left end only; <b>skew-t</b> fits the right side too ⟹ the heavy right tail needed modelling.</li>
+</ul>
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>Skew-t output, read it fully:</b> once the fat tails are modelled (ν ≈ 2.6), α = 0.174 with SE 0.114 is <b>not significant</b> (z ≈ 1.5). Most of the "skewness" the skew-normal found was really <b>fat tails</b>. Log-likelihood jumps from 3053 to 3419 for one extra parameter.</li>
+<li>ν ≈ 2.6 &lt; 3 ⟹ the fitted distribution has no finite skewness and kurtosis (they need ν &gt; 3 and ν &gt; 4). That's why the output must be read in <b>DP</b>: CP doesn't exist here.</li>
+<li>"1.091 is much smaller than 1.247": the gap (0.156) is only about 1.5 combined SEs — "smaller", not clearly "much smaller".</li>
+<li><b>Skew-t CP range:</b> the lesson copies "γ<sub>1</sub> &lt; 0.995" from the skew-normal. That limit belongs to the <b>skew-normal only</b> (max |γ<sub>1</sub>| ≈ 0.995 — I checked: 0.9952). Skew-t can have larger skewness — that's one reason to use it.</li>
+<li><b>Figure 11 (R code):</b> <code>cp2dp(c(25, 2, 0, 2000), family="ST")</code> — the 4th CP entry is the <b>excess kurtosis γ<sub>2</sub></b> (the lesson's own CP list says so), not the degrees of freedom. For a symmetric t, γ<sub>2</sub> = 6/(ν − 4), so the curves labelled "df = ∞, 6, 4" are really ν ≈ 4.003, 5 and 5.5 — the one called "infinity" has the <i>heaviest</i> tails.</li>
+<li><b>Figure 3:</b> t with df = 2 has <b>infinite variance</b>, so its kurtosis is undefined; the sample value printed on the plot (911.7 with seed 42) is meaningless and changes wildly with the seed. Laplace ≈ 6 (5.92 sample) and uniform = 1.8 are fine.</li>
+<li>"The larger the skewness, the more the data deviate from normal" — skewness 0 doesn't mean normal (uniform and t are symmetric). It measures asymmetry only.</li>
+<li>Mean/median/mode ordering is a rule of thumb; it can fail for multimodal or discrete data.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Correlation</h2>
+  <div class="kw">🔑 Keywords: Pearson correlation • Robust measure • Spearman ρ • Monotonic relationship • Kendall's τ • Concordant / discordant pairs • τ-a / τ-b • Agreement • Lin's concordance correlation coefficient (CCC)</div>
+</div>
+
+<h3>1. Pearson correlation</h3>
+<div class="formula"><span class="tag">🧮 Pearson</span>
+<div class="eq">ρ<sub>X,Y</sub> = <span class="frac"><span class="top">cov(X, Y)</span><span class="bot">σ<sub>X</sub> σ<sub>Y</sub></span></span> = <span class="frac"><span class="top">E(XY) − E(X)E(Y)</span><span class="bot">√(E(X²) − E(X)²) · √(E(Y²) − E(Y)²)</span></span></div></div>
+<ul>
+<li>Measures <b>linear</b> association only; range [−1, 1]; needs paired data.</li>
+<li>Rule of thumb used in the lesson: |ρ| &gt; 0.7 high, 0.5–0.7 moderate, 0.3–0.5 low, &lt; 0.3 "not correlated".</li>
+<li>ρ = 0 ⟹ no <i>linear</i> relationship — there may still be a non-linear one. Example x = −11, −10, −9, 0, 9, 10, 11 with y = x²: Pearson = 0 <b>and</b> Spearman = 0, yet y is a perfect function of x.</li>
+<li><b>Not robust.</b> One outlier in an 8-point example: 0.89 → 0.37.</li>
+</ul>
+<div class="box def"><span class="tag">📌 Robust measure</span>A statistic that hardly moves when outliers appear. Data {2, 2, 2, 3, 5, 6, 6, 7, 8, 9, 10, 5000}: <b>median = 6</b> with or without 5000; <b>mean = 421.67</b> with it, 5.45 without.</div>
+
+<h3>2. Spearman correlation</h3>
+<ul>
+<li>= <b>Pearson correlation of the ranks</b> ⟹ non-parametric, range [−1, 1], measures the strength of a <b>monotonic</b> relationship (y only goes one way as x rises — not necessarily a straight line).</li>
+<li>Less sensitive to outliers because only the order of values is used.</li>
+</ul>
+<table>
+<tr><th>Student</th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th><th>F</th><th>G</th><th>H</th><th>I</th><th>J</th><th>K</th></tr>
+<tr><td>Hours</td><td>14</td><td>8</td><td>4</td><td>13</td><td>7</td><td>11</td><td>9</td><td>6</td><td>15</td><td>12</td><td>10</td></tr>
+<tr><td>Grade</td><td>89</td><td>72</td><td>47</td><td>91</td><td>59</td><td>71</td><td>70</td><td>42</td><td>84</td><td>75</td><td>74</td></tr>
+</table>
+<table>
+<tr><th>Data</th><th>Pearson</th><th>Spearman</th></tr>
+<tr><td>11 students</td><td>0.91</td><td>0.91</td></tr>
+<tr><td>+ outlier L (13 h, grade 35)</td><td>0.58</td><td>0.64</td></tr>
+</table>
+<p>Both fall, but Spearman falls less. If your data are already ranks, use Spearman.</p>
+
+<h3>3. Kendall's τ</h3>
+<ul>
+<li>Take every pair of observations (i, j). <b>Concordant</b>: both variables move the same direction (x<sub>i</sub> &gt; x<sub>j</sub> and y<sub>i</sub> &gt; y<sub>j</sub>, or both smaller). <b>Discordant</b>: opposite directions.</li>
+<li>Counting trick: sort by x; for each row count the y-ranks below it that are larger (concordant) and smaller (discordant).</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Kendall's τ-a</span>
+<div class="eq">τ<sub>a</sub> = <span class="frac"><span class="top">(# concordant) − (# discordant)</span><span class="bot">C(n, 2) = n(n − 1)/2</span></span></div></div>
+<p>Lesson's 12-student example (with L): 51 concordant, 15 discordant ⟹ τ = 36/66 = 0.545. <b>τ-b</b> adjusts for ties.</p>
+<ul>
+<li>Range [−1, 1]; non-parametric; no linearity needed; resistant to outliers.</li>
+<li>For the same data, |Spearman| is usually bigger than |τ| (roughly 1.5×).</li>
+<li>Lesson's view: τ is preferred — more robust, has a simple "concordant minus discordant" meaning. Run both anyway.</li>
+</ul>
+<div class="box alert"><span class="tag">⚠️ Corrections</span>
+<ul>
+<li><b>The Kendall example has a tie that was counted wrongly.</b> Students D and L both studied 13 hours. A pair tied in x is <b>neither</b> concordant nor discordant, but the table gives D and L different ranks and counts the pair as concordant. Correct count: <b>50 concordant, 15 discordant, 1 tie</b> ⟹ τ-a = 35/66 = <b>0.530</b>; scipy's τ-b = <b>0.534</b> (not 0.545). I checked all 66 pairs in code.</li>
+<li>"Paired data from 15 students… how many days they study" — the table has 11 students (12 with L) and hours, not days.</li>
+<li>"Pearson assumes both variables are normal" — you can <b>compute</b> Pearson for any data; normality matters only for the usual t-test / confidence interval on ρ.</li>
+</ul></div>
+
+<h3>4. Correlation vs agreement — Lin's concordance correlation</h3>
+<ul>
+<li><b>Correlation</b>: do two variables move together (units may differ — hours vs grades)?</li>
+<li><b>Agreement / reproducibility</b>: do two measurements of the <b>same thing on the same scale</b> give the same value (two doctors, two teachers)? Perfect correlation isn't enough — y = 2x is perfectly correlated but never agrees.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Concordance correlation coefficient (Lin, 1989)</span>
+<div class="eq">ρ<sub>c</sub> = <span class="frac"><span class="top">2σ<sub>xy</sub></span><span class="bot">σ<sub>x</sub>² + σ<sub>y</sub>² + (μ<sub>x</sub> − μ<sub>y</sub>)²</span></span> = ρ × C<sub>b</sub></div>
+<div class="eq">C<sub>b</sub> = <span class="frac"><span class="top">2</span><span class="bot">σ<sub>x</sub>/σ<sub>y</sub> + σ<sub>y</sub>/σ<sub>x</sub> + (μ<sub>x</sub> − μ<sub>y</sub>)²/(σ<sub>x</sub>σ<sub>y</sub>)</span></span> &nbsp; (bias correction factor, 0 &lt; C<sub>b</sub> ≤ 1)</div></div>
+<ul>
+<li>ρ<sub>c</sub> = 1 only if ρ = 1, μ<sub>x</sub> = μ<sub>y</sub> and σ<sub>x</sub> = σ<sub>y</sub> (all points on the 45° line).</li>
+<li>Low agreement comes from low ρ (<b>precision</b>) and/or low C<sub>b</sub> (<b>accuracy</b>: a shift in location or scale). Smaller C<sub>b</sub> = bigger bias.</li>
+</ul>
+
+<h3>5. 10-year yield vs Dow Jones</h3>
+<pre><code>pearsonr(data_set["10Y_TBY"], data_set["DWJ"])
+spearmanr(...);  kendalltau(...)</code></pre>
+<table>
+<tr><th>Pearson</th><th>Spearman</th><th>Kendall τ</th></tr>
+<tr><td>0.4042</td><td>0.3386</td><td>0.2399</td></tr>
+</table>
+<p>Outliers are visible in the scatter, so Pearson isn't the best choice. The rank measures say <b>low positive</b> dependence (Spearman &gt; τ as expected). Note Pearson is <i>higher</i> here: a few big days where both moved together inflate it.</p>
+
+<div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — Joint, Marginal &amp; Copulas</h2>
+  <div class="kw">🔑 Keywords: Joint PMF/PDF/CDF • Marginal distribution • Inverse function • Copula • Probability integral transform • Sklar's theorem • Invariance under strictly increasing transforms • Copula density • Fréchet–Hoeffding bounds • Comonotonic / countermonotonic • Tail dependence • Gaussian &amp; t copulas • Archimedean (Clayton, Gumbel) • Pseudo-observations • Goodness of fit</div>
+</div>
+
+<h3>1. Joint &amp; marginal distributions</h3>
+<ul>
+<li><b>Joint distribution</b> = probability (discrete: joint PMF) or density (continuous: joint PDF) of outcomes happening together, e.g. study hours = 20 <i>and</i> grade = 70.</li>
+<li><b>Joint CDF</b>: F(x<sub>1</sub>, …, x<sub>d</sub>) = P(X<sub>1</sub> ≤ x<sub>1</sub>, …, X<sub>d</sub> ≤ x<sub>d</sub>).</li>
+<li><b>Marginal</b> = distribution of one variable on its own: sum (discrete) or integrate (continuous) the joint over the others.</li>
+<li><b>Key idea:</b> a joint distribution = the marginals + the <b>dependence structure</b>. Copulas separate the two.</li>
+<li>Careful with words: "distribution function" often means CDF; "density" means PDF.</li>
+<li><b>Inverse function</b>: if y = f(x) and g(f(x)) = x for all x, then g = f⁻¹. f⁻¹(y) is <b>not</b> 1/f(y).</li>
+</ul>
+
+<h3>2. What is a copula?</h3>
+<div class="box def"><span class="tag">📌 Definition</span>A <b>copula</b> C is a joint CDF on [0, 1]<sup>d</sup> whose marginals are all <b>Uniform(0, 1)</b>. Feed it the marginal CDFs and it returns the joint CDF:
+<div class="eq">H(x, y) = C(F(x), G(y))</div></div>
+<p>Why useful: in risk management fit each risk (market, credit, …) on its own, then glue them with a copula — much easier than modelling the joint distribution directly.</p>
+<h4>Rules a copula must obey</h4>
+<ol>
+<li>C: [0, 1]<sup>d</sup> → [0, 1], arguments are uniform marginals.</li>
+<li><b>Grounded</b>: C = 0 if any u<sub>i</sub> = 0.</li>
+<li><b>Uniform margins</b>: C(1, …, u<sub>i</sub>, …, 1) = u<sub>i</sub>.</li>
+<li>Non-decreasing in each argument.</li>
+<li><b>d-increasing (rectangle inequality)</b>: every box in [0, 1]<sup>d</sup> gets non-negative probability. For d = 2: C(u<sub>2</sub>, v<sub>2</sub>) − C(u<sub>2</sub>, v<sub>1</sub>) − C(u<sub>1</sub>, v<sub>2</sub>) + C(u<sub>1</sub>, v<sub>1</sub>) ≥ 0.</li>
+</ol>
+
+<h3>3. The three building blocks</h3>
+<div class="formula"><span class="tag">🧮 Probability integral transform (PIT)</span>
+<div class="eq">X continuous with CDF F ⟹ U = F(X) ~ Uniform[0, 1] &nbsp;&nbsp; (and back: X = F⁻¹(U))</div></div>
+<div class="formula"><span class="tag">🧮 Sklar's theorem</span>
+<div class="eq">(1) Any joint CDF H with continuous marginals F, G has a <b>unique</b> copula C: H(x, y) = C(F(x), G(y))</div>
+<div class="eq">(2) Conversely, any copula C + any marginals F, G ⟹ H(x, y) = C(F(x), G(y)) is a valid joint CDF</div></div>
+<div class="formula"><span class="tag">🧮 Copula density</span>
+<div class="eq">c(u, v) = ∂²C(u, v) / ∂u∂v &nbsp; ⟹ &nbsp; f(x, y) = c(F(x), G(y)) · f(x) · g(y)</div></div>
+<p>Joint density = copula density × marginal densities. Fitting workflow: <b>marginals → uniforms (PIT) → fit copula (gets the dependence parameter) → joint CDF</b>.</p>
+<div class="box keypt"><span class="tag">🔄 Invariance under strictly increasing transforms</span>If T<sub>X</sub>, T<sub>Y</sub> are <b>strictly increasing</b>, (T<sub>X</sub>(X), T<sub>Y</sub>(Y)) has the <b>same copula</b> as (X, Y). E.g. (X, Y) and (ln X, e<sup>Y</sup>) share a copula. "Strictly" (f(b) &gt; f(a) for all b &gt; a, no flat bits) gives a one-to-one map, so the <b>order</b> of the data — all a copula cares about — is kept. That's why copulas pair with <b>rank</b> correlations.</div>
+
+<h3>4. Properties</h3>
+<table>
+<tr><th>Case</th><th>Copula</th><th>Kendall τ</th></tr>
+<tr><td>Independence</td><td>Π(u, v) = u · v</td><td>0</td></tr>
+<tr><td>Comonotonic (perfect positive, one is an increasing function of the other)</td><td>M(u, v) = min(u, v) — upper bound</td><td>+1</td></tr>
+<tr><td>Countermonotonic (perfect negative)</td><td>W(u, v) = max(u + v − 1, 0) — lower bound</td><td>−1</td></tr>
+</table>
+<div class="formula"><span class="tag">🧮 Fréchet–Hoeffding bounds</span>
+<div class="eq">max{1 − d + Σu<sub>i</sub>, 0} ≤ C(u) ≤ min{u<sub>1</sub>, …, u<sub>d</sub>}</div></div>
+<p>Dependence measures for copulas = <b>rank correlations</b> (Spearman, Kendall): 0 under independence, +1 comonotonic, −1 countermonotonic, and unchanged by increasing transforms (Pearson isn't).</p>
+<div class="formula"><span class="tag">🧮 Tail dependence</span>
+<div class="eq">λ<sub>U</sub> = lim<sub>q→1</sub> P(X &gt; F⁻¹(q) | Y &gt; G⁻¹(q)) &nbsp;|&nbsp; λ<sub>L</sub> = lim<sub>q→0</sub> P(X ≤ F⁻¹(q) | Y ≤ G⁻¹(q))</div></div>
+<p>Chance that one variable is extreme given the other is extreme. In [0, 1]; λ = 0 ⟹ "asymptotically independent" in that tail.</p>
+
+<h3>5. Common copulas</h3>
+<table>
+<tr><th>Copula</th><th>Formula C(u, v)</th><th>Parameter</th><th>Link to τ</th><th>Tail dependence</th></tr>
+<tr><td><b>Gaussian</b> (elliptical)</td><td>Φ<sub>ρ</sub>(Φ⁻¹(u), Φ⁻¹(v))</td><td>ρ ∈ [−1, 1]</td><td>ρ = sin(πτ/2)</td><td><b>none</b> (λ<sub>U</sub> = λ<sub>L</sub> = 0)</td></tr>
+<tr><td><b>Student-t</b> (elliptical)</td><td>t<sub>ν,ρ</sub>(t<sub>ν</sub>⁻¹(u), t<sub>ν</sub>⁻¹(v))</td><td>ρ, ν</td><td>ρ = sin(πτ/2)</td><td><b>both</b>, symmetric</td></tr>
+<tr><td><b>Clayton</b> (Archimedean)</td><td>[max(u<sup>−θ</sup> + v<sup>−θ</sup> − 1, 0)]<sup>−1/θ</sup></td><td>θ ∈ [−1, ∞)\{0}</td><td>θ = 2τ/(1 − τ)</td><td><b>lower</b>: λ<sub>L</sub> = 2<sup>−1/θ</sup></td></tr>
+<tr><td><b>Gumbel</b> (Archimedean)</td><td>exp{−[(−ln u)<sup>θ</sup> + (−ln v)<sup>θ</sup>]<sup>1/θ</sup>}</td><td>θ ∈ [1, ∞)</td><td>θ = 1/(1 − τ)</td><td><b>upper</b>: λ<sub>U</sub> = 2 − 2<sup>1/θ</sup></td></tr>
+</table>
+<ul>
+<li><b>Archimedean</b>: C(u, v) = φ⁻¹(φ(u) + φ(v)) with a decreasing <b>generator</b> φ: [0, 1] → [0, ∞). Clayton φ(u) = (u<sup>−θ</sup> − 1)/θ; Gumbel φ(u) = (−ln u)<sup>θ</sup>.</li>
+<li>Clayton: θ → 0 independence, θ → ∞ comonotonic, θ = −1 lower bound W. Gumbel: θ = 1 independence, θ → ∞ comonotonic.</li>
+<li>t copula: ν → ∞ ⟹ Gaussian copula. t-copula density (ρ = 0.3, ν = 2) has raised <b>corners</b> vs Gaussian = joint extremes.</li>
+<li>Clayton (θ = 2) spikes at (0, 0) — joint crashes; Gumbel (θ = 2) spikes at (1, 1) — joint booms. One-tailed copulas. Clayton suits assets that crash together.</li>
+</ul>
+<pre><code>pycop.gaussian().plot_pdf([0.3, 2], plot_type="3d", Nsplit=30)
+pycop.student().plot_pdf([0.3, 2], plot_type="3d", Nsplit=30)
+pycop.archimedean(family="clayton").plot_pdf([2], plot_type="3d", Nsplit=30)</code></pre>
+
+<h3>6. Example — DWJ and 10Y_TBY</h3>
+<ol>
+<li>Scatter: mild positive dependence, <b>τ = 0.240</b>; fat tails on both sides ⟹ t copula is a natural guess.</li>
+<li><b>Pseudo-observations</b>: rank / (n + 1) ⟹ uniform scores (min 1/1508 = 0.000663, max 0.999337). <code>copulae.pseudo_obs()</code></li>
+<li>Fit copulas by maximum likelihood; compare log-likelihoods; goodness-of-fit test; simulate and compare.</li>
+</ol>
+<table>
+<tr><th>Copula</th><th>Parameter(s)</th><th>Log-lik (notebook)</th><th>Implied τ</th></tr>
+<tr><td>Gaussian</td><td>ρ = 0.370</td><td>109.2</td><td>0.241</td></tr>
+<tr><td>Clayton</td><td>θ = 0.588</td><td>125.1</td><td>0.227</td></tr>
+<tr><td>Gumbel</td><td>θ = 1.319</td><td>124.5</td><td>0.242</td></tr>
+<tr><td><b>Student-t</b></td><td>ρ ≈ 0.369, ν ≈ 2.67 (my fit)</td><td><b>188.4</b> (text)</td><td>0.241</td></tr>
+</table>
+<p>Lesson's conclusion: <b>t copula wins</b> (highest log-likelihood). Simulating 1,507 pairs from the fitted t copula and overlaying them on the transformed data shows the same clustering in the lower-left and upper-right corners (tail dependence).</p>
+<pre><code>U = pseudo_obs(data)
+StudentCopula().fit(data, method="ml")
+gof_copula(copula=GaussianCopula, data=data, reps=1)     # see correction below
+result.random(1507, seed=12345)</code></pre>
+<p><b>Goodness-of-fit (Cramér–von Mises type):</b> compare the empirical copula C<sub>n</sub>(u) = (1/n) Σ 1(U<sub>i1</sub> ≤ u<sub>1</sub>, …) with the fitted one: T = n ∫ [C<sub>n</sub>(u) − C<sub>θ̂</sub>(u)]² dC<sub>n</sub>(u). The p-value is the share of M parametric-bootstrap statistics T<sub>k</sub> that are ≥ T. H₀: the copula belongs to the chosen family.</p>
+<div class="box alert"><span class="tag">⚠️ Corrections — this lesson's notebook has several problems</span>
+<ul>
+<li><b>Figure 8 isn't copula selection.</b> <code>copulas.GaussianMultivariate</code> is a <b>Gaussian copula</b> whose job is choosing the <b>marginal</b> distributions; the "StudentTUnivariate" it reports means each <b>marginal</b> looks Student-t (df 2.07 for DWJ, 2.48 for 10Y). It says nothing about which <b>copula</b> family fits.</li>
+<li><b>"Estimated τ is 0.24, the same as the data"</b> — not for the printed fit: ρ = 0.3958 gives τ = (2/π)·arcsin(0.3958) = <b>0.259</b>. That fit was called with <code>df=2, fix_df=True</code> yet reports df = 4.669, so it isn't the fit the text describes either.</li>
+<li><b>The t-copula log-likelihood in the notebook is broken</b>: the unconstrained fit warns about convergence and returns df ≈ 1.4 × 10⁻¹³ and LL = 42,778 (nonsense). The text's "188.438" doesn't appear in any output. I fitted it properly (profile + optimizer on the pseudo-observations): <b>ν = 2.67, ρ = 0.369, LL = 188.438</b> — exactly the text's number — with implied τ = 0.241 ✓. So the conclusion stands; the printed cell doesn't.</li>
+<li>Compare models with different numbers of parameters by <b>AIC</b> (= 2k − 2LL), not raw LL: t −372.9, Clayton −248.2, Gumbel −247.0, Gaussian −216.4. The t copula still wins easily.</li>
+<li><b><code>gof_copula(…, reps=1)</code></b> runs <b>one</b> bootstrap replicate, so the p-values (0.25, 0.75) are meaningless. Use hundreds (e.g. reps = 1000). With p-values that coarse, "Clayton and Gumbel pass" proves nothing.</li>
+<li>Clayton generator is printed wrongly as "(1/θ)(θ⁻¹ − 1)"; it is <b>φ(u) = (u<sup>−θ</sup> − 1)/θ</b>.</li>
+<li>Copula density written "c(u, u) = ∂²C(u, u)/∂u∂u" — should be <b>c(u, v) = ∂²C(u, v)/∂u∂v</b>.</li>
+<li>The Gaussian/t copula ρ is the correlation <b>inside the copula</b> (of the normal/t scores), not the Pearson correlation of the raw X and Y (0.404 here vs ρ = 0.37).</li>
+<li>"Rank correlation = 0 when X and Y are independent" is true, but the converse is false — τ = 0 does not prove independence.</li>
+<li>The lower bound W = max(1 − d + Σu<sub>i</sub>, 0) is itself a copula only for <b>d = 2</b>.</li>
+<li>"P(X<sub>1</sub> = x<sub>1</sub>, …)" as the joint PDF is only right for discrete variables; for continuous ones a single point has probability 0 — the PDF is a density.</li>
+<li>Small typos: "for discrete random variables, the <i>joint</i> probability function is called marginal PMF" (should say marginal); f(Y)⁻¹ should be written f⁻¹(y).</li>
+</ul></div>
+<div class="sticky blue"><b>My check of the tails.</b> Fitted λ: t copula ≈ 0.27 in <i>both</i> tails; Clayton λ<sub>L</sub> = 0.31; Gumbel λ<sub>U</sub> = 0.31. Empirical joint-exceedance rate at the 5% level: lower tail 0.37, upper 0.29 — so dependence is a bit stronger in crashes, but both tails matter ⟹ a two-tailed copula (t) makes sense.</div>
+
+<h3>7. Cautions with copulas</h3>
+<ul>
+<li><b>Static dependence:</b> one fitted parameter for the whole period. Dependence changes over time — yearly τ for DWJ vs 10Y in this data ranges from 0.15 (2021) to 0.33 (2019). Check sub-periods first.</li>
+<li><b>Questionable marginals:</b> because a copula ignores the marginals, you can glue any marginals (gamma, beta…) to a "normal" dependence structure. Possible, but you need a reason.</li>
+<li><b>Convenient choice without data support:</b> the Gaussian copula (popular for CDO pricing before 2008) has <b>no tail dependence</b>, so it understated joint defaults. Always test fit; t or Clayton capture tails.</li>
+<li>A Shiny app in the module fits a t copula to any two variables (data summary, QQ plots, fit, simulated vs original).</li>
+</ul>
+
+<div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READINGS L1 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 1: Binomial Probabilities</h2>
+  <div class="kw">Tsitsiklis &amp; Jaillet, MIT RES.6-012 Introduction to Probability — "Binomial Probabilities" (video) • Carroll, MIT 15.063 Communicating with Data — Lecture 7 "Binomial Distribution"</div>
+</div>
+<div class="reading"><span class="tag">📘 Deriving the binomial formula (MIT video)</span>
+<ul>
+<li>Setup: n independent tosses, P(heads) = p.</li>
+<li>Independence ⟹ the probability of one <b>particular sequence</b> with k heads = p<sup>k</sup>(1 − p)<sup>n−k</sup> (e.g. HHT: p · p · (1 − p)). Every sequence with k heads has the same probability.</li>
+<li>So P(k heads) = (number of such sequences) × p<sup>k</sup>(1 − p)<sup>n−k</sup>. The count = number of ways to pick which k of the n tosses are heads = <b>C(n, k) = n!/(k!(n − k)!)</b>.</li>
+<li>Bonus: the probabilities over k = 0…n add up to 1 ⟹ Σ C(n, k)p<sup>k</sup>(1 − p)<sup>n−k</sup> = 1 (with p = ½: Σ C(n, k) = 2<sup>n</sup>).</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Binomial in practice (MIT 15.063, Lecture 7)</span>
+<ul>
+<li>Conditions: n independent trials, yes/no outcome, <b>same p</b> every trial. X ~ Binomial(n, p). Comes from theory (the conditions), not from data.</li>
+<li>Mean np, variance np(1 − p), SD √(np(1 − p)). Excel: <code>BINOMDIST</code> (single or cumulative).</li>
+</ul>
+<table>
+<tr><th>Example</th><th>n, p</th><th>Result</th></tr>
+<tr><td>International students in a team of 3</td><td>3, 0.30</td><td>P(0, 1, 2, 3) = 0.343, 0.441, 0.189, 0.027</td></tr>
+<tr><td>Internet firms running out of cash</td><td>10, 0.30</td><td>E = 3; P(4) = 210 × 0.3⁴ × 0.7⁶ ≈ 0.200; (P(2) ≈ 0.233, P(10) ≈ 6 × 10⁻⁶)</td></tr>
+<tr><td>Lasers passing inspection</td><td>15, 0.75</td><td>mean 11.25, var 2.8125, SD 1.68; P(X ≥ 14) ≈ 0.08</td></tr>
+</table>
+<p><b>"Acquiring Company T"</b> (continuous decision): target value uniform on $0–100, worth 1.5× to you, seller accepts only if value ≤ offer ⟹ given acceptance, expected value = offer/2 ⟹ expected profit = 1.5 × offer/2 − offer = <b>−0.25 × offer</b>. Best bid: $0. Lesson: <b>condition on the information an event reveals</b> (winner's curse).</p></div>
+<div class="box alert"><span class="tag">⚠️ Typos in the slides</span>
+<ul>
+<li>SD written "np(1 − p)" — it's the <b>square root</b>: √(np(1 − p)).</li>
+<li>In the P(4) step the failure term should be 0.7⁶.</li>
+<li>"Expected profit = Offer = −.25 Offer" has a stray "Offer"; the answer is −0.25 × offer.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#l4">← Lessons</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r4">Next: Readings L4 →</a></div>
+
+<!-- ================= READINGS L4 ================= -->
+<div class="lesson-hd" id="r4" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 4: Joint Distributions &amp; PIT</h2>
+  <div class="kw">Orloff &amp; Bloom, MIT 18.05 — Reading 7a "Joint Distributions, Independence" &amp; Reading 5c "Gallery of Continuous Random Variables" (pp. 1–2) • Menzel, MIT 14.30 Lecture 9 "Functions of Random Variables", §1.4</div>
+</div>
+<div class="reading"><span class="tag">📘 Joint distributions &amp; independence (18.05, 7a)</span>
+<ul>
+<li>Joint PMF: entries in [0, 1] summing to 1. Joint PDF: f ≥ 0 (can exceed 1), integrates to 1; P(small rectangle) ≈ f(x, y)dx dy.</li>
+<li>Joint CDF F(x, y) = P(X ≤ x, Y ≤ y); continuous case f = ∂²F/∂x∂y. F → 0 at the lower-left, → 1 at the upper-right.</li>
+<li>Marginals: sum/integrate out the other variable; from the CDF, F<sub>X</sub>(x) = F(x, y<sub>max</sub>).</li>
+<li><b>Independence:</b> F(x, y) = F<sub>X</sub>(x)F<sub>Y</sub>(y) ⟺ the PMF/PDF factors into its marginals. (= the independence copula u·v!)</li>
+</ul>
+<table>
+<tr><th>Example</th><th>Answer</th></tr>
+<tr><td>Two dice, P(Y − X ≥ 2)</td><td>10/36</td></tr>
+<tr><td>Two dice, F(3.5, 4) = P(X ≤ 3, Y ≤ 4)</td><td>12/36 = 1/3</td></tr>
+<tr><td>Die X and total T: P(X = 3), P(T = 5)</td><td>1/6, 4/36; X and T <b>dependent</b> (zero cells ≠ product of marginals)</td></tr>
+<tr><td>f = 4xy on [0, 1]²: P(X &lt; 0.5, Y &gt; 0.5); F(x, y)</td><td>3/16; x²y²</td></tr>
+<tr><td>f = (8/3)x³y on [0, 1] × [1, 2]</td><td>f<sub>X</sub> = 4x³, f<sub>Y</sub> = (2/3)y</td></tr>
+<tr><td>f = (3/2)(x² + y²) on [0, 1]²</td><td>f<sub>X</sub> = (3/2)x² + ½; P(X &lt; 0.5) = 5/16; dependent</td></tr>
+<tr><td>f = 96x²y³ on [0, ½] × [0, 1]</td><td>factors: 24x² · 4y³ ⟹ independent</td></tr>
+</table></div>
+<div class="reading"><span class="tag">📘 Uniform &amp; exponential (18.05, 5c pp. 1–2)</span>
+<table>
+<tr><th></th><th>Uniform(a, b)</th><th>Exponential(λ)</th></tr>
+<tr><td>Range</td><td>[a, b]</td><td>[0, ∞)</td></tr>
+<tr><td>PDF</td><td>1/(b − a)</td><td>λe<sup>−λx</sup></td></tr>
+<tr><td>CDF</td><td>(x − a)/(b − a)</td><td>1 − e<sup>−λx</sup> (right tail e<sup>−λx</sup>)</td></tr>
+<tr><td>Models</td><td>equally likely values: rounding error, spinner angle, random-number generators</td><td>waiting time; <b>memoryless</b>: P(X &gt; s + t | X &gt; s) = P(X &gt; t)</td></tr>
+</table>
+<p>Uniform(0, 1) is the language of copulas. A scheduled subway is <b>not</b> memoryless (uniform wait fits better). Exponential = continuous version of the geometric distribution.</p></div>
+<div class="reading"><span class="tag">📘 Probability integral / quantile transform (14.30, §1.4)</span>
+<ul>
+<li><b>Proposition:</b> X continuous with CDF F ⟹ F(X) ~ U[0, 1].</li>
+<li><b>Proof</b> (F strictly increasing): for 0 ≤ u ≤ 1, P(F(X) ≤ u) = P(X ≤ F⁻¹(u)) = F(F⁻¹(u)) = u — the uniform CDF.</li>
+<li><b>Quantile transform</b> (simulation): draw U<sub>i</sub> ~ U[0, 1], set X<sub>i</sub> = F⁻¹(U<sub>i</sub>) ⟹ X<sub>i</sub> has CDF F.</li>
+<li>Example: f(x) = ½e<sup>−x/2</sup> ⟹ F(x) = 1 − e<sup>−x/2</sup> ⟹ F⁻¹(u) = −2 ln(1 − u). 5,000 uniforms → exponential-shaped histogram.</li>
+</ul></div>
+<div class="sticky blue"><b>My note.</b> PIT is used twice in Lesson 4: forwards (data → uniforms, the pseudo-observations) to fit a copula, and backwards (uniforms → F⁻¹ → data scale) to simulate from it.</div>
+
+<div class="back-to-top"><a href="#r1">← Readings L1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#c2185b,#f06292);">
+  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+</div>
+<div class="formula"><span class="tag">🧮 Formula box</span>
+<div class="eq">E = Σx f(x) &nbsp;|&nbsp; V = Σx² f(x) − E² &nbsp;|&nbsp; Bernoulli: p, p(1−p) &nbsp;|&nbsp; Binomial: C(n,x)p<sup>x</sup>q<sup>n−x</sup>, np, npq</div>
+<div class="eq">ECDF: F<sub>n</sub>(t) = (1/n)Σ1(X<sub>j</sub> ≤ t) &nbsp;|&nbsp; Skew = m<sub>3</sub>/s³ &nbsp;|&nbsp; Kurt = m<sub>4</sub>/s⁴ (normal 3)</div>
+<div class="eq">Skew-normal 2φ(x)Φ(αx) &nbsp;|&nbsp; Skew-t 2t(x;ν)T(αx;ν)</div>
+<div class="eq">τ = (C − D)/C(n,2) &nbsp;|&nbsp; CCC = 2σ<sub>xy</sub>/(σ<sub>x</sub>² + σ<sub>y</sub>² + (μ<sub>x</sub> − μ<sub>y</sub>)²) = ρ·C<sub>b</sub></div>
+<div class="eq">Sklar: H(x,y) = C(F(x), G(y)) &nbsp;|&nbsp; f(x,y) = c(F,G)·f·g &nbsp;|&nbsp; W ≤ C ≤ M</div>
+<div class="eq">Gauss/t: ρ = sin(πτ/2) &nbsp;|&nbsp; Clayton θ = 2τ/(1−τ), λ<sub>L</sub> = 2<sup>−1/θ</sup> &nbsp;|&nbsp; Gumbel θ = 1/(1−τ), λ<sub>U</sub> = 2 − 2<sup>1/θ</sup></div></div>
+<div class="sticky blue"><b>Must-remember facts</b>
+<ol>
+<li>PMF for discrete, PDF for continuous; CDF = P(X ≤ x).</li>
+<li>Die: E = 3.5, V = 2.92, SD = 1.71.</li>
+<li>Binomial skew: p &lt; 0.5 right, p = 0.5 symmetric, p &gt; 0.5 left.</li>
+<li>68–95–99.7 rule; Z = (X − μ)/σ ~ N(0, 1).</li>
+<li>QQ plot straight = normal; S-shape = fat tails. Shapiro–Wilk H₀ = normal; p &gt; 0.05 ⟹ "can't reject", not "proved".</li>
+<li>10Y_TBY and DWJ both fail Shapiro–Wilk (p ≈ 10⁻⁴⁰).</li>
+<li>Right skew: mode &lt; median &lt; mean. Kurtosis = tails (lepto &gt; 3, platy &lt; 3). scipy gives <b>excess</b> kurtosis.</li>
+<li>10Y_TBY: skew 2.04, kurtosis 42.7.</li>
+<li>Skew-normal: α = 0 ⟹ normal; |γ<sub>1</sub>| &lt; 0.995. CP (μ, σ, γ<sub>1</sub>) vs DP (ξ, ω, α).</li>
+<li>Skew-t: α = 0 ⟹ t; ν → ∞ ⟹ skew-normal; both ⟹ normal.</li>
+<li>10Y on DWJ slope: OLS 1.216, SN 1.247 (α 1.36), ST 1.091 (ν 2.6, α not sig.). Skew-t fits best (LL 3419 vs 3053).</li>
+<li>Pearson = linear, not robust. Spearman = Pearson on ranks, monotonic. Kendall = concordant − discordant over pairs.</li>
+<li>y = x² symmetric ⟹ Pearson = Spearman = 0 despite perfect dependence.</li>
+<li>10Y vs DWJ: Pearson 0.404, Spearman 0.339, τ 0.240.</li>
+<li>Agreement ≠ correlation ⟹ Lin's CCC = ρ × C<sub>b</sub>.</li>
+<li>Copula = joint CDF of uniforms; PIT makes F(X) uniform; Sklar glues marginals + copula (unique for continuous marginals).</li>
+<li>Copulas are invariant to strictly increasing transforms ⟹ use rank correlations.</li>
+<li>Independence uv; comonotonic min(u,v) (τ = 1); countermonotonic max(u+v−1, 0) (τ = −1).</li>
+<li>Gaussian: no tail dependence. t: both tails. Clayton: lower. Gumbel: upper.</li>
+<li>DWJ–10Y: t copula best (ν ≈ 2.7, ρ ≈ 0.37, LL 188.4); then Clayton 125.1, Gumbel 124.5, Gaussian 109.2.</li>
+<li>Cautions: static dependence, arbitrary marginals, Gaussian copula &amp; 2008.</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r4">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 3 register • Next: Time Series Modeling I — ARMA 📈 —</p>
+</div>
+</body>
+</html>
