@@ -103,6 +103,20 @@ tr:nth-child(even) td{background:#f4f8fb;}
   background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
 }
 .quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
 @media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
 @media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
 </style>
@@ -254,6 +268,23 @@ tr:nth-child(even) td{background:#f4f8fb;}
 <li><b>Cleaned by the vendor?</b> Don't assume — use <b>redundant sources</b> and rules/filters to catch gaps, misprints, transpositions.</li>
 </ol>
 
+
+<h3>🧭 Diagram — from raw feed to model-ready data</h3>
+<svg class="dg" viewBox="0 0 720 210" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+<defs><marker id="a1" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#455a64"/></marker></defs>
+<g stroke="#1565c0"><rect x="5" y="20" width="125" height="70" rx="8" fill="#e3f2fd"/><rect x="150" y="20" width="125" height="70" rx="8" fill="#e8f5e9" stroke="#2e7d32"/><rect x="295" y="20" width="125" height="70" rx="8" fill="#fff3e0" stroke="#e65100"/><rect x="440" y="20" width="125" height="70" rx="8" fill="#fce4ec" stroke="#ad1457"/><rect x="585" y="20" width="130" height="70" rx="8" fill="#ede7f6" stroke="#5e35b1"/></g>
+<g text-anchor="middle"><text x="67" y="42" font-weight="bold">1. Source</text><text x="67" y="60">exchange / platform</text><text x="67" y="76">vendor / free site</text>
+<text x="212" y="42" font-weight="bold">2. Identify</text><text x="212" y="60">ticker · CUSIP</text><text x="212" y="76">SEDOL · ISIN</text>
+<text x="357" y="42" font-weight="bold">3. Align time</text><text x="357" y="60">time zone · close</text><text x="357" y="76">no look-ahead</text>
+<text x="502" y="42" font-weight="bold">4. Adjust</text><text x="502" y="60">splits · dividends</text><text x="502" y="76">survivors · rolls</text>
+<text x="650" y="42" font-weight="bold">5. Check &amp; store</text><text x="650" y="60">accuracy · completeness</text><text x="650" y="76">consistency · timeliness</text></g>
+<g stroke="#455a64" marker-end="url(#a1)"><line x1="130" y1="55" x2="148" y2="55"/><line x1="275" y1="55" x2="293" y2="55"/><line x1="420" y1="55" x2="438" y2="55"/><line x1="565" y1="55" x2="583" y2="55"/></g>
+<rect x="60" y="120" width="600" height="70" rx="10" fill="#fffde7" stroke="#f9a825"/>
+<text x="360" y="145" text-anchor="middle" font-weight="bold">KYD — Know Your Data, asked at every step</text>
+<text x="360" y="165" text-anchor="middle">structured / semi- / unstructured? · which venue &amp; currency? · adjusted or raw? · what's missing and why?</text>
+<text x="360" y="182" text-anchor="middle">5 Vs: volume · variety · velocity · veracity · value</text>
+</svg>
+
 <div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
 
 <!-- ================= LESSON 2 ================= -->
@@ -261,7 +292,7 @@ tr:nth-child(even) td{background:#f4f8fb;}
   <h2>Lesson 2 — Government Data &amp; the Yield Curve</h2>
   <div class="kw">🔑 Keywords: Macro News • Federal Reserve / FOMC • Government Data • Open Government Data • FRED &amp; fredapi • CMT Yields • Level, Slope, Curvature • Bull/Bear Steepening &amp; Flattening</div>
 </div>
-<p class="doodle">(This lesson lives in the course Jupyter VM. The notes below summarise its text; run the notebook yourself for the plots.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Economics, news and markets</h3>
 <ul>
@@ -334,6 +365,128 @@ Fed hiked from 3.00% to 3.25% in Feb 1994 and kept going, fearing inflation afte
 
 <div class="sticky blue"><b>📝 Practice exercises in the notebook</b> (do them yourself): ① recessions since 1975 vs rates; ② find dates with a flat and an inverted curve; ③ recreate bull/bear <em>steepening</em> plots and explain the Fed's response; ④ plot S&amp;P 500 against the 10Y–2Y spread on twin axes.</div>
 
+
+<h3>📓 Notebook walkthrough (VM) — figures and code</h3>
+<figure class="fig"><img src="img/m1/l2_fig1_yields.png" alt="Treasury yields since 1975"><figcaption>Figure 1 — all CMT yields, 1975 – May 2024: the early-1980s peak (~17%), the long decline, near-zero short rates after 2008 and 2020, and the 2022–23 surge. Lines fan out when the curve is steep (2003, 2010–13) and bunch together when it is flat or inverted (2000, 2006–07, 2019, 2023).</figcaption></figure>
+<p>Figure 2 (pair plot, 2001–2024, not reproduced here): multimodal KDEs on the diagonal (different rate regimes) and strongly positive scatter between maturities — almost perfect for neighbours, weaker for far-apart ones (e.g. 1M vs 30Y).</p>
+<figure class="fig"><img src="img/m1/l2_fig4_1994.png" alt="1994 bond massacre"><figcaption>Figure 4 — 1994: every maturity rises month after month while the shape stays similar = a <b>level</b> shift. (Axis values are ×100 by mistake: "500" means 5.00%. The 1-month column is dropped by <code>.iloc[:, 1:]</code>.)</figcaption></figure>
+<figure class="fig"><img src="img/m1/l2_fig5_flattening.png" alt="bear and bull flattening"><figcaption>Figure 5 — left: <b>bear flattening</b> 2004–06 (Fed hiking: the short end jumps from ~1% to ~5%, the long end barely moves). Right: <b>bull flattening</b> 2010–12 (short end pinned near 0, long yields fall).</figcaption></figure>
+<svg class="dg" viewBox="0 0 720 270" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+<g transform="translate(20,20)"><text x="80" y="0" text-anchor="middle" font-weight="bold">Bull steepening</text><line x1="10" y1="100" x2="160" y2="100" stroke="#999"/><line x1="10" y1="100" x2="10" y2="10" stroke="#999"/><path d="M15,60 Q80,45 155,30" stroke="#999" fill="none" stroke-dasharray="4"/><path d="M15,90 Q80,60 155,38" stroke="#2e7d32" fill="none" stroke-width="2.5"/><text x="80" y="120" text-anchor="middle">short ⬇ faster than long</text></g>
+<g transform="translate(200,20)"><text x="80" y="0" text-anchor="middle" font-weight="bold">Bear steepening</text><line x1="10" y1="100" x2="160" y2="100" stroke="#999"/><line x1="10" y1="100" x2="10" y2="10" stroke="#999"/><path d="M15,60 Q80,45 155,30" stroke="#999" fill="none" stroke-dasharray="4"/><path d="M15,58 Q80,35 155,12" stroke="#c62828" fill="none" stroke-width="2.5"/><text x="80" y="120" text-anchor="middle">long ⬆ faster than short</text></g>
+<g transform="translate(380,20)"><text x="80" y="0" text-anchor="middle" font-weight="bold">Bull flattening</text><line x1="10" y1="100" x2="160" y2="100" stroke="#999"/><line x1="10" y1="100" x2="10" y2="10" stroke="#999"/><path d="M15,60 Q80,45 155,30" stroke="#999" fill="none" stroke-dasharray="4"/><path d="M15,62 Q80,55 155,48" stroke="#2e7d32" fill="none" stroke-width="2.5"/><text x="80" y="120" text-anchor="middle">long ⬇ faster than short</text></g>
+<g transform="translate(560,20)"><text x="70" y="0" text-anchor="middle" font-weight="bold">Bear flattening</text><line x1="0" y1="100" x2="140" y2="100" stroke="#999"/><line x1="0" y1="100" x2="0" y2="10" stroke="#999"/><path d="M5,60 Q70,45 135,30" stroke="#999" fill="none" stroke-dasharray="4"/><path d="M5,38 Q70,32 135,26" stroke="#c62828" fill="none" stroke-width="2.5"/><text x="70" y="120" text-anchor="middle">short ⬆ faster than long</text></g>
+<text x="360" y="175" text-anchor="middle" font-size="13">dashed = starting normal curve · <tspan fill="#2e7d32">bull = yields fall (prices rise)</tspan> · <tspan fill="#c62828">bear = yields rise (prices fall)</tspan></text>
+<text x="360" y="200" text-anchor="middle" font-size="13">x-axis maturity, y-axis yield · steepening = (long − short) widens; flattening = it narrows</text>
+<text x="360" y="235" text-anchor="middle" font-size="13">Level = parallel shift (1994) · Slope = long − short (10Y−2Y, 30Y−3M) · Curvature = belly vs ends</text>
+</svg>
+<div class="box reading"><span class="tag">✍️ Practice exercises in the notebook (ungraded)</span>
+<ol><li>List US recessions since 1975 and describe what rates do in them (zoom Figure 1 on one or two).</li>
+<li>Find dates with a flat and an inverted curve; relate them to phases of Figure 1.</li>
+<li>Recreate Figure 5 for bull and bear <b>steepening</b> episodes; explain the Fed's role (forum post).</li>
+<li>Plot the 10Y − 2Y spread against the S&amp;P 500 on twin y-axes.</li></ol></div>
+<details class="code" id="code-l2"><summary>💻 Lesson 2 — notebook code &amp; outputs (FRED CMT download, missing data, Figures 1–5)</summary>
+<div class="cell">Download the 11 CMT series from FRED (same cell as Lesson 3)</div>
+<pre>import pandas as pd
+from fredapi import Fred
+import matplotlib.pyplot as plt
+import seaborn as sns
+sns.set()
+
+fred = Fred(api_key=&quot;YOUR_API_KEY&quot;)     # get a free key at fred.stlouisfed.org (My Account → API Keys)
+series_ids = [&#x27;DGS1MO&#x27;, &#x27;DGS3MO&#x27;, &#x27;DGS6MO&#x27;, &#x27;DGS1&#x27;, &#x27;DGS2&#x27;, &#x27;DGS3&#x27;, &#x27;DGS5&#x27;,
+              &#x27;DGS7&#x27;, &#x27;DGS10&#x27;, &#x27;DGS20&#x27;, &#x27;DGS30&#x27;]
+yields = pd.DataFrame({s: fred.get_series(s, observation_start=&quot;1975-01-01&quot;,
+                                          observation_end=&quot;2024-05-03&quot;) for s in series_ids})
+yields.columns = [&#x27;1 Month&#x27;, &#x27;3 Month&#x27;, &#x27;6 Month&#x27;, &#x27;1 Year&#x27;, &#x27;2 Year&#x27;, &#x27;3 Year&#x27;, &#x27;5 Year&#x27;,
+                  &#x27;7 Year&#x27;, &#x27;10 Year&#x27;, &#x27;20 Year&#x27;, &#x27;30 Year&#x27;]
+yields.index = pd.to_datetime(yields.index)
+yields.loc[&#x27;2020-01-03&#x27;]</pre>
+<pre class="out">1 Month    1.52
+3 Month    1.52
+6 Month    1.55
+1 Year     1.55
+2 Year     1.53
+3 Year     1.54
+5 Year     1.59
+7 Year     1.71
+10 Year    1.80
+20 Year    2.11
+30 Year    2.26
+Name: 2020-01-03 00:00:00, dtype: float64</pre>
+<div class="cell">Missing values per maturity</div>
+<pre>yields.isna().sum(axis=0)</pre>
+<pre class="out">1 Month    7180
+3 Month    2204
+6 Month    2204
+1 Year      542
+2 Year      894
+3 Year      542
+5 Year      542
+7 Year      542
+10 Year     542
+20 Year    2231
+30 Year    1072
+dtype: int64</pre>
+<div class="cell">When the 10Y is missing, every maturity is missing (holidays / market closures)</div>
+<pre>yields[yields[&#x27;10 Year&#x27;].isna()].sum(axis=0)</pre>
+<pre class="out">1 Month    0.0
+3 Month    0.0
+...
+30 Year    0.0
+dtype: float64</pre>
+<div class="cell">Figure 1 — all yields since 1975, and Figure 2 — pair plot (2001-07-31 onwards)</div>
+<pre>yields.plot(figsize=(12, 8), title=&#x27;Treasury Yields&#x27;, alpha=0.7); plt.show()
+sns.pairplot(yields.dropna(), diag_kind=&#x27;kde&#x27;)
+plt.suptitle(&quot;Pairwise Distribution and KDE of Daily Yield Data (2001-07-31 to 2024-05-03)&quot;, y=1.02, fontsize=26)
+plt.show()</pre>
+<div class="cell">Figure 3 — one day&#x27;s curve</div>
+<pre>def plot_yield_curve(date):
+    maturities = [&#x27;1M&#x27;, &#x27;3M&#x27;, &#x27;6M&#x27;, &#x27;1Y&#x27;, &#x27;2Y&#x27;, &#x27;3Y&#x27;, &#x27;5Y&#x27;, &#x27;7Y&#x27;, &#x27;10Y&#x27;, &#x27;20Y&#x27;, &#x27;30Y&#x27;]
+    fig, ax = plt.subplots(figsize=(12, 6))
+    ax.plot(maturities, yields.loc[date], marker=&#x27;D&#x27;, label=&#x27;Yield Curve at &#x27; + date)
+    ax.set_xlabel(&#x27;Maturity&#x27;); ax.set_ylabel(&#x27;Yield&#x27;); ax.set_title(&#x27;Treasury Yield Curve&#x27;)
+    fig.legend(loc=[0.69, 0.14]); plt.grid(True); plt.show()
+
+plot_yield_curve(&#x27;2020-01-03&#x27;)</pre>
+<div class="cell">Figure 4 — 1994 &quot;Great Bond Massacre&quot;: a LEVEL shift</div>
+<pre>from matplotlib.gridspec import GridSpec
+crash = yields.loc[&#x27;1994-01-03&#x27;:&#x27;1994-11-30&#x27;].iloc[:, 1:] * 100   # ⚠ yields are already in %, so ×100 gives 300–800 (see note)
+monthly = crash.resample(&#x27;M&#x27;).last()            # &#x27;M&#x27; is deprecated → &#x27;ME&#x27; in new pandas
+ticks = monthly.index.strftime(&#x27;%Y-%m-%d&#x27;)
+
+fig = plt.figure(figsize=(16, 12)); gs = GridSpec(2, 2, height_ratios=[1, 1.5])
+ax1 = fig.add_subplot(gs[0, 0]); ax1.plot(crash, alpha=0.7); ax1.set_title(&#x27;Treasury Yields across time - Graph 1&#x27;)
+ax2 = fig.add_subplot(gs[0, 1]); ax2.bar(ticks, monthly.mean(axis=1), alpha=0.7); ax2.set_title(&#x27;Mean Yields across time - Graph 2&#x27;)
+ax3 = fig.add_subplot(gs[1, :])
+for i in range(len(monthly)):
+    monthly.iloc[i, :].plot(ax=ax3, alpha=0.7, label=ticks[i])
+ax3.set_title(&#x27;Yield Curves at the end of each month - Graph 3&#x27;)
+ax3.legend(title=&#x27;Date&#x27;, loc=&#x27;center left&#x27;, bbox_to_anchor=(1, 0.5))
+plt.tight_layout(); plt.show()</pre>
+<div class="cell">Figure 5 — bear flattening (2004–06) vs bull flattening (2010–12)</div>
+<pre>bear = yields[&#x27;2004-06-01&#x27;:&#x27;2006-06-30&#x27;].resample(&#x27;3M&#x27;).last(); bear.index = bear.index.strftime(&#x27;%Y-%m-%d&#x27;)
+bull = yields[&#x27;2010-01-01&#x27;:&#x27;2012-06-30&#x27;].resample(&#x27;4M&#x27;).last(); bull.index = bull.index.strftime(&#x27;%Y-%m-%d&#x27;)
+fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 6))
+for i in range(len(bear)):
+    ax1.plot(bear.columns, bear.iloc[i, :], alpha=0.7, label=bear.index[i])
+for i in range(len(bull)):
+    ax2.plot(bull.columns, bull.iloc[i, :], alpha=0.7, label=bull.index[i])
+ax1.set_title(&#x27;Bear Flattening: 2004 - 2006&#x27;); ax2.set_title(&#x27;Bull Flattening: 2010 - 2012&#x27;)
+for ax in (ax1, ax2):
+    ax.set_xlabel(&#x27;Maturity&#x27;); ax.set_ylabel(&#x27;Yield (%)&#x27;); ax.tick_params(axis=&#x27;x&#x27;, rotation=45)
+    ax.legend(title=&#x27;Date&#x27;, loc=&#x27;center left&#x27;, bbox_to_anchor=(1, 0.5))
+plt.tight_layout(); plt.show()</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook notes</span>
+<ul>
+<li>Figure 4 multiplies yields by 100 "to convert to percentage", but FRED's DGS series are <b>already in percent</b> — the axes read 300–800 instead of 3–8%. Drop the <code>* 100</code>.</li>
+
+<li>"Fed … eight times a year … In addition, the Fed selects 8 other dates" — minutes are released three weeks after each of the 8 meetings.</li>
+<li>"in 2019 the Fed cut rates three times. This led to a 29% increase in the S&amp;P 500 during the 4th quarter" — the S&amp;P gained about <b>29% over the whole year</b> 2019, not in Q4 (≈ 8.5%), and the cuts weren't the only cause.</li>
+<li>The notebook ships a personal FRED API key — use your own.</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#l1">← Lesson 1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
 
 <!-- ================= LESSON 3 ================= -->
@@ -341,7 +494,7 @@ Fed hiked from 3.00% to 3.25% in Feb 1994 and kept going, fearing inflation afte
   <h2>Lesson 3 — Government Bond Yield Curve Analysis</h2>
   <div class="kw">🔑 Keywords: Risk-free Rate • Credit Spread • Yield Volatility by Maturity • Price–Yield Convexity • Term Structure • Polynomial Fitting • Nelson–Siegel • Cubic Spline</div>
 </div>
-<p class="doodle">(Jupyter VM lesson — summary of the notebook text; run it yourself for the figures.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Risk-free rates &amp; credit spreads</h3>
 <ul>
@@ -391,6 +544,144 @@ Fed hiked from 3.00% to 3.25% in Feb 1994 and kept going, fearing inflation afte
 Interpolated: 7Y ≈ <b>1.70%</b> (actual 1.74%), 20Y ≈ <b>2.13%</b> (actual 2.14%). <span class="doodle">I checked the lesson's coefficients against SciPy's natural <code>CubicSpline</code> — they match.</span> The fitted curve gives discount factors for any cash-flow date ⟹ PV of an asset ⟹ rich/cheap analysis.</div>
 <p class="doodle">Lesson note: in the required reading on quadratic splines, the coefficient vector in the big matrix belongs on the left side, not the right. Tip: <code>np.linalg.solve(A, y)</code> is more stable than computing <code>inv(A)</code>.</p>
 
+
+<h3>📓 Notebook walkthrough (VM) — figures and code</h3>
+<div class="figrow">
+<figure class="fig"><img src="img/m1/l3_fig0_std.png" alt="SD by maturity"><figcaption>Figure 0 — yield SD by maturity: ≈1.7 at the short end, falling to ≈1.1 at 30Y. After <code>dropna()</code> every column covers the same dates (from 2001, when the 1-month series starts).</figcaption></figure>
+<figure class="fig"><img src="img/m1/l3_fig2_convexity.png" alt="convexity D1 D2"><figcaption>Figure 2 — same yield change D at a low yield (D2) moves price more (P2) than at a high yield (D1 → P1). Figure 1 (not shown) is the same curve with a tangent line.</figcaption></figure>
+</div>
+<div class="figrow">
+<figure class="fig"><img src="img/m1/l3_fig3_curve2020.png" alt="curve 2020"><figcaption>Figure 3 — 10 Jan 2020: almost flat to 5Y, then upward.</figcaption></figure>
+<figure class="fig"><img src="img/m1/l3_fig4_ns2020.png" alt="NS 2020"><figcaption>Figure 4 — Nelson–Siegel fit (β₀ 2.64, β₁ −1.10, β₂ −1.14, τ 4.75).</figcaption></figure>
+</div>
+<div class="figrow">
+<figure class="fig"><img src="img/m1/l3_fig5_curve2006.png" alt="curve 2006"><figcaption>Figure 5 — 23 Mar 2006: humped at 6M, inverted to 10Y, with an outlying 20Y point (4.93%).</figcaption></figure>
+<figure class="fig"><img src="img/m1/l3_fig6_ns2006.png" alt="NS 2006"><figcaption>Figure 6 — NS fit (τ 0.26): an early hump then flat ≈4.77% — the whole curve spans only ~0.3 pp, and NS cannot follow the 20Y spike.</figcaption></figure>
+</div>
+<div class="figrow">
+<figure class="fig"><img src="img/m1/l3_fig7_saved_bug.png" alt="saved Figure 7 bug"><figcaption>Figure 7 as saved in the VM — the red dots are the <b>2006</b> yields: the notebook was run out of order, so <code>t, y</code> still held the 11-point 2006 data when the plot cell ran.</figcaption></figure>
+<figure class="fig"><img src="img/m1/my_l3_spline.png" alt="my spline"><figcaption>My redraw — the natural cubic spline through the four 2020 knots (red), with the unused yields (×) for comparison: 7Y fits well (1.70 vs 1.74).</figcaption></figure>
+</div>
+<details class="code" id="code-l3"><summary>💻 Lesson 3 — notebook code &amp; outputs (FRED download, SDs, Nelson–Siegel, cubic spline by hand)</summary>
+<div class="cell">Get Treasury yields from FRED (11 maturities, 1975 – 3 May 2024)</div>
+<pre>import pandas as pd
+from fredapi import Fred
+import matplotlib.pyplot as plt
+import seaborn as sns
+sns.set()
+
+fred = Fred(api_key=&quot;YOUR_API_KEY&quot;)   # the notebook ships a key — use your own free FRED key
+
+series_ids = [&#x27;DGS1MO&#x27;, &#x27;DGS3MO&#x27;, &#x27;DGS6MO&#x27;, &#x27;DGS1&#x27;, &#x27;DGS2&#x27;, &#x27;DGS3&#x27;, &#x27;DGS5&#x27;,
+              &#x27;DGS7&#x27;, &#x27;DGS10&#x27;, &#x27;DGS20&#x27;, &#x27;DGS30&#x27;]
+
+def get_yield_data(series_id):
+    return fred.get_series(series_id, observation_start=&quot;1975-01-01&quot;, observation_end=&quot;2024-05-03&quot;)
+
+yields = pd.DataFrame({s: get_yield_data(s) for s in series_ids})
+yields.columns = [&#x27;1 Month&#x27;, &#x27;3 Month&#x27;, &#x27;6 Month&#x27;, &#x27;1 Year&#x27;, &#x27;2 Year&#x27;, &#x27;3 Year&#x27;, &#x27;5 Year&#x27;,
+                  &#x27;7 Year&#x27;, &#x27;10 Year&#x27;, &#x27;20 Year&#x27;, &#x27;30 Year&#x27;]
+yields.index = pd.to_datetime(yields.index)</pre>
+<div class="cell">Standard deviation of each maturity (rows with any NaN dropped)</div>
+<pre>yields = yields.dropna()
+y_std = yields.std()
+y_std</pre>
+<pre class="out">1 Month    1.705851
+3 Month    1.733347
+6 Month    1.746829
+1 Year     1.684091
+2 Year     1.545413
+3 Year     1.446639
+5 Year     1.309345
+7 Year     1.226457
+10 Year    1.174092
+20 Year    1.206514
+30 Year    1.108774
+dtype: float64</pre>
+<div class="cell">Figure 0 — SD by maturity</div>
+<pre>fig, ax = plt.subplots()
+y_std.plot(figsize=(8, 5), marker=&#x27;o&#x27;, alpha=0.8,
+           title=&#x27;Figure 0, Standard Deviations of Treasury Yields for Different Maturities&#x27;)
+plt.xlabel(&quot;Maturity&quot;); plt.ylabel(&quot;Standard Deviation&quot;)
+for i in range(len(y_std)):
+    ax.annotate(str(round(y_std.iloc[i], 2)), xy=(i, y_std.iloc[i]))
+plt.show()</pre>
+<div class="cell">Helper: plot the curve on one date (Figures 3 and 5)</div>
+<pre>def plot_yield_curve(date, fig_n):
+    maturities = [&#x27;1M&#x27;, &#x27;3M&#x27;, &#x27;6M&#x27;, &#x27;1Y&#x27;, &#x27;2Y&#x27;, &#x27;3Y&#x27;, &#x27;5Y&#x27;, &#x27;7Y&#x27;, &#x27;10Y&#x27;, &#x27;20Y&#x27;, &#x27;30Y&#x27;]
+    fig, ax = plt.subplots(figsize=(12, 6))
+    ax.plot(maturities, yields.loc[date], marker=&#x27;D&#x27;, label=&#x27;Yield Curve at &#x27; + date)
+    ax.set_yticklabels([&#x27;{:.2f}%&#x27;.format(y) for y in ax.get_yticks()])   # triggers a harmless UserWarning
+    ax.set_xticks(range(len(maturities))); ax.set_xticklabels(maturities)
+    ax.set_xlabel(&#x27;Maturity&#x27;); ax.set_ylabel(&#x27;Yield&#x27;); ax.set_title(fig_n + &#x27;Treasury Yield Curve&#x27;)
+    fig.legend(loc=[0.69, 0.14]); plt.grid(True); plt.show()
+
+plot_yield_curve(&#x27;2020-01-10&#x27;, &#x27;Figure 3, &#x27;)</pre>
+<div class="cell">Nelson–Siegel fit, 10 Jan 2020</div>
+<pre># pip install nelson_siegel_svensson
+from nelson_siegel_svensson.calibrate import calibrate_ns_ols
+import numpy as np
+
+t = np.array([0.08333, 0.25, 0.5, 1, 2, 3, 5, 7, 10, 20, 30])   # maturities in years
+y = np.array(yields.loc[&quot;2020-01-10&quot;])
+curve, status = calibrate_ns_ols(t, y, tau0=1.0)   # tau0 = starting value for tau
+assert status.success
+print(curve)</pre>
+<pre class="out">NelsonSiegelCurve(beta0=2.637682060451667, beta1=-1.1025872497097822, beta2=-1.140646506802234, tau=4.750029828985478)</pre>
+<div class="cell">Figure 4 — plot the fitted NS curve (the object is callable)</div>
+<pre>t_hat = np.linspace(0.5, 30, 100)
+plt.plot(t_hat, curve(t_hat))
+plt.xlabel(&quot;Maturity&quot;); plt.ylabel(&quot;Yield&quot;); plt.title(&quot;Figure 4, NS Model Result&quot;)</pre>
+<div class="cell">Nelson–Siegel fit, 23 Mar 2006 (Figures 5 and 6)</div>
+<pre>plot_yield_curve(&#x27;2006-03-23&#x27;, &#x27;Figure 5, &#x27;)
+y = np.array(yields.loc[&quot;2006-03-23&quot;])
+curve, status = calibrate_ns_ols(t, y, tau0=0.5)
+assert status.success
+print(curve)
+plt.plot(t_hat, curve(t_hat)); plt.title(&quot;Figure 6, NS Model Result&quot;)</pre>
+<pre class="out">NelsonSiegelCurve(beta0=4.7693015468990705, beta1=-0.1860856799305238, beta2=0.25937117013919064, tau=0.25704895433346897)</pre>
+<div class="cell">Natural cubic spline by hand: 2Y, 5Y, 10Y, 30Y on 2020-01-10</div>
+<pre>t = np.array([2, 5, 10, 30])
+y = np.array([1.56, 1.63, 1.83, 2.28])
+
+out = np.array([1.56, 1.63, 1.63, 1.83, 1.83, 2.28, 0, 0, 0, 0, 0, 0])
+A = np.array([[8,4,2,1,0,0,0,0,0,0,0,0], [125,25,5,1,0,0,0,0,0,0,0,0],        # (1)(2) spline 1 hits its ends
+              [0,0,0,0,125,25,5,1,0,0,0,0], [0,0,0,0,1000,100,10,1,0,0,0,0],    # (3)(4) spline 2
+              [0,0,0,0,0,0,0,0,1000,100,10,1], [0,0,0,0,0,0,0,0,27000,900,30,1],# (5)(6) spline 3
+              [75,10,1,0,-75,-10,-1,0,0,0,0,0], [0,0,0,0,300,20,1,0,-300,-20,-1,0],  # (7)(8) f&#x27; continuous
+              [30,2,0,0,-30,-2,0,0,0,0,0,0], [0,0,0,0,60,2,0,0,-60,-2,0,0],          # (9)(10) f&#x27;&#x27; continuous
+              [12,2,0,0,0,0,0,0,0,0,0,0], [0,0,0,0,0,0,0,0,180,2,0,0]])              # (11)(12) natural ends
+lines = np.round(np.dot(np.linalg.inv(A), out).reshape(-1, 4), decimals=8)   # rows: a, b, c, d
+lines</pre>
+<pre class="out">array([[ 3.96060000e-04, -2.37634000e-03,  2.45215100e-02,  1.51729391e+00],
+       [-3.31400000e-04,  8.53548000e-03, -3.00376300e-02,  1.60822581e+00],
+       [ 2.34400000e-05, -2.10968000e-03,  7.64139800e-02,  1.25338710e+00]])</pre>
+<div class="cell">Figure 7 — evaluate each piece on its interval</div>
+<pre>def plot_num(values, coeffs):           # coeffs in order x^0, x^1, x^2, x^3
+    expanded = np.hstack([coeffs[i] * (values ** i) for i in range(len(coeffs))])
+    return np.sum(expanded, axis=1)
+
+xs = np.linspace(2, 30, 100)
+y1s = plot_num(xs[xs &lt; 5].reshape(-1, 1), lines[0][::-1])
+y2s = plot_num(xs[(xs &gt;= 5) &amp; (xs &lt; 10)].reshape(-1, 1), lines[1][::-1])
+y3s = plot_num(xs[xs &gt;= 10].reshape(-1, 1), lines[2][::-1])
+ys = np.concatenate([y1s, y2s, y3s])
+plt.plot(xs, ys); plt.scatter(t, y, c=&quot;red&quot;)
+plt.xlabel(&quot;Maturity&quot;); plt.ylabel(&quot;Yield&quot;); plt.title(&quot;Figure 7&quot;); plt.show()</pre>
+<div class="cell">My check — SciPy&#x27;s natural cubic spline gives the same curve</div>
+<pre>from scipy.interpolate import CubicSpline
+cs = CubicSpline([2, 5, 10, 30], [1.56, 1.63, 1.83, 2.28], bc_type=&#x27;natural&#x27;)
+print(&quot;7Y:&quot;, round(float(cs(7)), 4), &quot; 20Y:&quot;, round(float(cs(20)), 4))   # actual 1.74 and 2.14</pre>
+<pre class="out">7Y: 1.7025  20Y: 2.1253</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook notes</span>
+<ul>
+<li>The notebook hard-codes a FRED API key — use your own (free) key; never publish keys.</li>
+<li>The "decay rate λ between 0 and 1" in the text; the package fits <b>τ = 1/λ</b> (4.75 and 0.26 here — the 2006 τ &lt; 1 means λ ≈ 3.9, outside the stated range).</li>
+<li>"Nelson Siegel <b>Sevensson</b>" → Svensson; "Spine Method" → Spline.</li>
+<li>The spline coefficients are on the <b>raw</b> maturity x (not x − knot), so they look tiny; rounding to 8 d.p. is fine, but evaluating on (x − x<sub>k</sub>) as SciPy does is numerically safer.</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#l2">← Lesson 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
 
 <!-- ================= LESSON 4 ================= -->
@@ -398,7 +689,7 @@ Interpolated: 7Y ≈ <b>1.70%</b> (actual 1.74%), 20Y ≈ <b>2.13%</b> (actual 2
   <h2>Lesson 4 — Bivariate Analysis &amp; PCA of the Yield Curve</h2>
   <div class="kw">🔑 Keywords: Covariance • Correlation • Heat Maps • Standardization • Eigenvectors &amp; Eigenvalues • Principal Component Analysis • Shift / Tilt / Twist • Value at Risk</div>
 </div>
-<p class="doodle">(Jupyter VM lesson — summary of the notebook text; data = daily CMT yields 2001-07-31 → 2024-05-03 after dropping missing rows.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Bivariate analysis</h3>
 <div class="formula"><span class="tag">🧮 Covariance &amp; correlation</span>
@@ -443,6 +734,137 @@ Potential loss over a horizon at a confidence level. "1-day 95% VaR = $1 m" ⟹ 
 <p>Notebook recipe: portfolio $2 m 2Y + $2 m 5Y + $1 m 10Y; daily yield changes → standardise → PCA (first 2 PCs ≈ 97%) → sensitivity = maturity × amount (duration ≈ maturity) → project → 95% VaR = −5th percentile of simulated P&amp;L. Result shown: <b>$458,249 (≈ 9.2% of $5 m)</b>.</p>
 <div class="alert"><span class="tag">⚠️ Sanity check (my note)</span>
 A 9% one-day loss on a Treasury portfolio is far too large. The recipe multiplies <b>percentage</b> yield changes (<code>pct_change</code>) by duration × notional; bond P&amp;L needs <b>absolute</b> yield changes in decimals: ΔP ≈ −D × P × Δy (Lesson FM M7). It also projects raw changes on loadings from standardised data. Treat this as a demo of the PCA workflow, not a real VaR number.</div>
+
+
+<h3>📓 Notebook walkthrough (VM) — figures and code</h3>
+<div class="figrow">
+<figure class="fig"><img src="img/m1/l4_corr_heatmap.png" alt="correlation heat map"><figcaption>Correlation heat map (2001–2024 daily levels): near 1 for neighbours, falling to 0.46 for 1M vs 30Y.</figcaption></figure>
+<figure class="fig"><img src="img/m1/l4_fig1_eigen.png" alt="eigenvector picture"><figcaption>Figure 1 — a linear map turns the green circle into the red ellipse; the eigenvector v1 keeps its direction and is only scaled to λv1.</figcaption></figure>
+</div>
+<figure class="fig"><img src="img/m1/my_l4_loadings.png" alt="PC loadings"><figcaption>My chart from the printed eigenvectors — PC1 ≈ equal weights (level), PC2 short + / long − (slope), PC3 ends + / belly − (curvature). Signs of eigenvectors are arbitrary.</figcaption></figure>
+<div class="figrow">
+<figure class="fig"><img src="img/m1/l4_fig3_pc1.png" alt="PC1"><figcaption>Figure 3 — PC1 follows the general level of rates (high 2006–07 and 2023, low 2012–15 and 2020–21).</figcaption></figure>
+<figure class="fig"><img src="img/m1/l4_fig6_pc3.png" alt="PC3"><figcaption>Figure 6 — PC3 (curvature) oscillates around 0; note the 2022 dip when the belly rose fastest.</figcaption></figure>
+</div>
+<div class="figrow">
+<figure class="fig"><img src="img/m1/l4_fig4_tilt.png" alt="tilt"><figcaption>Figure 4 — standardised 2Y − 10Y ("tilt"; positive = flatter/inverted).</figcaption></figure>
+<figure class="fig"><img src="img/m1/l4_fig5_pc2.png" alt="PC2"><figcaption>Figure 5 — PC2: same shape as the tilt, correlation 0.979.</figcaption></figure>
+</div>
+<svg class="dg" viewBox="0 0 720 120" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12.5">
+<defs><marker id="a4" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#455a64"/></marker></defs>
+<g fill="#e3f2fd" stroke="#1565c0"><rect x="5" y="35" width="110" height="50" rx="8"/><rect x="150" y="35" width="110" height="50" rx="8"/><rect x="295" y="35" width="120" height="50" rx="8"/><rect x="450" y="35" width="120" height="50" rx="8"/><rect x="605" y="35" width="110" height="50" rx="8"/></g>
+<g text-anchor="middle"><text x="60" y="58">yields</text><text x="60" y="75" font-size="11">T × 11</text><text x="205" y="58">standardise</text><text x="205" y="75" font-size="11">Z = (X−μ)/σ</text><text x="355" y="58">cov(Z) = corr(X)</text><text x="355" y="75" font-size="11">11 × 11</text><text x="510" y="58">eigen-decompose</text><text x="510" y="75" font-size="11">λ (variance), V (loadings)</text><text x="660" y="58">PCs = Z·V</text><text x="660" y="75" font-size="11">keep 2–3</text></g>
+<g stroke="#455a64" marker-end="url(#a4)"><line x1="115" y1="60" x2="148" y2="60"/><line x1="260" y1="60" x2="293" y2="60"/><line x1="415" y1="60" x2="448" y2="60"/><line x1="570" y1="60" x2="603" y2="60"/></g>
+<text x="360" y="110" text-anchor="middle" font-size="12">explained share = λ<tspan baseline-shift="sub" font-size="9">k</tspan> / Σλ = λ<tspan baseline-shift="sub" font-size="9">k</tspan> / 11 here (trace of a correlation matrix = number of variables)</text>
+</svg>
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — notebook code &amp; outputs (cov/corr, PCA by hand, PC2 vs tilt, VaR) + my fixes</summary>
+<div class="cell">Load yields (as in L2/L3), drop NaN, covariance matrix</div>
+<pre>yields = yields.dropna()                 # 2001-07-31 … 2024-05-03, 11 maturities
+covariance_matrix = yields.cov()
+print(covariance_matrix.round(2))</pre>
+<pre class="out">          1M    3M    6M    1Y    2Y    3Y    5Y    7Y   10Y   20Y   30Y
+1 Month  2.91  2.95  2.95  2.81  2.50  2.25  1.85  1.57  1.32  1.08  0.86
+...
+10 Year  1.32  1.34  1.38  1.40  1.42  1.44  1.45  1.42  1.38  1.38  1.24
+30 Year  0.86  0.87  0.89  0.92  0.99  1.05  1.16  1.20  1.24  1.32  1.23</pre>
+<div class="cell">Correlation matrix + heat maps</div>
+<pre>correlation_matrix = yields.corr()
+sns.heatmap(covariance_matrix, annot=True, cmap=&#x27;coolwarm&#x27;, fmt=&quot;.1f&quot;)
+sns.heatmap(correlation_matrix, annot=True, cmap=&#x27;coolwarm&#x27;, fmt=&quot;.2f&quot;)</pre>
+<pre class="out">1M–3M 0.996 · 2Y–3Y 0.992 · 10Y–20Y 0.977 · 20Y–30Y 0.990 · 1M–10Y 0.657 · 1M–30Y 0.456</pre>
+<div class="cell">Standardise: Z = (X − μ) / σ</div>
+<pre>yield_means, yield_stds = yields.mean(), yields.std()
+standardized_data = (yields - yield_means) / yield_stds</pre>
+<pre class="out">means: 1M 1.45 · 2Y 1.91 · 10Y 3.09 · 30Y 3.72      SDs: 1M 1.71 · 2Y 1.55 · 10Y 1.17 · 30Y 1.11</pre>
+<div class="cell">Eigen-decomposition of the standardised covariance (= correlation matrix)</div>
+<pre>import numpy as np
+from numpy import linalg as LA
+std_data_cov = standardized_data.cov()
+eigenvalues, eigenvectors = LA.eig(std_data_cov)      # eigh() is the safer choice for symmetric matrices
+eigenvalues</pre>
+<pre class="out">array([9.22236235e+00, 1.63341019e+00, 1.17347718e-01, 1.46747161e-02,
+       5.37172584e-03, 3.70149555e-03, 1.61309240e-03, 6.97458739e-04,
+       4.12103724e-04, 2.47130907e-04, 1.62022336e-04])</pre>
+<div class="cell">Principal components = standardised data × eigenvectors (loadings)</div>
+<pre>principal_components = standardized_data.dot(eigenvectors)
+principal_components.columns = [f&quot;PC_{i}&quot; for i in range(1, 12)]
+principal_components.head(2)</pre>
+<pre class="out">               PC_1      PC_2      PC_3      PC_4  ...
+2001-07-31  4.608202 -0.918184  0.138746 -0.223360  ...
+2001-08-01  4.665170 -0.950595  0.102492 -0.220182  ...</pre>
+<div class="cell">Explained variance</div>
+<pre>df_eigval = pd.DataFrame({&quot;Eigenvalues&quot;: eigenvalues}, index=range(1, 12))
+df_eigval[&quot;Explained proportion&quot;] = df_eigval[&quot;Eigenvalues&quot;] / np.sum(df_eigval[&quot;Eigenvalues&quot;])
+df_eigval.style.format({&quot;Explained proportion&quot;: &quot;{:.2%}&quot;})</pre>
+<pre class="out">   Eigenvalues  Explained proportion
+1     9.222362        83.84%
+2     1.633410        14.85%
+3     0.117348         1.07%
+4     0.014675         0.13%
+5–11  &lt; 0.006         ≤ 0.05% each</pre>
+<div class="cell">PC2 vs the 2Y − 10Y &quot;tilt&quot; (on standardised yields)</div>
+<pre>df_s = standardized_data[[&quot;2 Year&quot;, &quot;10 Year&quot;]].copy()
+df_s[&quot;Tilt&quot;] = df_s[&quot;2 Year&quot;] - df_s[&quot;10 Year&quot;]
+np.corrcoef(principal_components[&quot;PC_2&quot;], df_s[&quot;Tilt&quot;])</pre>
+<pre class="out">array([[1.        , 0.97850538],
+       [0.97850538, 1.        ]])</pre>
+<div class="cell">VaR section as written in the notebook (see the correction note)</div>
+<pre>var_dataset = yields[[&quot;2 Year&quot;, &quot;5 Year&quot;, &quot;10 Year&quot;]]
+var_yield_chng_dataset = var_dataset.pct_change().dropna()          # ⚠ RELATIVE change in the yield
+z = (var_yield_chng_dataset - var_yield_chng_dataset.mean()) / var_yield_chng_dataset.std()
+eigenvalues, eigenvectors = np.linalg.eig(z.cov())
+pca_components = eigenvectors[:, np.argsort(eigenvalues)[::-1]]
+selected_components = pca_components[:, :2]                          # 84.84% + 12.83% = 97.7%
+
+portfolio = {2: 2_000_000, 5: 2_000_000, 10: 1_000_000}
+sensitivities = np.array([m * amt for m, amt in portfolio.items()])  # duration ≈ maturity
+portfolio_changes = (var_yield_chng_dataset * sensitivities) @ selected_components   # ⚠ N × 2 matrix
+var = -np.percentile(portfolio_changes, 5)
+print(f&quot;1-day 95% VaR: ${var:,.2f}&quot;)
+print(f&quot;VaR as % of Portfolio Value: {var / sum(portfolio.values()) * 100:.3f}%&quot;)</pre>
+<pre class="out">1-day 95% VaR: $458,248.59
+VaR as % of Portfolio Value: 9.165%</pre>
+<div class="cell">My check — loadings of PC1–PC3 (first three eigenvector columns printed in the notebook)</div>
+<pre>import numpy as np
+mat = [&#x27;1M&#x27;,&#x27;3M&#x27;,&#x27;6M&#x27;,&#x27;1Y&#x27;,&#x27;2Y&#x27;,&#x27;3Y&#x27;,&#x27;5Y&#x27;,&#x27;7Y&#x27;,&#x27;10Y&#x27;,&#x27;20Y&#x27;,&#x27;30Y&#x27;]
+pc1 = [0.298,0.300,0.303,0.309,0.319,0.324,0.324,0.315,0.298,0.268,0.249]
+pc2 = [0.304,0.307,0.299,0.267,0.176,0.086,-0.091,-0.216,-0.329,-0.449,-0.499]
+pc3 = [0.441,0.326,0.176,-0.009,-0.289,-0.413,-0.383,-0.255,-0.022,0.226,0.388]
+ev = np.array([9.22236235, 1.63341019, 0.117347718])
+print(&quot;PC1 all positive, near-equal  → LEVEL (shift)&quot;)
+print(&quot;PC2 + short, − long           → SLOPE (tilt)&quot;)
+print(&quot;PC3 + ends, − belly (2–7Y)    → CURVATURE (twist)&quot;)
+print(&quot;share of variance:&quot;, np.round(ev / 11, 4), &quot;cumulative&quot;, np.round(ev.cumsum() / 11, 4))</pre>
+<pre class="out">PC1 all positive, near-equal  → LEVEL (shift)
+PC2 + short, − long           → SLOPE (tilt)
+PC3 + ends, − belly (2–7Y)    → CURVATURE (twist)
+share of variance: [0.8384 0.1485 0.0107] cumulative [0.8384 0.9869 0.9976]</pre>
+<div class="cell">My fix — parametric VaR with $-durations and absolute yield changes (simulated data)</div>
+<pre>rng = np.random.default_rng(0)
+# stand-in for real data: daily yield changes in decimals, σ ≈ 6–7 bp, high correlation
+sd = np.array([0.0006, 0.0007, 0.0007]); corr = np.array([[1, .9, .8], [.9, 1, .95], [.8, .95, 1]])
+dy = rng.multivariate_normal(np.zeros(3), corr * np.outer(sd, sd), 5000)
+amount = np.array([2e6, 2e6, 1e6]); duration = np.array([2, 5, 10])        # duration ≈ maturity (rough)
+dollar_dur = amount * duration                                           # $ change per 1.00 (=100%) move
+pnl = -(dy @ dollar_dur)                                                 # ΔP ≈ −Σ D·P·Δy
+print(f&quot;$-duration exposure: {dollar_dur.sum():,.0f} → ${dollar_dur.sum() * 1e-4:,.0f} per 1 bp parallel move&quot;)
+print(f&quot;1-day 95% VaR (historical-simulation style): ${-np.percentile(pnl, 5):,.0f}  = {-np.percentile(pnl, 5) / amount.sum():.2%} of $5m&quot;)
+# PCA version: keep the first 2 PCs of the CHANGES (unstandardised), map back to yields
+C = np.cov(dy.T); w, V = np.linalg.eigh(C); V = V[:, ::-1][:, :2]
+dy_2pc = dy @ V @ V.T
+print(f&quot;same VaR using only 2 PCs: ${-np.percentile(-(dy_2pc @ dollar_dur), 5):,.0f}&quot;)</pre>
+<pre class="out">$-duration exposure: 24,000,000 → $2,400 per 1 bp parallel move
+1-day 95% VaR (historical-simulation style): $26,061  = 0.52% of $5m
+same VaR using only 2 PCs: $25,994</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ The notebook's VaR is wrong — by about 20×</span>
+<ul>
+<li>It uses <code>pct_change()</code> of yields — a <b>relative</b> change (4.00% → 4.04% = +1%) — and multiplies by duration × $ as if it were an absolute yield change (+1 percentage point). That alone inflates the P&amp;L ~25× at 4% yields.</li>
+<li>It then multiplies by a 3 × 2 eigenvector matrix, so <code>portfolio_changes</code> is a T × 2 array of <b>PC scores</b>, not P&amp;L; <code>np.percentile</code> pools both columns. The sign of a bond P&amp;L (ΔP = −D·P·Δy) is also dropped.</li>
+<li>Sanity check: $-duration = 2·2m + 5·2m + 10·1m = $24m-years ⟹ <b>$2,400 per bp</b>. With daily yield moves of ~6–7 bp, the 95% one-day VaR is roughly <b>$25k ≈ 0.5%</b> (my simulation: $26k), not $458k (9.2%).</li>
+<li>Fix: use <code>diff()</code> of yields in decimals (or bp), P&amp;L = −Δy · (D × amount), optionally reconstruct Δy from the first 2 PCs of the <b>unstandardised</b> changes (my cell), then take the 5th percentile.</li>
+<li>Smaller points: <code>LA.eig</code> doesn't guarantee ordering — use <code>eigh</code> and sort; the VaR definition sentence is garbled ("$1 million … 95%" rendered as maths); "Treastury", "steeping" → steepening; the keywords line is copied from Lesson 3.</li>
+</ul></div>
 
 <div class="back-to-top"><a href="#l3">← Lesson 3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
 
