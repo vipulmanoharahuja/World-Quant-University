@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Module 4 — Leverage &amp; Nonlinearity | Register Notes</title>
+<title>MScFE 560 — Module 4: Leverage and Nonlinearity | Register Notes</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -103,6 +103,20 @@ tr:nth-child(even) td{background:#f4f8fb;}
   background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
 }
 .quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
 @media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
 @media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
 </style>
@@ -113,354 +127,462 @@ tr:nth-child(even) td{background:#f4f8fb;}
 <nav class="quicknav">
   <a href="#top">🏠 Top</a>
   <a href="#toc">📑 Index</a>
-  <a href="#l1">Lesson 1</a>
-  <a href="#l2">Lesson 2</a>
-  <a href="#l3">Lesson 3</a>
-  <a href="#l4">Lesson 4</a>
-  <a href="#r1">Reading 1</a>
-  <a href="#r2">Reading 2</a>
-  <a href="#r3">Reading 3</a>
-  <a href="#r4">Reading 4</a>
+  <a href="#l1">L1</a>
+  <a href="#l2">L2</a>
+  <a href="#l3">L3</a>
+  <a href="#l4">L4</a>
+  <a href="#r1">📖 Readings</a>
   <a href="#cheat">⚡ Cheat Sheet</a>
 </nav>
 
-<!-- ================= COVER ================= -->
 <div class="cover" id="top">
-  <div class="sub">MScFE — Financial Markets ✦ Register Notes</div>
-  <h1>🎢 MODULE 4 🎢</h1>
-  <div class="sub">Leverage &amp; Nonlinearity</div>
-  <div>
-    <span class="badge">Lesson 1: Derivatives &amp; Options</span><span class="badge">Lesson 2: Leverage &amp; Non-linearity</span>
-    <span class="badge">Lesson 3: Home Equity as an Option</span><span class="badge">Lesson 4: Option Strategies</span>
-    <span class="badge">+ Required Readings 📚</span>
-  </div>
-  <p class="doodle">"An option is a right, not an obligation... and a free option is an invitation to speculate." ✍️</p>
+  <div class="sub">MScFE 560 — Financial Markets ✦ Register Notes (full version)</div>
+  <h1>⚙️ MODULE 4 🏒</h1>
+  <div class="sub">Leverage and Nonlinearity — Derivatives &amp; Options</div>
+  <div><span class="badge">L1: Derivatives &amp; Options</span><span class="badge">L2: Leverage &amp; Non-Linearity</span><span class="badge">L3: Home Equity as an Option</span><span class="badge">L4: Option Strategies</span><span class="badge">+ 4 Readings 📚</span><span class="badge">+ Black–Scholes checks 💻</span></div>
+  <p class="doodle">“Options: a hockey stick that can score from anywhere — or hit you in the face.” 🏒</p>
 </div>
 
 <div class="toc" id="toc">
   <h3>🗂️ Index</h3>
   <ol>
-    <li><a href="#l1">Lesson 1 — Derivatives, with an Emphasis on Options</a></li>
-    <li><a href="#l2">Lesson 2 — Leverage &amp; Non-Linearity</a></li>
-    <li><a href="#l3">Lesson 3 — Home Equity as an Option</a></li>
-    <li><a href="#l4">Lesson 4 — Option Strategies &amp; Scenarios</a></li>
-    <li><a href="#r1">📖 Reading 1 — Saylor, <em>Money and Banking</em>, Ch. 12 Financial Derivatives</a></li>
-    <li><a href="#r2">📖 Reading 2 — Farid, <em>Mini-Lecture: Option Contracts</em> (Penn State)</a></li>
-    <li><a href="#r3">📖 Reading 3 — Khan Academy option videos</a></li>
-    <li><a href="#r4">📖 Reading 4 — Solomon, <em>Non-Recourse, No Down Payment and the Mortgage Meltdown</em></a></li>
+    <li><a href="#l1">Lesson 1 — Derivatives, with an Emphasis on Options</a> — <a href="#l1-1">derivatives</a> · <a href="#l1-2">futures &amp; forwards</a> · <a href="#l1-3">calls &amp; puts</a> · <a href="#l1-4">the six inputs</a> · <a href="#l1-5">exercising</a> · <a href="#code-l1">💻 checks</a></li>
+    <li><a href="#l2">Lesson 2 — Leverage and Non-Linearity</a> — <a href="#l2-1">leverage</a> · <a href="#l2-2">options' built-in leverage</a> · <a href="#l2-3">direction, timing, strike</a> · <a href="#l2-4">straddles</a> · <a href="#l2-5">non-linearity</a> · <a href="#code-l2">💻 checks</a></li>
+    <li><a href="#l3">Lesson 3 — Home Equity as an Option</a> — <a href="#l3-1">mortgage = leverage</a> · <a href="#l3-2">Merton model</a> · <a href="#l3-3">recourse</a> · <a href="#l3-4">the free option</a> · <a href="#code-l3">💻 checks</a></li>
+    <li><a href="#l4">Lesson 4 — Option Strategies and Scenarios</a> — <a href="#l4-1">exercise styles</a> · <a href="#l4-2">choosing strikes</a> · <a href="#l4-3">hedgers</a> · <a href="#l4-4">speculators</a> · <a href="#l4-5">arbitrageurs &amp; put–call parity</a> · <a href="#code-l4">💻 checks</a></li>
+    <li><a href="#r1">📖 Readings — Saylor Ch. 12 · Penn State EBF 301 · Khan Academy · Solomon &amp; Minnes</a></li>
     <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
   </ol>
 </div>
 
+<div class="box reading"><span class="tag">📊 Labs in this module</span>No spreadsheets or VMs in Module 4 — just a screencast. To make the ideas concrete I priced the lesson's options with <b>Black–Scholes</b> (European, no dividends unless stated) and drew every payoff myself; the code is in the 💻 blocks. Black–Scholes itself comes later in the programme (Derivative Pricing).</div>
+
 <!-- ================= LESSON 1 ================= -->
 <div class="lesson-hd" id="l1">
   <h2>Lesson 1 — Derivatives, with an Emphasis on Options</h2>
-  <div class="kw">🔑 Keywords: Derivative • Obligation • Futures • Forwards • Margin • Call • Put • Strike • Premium • Payoff • Vanilla vs Exotic • ITM / ATM / OTM</div>
+  <div class="kw">⏱ 120 min • 🔑 Derivative • Underlying • Expiration • Futures • Forwards • Margin (initial, maintenance, variation) • Call • Put • Strike • Premium • Payoff • P&amp;L • Vanilla vs exotic • ITM / ATM / OTM • Intrinsic &amp; time value • OCC • Assignment • Physical vs cash settlement</div>
 </div>
 
-<h3>1. Derivatives as a whole</h3>
-<div class="def"><span class="tag">📘 Derivative</span>
-A security whose value <b>depends on another security</b> (or another measurable quantity) — the <mark>underlying</mark>. Everything so far (bonds, stocks, ETFs) was a <b>spot</b> security. Four types: <b>futures, forwards, swaps, options</b> (swaps come in a later course).</div>
-<div class="keypt"><span class="tag">⭐ Every derivative has an EXPIRATION date</span>
-Bonds have a <em>maturity</em>; stocks/ETFs never end. A derivative <b>expires</b> and then either converts to a security / cash flow, or <mark class="p">expires worthless</mark>.</div>
-
-<h3>2. Futures &amp; Forwards</h3>
-<p>Stock trades settle almost immediately: in the US <b>T+1</b> since 28 May 2024 (was T+2). A future can settle in 3, 6+ months.</p>
-<div class="def"><span class="tag">📘 Futures contract</span>
-An agreement to buy/sell an asset at a <b>set future date</b> for a <b>set price</b>, traded on an <b>exchange</b> (CME Group = CBOT + CME merger; also Eurex, ICE, Tokyo Financial Exchange). Underlyings: gold, tin, copper, sugar, pork bellies, live cattle, stock indices, currencies, Treasuries, rates…<br>
-<b>Standardised by the exchange:</b> ① asset grade ② contract size (too big ⟹ unaffordable; too small ⟹ many contracts, high cost) ③ delivery place ④ delivery months ⑤ price quotes &amp; daily price limits.</div>
-<div class="alert"><span class="tag">⚠️ Futures are OBLIGATIONS</span>
-Both sides must trade, even if the price moves against them. Aluminium example: agreed €3,200 for 1,000 kg; spot falls to €2,500 ⟹ buyer still pays €3,200. If spot rises to €4,000 ⟹ seller still sells at €3,200.</div>
-
-<div class="example"><span class="tag">✏️ Margin mechanics — 3 Dec gold futures</span>
-Size 100 oz each ⟹ 300 oz at $2,370 = $711,000 commitment. Initial margin $300,000 (deposited on day 1).
+<h3 id="l1-1">1. Derivatives</h3>
 <ul>
-<li>Day 2: futures price $2,350 ⟹ loss 300 × $20 = $6,000 ⟹ balance $294,000.</li>
-<li>Day 3: $2,380 ⟹ gain 300 × $30 = $9,000 ⟹ balance $303,000; anything above the initial margin can be withdrawn.</li>
-<li>Below the <b>maintenance margin</b> ⟹ <b>margin call</b>: deposit <mark>variation margin</mark> (usually by next day) to restore the initial margin, or the broker closes the position.</li>
+<li>So far: <b>spot</b> instruments (bonds, stocks, ETFs). A <b>derivative</b>'s value depends on another security (or measurable quantity) — its <b>underlying</b>; with stochastic-process maths and hedging/replication we can price it from the underlying.</li>
+<li>Four types: <b>futures, forwards, swaps, options</b> (swaps in a later course).</li>
+<li>Every derivative has an <b>expiration date</b> — then it converts into a security/cash flow or <b>expires worthless</b>. (Bonds mature; stocks never end.)</li>
 </ul>
-Why? <b>Credit risk</b> — daily settlement ensures nobody turns up at delivery without the money.</div>
 
+<h3 id="l1-2">2. Futures and forwards</h3>
+<div class="box def"><span class="tag">📌 Futures contract</span>An exchange-traded agreement to buy or sell an asset at a set future time for a set price — an <b>obligation for both sides</b>. Exchanges: CME Group (CME + CBOT merger), Eurex, ICE, Tokyo Financial Exchange … Underlyings: gold, tin, copper, sugar, pork bellies, live cattle, indices, currencies, Treasuries, interest rates.</div>
+<p>Standardised terms set by the exchange: asset grade/characteristics, <b>contract size</b> (too big shuts out investors, too small multiplies costs), delivery place, delivery months, price quotes and <b>daily price limits</b>. Stock trades settle <b>T+1</b> in the US since 28 May 2024 (was T+2); futures deliver months later.</p>
+<div class="sticky blue"><b>Obligation example:</b> buyer agreed 1,000 kg aluminium at €3,200 in 3 months. Price falls to €2,500 — he must still pay €3,200. Price jumps to €4,000 (+25%) — the seller must still deliver at €3,200.</div>
+<div class="sticky blue"><b>Margin example (gold):</b> 30 June, trader A buys 3 December contracts × 100 oz at $2,370 = $711,000 notional; initial margin $300,000. 1 July: $2,350 ⟹ −300 × 20 = −$6,000 ⟹ balance $294,000. 2 July: $2,380 ⟹ +$9,000 ⟹ $303,000 (excess over initial margin can be withdrawn). Below the <b>maintenance</b> margin ⟹ margin call: deposit <b>variation margin</b> to restore the initial margin, or be closed out. Purpose: kill <b>credit risk</b>.</div>
 <table>
 <tr><th></th><th>Futures</th><th>Forwards</th></tr>
-<tr><td>Where</td><td>Exchange</td><td>OTC (bilateral)</td></tr>
-<tr><td>Terms</td><td>Standardised</td><td>Custom dates &amp; notionals</td></tr>
-<tr><td>Counterparty</td><td>The exchange (margin calls)</td><td>The other firm</td></tr>
-<tr><td>Credit risk</td><td>≈ eliminated</td><td><mark class="p">Counterparty risk</mark></td></tr>
+<tr><td>Where</td><td>exchange</td><td>OTC, bilateral</td></tr>
+<tr><td>Terms</td><td>standardised</td><td>custom dates and notionals</td></tr>
+<tr><td>Counterparty</td><td>the exchange's clearing house; daily margin</td><td>the other firm</td></tr>
+<tr><td>Credit risk</td><td>minimal</td><td><b>counterparty risk</b></td></tr>
 </table>
-<div class="example"><span class="tag">✏️ FX hedge with a forward</span>
-US firm PQM will receive €40 m in 4 months; spot 1.08 USD/EUR ⟹ $43.2 m today. Fear: EUR falls (e.g., to 1.00 ⟹ only $40 m). Hedge: forward to sell €40 m at <b>1.077</b>. Cost of the hedge: if EUR rises to 1.10, PQM gives up that upside.</div>
+<div class="sticky blue"><b>Forward hedge — PQM:</b> a US firm will receive €40 m in 4 months; spot 1.08 $/€ (worth $43.2 m today). It fears the euro falling (at 1.00 it would get only $40 m), so it sells €40 m forward at <b>1.077</b> ⟹ $43.08 m guaranteed — giving up the upside if the euro rises to 1.10 ($44 m).</div>
 
-<h3>3. Options</h3>
+<h3 id="l1-3">3. Options: calls and puts</h3>
 <div class="split">
-<div class="def"><span class="tag">📘 Call</span>The <b>right, not the obligation</b>, to <b>buy</b> the underlying at a fixed price K for a limited time.</div>
-<div class="def"><span class="tag">📘 Put</span>The <b>right, not the obligation</b>, to <b>sell</b> the underlying at a fixed price K for a limited time.</div>
+<div class="box def"><span class="tag">📌 Call</span>The <b>right, not the obligation</b>, to <b>buy</b> the underlying at the strike K before/at expiry.</div>
+<div class="box def"><span class="tag">📌 Put</span>The right, not the obligation, to <b>sell</b> the underlying at K.</div>
 </div>
 <ul>
-<li><b>Strike</b> (K) = the fixed price. <b>Vanilla</b> = standard payoff, exchange-traded; <b>exotic</b> = any non-standard payoff.</li>
-<li><b>Premium</b> = price of the option. Call and put premiums with the same K, T, underlying generally differ.</li>
-<li>Buyer's max loss = <b>premium</b>. Options can't be bought on margin (pay in full) — yet they carry a lot of <b>leverage</b> (Lesson 2).</li>
-<li><b>European</b> = exercise only at expiry (assumed here).</li>
+<li><b>Vanilla</b> = standard payoff (exchange-traded); <b>exotic</b> = any other payoff.</li>
+<li>Price = <b>premium</b>, paid in full up front; a buyer can never lose more than it. Calls and puts with the same K, T and underlying generally cost different amounts.</li>
+<li><b>European</b>: exercise only at expiry (American / Bermudan in Lesson 4).</li>
 </ul>
-
-<div class="formula"><span class="tag">🧮 Payoffs &amp; P&amp;L at expiry T — MEMORIZE</span>
-<div class="eq">Long call payoff = max(S<sub>T</sub> − K, 0) &nbsp;&nbsp;|&nbsp;&nbsp; Long put payoff = max(K − S<sub>T</sub>, 0)</div>
-<div class="eq">Short call = −max(S<sub>T</sub> − K, 0) &nbsp;&nbsp;|&nbsp;&nbsp; Short put = −max(K − S<sub>T</sub>, 0)</div>
-<div class="eq">Long P&amp;L = payoff − premium &nbsp;&nbsp;|&nbsp;&nbsp; Short P&amp;L = −payoff + premium</div></div>
+<div class="formula">
+<div class="eq">call payoff = max(S<sub>T</sub> − K, 0); &nbsp; put payoff = max(K − S<sub>T</sub>, 0)</div>
+<div class="eq">P&amp;L (long) = payoff − premium; &nbsp; short positions: payoff × (−1), P&amp;L = −payoff + premium</div>
+<div class="eq">Premium = intrinsic value + time value</div></div>
+<figure class="fig"><img src="img/m4/my_payoffs.png" alt="payoffs"><figcaption>My chart — payoffs (dashed) and P&amp;L (solid) for long/short calls and puts, K = 100, call premium 6, put premium 4. Long + short always sum to zero (zero-sum game); together the four P&amp;Ls make the lesson's "diamond".</figcaption></figure>
 <ul>
-<li>Payoff ≥ 0 always (the max), but P&amp;L can be negative because of the premium.</li>
-<li><mark>Zero-sum</mark>: long + short = 0 for payoffs, premiums and P&amp;L. Options are contracts between two parties — the company itself isn't involved.</li>
-<li>Payoff exists only <b>at expiry</b>; the option's <em>value</em> fluctuates before that.</li>
-<li>The four P&amp;L graphs (long/short call/put) together form a "diamond" shape.</li>
+<li>Payoffs are known only at expiry and are never negative (the max); the option's <b>value</b> fluctuates before then; P&amp;L can be negative because of the premium.</li>
+<li>Options are contracts between two counterparties — the company whose stock it is isn't involved.</li>
+<li><b>Moneyness</b>: call ITM if S &gt; K, put ITM if K &gt; S; ATM if S = K; OTM on the flat part.</li>
+<li>Writer: premium = maximum gain, possibly huge losses (short call: unlimited). Buyer: premium = maximum loss.</li>
+<li>Premium &gt; 0 always — a free option would be an arbitrage (a free lottery ticket). A deep-OTM option's premium is <b>all time value</b>.</li>
 </ul>
 
+<h3 id="l1-4">4. What drives the price — the six inputs</h3>
 <table>
-<tr><th>Moneyness (intrinsic value = payoff if exercised now)</th><th>Call</th><th>Put</th></tr>
-<tr><td>In the money (ITM) — payoff &gt; 0</td><td>S &gt; K</td><td>S &lt; K</td></tr>
-<tr><td>At the money (ATM)</td><td>S = K</td><td>S = K</td></tr>
-<tr><td>Out of the money (OTM) — flat part</td><td>S &lt; K</td><td>S &gt; K</td></tr>
+<tr><th>Input increases ↑</th><th>Call</th><th>Put</th><th>Why (lesson)</th><th>My BS check (S = K = 100, T = 0.5, r = 4%, σ = 25%, q = 1%; call 7.72, put 6.24)</th></tr>
+<tr><td>Underlying price S</td><td>↑</td><td>↓</td><td>S enters + in the call payoff, − in the put</td><td>S → 110: call +6.67, put −3.28</td></tr>
+<tr><td>Strike K</td><td>↓</td><td>↑</td><td>a higher hurdle for calls; e.g. S<sub>T</sub> = 118: 110-call pays 8, 120-call nothing</td><td>K → 110: call −3.84, put +5.96</td></tr>
+<tr><td>Time to expiry T</td><td>↑</td><td>↑</td><td>more optionality; value decays toward expiry (concert-ticket analogy)</td><td>T → 1: call +3.51, put +2.07</td></tr>
+<tr><td>Risk-free rate r</td><td>↑</td><td>↓</td><td>a call lets you keep cash earning interest (FGH example)</td><td>r → 6%: call +0.50, put −0.48</td></tr>
+<tr><td>Dividend yield q</td><td>↓</td><td>↑</td><td>dividends go to stockholders, not option holders</td><td>q → 3%: call −0.55, put +0.44</td></tr>
+<tr><td><b>Volatility σ</b></td><td>↑</td><td>↑</td><td>the most important and complex input: more extreme outcomes help the holder, the loss is capped</td><td>σ → 40%: both +4.14</td></tr>
 </table>
-<div class="split">
-<div class="alert"><span class="tag">⚠️ Call writer (short)</span>Premium = income and the <b>most</b> they can earn. Stock soars ⟹ potentially huge loss.</div>
-<div class="alert"><span class="tag">⚠️ Call buyer (long)</span>Premium = fixed cost. Expires OTM ⟹ lose the entire premium.</div>
-</div>
-<div class="formula"><span class="tag">🧮 Premium decomposition</span>
-<div class="eq">Premium = Intrinsic value + Time value &nbsp;&nbsp; (&gt; 0 always)</div>
-A zero/negative premium = free lottery ticket = <b>arbitrage</b>. Deep OTM option: premium is all time value.</div>
+<div class="sticky blue"><b>FGH (why r helps calls):</b> 100 shares cost $10,000; a 1-year call costs $1,100 and the other $8,900 earns 4% = $356. My P&amp;L check: if FGH ends at 80, stock −$2,000 vs call strategy −$744; at 130, stock +$3,000 vs +$2,256. Same upside above the strike (minus the net premium), far smaller downside.</div>
+<figure class="fig"><img src="img/m4/my_call_value.png" alt="call value"><figcaption>My chart — Black–Scholes call value against S for three maturities vs the payoff (dashed). The gap is time value: largest at the money, shrinking as expiry nears.</figcaption></figure>
 
-<h3>4–8. What drives an option's price</h3>
-<table>
-<tr><th>Increase in…</th><th>Call value</th><th>Put value</th><th>Why</th></tr>
-<tr><td>Underlying price S</td><td>⬆</td><td>⬇</td><td>Payoff has S − K (call) / K − S (put)</td></tr>
-<tr><td>Strike K</td><td>⬇</td><td>⬆</td><td>K is the hurdle; lower K = easier call payoff</td></tr>
-<tr><td>Time to expiry T</td><td>⬆</td><td>⬆</td><td>More time = more optionality (general rule; exceptions later)</td></tr>
-<tr><td>Risk-free rate r</td><td>⬆</td><td>⬇</td><td>Buying a call instead of the stock frees cash to earn interest</td></tr>
-<tr><td>Dividend yield q</td><td>⬇</td><td>⬆</td><td>Dividends go to stockholders, not option holders</td></tr>
-<tr><td><mark>Volatility σ</mark></td><td>⬆</td><td>⬆</td><td>Most important &amp; most complex input — more extreme outcomes help the holder (Lesson 2)</td></tr>
-</table>
-<div class="example"><span class="tag">✏️ Strike as a hurdle</span>
-Calls struck at 110 and 120; S<sub>T</sub> = 118 ⟹ first pays 8, second is OTM. If S<sub>T</sub> = 105, both are OTM.</div>
-<div class="example"><span class="tag">✏️ Why calls like higher rates</span>
-Want 100 FGH shares at $100 for a year: (1) buy shares for $10,000, or (2) buy one call contract for 100 × $11 = $1,100 and bank $8,900 at 4% ⟹ +$356 interest with the same upside. Higher r ⟹ option (2) more attractive ⟹ more demand ⟹ call price ⬆.</div>
-<div class="sticky blue"><b>🎟️ Concert-ticket analogy for time decay:</b> a week before the show you can charge a lot; 5 minutes before, the seller is desperate. As expiry nears, time value melts away.</div>
-
-<h3>9. How options are exercised</h3>
+<h3 id="l1-5">5. How options are exercised</h3>
 <ol>
 <li>The <b>OCC</b> (Options Clearing Corporation) controls all exercises and assignments.</li>
-<li>Tell your broker (one approved for options, often with approval levels) to exercise.</li>
-<li>Broker's staff sends it to the OCC: "exercise 1 MNQ June 60 call".</li>
-<li><b>Assignment:</b> the OCC picks a firm that is short that call (random or first-in-first-out).</li>
-<li>That firm delivers 100 shares at $60 each. Keep them (pay in full / on margin — still exposed to price falls) or sell (e.g., at $68).</li>
+<li>Tell your broker to exercise (brokers approve option trading in levels; riskier strategies for sophisticated clients only).</li>
+<li>The broker sends "exercise one MNQ June 60 call" to the OCC.</li>
+<li>The OCC <b>assigns</b> a firm that is short that series (randomly or first-in-first-out).</li>
+<li>The assigned firm delivers 100 shares at $60; you pay $6,000 and may keep the shares (market risk!) or sell them at $68.</li>
 </ol>
-<div class="split">
-<div class="def"><span class="tag">📘 Physical settlement</span>Most common — the actual shares/commodity change hands.</div>
-<div class="def"><span class="tag">📘 Cash settlement</span>Only the payoff in cash: ($68 − $60) × 100 = $800 minus fees. Used for commodities (avoids storage) and <b>index options</b> (an index can't be delivered).</div>
-</div>
+<p><b>Physical settlement</b> (delivery) is most common for stock options; <b>cash settlement</b> pays the difference — e.g. $8 × 100 = $800 — and is standard for <b>index options</b> (an index can't be delivered) and avoids storage for some commodities.</p>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li>"In a futures contract, the counterparty is actually the exchange itself … eliminating credit risk" — the counterparty is the exchange's <b>clearing house</b> (central counterparty), and margining <b>greatly reduces</b> rather than eliminates credit risk.</li>
+<li>PQM "enters a forward contract to sell <b>$</b>40,000,000 EUR" → sell <b>€40,000,000</b>, receiving $43.08 m.</li>
+<li>"Unlike stocks, options cannot be bought using margin" — in the US, listed options with more than 9 months to expiry can be bought on margin (75% of cost); short-dated ones must be paid in full.</li>
+<li>"An option's intrinsic value is its payoff at any given time" — it is the payoff <b>if exercised now</b>; the option's value also includes time value.</li>
+<li>"The P&amp;L … the same remarks … apply in the case of a European <b>call</b>" → put. Typos: "per once", "120-stirke", "$$800".</li>
+</ul></div>
+
+<details class="code" id="code-l1"><summary>💻 Lesson 1 — Python: margin account, forward hedge, payoffs, Black–Scholes sensitivities, time value, FGH</summary>
+<div class="cell">Gold futures: daily settlement of trader A&#x27;s margin account (3 contracts × 100 oz)</div>
+<pre>oz, balance, f0 = 300, 300_000, 2370
+for day, f in [(&quot;1 Jul&quot;, 2350), (&quot;2 Jul&quot;, 2380)]:
+    pnl = oz * (f - f0); balance += pnl; f0 = f
+    print(f&quot;{day}: futures {f}, P&amp;L {pnl:+,}, margin balance {balance:,}&quot;)
+print(&quot;notional at inception:&quot;, f&quot;{300 * 2370:,}&quot;)</pre>
+<pre class="out">1 Jul: futures 2350, P&amp;L -6,000, margin balance 294,000
+2 Jul: futures 2380, P&amp;L +9,000, margin balance 303,000
+notional at inception: 711,000</pre>
+<div class="cell">Forward hedge for PQM (EUR 40 m receivable)</div>
+<pre>for spot in (1.00, 1.05, 1.08, 1.10):
+    print(f&quot;EURUSD at maturity {spot:.2f}: unhedged ${40e6 * spot:,.0f} | hedged at 1.077: ${40e6 * 1.077:,.0f}&quot;)</pre>
+<pre class="out">EURUSD at maturity 1.00: unhedged $40,000,000 | hedged at 1.077: $43,080,000
+EURUSD at maturity 1.05: unhedged $42,000,000 | hedged at 1.077: $43,080,000
+EURUSD at maturity 1.08: unhedged $43,200,000 | hedged at 1.077: $43,080,000
+EURUSD at maturity 1.10: unhedged $44,000,000 | hedged at 1.077: $43,080,000</pre>
+<div class="cell">Payoffs and P&amp;L of long/short calls and puts (K = 100, premiums 6 and 4)</div>
+<pre>import numpy as np
+K, c, p = 100, 6.0, 4.0
+for S in (80, 95, 100, 104, 106, 120):
+    lc = max(S - K, 0) - c; lp = max(K - S, 0) - p
+    print(f&quot;S_T = {S:&gt;3}: long call {lc:+6.1f} short call {-lc:+6.1f} | long put {lp:+6.1f} short put {-lp:+6.1f}&quot;)
+print(&quot;break-evens: call K + c =&quot;, K + c, &quot;; put K - p =&quot;, K - p)</pre>
+<pre class="out">S_T =  80: long call   -6.0 short call   +6.0 | long put  +16.0 short put  -16.0
+S_T =  95: long call   -6.0 short call   +6.0 | long put   +1.0 short put   -1.0
+S_T = 100: long call   -6.0 short call   +6.0 | long put   -4.0 short put   +4.0
+S_T = 104: long call   -2.0 short call   +2.0 | long put   -4.0 short put   +4.0
+S_T = 106: long call   +0.0 short call   -0.0 | long put   -4.0 short put   +4.0
+S_T = 120: long call  +14.0 short call  -14.0 | long put   -4.0 short put   +4.0
+break-evens: call K + c = 106.0 ; put K - p = 96.0</pre>
+<div class="cell">Black–Scholes: how the six inputs move a call and a put</div>
+<pre>from math import log, sqrt, exp
+from scipy.stats import norm
+def bs(S, K, T, r, sigma, q=0.0, kind=&quot;call&quot;):
+    d1 = (log(S / K) + (r - q + sigma**2 / 2) * T) / (sigma * sqrt(T)); d2 = d1 - sigma * sqrt(T)
+    if kind == &quot;call&quot;: return S * exp(-q * T) * norm.cdf(d1) - K * exp(-r * T) * norm.cdf(d2)
+    return K * exp(-r * T) * norm.cdf(-d2) - S * exp(-q * T) * norm.cdf(-d1)
+base = dict(S=100, K=100, T=0.5, r=0.04, sigma=0.25, q=0.01)
+print(f&quot;base: call {bs(**base):.3f}, put {bs(**base, kind=&#x27;put&#x27;):.3f}&quot;)
+for k, v in [(&quot;S&quot;, 110), (&quot;K&quot;, 110), (&quot;T&quot;, 1.0), (&quot;r&quot;, 0.06), (&quot;sigma&quot;, 0.40), (&quot;q&quot;, 0.03)]:
+    b = dict(base); b[k] = v
+    print(f&quot;{k:&gt;5} {base[k]} → {v}: call {bs(**b):7.3f} ({bs(**b) - bs(**base):+.3f}), put {bs(**b, kind=&#x27;put&#x27;):7.3f} ({bs(**b, kind=&#x27;put&#x27;) - bs(**base, kind=&#x27;put&#x27;):+.3f})&quot;)</pre>
+<pre class="out">base: call 7.722, put 6.240
+    S 100 → 110: call  14.395 (+6.673), put   2.963 (-3.277)
+    K 100 → 110: call   3.879 (-3.842), put  12.200 (+5.960)
+    T 0.5 → 1.0: call  11.236 (+3.514), put   8.310 (+2.069)
+    r 0.04 → 0.06: call   8.219 (+0.497), put   5.762 (-0.478)
+sigma 0.25 → 0.4: call  11.863 (+4.142), put  10.382 (+4.142)
+    q 0.01 → 0.03: call   7.169 (-0.552), put   6.678 (+0.438)</pre>
+<div class="cell">Premium = intrinsic value + time value (calls, S = 100, T = 0.5)</div>
+<pre>for K in (80, 90, 100, 110, 120):
+    prem = bs(100, K, .5, .04, .25, .01); intr = max(100 - K, 0)
+    print(f&quot;K = {K}: premium {prem:6.3f} = intrinsic {intr:5.1f} + time value {prem - intr:6.3f}&quot;)</pre>
+<pre class="out">K = 80: premium 21.726 = intrinsic  20.0 + time value  1.726
+K = 90: premium 13.722 = intrinsic  10.0 + time value  3.722
+K = 100: premium  7.722 = intrinsic   0.0 + time value  7.722
+K = 110: premium  3.879 = intrinsic   0.0 + time value  3.879
+K = 120: premium  1.758 = intrinsic   0.0 + time value  1.758</pre>
+<div class="cell">FGH: 100 shares for $10,000 or one call for $1,100 + $8,900 at 4%</div>
+<pre>for ST in (80, 100, 111, 130):
+    stock = 100 * ST - 10_000
+    call = 100 * max(ST - 100, 0) - 1_100 + 8_900 * 0.04
+    print(f&quot;S_T = {ST}: stock P&amp;L {stock:+,.0f} | call + savings P&amp;L {call:+,.0f}&quot;)</pre>
+<pre class="out">S_T = 80: stock P&amp;L -2,000 | call + savings P&amp;L -744
+S_T = 100: stock P&amp;L +0 | call + savings P&amp;L -744
+S_T = 111: stock P&amp;L +1,100 | call + savings P&amp;L +356
+S_T = 130: stock P&amp;L +3,000 | call + savings P&amp;L +2,256</pre>
+</details>
 
 <div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
 
 <!-- ================= LESSON 2 ================= -->
 <div class="lesson-hd" id="l2">
-  <h2>Lesson 2 — Leverage &amp; Non-Linearity</h2>
-  <div class="kw">🔑 Keywords: Leverage • To Lever • Conversion Factor • Timing • Volatility Trader • Straddle • Non-linearity • Intrinsic Value</div>
+  <h2>Lesson 2 — Leverage and Non-Linearity</h2>
+  <div class="kw">⏱ 60 min • 🔑 Leverage • Conversion factor (100) • Margin limits • Direction / timing / strike • Volatility trader • Straddle • Long / short volatility • Non-linear (hockey-stick) payoff • Intrinsic value</div>
 </div>
 
-<h3>1. Leverage</h3>
-<div class="def"><span class="tag">📘 Leverage</span>
-Borrow capital to invest more than your own cash. A <b>double bet</b>: (1) the investment returns &gt; 0, and (2) that return beats the borrowing cost.</div>
-<p>Options are leveraged <b>without borrowing</b> (they must be paid in full) — via the <mark>conversion factor</mark>: one equity option controls <b>100 shares</b>, for far less money than buying 100 shares (even on margin).</p>
-
-<h3>2–3. Three ways to bet on a 10% rise (stock at $500)</h3>
-<div class="formula"><span class="tag">🧮 Leveraged return</span>
-<div class="eq">Leveraged return = (amount invested + amount borrowed) / amount invested × raw return</div>
-Leverage is just a <b>multiplier</b> — it doesn't care about the sign of the return.</div>
+<h3 id="l2-1">1. Leverage — borrowing to invest more</h3>
+<div class="formula"><div class="eq"><b>leveraged return = (amount invested + amount borrowed)/amount invested × raw return</b> &nbsp; (financing cost ignored)</div></div>
+<p>A double bet: the investment rises, <b>and</b> it earns more than the borrowing rate. Example stock: $500/share, 100 shares, expected +10%.</p>
 <table>
-<tr><th>Strategy</th><th>Own cash</th><th>Raw +10%</th><th>Raw −10%</th></tr>
-<tr><td>Stock, all cash (100 sh × $500)</td><td>$50,000</td><td>+$5,000 = <b>+10%</b></td><td>−10%</td></tr>
-<tr><td>2:1 — $50k own + $50k borrowed</td><td>$50,000</td><td>+$10,000 = <mark class="g">+20%</mark></td><td><mark class="p">−20%</mark></td></tr>
-<tr><td>2:1 — $25k own + $25k borrowed</td><td>$25,000</td><td>+$5,000 = +20%</td><td>−20%</td></tr>
-<tr><td>20:1 — $5k own + $95k borrowed</td><td>$5,000</td><td>+$10,000 = <mark class="g">+200%</mark> (money triples)</td><td>−$10,000 = <mark class="p">−200%</mark> (lose your $5k <em>and</em> owe $5k more)</td></tr>
+<tr><th>Strategy</th><th>Your cash</th><th>Borrowed</th><th>Multiplier</th><th>+10% move</th><th>−10% move</th></tr>
+<tr><td>Cash</td><td>$50,000</td><td>0</td><td>1×</td><td>+10% (+$5,000)</td><td>−10%</td></tr>
+<tr><td>Margin 2:1</td><td>$50,000</td><td>$50,000</td><td>2×</td><td>+20% (+$10,000)</td><td>−20%</td></tr>
+<tr><td>Margin 2:1</td><td>$25,000</td><td>$25,000</td><td>2×</td><td>+20% (+$5,000)</td><td>−20%</td></tr>
+<tr><td>5% down</td><td>$5,000</td><td>$95,000</td><td>20×</td><td>+200% ($5k → $15k)</td><td><b>−200%</b> (lose $10,000: your $5,000 and $5,000 more)</td></tr>
 </table>
+<p>Leverage is a pure <b>multiplier</b>, indifferent to direction — fast gains, fast (even more-than-total) losses. Hence regulation: US stock purchases can be financed at most 50% (initial margin), and lenders limit leverage by portfolio size, experience and volatility.</p>
+
+<h3 id="l2-2">2. Options: leverage without borrowing</h3>
 <ul>
-<li>Examples ignore interest by assuming the move happens overnight; in reality a good investment should out-earn the borrowing rate.</li>
-<li>With high leverage you can lose <b>more than</b> your investment ⟹ regulation caps stock borrowing for most investors at <b>50%</b>; prudent lenders limit leverage by portfolio size, experience and volatility.</li>
-<li>Hedge funds commonly buy stock with financing.</li>
+<li>Options are paid for in full; their leverage comes from the <b>conversion factor</b>: 1 equity option controls <b>100 shares</b>.</li>
+<li>Much cheaper than 100 shares or even a margin purchase, yet exposed to the moves of 100 shares ⟹ an option can easily gain 100%+.</li>
+</ul>
+<div class="sticky blue"><b>My numbers</b> ($500 stock, σ = 30%, 1-month calls, stock +10% the next day): K = 475: $33.34 → $77.22 (<b>+132%</b>); K = 500: $18.09 → $54.34 (+200%); K = 525: $8.42 → $34.59 (+311%); K = 550: $3.35 → $19.55 (+484%). One ATM contract costs $1,809 vs $50,000 for the shares. Further OTM = more leverage, more chance of −100%.</div>
+
+<h3 id="l2-3">3. Stocks or options? Direction, timing, strike</h3>
+<ul>
+<li>If the +10% takes 1 month and 2 days instead of 1 month: the stock positions still earn 10% / 20% (a little extra interest on the loan); the 1-month call <b>expires worthless: −100%</b>.</li>
+<li>Choice overload: Meta at $200 — strikes every $2.50 (…195, 197.50, 200, 202.50 …), 20+ strikes × many expiries × calls/puts = 100+ options.</li>
+<li>To win you must get <b>all three</b> right — no partial credit:
+<ol><li><b>Direction</b> — calls for up, puts for down;</li><li><b>Timing</b> — enough time for the move;</li><li><b>Strike</b> — far enough: bought the 210 call at $200, stock ends at $209 ⟹ zero (the 205 or 207.50 call would have paid).</li></ol></li>
 </ul>
 
-<h3>4. Options = built-in leverage</h3>
-<p>Stock +$1 ⟹ an option on 100 shares gains roughly up to $100 (actual pricing depends on all six factors from Lesson 1). Options can rise 100%+ — <mark>more leverage than buying stock on margin</mark>.</p>
+<h3 id="l2-4">4. Trading volatility instead of direction — the straddle</h3>
+<ul>
+<li><b>Long straddle</b> = buy a call and a put at the same strike: costs two premiums, pays if the stock moves a lot <b>either way</b> ⟹ <b>long volatility</b>. Only one leg can finish ITM.</li>
+<li><b>Short straddle</b> = sell both: collect two premiums (the maximum gain), lose if the stock moves far ⟹ <b>short volatility</b>; needs hedging.</li>
+</ul>
+<figure class="fig"><img src="img/m4/my_strategies.png" alt="strategies"><figcaption>My chart — left: long/short straddle at K = 500 (cost $34.51 ⟹ break-evens $465.49 and $534.51, a ±6.9% move); middle: Lesson 4's bullish bets; right: Lesson 3's home equity and the lender's position.</figcaption></figure>
 
-<h3>5. Stocks or options? — the timing trap</h3>
-<div class="example"><span class="tag">✏️ Right idea, wrong timing</span>
-You expect +10% <b>within 1 month</b>; it actually takes 1 month and 2 days.<br>
-Cash stock ⟹ +10%. Leveraged stock ⟹ ≈ +20% minus a little extra interest. 1-month call ⟹ <mark class="p">expires worthless: −100%</mark>. Stocks have no expiry; options do, and the premium is never returned.</div>
-<p>Choice overload: e.g., Meta at $200 with strikes every $2.50 (…195, 197.50, 200, 202.50…) and many expiries ⟹ easily 100+ options on one stock.</p>
-<div class="keypt"><span class="tag">⭐ To profit from a bought option, get ALL THREE right</span>
-<ol>
-<li><b>Direction</b> — call if up, put if down.</li>
-<li><b>Timing</b> — enough time for the move to happen before expiry.</li>
-<li><b>Strike</b> — far enough for the stock to clear it. (S<sub>0</sub> = $200, K = $210, S<sub>T</sub> = $209 ⟹ worthless, though 205 or 207.50 strikes would have paid.)</li>
-</ol>
-<mark class="p">No partial credit</mark> — two out of three still expires OTM.</div>
+<h3 id="l2-5">5. Non-linearity</h3>
+<ul>
+<li>Payoffs are <b>hockey sticks</b>: flat from 0 to K, then slope 1 from K upward. Each piece is linear, the whole is <b>non-linear</b> — the strike is a "line in the sand".</li>
+<li>Stocks and futures: linear payoffs. Bonds: convex in interest rates. Options: unlike anything so far.</li>
+<li>Intrinsic value = payoff if exercised now; zero intrinsic value = OTM = would expire worthless if expiry were now.</li>
+</ul>
 
-<h3>6. Trading volatility instead of direction — the straddle</h3>
-<div class="split">
-<div class="def"><span class="tag">📘 Long straddle (long volatility)</span>
-Buy a call <b>and</b> a put at the <b>same strike</b>. Cost = two premiums. Profit if the stock moves <b>a lot either way</b> — enough for the one ITM leg to cover both premiums. Only one leg can be ITM at a time.</div>
-<div class="def"><span class="tag">📘 Short straddle (short volatility)</span>
-Sell a call and a put at the same strike. Max gain = two premiums, if the stock barely moves. A big move either way ⟹ potentially large losses ⟹ sellers must <b>hedge</b>.</div>
-</div>
-<div class="formula"><span class="tag">🧮 Long straddle P&amp;L at expiry</span>
-<div class="eq">P&amp;L = max(S<sub>T</sub> − K, 0) + max(K − S<sub>T</sub>, 0) − (C + P) = |S<sub>T</sub> − K| − (C + P)</div>
-Break-evens: S<sub>T</sub> = K ± (C + P). A V-shape centred on K.</div>
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>"We started with $5,000 and lost an additional $10,000, for a total loss of $15,000. This is −200%."</b> At 20:1, a −10% move loses 10% of $100,000 = <b>$10,000</b> in total: your $5,000 plus $5,000 you still owe. −200% of $5,000 = −$10,000, not −$15,000.</li>
+<li>"If the stock price went up a dollar … the option should be worth about $100 more" — a contract gains about <b>Δ × $100</b> (Δ between 0 and 1; ≈ 0.5 at the money), so <b>at most</b> $100; the leverage is in the <b>percentage</b> change.</li>
+<li>"In Lesson 2, we are going to discuss …" — we are in Lesson 2; the earlier mentions of leverage were in Modules 1 and 3.</li>
+<li>Straddle: "it may be insufficient to cover the <b>payoff</b>" → the <b>premiums</b>. "If you believed the opposite … take the opposing side" is repeated in the next paragraph.</li>
+<li>"there is regulation that caps the leverage for stocks for most investors at 50%" — i.e. you may borrow at most 50% of the purchase (Regulation T initial margin) ⟹ maximum 2:1.</li>
+</ul></div>
 
-<h3>7. Option payoffs are non-linear</h3>
-<table>
-<tr><th>Asset</th><th>Payoff shape</th></tr>
-<tr><td>Stocks, futures</td><td>Linear</td></tr>
-<tr><td>Bonds</td><td>Convex in interest rates</td></tr>
-<tr><td>Options</td><td><mark>Hockey stick</mark> — two linear pieces joined at K ⟹ non-linear overall</td></tr>
-</table>
-<p>Call: flat at 0 from S = 0 to K (OTM / ATM), then slope 1 from K to ∞. The strike is a "line in the sand" that is either crossed at expiry or not.</p>
-<div class="def"><span class="tag">📘 Intrinsic value</span>
-The payoff as if the option could be exercised <b>now</b>. Three ways to say the same thing: no intrinsic value = OTM = would expire worthless if expiry were immediate.</div>
-<div class="sticky blue"><b>➡️ Next:</b> another everyday non-linear payoff — a <b>mortgaged home</b>.</div>
+<details class="code" id="code-l2"><summary>💻 Lesson 2 — Python: leverage table, option leverage with Black–Scholes, straddle</summary>
+<div class="cell">Leverage multiplies the raw return (financing cost ignored)</div>
+<pre>for cash, borrowed in [(50_000, 0), (50_000, 50_000), (25_000, 25_000), (5_000, 95_000)]:
+    mult = (cash + borrowed) / cash
+    for raw in (.10, -.10):
+        gain = (cash + borrowed) * raw
+        print(f&quot;cash {cash:&gt;6,} borrowed {borrowed:&gt;6,}: ×{mult:&gt;4.0f}, raw {raw:+.0%} → {mult * raw:+.0%} (P&amp;L {gain:+,.0f})&quot;)</pre>
+<pre class="out">cash 50,000 borrowed      0: ×   1, raw +10% → +10% (P&amp;L +5,000)
+cash 50,000 borrowed      0: ×   1, raw -10% → -10% (P&amp;L -5,000)
+cash 50,000 borrowed 50,000: ×   2, raw +10% → +20% (P&amp;L +10,000)
+cash 50,000 borrowed 50,000: ×   2, raw -10% → -20% (P&amp;L -10,000)
+cash 25,000 borrowed 25,000: ×   2, raw +10% → +20% (P&amp;L +5,000)
+cash 25,000 borrowed 25,000: ×   2, raw -10% → -20% (P&amp;L -5,000)
+cash  5,000 borrowed 95,000: ×  20, raw +10% → +200% (P&amp;L +10,000)
+cash  5,000 borrowed 95,000: ×  20, raw -10% → -200% (P&amp;L -10,000)</pre>
+<div class="cell">Option leverage: a +10% stock move on a $500 stock (1-month options, σ = 30%)</div>
+<pre>S, T, r, s = 500, 1/12, .04, .30
+for K in (475, 500, 525, 550):
+    c0 = bs(S, K, T, r, s); c1 = bs(S * 1.10, K, T - 1/365, r, s)
+    print(f&quot;K = {K}: call {c0:6.2f} → {c1:6.2f} ({c1 / c0 - 1:+.0%}); one contract costs ${100 * c0:,.0f} vs $50,000 for 100 shares&quot;)
+print(f&quot;if instead the move takes 1 month and 2 days: K = 525 call expires worth max(550 - 525, 0) = 25 vs ${bs(S, 525, T, r, s):.2f} paid&quot;)</pre>
+<pre class="out">K = 475: call  33.34 →  77.22 (+132%); one contract costs $3,334 vs $50,000 for 100 shares
+K = 500: call  18.09 →  54.34 (+200%); one contract costs $1,809 vs $50,000 for 100 shares
+K = 525: call   8.42 →  34.59 (+311%); one contract costs $842 vs $50,000 for 100 shares
+K = 550: call   3.35 →  19.55 (+484%); one contract costs $335 vs $50,000 for 100 shares
+if instead the move takes 1 month and 2 days: K = 525 call expires worth max(550 - 525, 0) = 25 vs $8.42 paid</pre>
+<div class="cell">Straddle on the $500 stock (K = 500, 1 month)</div>
+<pre>c, p = bs(500, 500, 1/12, .04, .30), bs(500, 500, 1/12, .04, .30, kind=&quot;put&quot;)
+print(f&quot;cost = call {c:.2f} + put {p:.2f} = {c + p:.2f} ⇒ break-evens {500 - c - p:.2f} and {500 + c + p:.2f} (±{(c + p) / 500:.1%})&quot;)
+for ST in (440, 470, 500, 530, 560):
+    print(f&quot;S_T = {ST}: long straddle P&amp;L {max(ST - 500, 0) + max(500 - ST, 0) - c - p:+7.2f}&quot;)</pre>
+<pre class="out">cost = call 18.09 + put 16.42 = 34.51 ⇒ break-evens 465.49 and 534.51 (±6.9%)
+S_T = 440: long straddle P&amp;L  +25.49
+S_T = 470: long straddle P&amp;L   -4.51
+S_T = 500: long straddle P&amp;L  -34.51
+S_T = 530: long straddle P&amp;L   -4.51
+S_T = 560: long straddle P&amp;L  +25.49</pre>
+</details>
 
-<div class="back-to-top"><a href="#l1">← Lesson 1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+<div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
 
 <!-- ================= LESSON 3 ================= -->
 <div class="lesson-hd" id="l3">
   <h2>Lesson 3 — Home Equity as an Option</h2>
-  <div class="kw">🔑 Keywords: Home Equity • Mortgage = Leverage • Merton Model • Long Call • Short Put • Underwater • Recourse vs Non-recourse • Free Option</div>
+  <div class="kw">⏱ 60 min • 🔑 Mortgage = leverage • Carry costs • Merton model • Equity as a call on assets • Underwater • Recourse vs non-recourse • Free option • Speculation &amp; bubbles • Lender short a put</div>
 </div>
 
-<h3>1. A mortgage is leverage</h3>
-<p>Buying a house with a mortgage = buying stock with borrowed money: buy an asset, borrow part of the price, pledge the asset as collateral.</p>
-<table>
-<tr><th></th><th>Stock on margin (US)</th><th>Home with mortgage (US)</th></tr>
-<tr><td>Max financing</td><td>50% (SEC/Reg T limit for most investors)</td><td>Commonly 80% (20% down)</td></tr>
-<tr><td>Leverage ratio</td><td>2×</td><td>5× ⟹ house +10% ⟹ <mark class="g">+50% on your equity</mark></td></tr>
-<tr><td>Seen as speculative?</td><td>Yes</td><td>Less so — you may live there (secondary homes get different terms)</td></tr>
-</table>
-<div class="alert"><span class="tag">⚠️ Homes are also consumables</span>
-High <b>carry costs</b>: mortgage payments, property tax, insurance, utilities, maintenance (real assets wear out — financial assets don't). Prices are volatile too ("housing correction").</div>
-
-<h3>Merton model — equity is a call on the firm's assets</h3>
-<div class="def"><span class="tag">📘 Robert Merton</span>
-Of Black–Scholes–Merton fame (Nobel 1997 with Myron Scholes; Fischer Black had died). In his credit-risk model, a firm has assets and one bond due at T. <b>Shareholders hold a call on the firm's assets with strike = the debt.</b></div>
-<div class="formula"><span class="tag">🧮 Equity payoff</span>
-<div class="eq">Equity value = max(Assets<sub>T</sub> − Debt, 0)</div></div>
-<table>
-<tr><th>Assets at T (Debt = 100)</th><th>Firm</th><th>Shareholders get</th></tr>
-<tr><td>120</td><td>Sell assets, repay 100</td><td>20</td></tr>
-<tr><td>100</td><td>All proceeds to debt</td><td>0</td></tr>
-<tr><td>90</td><td>Debt holders get 90 (short 10); bankruptcy</td><td><b>0 — never negative</b></td></tr>
-</table>
-
-<h3>Same idea for a house</h3>
-<div class="formula"><span class="tag">🧮 Home equity</span>
-<div class="eq">Home equity = max(Home price<sub>T</sub> − Mortgage, 0)</div>
-x-axis = <b>current market value</b> of the house, not the purchase price.</div>
+<h3 id="l3-1">1. A mortgage is leverage</h3>
 <ul>
-<li>House 120, mortgage 100 ⟹ sell, repay, keep 20 (call ITM).</li>
-<li>House 100 ⟹ nothing left (ATM).</li>
-<li>House 90 ⟹ <mark class="p">"underwater"</mark> (= OTM). Does the bank chase you for the missing 10? Depends on the loan type ↓</li>
+<li>Buying a house with a mortgage = buying stock with borrowed money: a valuable asset, financed by debt, pledged as collateral.</li>
+<li>Living in an 80%-mortgaged home isn't seen as speculative ⟹ real estate allows more leverage: 20% down (5:1) vs the 50% limit on stocks.</li>
+<li>My numbers: house +10% ⟹ equity 20 → 30 = <b>+50%</b>; −10% ⟹ −50%; −20% ⟹ −100%; −25% ⟹ underwater (−125%).</li>
+<li>Homes are also consumption goods with <b>carry costs</b>: mortgage payments, property taxes, insurance, utilities, maintenance (wear and tear). Prices are volatile ("housing correction") — but you get a place to live.</li>
 </ul>
-<table>
-<tr><th></th><th>Non-recourse loan</th><th>Recourse loan</th></tr>
-<tr><td>Lender can take</td><td>Only the house</td><td>The house <b>plus</b> your other assets (savings, investments)</td></tr>
-<tr><td>For homeowner</td><td>Safer — can walk away</td><td>Riskier</td></tr>
-<tr><td>For bank</td><td>Riskier — underwater house = sure loss</td><td>Safer</td></tr>
-<tr><td>Option-like?</td><td><mark class="g">YES — flat at 0 on the downside</mark></td><td>No</td></tr>
+
+<h3 id="l3-2">2. The Merton model — equity is a call option</h3>
+<p>Robert <b>Merton</b> (Nobel 1997 with Myron Scholes; Fischer Black had died in 1995): a firm with assets V and one bond of face D due at T. Shareholders hold a <b>call on the firm's assets struck at the debt</b>.</p>
+<div class="formula"><div class="eq"><b>Equity = max(Assets − Debt, 0)</b> &nbsp; ⟹ &nbsp; Home equity = max(Home value − Home debt, 0)</div>
+<div class="eq">Debt holders receive min(V, D) = D − max(D − V, 0) &nbsp; = a safe bond minus a put</div></div>
+<table class="small">
+<tr><th>Assets / house value</th><th>120</th><th>100</th><th>90</th></tr>
+<tr><td>Equity (debt / mortgage 100)</td><td>20</td><td>0</td><td>0</td></tr>
+<tr><td>Lender receives</td><td>100</td><td>100</td><td>90 (house "underwater" = OTM)</td></tr>
 </table>
-<p>US states differ on which type they allow.</p>
+<p>Equity can't be negative: an insolvent firm declares bankruptcy, pays creditors what it can, and apologises to shareholders. The x-axis is the house's <b>current market value</b>, not what you paid.</p>
 
-<h3>2. The problem — the free option</h3>
-<div class="alert"><span class="tag">⚠️ Non-recourse + 0% down = a free at-the-money call</span>
-No money in, strike borrowed in full. House ⬆ ⟹ <b>flip it</b> and pocket the gain. House ⬇ ⟹ <b>walk away</b>. A near-free lottery ticket (only the carry costs can hurt) ⟹ invites <b>speculators</b> ⟹ <mark class="p">asset bubbles</mark>.</div>
-<p>This really happened thousands of times before the <b>Great Financial Crisis</b>: flippers rode the boom; when prices fell, speculators <em>and</em> genuine homeowners defaulted and banks were left owning millions of underwater homes.</p>
-
+<h3 id="l3-3">3. Recourse vs non-recourse</h3>
 <div class="split">
-<div class="def"><span class="tag">📘 Homeowner</span><b>Long a call</b> on the house value, struck at the mortgage.</div>
-<div class="def"><span class="tag">📘 Lender</span><b>Short a put</b> on the house value, struck at the mortgage. House &gt; mortgage ⟹ put OTM ⟹ lender paid in full (good for the short). House &lt; mortgage ⟹ put ITM ⟹ lender loses part of repayment.</div>
+<div class="box def"><span class="tag">📌 Non-recourse</span>The house is the <b>only</b> collateral — the borrower can hand over the keys and walk away from the shortfall. Safer for the homeowner, riskier for the bank (an underwater house = a sure loss). <b>This is the option.</b></div>
+<div class="box def"><span class="tag">📌 Recourse</span>The lender can go after the borrower's other assets (savings, investments) for the shortfall. Riskier for the homeowner, safer for the bank. Rules differ by US state.</div>
 </div>
-<div class="keypt"><span class="tag">⭐ Takeaway</span>
-Mortgage = leverage; home equity = non-linearity. <b>Zero-down mortgages hand out free options — and free options are dangerous.</b></div>
 
-<div class="back-to-top"><a href="#l2">← Lesson 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+<h3 id="l3-4">4. The problem — a free option</h3>
+<ul>
+<li>Combine non-recourse with <b>100% financing</b> (no money down) ⟹ an <b>at-the-money call received for free</b>: prices up ⟹ sell ("flip"), keep the gain; prices down ⟹ walk away (apart from carry costs).</li>
+<li>Free options invite speculators ⟹ flip after flip in a rising market ⟹ <b>asset bubbles</b>. It happened thousands of times before the Great Financial Crisis; when prices fell, speculators and genuine owners defaulted and banks were left with millions of underwater homes.</li>
+<li>The <b>lender</b> is effectively <b>short a put</b> on the house struck at the mortgage: house &gt; mortgage ⟹ put OTM, lender repaid; house &lt; mortgage ⟹ put ITM, lender loses the shortfall.</li>
+</ul>
+<div class="sticky blue"><b>How big is the "free" option?</b> My Black–Scholes estimate for a $300,000 house, mortgage $300,000, 3 years, r ≈ 0: house volatility 5% ⟹ ≈ $10,400; 10% ⟹ ≈ $20,700; 20% ⟹ ≈ $41,300 — handed to the borrower for nothing (ignoring interest and carry costs). Reading 4 (Solomon &amp; Minnes) makes the same argument about undercapitalisation.</div>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li>"a regulatory agency called the <b>SEC</b> limits stock buyers to financing up to 50%" — the 50% initial margin is <b>Regulation T</b>, set by the <b>Federal Reserve Board</b> (with FINRA/exchange maintenance rules); the SEC oversees brokers.</li>
+<li>"The lender is short a put option on the assets <b>of the firm</b>" → on the <b>house</b>. Strictly, the lender holds a riskless loan of M <b>minus</b> a put: min(V, M) = M − max(M − V, 0).</li>
+<li>Figure numbering: the text says "See Figure 2" for home equity and "Figure 3" for the lender, but the figures are labelled 1 and 2.</li>
+<li>"When you sell the <b>price</b> at 100" → the house.</li>
+</ul></div>
+
+<details class="code" id="code-l3"><summary>💻 Lesson 3 — Python: Merton payoffs, mortgage leverage, value of the free option</summary>
+<div class="cell">Merton: equity = max(assets − debt, 0); debt = min(assets, debt)</div>
+<pre>for V in (120, 100, 90, 60):
+    print(f&quot;assets {V}: equity {max(V - 100, 0):&gt;3}, debt holders get {min(V, 100):&gt;3} = 100 - put payoff {max(100 - V, 0)}&quot;)</pre>
+<pre class="out">assets 120: equity  20, debt holders get 100 = 100 - put payoff 0
+assets 100: equity   0, debt holders get 100 = 100 - put payoff 0
+assets 90: equity   0, debt holders get  90 = 100 - put payoff 10
+assets 60: equity   0, debt holders get  60 = 100 - put payoff 40</pre>
+<div class="cell">An 80% mortgage is 5:1 leverage</div>
+<pre>for move in (.10, -.10, -.20, -.25):
+    house = 100 * (1 + move); equity = house - 80
+    print(f&quot;house {move:+.0%}: equity {equity:+.0f} on 20 down ⇒ {equity / 20 - 1:+.0%}{&#x27;  (underwater)&#x27; if equity &lt; 0 else &#x27;&#x27;}&quot;)</pre>
+<pre class="out">house +10%: equity +30 on 20 down ⇒ +50%
+house -10%: equity +10 on 20 down ⇒ -50%
+house -20%: equity +0 on 20 down ⇒ -100%
+house -25%: equity -5 on 20 down ⇒ -125%  (underwater)</pre>
+<div class="cell">The &#x27;free&#x27; option in a no-money-down non-recourse mortgage (house 300k, 3 years, σ = 10%)</div>
+<pre>for sig in (.05, .10, .20):
+    v = bs(300_000, 300_000, 3, 1e-9, sig)   # r ≈ 0: pure volatility value; ignores mortgage interest and carry costs
+    print(f&quot;house volatility {sig:.0%}: ATM call (owner&#x27;s walk-away right) worth ≈ ${v:,.0f}&quot;)</pre>
+<pre class="out">house volatility 5%: ATM call (owner&#x27;s walk-away right) worth ≈ $10,362
+house volatility 10%: ATM call (owner&#x27;s walk-away right) worth ≈ $20,704
+house volatility 20%: ATM call (owner&#x27;s walk-away right) worth ≈ $41,253</pre>
+</details>
+
+<div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
 
 <!-- ================= LESSON 4 ================= -->
 <div class="lesson-hd" id="l4">
-  <h2>Lesson 4 — Option Strategies &amp; Scenarios</h2>
-  <div class="kw">🔑 Keywords: European / American / Bermudan Exercise • Strike Selection • Hedger • Speculator • Bull Spread • Arbitrageur • Put–Call Parity</div>
+  <h2>Lesson 4 — Option Strategies and Scenarios</h2>
+  <div class="kw">⏱ 20–25 min • 🔑 European / American / Bermudan • Early exercise • Strike choice • ITM / ATM / OTM • Hedgers • Speculators • Bull spread • Arbitrageurs • Put–call parity</div>
 </div>
 
-<h3>1. Exercise styles</h3>
-<table>
-<tr><th>Style</th><th>Can exercise…</th></tr>
-<tr><td>European</td><td>Only at expiry</td></tr>
-<tr><td>American</td><td>Any time up to and including expiry — a <b>superset</b> of European (extra optionality)</td></tr>
-<tr><td>Bermudan</td><td>Early, but only on selected dates (later course)</td></tr>
+<h3 id="l4-1">1. Exercise styles</h3>
+<table class="small">
+<tr><th>European</th><th>American</th><th>Bermudan</th></tr>
+<tr><td>only at expiry</td><td>any time up to and including expiry</td><td>early, but only on set dates</td></tr>
 </table>
-<div class="example"><span class="tag">✏️ Why early exercise matters for puts</span>
-Long K = $50 put, stock collapses to ≈ 0. European: must wait — the stock might rebound and the put expire worthless. American: exercise now, collect ≈ K = $50/share (the put's maximum), and earn the risk-free rate on it for the rest of the option's life ⟹ <mark>early exercise can be optimal for deep-ITM puts</mark>.</div>
+<p>American ⊇ European (extra right ⟹ worth at least as much). Early exercise matters most for <b>puts</b>: long a K = 50 put with the stock near 0 — an American holder takes ≈ $50 now and earns interest on it; a European holder must wait (and the stock might rebound). My binomial check (K = 50, r = 5%, σ = 30%, 1 year): S = 1 ⟹ European 46.56 vs American <b>49.00</b> (exercise immediately); S = 30 ⟹ 17.87 vs 20.00; S = 50 ⟹ 4.68 vs 4.93.</p>
 
-<h3>2. Choosing the option — strike, direction, timing, size</h3>
+<h3 id="l4-2">2. Choosing the strike</h3>
 <ul>
-<li><b>Direction:</b> call or put. <b>Timing:</b> 1, 2, 3… up to ~12 months. <b>Strike:</b> dozens, every $2.50.</li>
-<li>Strike = the <b>size of move</b> you need — the hardest choice. S<sub>0</sub> = 100, 1-month call K = 110, S<sub>T</sub> = 109 ⟹ worthless, while 102.50 / 105 / 107.50 strikes pay.</li>
+<li>Decisions: <b>strike, direction, timing, size</b> (and exercise style). Direction: call or put; timing: 1, 2, 3 … 12 months; strike: dozens of levels every $2.50.</li>
+<li>Strike = how big a move you need. Bought a 1-month 110 call at 100, stock ends at 109 ⟹ 102.50, 105, 107.50 calls pay, 110 doesn't.</li>
+<li>Calls: ITM if K &lt; S, ATM if K ≈ S, OTM if K &gt; S. Puts: the reverse. Price order: <b>ITM &gt; ATM &gt; OTM</b> (intrinsic value) — cheap OTM options are cheap because they usually expire worthless.</li>
+<li>"Tug-of-war" at strikes near expiry: holders push the price into the money, writers push it out.</li>
 </ul>
-<table>
-<tr><th></th><th>Calls</th><th>Puts</th></tr>
-<tr><td>ITM</td><td>K &lt; S</td><td>K &gt; S</td></tr>
-<tr><td>ATM</td><td>K ≈ S</td><td>K ≈ S</td></tr>
-<tr><td>OTM</td><td>K &gt; S</td><td>K &lt; S</td></tr>
-</table>
-<p><b>Price ranking:</b> ITM &gt; ATM &gt; OTM (more intrinsic value). OTM is cheap but high-risk — no free lunch. Near the strike there's often a <b>"tug-of-war"</b> between holders (want ITM) and writers (want OTM).</p>
 
-<h3>Three kinds of option traders</h3>
-<h4>3. Hedgers — options as insurance</h4>
-<div class="example"><span class="tag">✏️ Farmer buying seed (input cost)</span>
-Can afford at most $50/bushel in 3 months.
+<h3 id="l4-3">3. Hedgers — options as insurance</h3>
 <ul>
-<li><b>Future at $50:</b> free to enter, but if seed drops to $30 the farmer is stuck at $50 while rivals buy at $30 ⟹ uncompetitive.</li>
-<li><b>Call struck at $50:</b> seed rises ⟹ exercise, buy below market. Seed falls ⟹ don't exercise, buy cheap like everyone else. Cost = the premium only.</li>
+<li>Farmer needs seed at ≤ $50/bushel in 3 months. <b>Futures</b> at $50: no premium, but if seed falls to $30 he still pays $50 and competitors undercut him.</li>
+<li><b>Call struck at 50</b>: seed rises ⟹ buy at 50 (cheaper than the market); seed falls ⟹ let it lapse, buy at $30 like everyone else. Cost: the premium — insurance against seed inflation.</li>
+<li>Same farmer, output side: <b>buy a put</b> to sell corn at $90 — a guaranteed floor, upside kept.</li>
+<li>Options = <b>fixed cost now</b> (premium); futures = <b>variable cost later</b> (difference between locked and market price).</li>
+</ul>
+
+<h3 id="l4-4">4. Speculators</h3>
+<table>
+<tr><th>Bullish strategy</th><th>Cost</th><th>Best case</th><th>Worst case</th></tr>
+<tr><td>1. Buy a call</td><td>premium</td><td>unlimited</td><td>lose the premium (−100%)</td></tr>
+<tr><td>2. Sell a put</td><td>receive premium (but post margin)</td><td>keep the premium</td><td>large: buy at K a stock that collapsed</td></tr>
+<tr><td>3. Bull call spread: buy 100 call, sell 110 call</td><td>cheaper than 1 (second premium refunds part)</td><td>K<sub>2</sub> − K<sub>1</sub> = 10 minus net cost</td><td>net cost</td></tr>
+</table>
+<p>My numbers (S = 100, 3 months, σ = 25%): 100-call 5.47, 110-call 1.92 ⟹ spread costs 3.55, maximum P&amp;L +6.45 — "bounded optimism". Hedger's worthless option = the cost of insurance with a favourable outcome; speculator's worthless option = a pure loss. Buy-and-hold rarely suits options — "speculate carefully!"</p>
+<p>Recap of the course's asset classes: bonds protect principal; equities give ownership and dividends; crypto even less but no expiry; ETFs diversify; options combine <b>leverage and non-linearity</b>.</p>
+
+<h3 id="l4-5">5. Arbitrageurs — put–call parity</h3>
+<div class="formula"><div class="eq">Portfolio A: long call + short put (same K, T) &nbsp;|&nbsp; Portfolio B: long stock + short zero-coupon bond paying K at T (price K e<sup>−rT</sup>)</div>
+<div class="eq">at T both pay S<sub>T</sub> − K in every state (S &lt; K: −(K − S) = S − K; S &gt; K: S − K; S = K: 0) &nbsp;⟹&nbsp; <b>C − P = S − K e<sup>−rT</sup></b></div></div>
+<svg class="dg" viewBox="0 0 860 170" xmlns="http://www.w3.org/2000/svg">
+  <text x="430" y="20" text-anchor="middle" font-size="16" fill="#1a4b8c" font-weight="700">My diagram — the lesson's arbitrage (A costs $8, B costs $5)</text>
+  <g font-size="13" text-anchor="middle">
+  <rect x="40" y="45" width="300" height="70" rx="10" fill="#fde7ee" stroke="#c2185b"/><text x="190" y="72" font-weight="700">SELL A (expensive): +$8</text><text x="190" y="94">short call, long put</text>
+  <rect x="520" y="45" width="300" height="70" rx="10" fill="#e9f6ea" stroke="#2e7d32"/><text x="670" y="72" font-weight="700">BUY B (cheap): −$5</text><text x="670" y="94">long stock, short bond</text>
+  <text x="430" y="76" font-size="22" fill="#1a4b8c">⟹ +$3 today</text>
+  <text x="430" y="150" fill="#333">at T: −(S<tspan baseline-shift="sub" font-size="9">T</tspan> − K) from A + (S<tspan baseline-shift="sub" font-size="9">T</tspan> − K) from B = 0 in every state — a riskless profit</text>
+  </g>
+</svg>
+<p>Real arbitrage across stock, bond and option markets lasts fractions of a second — but the <b>absence</b> of arbitrage is what links derivative prices to their underlying (later courses). My check: with BS prices, C − P = 1.9801 = S − K e<sup>−rT</sup> exactly.</p>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li>"Consider two different options strategies" — three are listed.</li>
+<li>Selling puts "does not require any upfront capital" — brokers require <b>margin/collateral</b> when you write a put (cash-secured or margin), not only after the price drops.</li>
+<li>"The put's upside is maxed at its strike K" — for the <b>short</b> put used here, the maximum gain is the <b>premium</b>; K bounds the <b>long</b> put's payoff (and the short put's loss).</li>
+<li>"Options minimize risk more [than futures]" — a futures hedge locks the price (lowest variance); an option gives <b>one-sided</b> protection and keeps the upside, at the cost of the premium. Different, not "more".</li>
+<li>"The futures contract would cost nothing to enter" — no premium, but initial <b>margin</b> must be posted (Lesson 1).</li>
+<li>"Equity options are combinations of stocks and bonds" — they can be <b>replicated</b> by (dynamically rebalanced) stock-and-bond portfolios.</li>
+<li>Typo: "sussequently".</li>
 </ul></div>
-<div class="example"><span class="tag">✏️ Farmer selling corn (output price)</span>
-Buy a <b>put</b> at $90 ⟹ guaranteed minimum sale price, still free to sell higher if prices rise.</div>
-<div class="keypt"><span class="tag">⭐ Futures vs options for hedging</span>
-Option = <b>fixed cost now</b> (premium, the max loss) and never forces a bad trade. Future = no upfront cost, but a <b>variable cost later</b> (locked price vs market price).</div>
 
-<h4>4. Speculators — options for leverage</h4>
-<table>
-<tr><th>Bullish strategy</th><th>Upfront</th><th>Max gain</th><th>Main risk</th></tr>
-<tr><td>① Buy a call</td><td>Pay premium</td><td>Unlimited</td><td>Lose 100% of premium (wrong strike/timing)</td></tr>
-<tr><td>② Sell a put</td><td>Receive premium (margin needed if stock falls)</td><td>Premium (capped)</td><td>Stock falls below K — loss up to K − premium</td></tr>
-<tr><td>③ <mark>Bull spread</mark>: buy call K<sub>1</sub>=100, sell call K<sub>2</sub>=110</td><td>Net premium (cheaper than ①)</td><td>K<sub>2</sub> − K<sub>1</sub> = $10 (less net premium)</td><td>Lose net premium</td></tr>
-</table>
-<p>Bull spread = "bounded optimism": above K<sub>2</sub> the two calls offset. Want more upside? Sell the second call at a higher strike.</p>
-<div class="alert"><span class="tag">⚠️ Worthless option: hedger vs speculator</span>
-Hedger: OTM at expiry = paid for insurance, and got a <b>better market price</b> anyway (like fire insurance never claimed). Speculator: OTM = <mark class="p">100% capital loss</mark>, no consolation. Buy-and-hold rarely suits options; leverage + non-linearity can be catastrophic if misunderstood.</div>
-<div class="sticky"><b>📌 Asset-class ladder so far:</b> bonds (interest &amp; principal protected) → equities (no protection, but dividends &amp; residual claim) → crypto (less, but no expiry) → ETFs (diversification) → <b>options</b>: own class — built-in leverage + non-linearity + expiry.</div>
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — Python: bull spread, put–call parity, American vs European put (binomial tree)</summary>
+<div class="cell">Bull call spread 100/110 vs a plain call (S = 100, 3 months)</div>
+<pre>c100, c110 = bs(100, 100, .25, .04, .25), bs(100, 110, .25, .04, .25)
+print(f&quot;buy 100 call {c100:.2f}, sell 110 call {c110:.2f} ⇒ net cost {c100 - c110:.2f}; max payoff 10&quot;)
+for ST in (95, 100, 105, 110, 120, 140):
+    spread = max(ST - 100, 0) - max(ST - 110, 0) - (c100 - c110)
+    print(f&quot;S_T = {ST}: spread P&amp;L {spread:+6.2f} | long call P&amp;L {max(ST - 100, 0) - c100:+6.2f}&quot;)</pre>
+<pre class="out">buy 100 call 5.47, sell 110 call 1.92 ⇒ net cost 3.55; max payoff 10
+S_T = 95: spread P&amp;L  -3.55 | long call P&amp;L  -5.47
+S_T = 100: spread P&amp;L  -3.55 | long call P&amp;L  -5.47
+S_T = 105: spread P&amp;L  +1.45 | long call P&amp;L  -0.47
+S_T = 110: spread P&amp;L  +6.45 | long call P&amp;L  +4.53
+S_T = 120: spread P&amp;L  +6.45 | long call P&amp;L +14.53
+S_T = 140: spread P&amp;L  +6.45 | long call P&amp;L +34.53</pre>
+<div class="cell">Put–call parity: C − P = S − K·e^(−rT), and the $8 vs $5 arbitrage</div>
+<pre>S, K, T, r, s = 100, 100, .5, .04, .25
+C, P = bs(S, K, T, r, s), bs(S, K, T, r, s, kind=&quot;put&quot;)
+print(f&quot;C − P = {C - P:.4f};  S − K e^(−rT) = {S - K * exp(-r * T):.4f}&quot;)
+print(&quot;A = long call + short put costs 8, B = long stock + short bond costs 5 ⇒ sell A, buy B, keep 3 today; at T both pay S_T − K&quot;)</pre>
+<pre class="out">C − P = 1.9801;  S − K e^(−rT) = 1.9801
+A = long call + short put costs 8, B = long stock + short bond costs 5 ⇒ sell A, buy B, keep 3 today; at T both pay S_T − K</pre>
+<div class="cell">Early exercise: American vs European put (binomial tree, K = 50, S = 1)</div>
+<pre>def american_put(S, K, T, r, s, n=500):
+    dt = T / n; u = exp(s * sqrt(dt)); d = 1 / u; pu = (exp(r * dt) - d) / (u - d)
+    v = [max(K - S * u**j * d**(n - j), 0) for j in range(n + 1)]
+    for i in range(n - 1, -1, -1):
+        v = [max(exp(-r * dt) * (pu * v[j + 1] + (1 - pu) * v[j]), K - S * u**j * d**(i - j)) for j in range(i + 1)]
+    return v[0]
+for S0 in (1, 30, 50):
+    print(f&quot;S = {S0}: European {bs(S0, 50, 1, .05, .3, kind=&#x27;put&#x27;):.3f} | American {american_put(S0, 50, 1, .05, .3):.3f} | exercise now {50 - S0}&quot;)</pre>
+<pre class="out">S = 1: European 46.561 | American 49.000 | exercise now 49
+S = 30: European 17.865 | American 20.000 | exercise now 20
+S = 50: European 4.677 | American 4.934 | exercise now 0</pre>
+</details>
 
-<h4>5. Arbitrageurs — riskless profit from mispricing</h4>
-<p>Options can be replicated with stocks and bonds. If two portfolios with identical payoffs cost different amounts, sell the dear one and buy the cheap one.</p>
-<div class="formula"><span class="tag">🧮 Put–call parity (European, same K and T)</span>
-Portfolio A = long call − short put. Portfolio B = long stock − short bond paying K at T (price today K·e<sup>−rT</sup>).
-<table>
-<tr><th>At T</th><th>Long call</th><th>Short put</th><th>A total</th><th>B = S − K</th></tr>
-<tr><td>S<sub>T</sub> &lt; K</td><td>0</td><td>−(K − S<sub>T</sub>)</td><td>S<sub>T</sub> − K</td><td>S<sub>T</sub> − K</td></tr>
-<tr><td>S<sub>T</sub> = K</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-<tr><td>S<sub>T</sub> &gt; K</td><td>S<sub>T</sub> − K</td><td>0</td><td>S<sub>T</sub> − K</td><td>S<sub>T</sub> − K</td></tr>
-</table>
-Same payoff in every state ⟹ same price today:
-<div class="eq">C − P = S<sub>0</sub> − K·e<sup>−rT</sup></div></div>
-<div class="example"><span class="tag">✏️ Arbitrage</span>
-A costs $8, B costs $5 ⟹ <b>sell A, buy B, pocket $3</b>; the payoffs cancel at T. In practice such gaps vanish in fractions of a second (three markets: options, stocks, bonds). The <b>absence</b> of arbitrage is what links derivative prices to the underlying — central to later pricing courses.</div>
+<div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
 
-<div class="back-to-top"><a href="#l3">← Lesson 3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
-
-<!-- ================= READING 1 ================= -->
 <div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
   <h2>📖 Reading 1 — Saylor Academy, <em>Money and Banking</em> v2.0, Ch. 12 "Financial Derivatives"</h2>
   <div class="kw">Lesson 1 • ~30 min • Forwards, futures, options, swaps; hedging vs speculation</div>
@@ -558,42 +680,33 @@ US mortgages combined two features: many are <b>de facto non-recourse</b> and ma
 
 <div class="back-to-top"><a href="#l4">← Lesson 4</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
 
+
+
+
 <!-- ================= CHEAT SHEET ================= -->
-<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#f57c00);">
-  <h2>⚡ Quick Revision Sheet — 10 minutes before the exam</h2>
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#ffa726);">
+  <h2>⚡ Quick Revision Sheet — Module 4</h2>
+  <div class="kw">Everything on one page</div>
 </div>
-<div class="formula"><span class="tag">🧮 Formulas</span>
-<div class="eq">Call payoff = max(S<sub>T</sub> − K, 0) &nbsp;|&nbsp; Put payoff = max(K − S<sub>T</sub>, 0) &nbsp;|&nbsp; Short = −(long)</div>
-<div class="eq">P&amp;L (long) = payoff − premium &nbsp;|&nbsp; Premium = intrinsic + time value &gt; 0</div>
-<div class="eq">Break-even: call K + C &nbsp;|&nbsp; put K − P &nbsp;|&nbsp; straddle K ± (C + P)</div>
-<div class="eq">Leveraged return = (own + borrowed)/own × raw return</div>
-<div class="eq">Equity (Merton) = max(Assets<sub>T</sub> − Debt, 0) &nbsp;|&nbsp; Home equity = max(House<sub>T</sub> − Mortgage, 0)</div>
-<div class="eq">Put–call parity: C − P = S<sub>0</sub> − K·e<sup>−rT</sup></div>
-<div class="eq">Bull spread max gain = K<sub>2</sub> − K<sub>1</sub> − net premium</div>
-</div>
-<div class="keypt"><span class="tag">⭐ One-liners</span>
-<ol>
-<li>4 derivatives: futures, forwards, swaps, options; all have an expiry.</li>
-<li>Futures = exchange, standardised, margin ⟹ no counterparty risk. Forwards = OTC, custom ⟹ counterparty risk.</li>
-<li>Futures are obligations; options are rights. US stock settlement T+1 (from 28 May 2024).</li>
-<li>Margin: initial → daily settlement → below maintenance ⟹ margin call (variation margin) or position closed.</li>
-<li>Call ⬆ with S, T, r, σ; ⬇ with K, q. Put ⬆ with K, T, q, σ; ⬇ with S, r. Volatility = the most important input.</li>
-<li>ITM call S &gt; K; ITM put S &lt; K. Price: ITM &gt; ATM &gt; OTM.</li>
-<li>Options: no margin buying, but built-in leverage via the 100-share conversion factor.</li>
-<li>Bought option needs direction + timing + strike — no partial credit.</li>
-<li>Long straddle = long volatility; short straddle = short volatility (max gain = 2 premiums).</li>
-<li>Stocks/futures linear; bonds convex in rates; options hockey-stick (non-linear).</li>
-<li>Homeowner = long call; lender = short put; non-recourse + zero down = free option ⟹ speculation ⟹ bubble (GFC).</li>
-<li>European (expiry only) ⊂ American (any time); Bermudan = set dates. Early exercise can pay for deep-ITM puts.</li>
-<li>Hedger's worthless option = insurance cost; speculator's = 100% loss.</li>
-<li>OCC handles exercise &amp; assignment; physical vs cash settlement (index options = cash).</li>
-<li>Solomon: ~10–20 non-recourse states; ~26% of defaults strategic; 10.7 m underwater homes (Sept 2009); fix = minimum down payment.</li>
+<div class="box keypt"><ol>
+<li>Derivative = value from an underlying; futures, forwards, swaps, options; all expire.</li>
+<li>Futures: exchange, standardised, obligation, daily settlement, initial/maintenance/variation margin ⟹ little credit risk. Forwards: OTC, custom, counterparty risk (PQM hedge at 1.077).</li>
+<li>Call payoff max(S<sub>T</sub> − K, 0); put max(K − S<sub>T</sub>, 0); P&amp;L = payoff − premium; short = negative; zero-sum.</li>
+<li>Premium = intrinsic + time value &gt; 0. ITM/ATM/OTM.</li>
+<li>Call ↑ with S, T, r, σ; ↓ with K, q. Put ↑ with K, T, σ, q; ↓ with S, r. σ is the key input.</li>
+<li>OCC exercise and assignment; physical vs cash settlement (index options cash).</li>
+<li>Leverage: (cash + borrowed)/cash × raw return; 2:1 ⟹ ±20%; 20:1 ⟹ ±200%. US stock margin ≤ 50%.</li>
+<li>Options: leverage via 100-share contracts; need direction + timing + strike; can lose 100%.</li>
+<li>Straddle = call + put same K: long volatility (two premiums, break-evens K ± total premium); short straddle = short volatility.</li>
+<li>Non-linear hockey-stick payoffs; stocks/futures linear; bonds convex.</li>
+<li>Merton: equity = max(V − D, 0) = call on assets; home equity = call on the house struck at the mortgage; lender ≈ short put. Non-recourse + no money down = free option ⟹ speculation, bubbles (GFC).</li>
+<li>European / American / Bermudan; early exercise valuable for deep-ITM puts.</li>
+<li>Hedger: options = insurance (fixed premium); speculator: calls, short puts, bull spreads; arbitrageur: put–call parity C − P = S − K e<sup>−rT</sup>.</li>
 </ol></div>
 
-<div class="back-to-top"><a href="#r4">← Reading 4</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+<div class="back-to-top"><a href="#r1">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
 
-<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 4 register • All the best! 🍀 Next up: liquidity &amp; regulation —</p>
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 4 register • Next: Liquidity &amp; Regulation 💧 —</p>
 </div>
 </body>
 </html>
-
