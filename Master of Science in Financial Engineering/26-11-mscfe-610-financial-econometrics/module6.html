@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 610 — Module 6: Time Series Modeling III — Cointegration | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">L1</a>
+  <a href="#l2">L2</a>
+  <a href="#l3">L3</a>
+  <a href="#l4">L4</a>
+  <a href="#r1">📖 Readings</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE 610 — Financial Econometrics ✦ Register Notes (full version)</div>
+  <h1>🔗 MODULE 6 📉📈</h1>
+  <div class="sub">Time Series Modeling III: Unit Roots, VAR &amp; Cointegration</div>
+  <div><span class="badge">L1: Unit Root Tests</span><span class="badge">L2: Ergodicity &amp; VAR</span><span class="badge">L3: Cointegration &amp; ECM</span><span class="badge">L4: VECM &amp; Johansen</span><span class="badge">+ Readings 📚</span><span class="badge">+ Full lab code 💻</span></div>
+  <p class="doodle">“Two drunks walking home can each wander anywhere — but if they're holding hands, the gap between them stays put.” 🍻</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Unit Root Tests</a> — <a href="#l1-1">trend vs difference stationary</a> · <a href="#l1-2">unit roots &amp; I(d)</a> · <a href="#l1-3">Dickey–Fuller</a> · <a href="#l1-4">ADF</a> · <a href="#l1-5">KPSS</a> · <a href="#l1-6">Google</a> · <a href="#code-l1">💻 code</a></li>
+    <li><a href="#l2">Lesson 2 — Ergodicity &amp; VAR</a> — <a href="#l2-1">ergodicity</a> · <a href="#l2-2">VAR(p)</a> · <a href="#l2-3">Google, EUR/USD, 10Y</a> · <a href="#l2-4">forecasts</a> · <a href="#code-l2">💻 code</a></li>
+    <li><a href="#l3">Lesson 3 — Cointegration &amp; Error Correction</a> — <a href="#l3-1">spurious regression</a> · <a href="#l3-2">cointegration</a> · <a href="#l3-3">Engle–Granger / PO</a> · <a href="#l3-4">ECM</a> · <a href="#l3-5">AUD vs NZD</a> · <a href="#code-l3">💻 code</a></li>
+    <li><a href="#l4">Lesson 4 — VECM &amp; Johansen</a> — <a href="#l4-1">VECM</a> · <a href="#l4-2">rank of Π</a> · <a href="#l4-3">Johansen tests</a> · <a href="#l4-4">AUD, NZD, CAD</a> · <a href="#code-l4">💻 code</a></li>
+    <li><a href="#r1">📖 Readings L2 — VAR(p) Models (PennState STAT 510, 11.2)</a></li>
+    <li><a href="#r2">📖 Readings L3–L4 — Time Series Analysis III (MIT 18.S096, Lecture 12, pp. 1–12)</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<div class="box reading"><span class="tag">🗃️ The data</span>
+<table class="small">
+<tr><th>File</th><th>Use</th><th>Content</th></tr>
+<tr><td>M6. goog_eur_10.csv</td><td>L1, L2</td><td>GOOGLE, EURUSD, UST10Y — 1505 days, Jan 2016 – Dec 2021 (as in Modules 4–5)</td></tr>
+<tr><td>M6. forex_1.csv</td><td>L3, L4</td><td>AUDUSD, NZDUSD, USDCAD — rows from 64 on: <b>1 Apr 2016 – 31 Dec 2021, 1498 days</b>. Means 0.733 / 0.687 / 1.304</td></tr>
+</table></div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Unit Root Tests</h2>
+  <div class="kw">⏱ 60 min • 🔑 Trend-stationary • Difference-stationary • Unit root • I(0), I(1), I(d) • Dickey–Fuller (τ1, τ2, τ3, φ1, φ2, φ3) • Augmented DF • KPSS</div>
+</div>
+
+<h3 id="l1-1">1. Two kinds of non-stationarity</h3>
+<table>
+<tr><th></th><th>Trend-stationary</th><th>Difference-stationary</th></tr>
+<tr><td>Model</td><td>x<sub>t</sub> = a + bt + (stationary noise)</td><td>x<sub>t</sub> = x<sub>t−1</sub> + (stationary noise) — a unit root</td></tr>
+<tr><td>Shocks</td><td>temporary — series returns to the trend line</td><td><b>permanent</b> — the level never "forgets"</td></tr>
+<tr><td>Fix</td><td>regress on t (detrend)</td><td>difference</td></tr>
+<tr><td>Wrong fix</td><td>differencing adds an MA unit root</td><td>detrending leaves a random walk (Module 4: Google's V-shaped residuals)</td></tr>
+</table>
+<p>Plots and ACFs (Module 4) are suggestive but <b>imprecise</b> ⟹ formal tests.</p>
+
+<h3 id="l1-2">2. Unit roots and orders of integration</h3>
+<div class="formula"><div class="eq">x<sub>t</sub> = α<sub>0</sub> + α<sub>1</sub>x<sub>t−1</sub> + v<sub>t</sub> &nbsp; (v<sub>t</sub> stationary ARMA, mean 0)</div>
+<div class="eq">|α<sub>1</sub>| &lt; 1: stationary &nbsp;|&nbsp; |α<sub>1</sub>| &gt; 1: explosive &nbsp;|&nbsp; α<sub>1</sub> = 1: <b>unit root</b> ⟹ x<sub>t</sub> = α<sub>0</sub>t + x<sub>0</sub> + (v<sub>1</sub> + … + v<sub>t</sub>)</div>
+<div class="eq">∇x<sub>t</sub> = x<sub>t</sub> − x<sub>t−1</sub> = α<sub>0</sub> + v<sub>t</sub> &nbsp; — stationary after one difference</div></div>
+<ul>
+<li><b>I(0)</b> = stationary; <b>I(1)</b> = one unit root, (1 − B)y<sub>t</sub> stationary; <b>I(d)</b>: (1 − B)<sup>d</sup>y<sub>t</sub> stationary.</li>
+<li>Random walk: α<sub>0</sub> = 0, α<sub>1</sub> = 1. Random walk with drift: α<sub>0</sub> ≠ 0, α<sub>1</sub> = 1 (mean grows like α<sub>0</sub>t).</li>
+</ul>
+
+<h3 id="l1-3">3. Dickey–Fuller test</h3>
+<div class="formula"><span class="tag">🧮 Re-parameterise the AR(1)</span>
+<div class="eq">x<sub>t</sub> = αx<sub>t−1</sub> + υ<sub>t</sub> &nbsp;⟹&nbsp; ∇x<sub>t</sub> = (α − 1)x<sub>t−1</sub> + υ<sub>t</sub> = γx<sub>t−1</sub> + υ<sub>t</sub></div>
+<div class="eq">H₀: γ = 0 (unit root) &nbsp; vs &nbsp; H₁: <b>γ &lt; 0</b> (stationary) — a <b>left-tailed</b> test</div>
+<div class="eq">statistic = t-ratio of γ̂, but under H₀ it follows the non-standard <b>Dickey–Fuller distribution</b> (not t / normal)</div></div>
+<table>
+<tr><th>Version</th><th>Regression</th><th>Test</th><th>H₀</th><th>5% critical value (large n)</th></tr>
+<tr><td>1 — none</td><td>∇x<sub>t</sub> = γx<sub>t−1</sub> + υ<sub>t</sub></td><td>τ1</td><td>γ = 0 (random walk)</td><td>−1.95</td></tr>
+<tr><td rowspan="2">2 — drift</td><td rowspan="2">∇x<sub>t</sub> = α<sub>0</sub> + γx<sub>t−1</sub> + υ<sub>t</sub></td><td>τ2</td><td>γ = 0</td><td>−2.86</td></tr>
+<tr><td>φ1 (F)</td><td>γ = 0 and α<sub>0</sub> = 0</td><td>≈ 4.59</td></tr>
+<tr><td rowspan="3">3 — trend</td><td rowspan="3">∇x<sub>t</sub> = α<sub>0</sub> + α<sub>2</sub>t + γx<sub>t−1</sub> + υ<sub>t</sub></td><td>τ3</td><td>γ = 0</td><td>−3.41</td></tr>
+<tr><td>φ2 (F)</td><td>γ = 0, α<sub>0</sub> = 0, α<sub>2</sub> = 0</td><td>≈ 4.68</td></tr>
+<tr><td>φ3 (F)</td><td>γ = 0 and <b>α<sub>2</sub> = 0</b> (no trend)</td><td>≈ 6.25</td></tr>
+</table>
+<p>τ tests: reject if the statistic is <b>below</b> the (negative) critical value. φ tests: joint F-type tests, reject if <b>above</b>. Including deterministic terms you don't need costs power; leaving out ones you do need biases the test — hence trying all three.</p>
+
+<h3 id="l1-4">4. Augmented Dickey–Fuller (ADF)</h3>
+<div class="formula"><div class="eq">∇x<sub>t</sub> = [α<sub>0</sub> + α<sub>2</sub>t] + γx<sub>t−1</sub> + Σ<sub>i=1..p−1</sub> β<sub>i</sub>∇x<sub>t−i</sub> + υ<sub>t</sub></div></div>
+<p>The lagged differences soak up serial correlation in υ so the DF distribution still applies. p is chosen by AIC/BIC (statsmodels' default max lag 12(n/100)<sup>1/4</sup> = 24 here). Same τ/φ tests as above. The Phillips–Perron test handles serial correlation non-parametrically instead.</p>
+
+<h3 id="l1-5">5. KPSS — the reverse test</h3>
+<div class="split">
+<div class="box def"><span class="tag">📌 Hypotheses</span><b>ADF/PP</b>: H₀ unit root (non-stationary).<br><b>KPSS</b>: H₀ <b>(trend-)stationary</b>, H₁ unit root.<br>Use both: they fail in different directions.</div>
+<table>
+<tr><th>ADF</th><th>KPSS</th><th>Conclusion</th></tr>
+<tr><td>can't reject</td><td>rejects</td><td>non-stationary (unit root)</td></tr>
+<tr><td>rejects</td><td>can't reject</td><td>stationary (trend-stationary)</td></tr>
+<tr><td>rejects</td><td>rejects</td><td>conflict — e.g. fractional integration, breaks</td></tr>
+<tr><td>can't reject</td><td>can't reject</td><td>data not informative — low power</td></tr>
+</table></div>
+<p>After testing: unit root ⟹ difference and test again (repeat until I(0)); deterministic trend ⟹ detrend; then model (ARMA, GARCH, VAR …).</p>
+
+<h3 id="l1-6">6. Application — Google price, 2016–2021</h3>
+<div class="figrow">
+<figure class="fig"><img src="img/m6/l1_goog_price.jpg" alt="price"><figcaption>Lesson Figure 1 — price: exponential-looking growth.</figcaption></figure>
+<figure class="fig"><img src="img/m6/l1_goog_logdiff.jpg" alt="logdiff"><figcaption>Lesson Figure 6 — log difference ≈ daily return.</figcaption></figure>
+</div>
+<table>
+<tr><th>Series</th><th>ADF none (τ1)</th><th>ADF drift (τ2 / φ1)</th><th>ADF trend (τ3 / φ2 / φ3)</th><th>KPSS (c + trend)</th></tr>
+<tr><td>Price</td><td>+3.05 (p 1.00)</td><td>+1.55 / φ1 4.69</td><td>−0.66 / φ2 3.99 / φ3* 2.49</td><td>1.056, p 0.000 ⟹ reject stationarity</td></tr>
+<tr><td>Log price (my check)</td><td>+2.44</td><td>+0.44</td><td>−1.995 (p 0.60); PP −2.00</td><td>0.876, p 0.000</td></tr>
+<tr><td>Log return</td><td><b>−43.4</b></td><td>−43.5 / φ1 947</td><td>−43.5 / φ2 632</td><td>0.038, p 0.75 ⟹ stationary</td></tr>
+</table>
+<p>*my corrected φ3 (γ = 0 and no trend); critical value ≈ 6.25. Conclusion: price (and log price) has a unit root, drift present (φ1 &gt; 4.59, barely), no deterministic trend needed; the <b>log return is I(0)</b> ⟹ Google ≈ random walk with drift in logs.</p>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>One-sided, not two-sided.</b> The lesson writes H₁: γ ≠ 0 and "using the two-sided test". The DF alternative is <b>γ &lt; 0</b> (stationary); γ &gt; 0 would be explosive. Google's τ1 = +3.05 is "fail to reject" only because the test is one-sided.</li>
+<li><b>φ3 is defined wrongly</b> in both text and code: Dickey–Fuller's φ3 tests <b>γ = 0 and α<sub>2</sub> = 0</b> (unit root and no trend), not γ = 0 and α<sub>0</sub> = 0. The code's φ3 = 0.35 tests the wrong restriction; the correct φ3 is 2.49.</li>
+<li><b>Critical values:</b> the code uses 3.17 for φ1 and φ3. Dickey–Fuller (1981) give ≈ <b>4.59</b> (φ1) and ≈ <b>6.25</b> (φ3) at 5% for large n. Google's φ1 = 4.69 still (barely) rejects; φ3 decisions don't change.</li>
+<li>"Oftentimes these [visual] methods are very precise" → <b>imprecise</b>.</li>
+<li>KPSS in <i>arch</i> labels H₁ "contains a unit root"; with trend = "ct" it is really H₀ trend-stationary vs H₁ difference-stationary.</li>
+<li>The positive γ in the price regression reflects <b>exponential</b> growth; testing the log price is the natural choice (same conclusion).</li>
+<li>Typo: "Goolge".</li>
+</ul></div>
+
+<details class="code" id="code-l1"><summary>💻 Lesson 1 — full lab code &amp; outputs (+ log price, PP, corrected φ3)</summary>
+<div class="cell">[4]–[5] Libraries and data</div>
+<pre>import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from arch.unitroot import ADF, KPSS
+from statsmodels.tsa.stattools import adfuller
+from statsmodels.regression.linear_model import OLS
+from scipy import stats
+import warnings
+
+plt.rcParams[&quot;figure.figsize&quot;] = (16, 9) # Figure size and width
+
+m6_data = pd.read_csv(&quot;M6. goog_eur_10.csv&quot;)
+m6_data[&quot;Date2&quot;] = pd.to_datetime(m6_data[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+goog = m6_data.loc[:, [&quot;Date2&quot;, &quot;GOOGLE&quot;]].set_index(&quot;Date2&quot;)</pre>
+<div class="cell">[23] Figure 1 — Google price</div>
+<pre>goog.plot(
+    linewidth=1,
+    xlabel=&quot;Date&quot;,
+    ylabel=&quot;Google Stock Price&quot;,
+    title=&quot;Goolge Stock Price from 2016 to 2021&quot;,
+)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[25] Helper functions — an R-style ur.df(): ADF + τ and φ statistics</div>
+<pre>def ADF_test(data, test_type=&#x27;none&#x27;, maxlag=None, autolag=&#x27;BIC&#x27;):
+    &quot;&quot;&quot;
+    Perform Dickey-Fuller/Augmented Dickey-Fuller test with all relevant test statistics
+    following the theoretical framework from Dickey and Fuller (1979)
+    - test_type: &#x27;none&#x27; (no constant, no trend), &#x27;drift&#x27; (constant), &#x27;trend&#x27; (constant + trend)
+    1) ∇x_t = γx_{t-1} + υ_t (test_type=&#x27;none&#x27;)
+    2) ∇x_t = γx_{t-1} + α_0 + υ_t (test_type=&#x27;drift&#x27;)
+    3) ∇x_t = γx_{t-1} + α_0 + α_2*t + υ_t (test_type=&#x27;trend&#x27;)
+    &quot;&quot;&quot;
+    # Clean and prepare data
+    if hasattr(data, &#x27;dropna&#x27;):
+        clean_data = data.dropna()
+    else:
+        clean_data = pd.Series(data).dropna()
+    if hasattr(clean_data, &#x27;values&#x27;):
+        y = clean_data.values.flatten()
+    else:
+        y = np.array(clean_data).flatten()
+
+    # Map test_type to statsmodels regression parameter
+    regression_map = {&#x27;none&#x27;: &#x27;n&#x27;, &#x27;drift&#x27;: &#x27;c&#x27;, &#x27;trend&#x27;: &#x27;ct&#x27;}
+    regression = regression_map[test_type]
+
+    try:
+        adf_result = adfuller(y, regression=regression, maxlag=maxlag, autolag=autolag)
+        lags_used = adf_result[2]
+        result = {
+            &#x27;test_type&#x27;: test_type,
+            &#x27;model_equation&#x27;: get_model_equation(test_type),
+            &#x27;adf_statistic&#x27;: adf_result[0],
+            &#x27;adf_pvalue&#x27;: adf_result[1],
+            &#x27;lags_used&#x27;: lags_used,
+            &#x27;n_observations&#x27;: adf_result[3],
+            &#x27;critical_values&#x27;: adf_result[4],
+            &#x27;ic_best&#x27;: adf_result[5] if len(adf_result) &gt; 5 else None
+        }
+        try:
+            enhanced_results = calculate_enhanced_statistics(y, test_type, lags_used)
+            result.update(enhanced_results)
+        except Exception as e:
+            result[&#x27;enhancement_error&#x27;] = str(e)
+        return result
+    except Exception as e:
+        return {&#x27;test_type&#x27;: test_type, &#x27;error&#x27;: f&quot;ADF test failed: {str(e)}&quot;}
+
+def calculate_enhanced_statistics(y, test_type, lags_used):
+    &quot;&quot;&quot;Calculate enhanced test statistics (tau and phi) with proper regression&quot;&quot;&quot;
+    dy = np.diff(y)
+    y_lag1 = y[:-1]
+
+    # Lagged differences for the ADF extension
+    if lags_used &gt; 0:
+        lagged_diffs = []
+        for lag in range(1, lags_used + 1):
+            lagged_diffs.append(dy[:-lag])
+        min_length = len(dy) - lags_used
+        dy_final = dy[lags_used:][:min_length]
+        y_lag1_final = y_lag1[lags_used:][:min_length]
+        if lagged_diffs:
+            lagged_dy = np.column_stack([ld[-min_length:] for ld in lagged_diffs])
+        else:
+            lagged_dy = None
+    else:
+        dy_final = dy
+        y_lag1_final = y_lag1
+        lagged_dy = None
+
+    # Build regression matrix
+    if test_type == &#x27;none&#x27;:
+        if lagged_dy is not None:
+            X = np.column_stack([y_lag1_final, lagged_dy])
+            var_names = [&#x27;gamma&#x27;] + [f&#x27;dy_lag{i+1}&#x27; for i in range(lags_used)]
+        else:
+            X = y_lag1_final.reshape(-1, 1)
+            var_names = [&#x27;gamma&#x27;]
+    elif test_type == &#x27;drift&#x27;:
+        if lagged_dy is not None:
+            X = np.column_stack([np.ones(len(dy_final)), y_lag1_final, lagged_dy])
+            var_names = [&#x27;alpha_0&#x27;, &#x27;gamma&#x27;] + [f&#x27;dy_lag{i+1}&#x27; for i in range(lags_used)]
+        else:
+            X = np.column_stack([np.ones(len(dy_final)), y_lag1_final])
+            var_names = [&#x27;alpha_0&#x27;, &#x27;gamma&#x27;]
+    elif test_type == &#x27;trend&#x27;:
+        trend = np.arange(1, len(dy_final) + 1)
+        if lagged_dy is not None:
+            X = np.column_stack([np.ones(len(dy_final)), trend, y_lag1_final, lagged_dy])
+            var_names = [&#x27;alpha_0&#x27;, &#x27;alpha_2&#x27;, &#x27;gamma&#x27;] + [f&#x27;dy_lag{i+1}&#x27; for i in range(lags_used)]
+        else:
+            X = np.column_stack([np.ones(len(dy_final)), trend, y_lag1_final])
+            var_names = [&#x27;alpha_0&#x27;, &#x27;alpha_2&#x27;, &#x27;gamma&#x27;]
+
+    model = OLS(dy_final, X).fit()
+    coefficients = dict(zip(var_names, model.params))
+    std_errors = dict(zip(var_names, model.bse))
+    t_statistics = dict(zip(var_names, model.tvalues))
+    p_values = dict(zip(var_names, model.pvalues))
+
+    test_statistics = {}
+    if test_type == &#x27;none&#x27;:
+        test_statistics[&#x27;tau1&#x27;] = {&#x27;statistic&#x27;: t_statistics[&#x27;gamma&#x27;], &#x27;critical_value_5pct&#x27;: -1.95,
+            &#x27;null_hypothesis&#x27;: &#x27;γ = 0 (unit root exists)&#x27;, &#x27;alternative_hypothesis&#x27;: &#x27;γ ≠ 0 (stationary)&#x27;}
+    elif test_type == &#x27;drift&#x27;:
+        test_statistics[&#x27;tau2&#x27;] = {&#x27;statistic&#x27;: t_statistics[&#x27;gamma&#x27;], &#x27;critical_value_5pct&#x27;: -2.86,
+            &#x27;null_hypothesis&#x27;: &#x27;γ = 0 (unit root exists)&#x27;, &#x27;alternative_hypothesis&#x27;: &#x27;γ ≠ 0 (stationary)&#x27;}
+        # φ₁: H₀: γ = 0 AND α₀ = 0
+        R_matrix = np.array([[1, 0], [0, 1]])
+        if lagged_dy is not None:
+            R_full = np.zeros((2, len(coefficients))); R_full[:2, :2] = R_matrix; R_matrix = R_full
+        phi1_test = model.f_test(R_matrix)
+        test_statistics[&#x27;phi1&#x27;] = {&#x27;statistic&#x27;: phi1_test.fvalue, &#x27;critical_value_5pct&#x27;: 3.17,
+            &#x27;null_hypothesis&#x27;: &#x27;γ = 0 AND α₀ = 0 (unit root AND no drift)&#x27;,
+            &#x27;alternative_hypothesis&#x27;: &#x27;γ ≠ 0 OR α₀ ≠ 0 (stationary OR drift exists)&#x27;}
+    elif test_type == &#x27;trend&#x27;:
+        test_statistics[&#x27;tau3&#x27;] = {&#x27;statistic&#x27;: t_statistics[&#x27;gamma&#x27;], &#x27;critical_value_5pct&#x27;: -3.41,
+            &#x27;null_hypothesis&#x27;: &#x27;γ = 0 (unit root exists)&#x27;, &#x27;alternative_hypothesis&#x27;: &#x27;γ ≠ 0 (stationary)&#x27;}
+        # φ₂: H₀: γ = 0 AND α₀ = 0 AND α₂ = 0
+        R_matrix = np.eye(3)
+        if lagged_dy is not None:
+            R_full = np.zeros((3, len(coefficients))); R_full[:3, :3] = R_matrix; R_matrix = R_full
+        phi2_test = model.f_test(R_matrix)
+        test_statistics[&#x27;phi2&#x27;] = {&#x27;statistic&#x27;: phi2_test.fvalue, &#x27;critical_value_5pct&#x27;: 4.68,
+            &#x27;null_hypothesis&#x27;: &#x27;γ = 0 AND α₀ = 0 AND α₂ = 0&#x27;, &#x27;alternative_hypothesis&#x27;: &#x27;At least one parameter ≠ 0&#x27;}
+        # φ₃ as coded here: H₀: γ = 0 AND α₀ = 0   (see corrections: should be γ = 0 AND α₂ = 0)
+        R_matrix = np.array([[1, 0, 0], [0, 0, 1]])
+        if lagged_dy is not None:
+            R_full = np.zeros((2, len(coefficients))); R_full[0, 0] = 1; R_full[1, 2] = 1; R_matrix = R_full
+        phi3_test = model.f_test(R_matrix)
+        test_statistics[&#x27;phi3&#x27;] = {&#x27;statistic&#x27;: phi3_test.fvalue, &#x27;critical_value_5pct&#x27;: 3.17,
+            &#x27;null_hypothesis&#x27;: &#x27;γ = 0 AND α₀ = 0 (unit root AND no constant)&#x27;,
+            &#x27;alternative_hypothesis&#x27;: &#x27;γ ≠ 0 OR α₀ ≠ 0&#x27;}
+    # (try/except wrappers around each F-test omitted here for space)
+    return {&#x27;test_statistics&#x27;: test_statistics,
+            &#x27;regression_results&#x27;: {&#x27;coefficients&#x27;: coefficients, &#x27;std_errors&#x27;: std_errors,
+                                   &#x27;t_statistics&#x27;: t_statistics, &#x27;p_values&#x27;: p_values},
+            &#x27;model_fit&#x27;: {&#x27;r_squared&#x27;: model.rsquared, &#x27;r_squared_adj&#x27;: model.rsquared_adj,
+                          &#x27;fstatistic&#x27;: model.fvalue, &#x27;f_pvalue&#x27;: model.f_pvalue}}
+
+def get_model_equation(test_type):
+    equations = {&#x27;none&#x27;: &#x27;∇x_t = γx_{t-1} + dy_lag(s) + υ_t&#x27;,
+                 &#x27;drift&#x27;: &#x27;∇x_t = γx_{t-1} + α_0 + dy_lag(s) + υ_t&#x27;,
+                 &#x27;trend&#x27;: &#x27;∇x_t = γx_{t-1} + α_0 + α_2*t + dy_lag(s) + υ_t&#x27;}
+    return equations[test_type]
+
+def print_dickey_fuller_summary(result):
+    &quot;&quot;&quot;Print the regression table and, for each τ/φ test, H₀, H₁, statistic, 5% critical value and decision:
+    τ tests reject when stat &lt; critical value (left tail); φ tests reject when F &gt; critical value (right tail).&quot;&quot;&quot;
+    ...   # printing code (≈ 60 lines of print statements)</pre>
+<div class="cell">[27] Figure 2 — ADF, no drift no trend (τ1) on the price</div>
+<pre>df_goog_none = ADF_test(goog, test_type=&#x27;none&#x27;, autolag=&#x27;BIC&#x27;)
+print_dickey_fuller_summary(df_goog_none)</pre>
+<pre class="out">AUGMENTED-DICKEY-FULLER TEST RESULTS - NONE MODEL   Lags Used: 1   Observations: 1503   BIC: 13508.807
+Parameter    Coefficient  Std Error    t-statistic  p-value
+gamma        0.001248     0.000410     3.047900     0.002345  ← γ (unit root)
+dy_lag1      -0.089269    0.025744     -3.467602    0.000540
+TAU1: statistic 3.047900, 5% critical value -1.95 → Fail to reject H₀</pre>
+<div class="cell">[30] Figure 3 — ADF with drift (τ2, φ1) on the price</div>
+<pre>df_goog_drift = ADF_test(goog, test_type=&#x27;drift&#x27;, autolag=&#x27;BIC&#x27;)
+print_dickey_fuller_summary(df_goog_drift)</pre>
+<pre class="out">AUGMENTED-DICKEY-FULLER TEST RESULTS - DRIFT MODEL   Lags Used: 1   BIC: 13516.069
+alpha_0      -0.454600    1.441896     -0.315279    0.752594
+gamma        0.001533     0.000992     1.545548     0.122425  ← γ (unit root)
+dy_lag1      -0.089597    0.025773     -3.476457    0.000523
+TAU2: statistic 1.545548, 5% critical value -2.86 → Fail to reject H₀
+PHI1: statistic 4.691762, 5% critical value 3.17 → Reject H₀</pre>
+<div class="cell">[33] Figure 4 — ADF with drift and trend (τ3, φ2, φ3) on the price</div>
+<pre>df_goog_trend = ADF_test(goog, test_type=&#x27;trend&#x27;, autolag=&#x27;BIC&#x27;)
+print_dickey_fuller_summary(df_goog_trend)</pre>
+<pre class="out">AUGMENTED-DICKEY-FULLER TEST RESULTS - TREND MODEL   Lags Used: 1   BIC: 13521.205
+alpha_0      -0.054849    1.462471     -0.037504    0.970088
+alpha_2      0.004558     0.002838     1.606160     0.108449
+gamma        -0.001353    0.002052     -0.659378    0.509754  ← γ (unit root)
+dy_lag1      -0.088493    0.025768     -3.434217    0.000610
+TAU3: statistic -0.659378, 5% critical value -3.41 → Fail to reject H₀
+PHI2: statistic 3.991052, 5% critical value 4.68 → Fail to reject H₀
+PHI3: statistic 0.351912, 5% critical value 3.17 → Fail to reject H₀</pre>
+<div class="cell">[36] Figure 5 — KPSS (constant + trend) on the price</div>
+<pre>print(KPSS(goog, trend=&quot;ct&quot;, lags=-1))   # lags=-1: old rule, depends only on sample size</pre>
+<pre class="out">KPSS Stationarity Test Results
+Test Statistic   1.056    P-value 0.000    Lags 24
+Trend: Constant and Linear Time Trend
+Critical Values: 0.22 (1%), 0.15 (5%), 0.12 (10%)
+Null Hypothesis: The process is weakly stationary.
+Alternative Hypothesis: The process contains a unit root.</pre>
+<div class="cell">[39] Figure 6 — log difference (≈ daily log return)</div>
+<pre>lgoog = np.log(goog).diff().dropna()
+lgoog.plot(
+    linewidth=1,
+    xlabel=&quot;Date&quot;,
+    ylabel=&quot;Google Stock Price Log Difference&quot;,
+    title=&quot;Goolge Stock Price log difference from 2016 to 2021&quot;,
+)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[42]–[44] Figure 7 — the three ADF versions on the log returns</div>
+<pre>df_lgoog_none = ADF_test(lgoog, test_type=&#x27;none&#x27;, autolag=&#x27;BIC&#x27;)
+print_dickey_fuller_summary(df_lgoog_none)
+df_lgoog_drift = ADF_test(lgoog, test_type=&#x27;drift&#x27;, autolag=&#x27;BIC&#x27;)
+print_dickey_fuller_summary(df_lgoog_drift)
+df_lgoog_trend = ADF_test(lgoog, test_type=&#x27;trend&#x27;, autolag=&#x27;BIC&#x27;)
+print_dickey_fuller_summary(df_lgoog_trend)</pre>
+<pre class="out">NONE  (lags 0): gamma -1.112520 (se 0.025639)  TAU1 -43.391 &lt; -1.95 → Reject H₀
+DRIFT (lags 0): alpha_0 0.001017 (t 2.42, p 0.016); gamma -1.115968  TAU2 -43.528 &lt; -2.86 → Reject; PHI1 947.36 &gt; 3.17 → Reject
+TREND (lags 0): alpha_0 0.000178 (p 0.83); alpha_2 0.000001 (p 0.25); gamma -1.116759
+      TAU3 -43.548 &lt; -3.41 → Reject; PHI2 632.15 &gt; 4.68 → Reject; PHI3 948.23 &gt; 3.17 → Reject</pre>
+<div class="cell">[47] Figure 8 — KPSS on the log returns</div>
+<pre>print(KPSS(lgoog, trend=&quot;ct&quot;, lags=-1))</pre>
+<pre class="out">KPSS Stationarity Test Results
+Test Statistic   0.038    P-value 0.752    Lags 24
+Critical Values: 0.22 (1%), 0.15 (5%), 0.12 (10%)</pre>
+<div class="cell">My check — ADF p-values for price, log price and returns; KPSS; Phillips–Perron; the proper φ3</div>
+<pre>import warnings; warnings.filterwarnings(&quot;ignore&quot;)
+from statsmodels.tsa.stattools import adfuller
+from arch.unitroot import PhillipsPerron
+g = m6_data.GOOGLE.values; lg = np.log(g); r = np.diff(lg)
+for nm, x in [(&quot;price&quot;, g), (&quot;log price&quot;, lg), (&quot;log return&quot;, r)]:
+    for reg in [&quot;n&quot;, &quot;c&quot;, &quot;ct&quot;]:
+        a = adfuller(x, regression=reg, autolag=&quot;BIC&quot;)
+        print(nm, reg, &quot;ADF&quot;, round(a[0], 3), &quot;p&quot;, round(a[1], 4), &quot;lags&quot;, a[2], &quot;5% cv&quot;, round(a[4][&quot;5%&quot;], 3))
+print(&quot;KPSS price, constant only:&quot;, round(KPSS(g, trend=&quot;c&quot;, lags=-1).stat, 3), &quot;p&quot;, round(KPSS(g, trend=&quot;c&quot;, lags=-1).pvalue, 3))
+print(&quot;KPSS log price, ct:&quot;, round(KPSS(lg, trend=&quot;ct&quot;, lags=-1).stat, 3), &quot;| Phillips-Perron log price, ct:&quot;, round(PhillipsPerron(lg, trend=&quot;ct&quot;).stat, 3), &quot;p&quot;, round(PhillipsPerron(lg, trend=&quot;ct&quot;).pvalue, 3))
+# correct φ3 = H0: γ = 0 AND trend coefficient α2 = 0   (trend model with 1 lagged difference)
+dy = np.diff(g); n = len(dy) - 1
+X = np.column_stack([np.ones(n), np.arange(1, n + 1), g[1:-1], dy[:-1]]); mdl = OLS(dy[1:], X).fit()
+R = np.zeros((2, 4)); R[0, 1] = 1; R[1, 2] = 1
+print(&quot;correct φ3:&quot;, round(float(mdl.f_test(R).fvalue), 3), &quot;(5% critical value ≈ 6.25)&quot;)</pre>
+<pre class="out">price n ADF 3.048 p 0.9999 lags 1 5% cv -1.941
+price c ADF 1.546 p 0.9977 lags 1 5% cv -2.863
+price ct ADF -0.659 p 0.9757 lags 1 5% cv -3.413
+log price n ADF 2.437 p 0.9976 lags 1 5% cv -1.941
+log price c ADF 0.44 p 0.9829 lags 1 5% cv -2.863
+log price ct ADF -1.995 p 0.6039 lags 1 5% cv -3.413
+log return n ADF -43.391 p 0.0 lags 0 5% cv -1.941
+log return c ADF -43.528 p 0.0 lags 0 5% cv -2.863
+log return ct ADF -43.548 p 0.0 lags 0 5% cv -3.413
+KPSS price, constant only: 4.695 p 0.0
+KPSS log price, ct: 0.876 p 0.0 | Phillips-Perron log price, ct: -2.003 p 0.6
+correct φ3: 2.485 (5% critical value ≈ 6.25)</pre>
+</details>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Ergodicity and the Vector Autoregressive Model</h2>
+  <div class="kw">⏱ 60 min • 🔑 Stochastic process • One realisation • Law of large numbers • Ergodicity • VAR(p) • Contemporaneous correlation • Seemingly unrelated regression • Lag selection • Forecasting</div>
+</div>
+
+<h3 id="l2-1">1. Ergodicity</h3>
+<ul>
+<li>A <b>stochastic process</b> = the whole family of random variables {X<sub>t</sub>}; the data we have = <b>one realisation</b> of it (we can't rerun 2016–2021).</li>
+<li>We want "more data ⟹ better knowledge of the process" (law of large numbers) from <b>time averages of one path</b> — that's what ergodicity guarantees.</li>
+<li>Intuition: observations far apart in time are <b>essentially independent</b> (e.g. corr(X<sub>1</sub>, X<sub>3</sub>) = 0.6, corr(X<sub>23</sub>, X<sub>45</sub>) = 0.3, corr(X<sub>11</sub>, X<sub>1432</sub>) = 0.001) — each new stretch of data brings new information.</li>
+</ul>
+<div class="formula"><span class="tag">🧮 Sufficient condition — ergodic for the mean</span>
+<div class="eq">x<sub>t</sub> stationary and Σ<sub>j≥0</sub> |γ(j)| &lt; ∞ &nbsp;⟹&nbsp; x̄<sub>T</sub> = (1/T)Σx<sub>t</sub> → μ (consistent)</div></div>
+<div class="sticky blue"><b>Example of what fails:</b> x<sub>t</sub> = Z for all t, Z ~ N(0,1) drawn once. It's stationary, but the time average is Z forever — never μ = 0. Stationary ≠ ergodic. A random walk is neither.</div>
+
+<h3 id="l2-2">2. Vector autoregression — VAR(p)</h3>
+<div class="formula"><span class="tag">🧮 Two variables, two lags</span>
+<div class="eq">x<sub>t</sub> = α<sub>0</sub> + α<sub>1</sub>x<sub>t−1</sub> + α<sub>2</sub>x<sub>t−2</sub> + β<sub>1</sub>y<sub>t−1</sub> + β<sub>2</sub>y<sub>t−2</sub> + e<sub>t</sub></div>
+<div class="eq">y<sub>t</sub> = φ<sub>0</sub> + φ<sub>1</sub>x<sub>t−1</sub> + φ<sub>2</sub>x<sub>t−2</sub> + θ<sub>1</sub>y<sub>t−1</sub> + θ<sub>2</sub>y<sub>t−2</sub> + ε<sub>t</sub></div>
+<div class="eq">matrix form: X<sub>t</sub> = C + Φ<sub>1</sub>X<sub>t−1</sub> + … + Φ<sub>p</sub>X<sub>t−p</sub> + η<sub>t</sub>, &nbsp; η<sub>t</sub> ~ WN(0, Σ)</div></div>
+<ol type="a">
+<li><b>Not simultaneous</b>: only lagged values on the right ⟹ each equation can be estimated on its own.</li>
+<li><b>Contemporaneously correlated errors</b>: Cov(e<sub>t</sub>, ε<sub>t</sub>) ≠ 0 (common shocks: war, policy) — a <b>seemingly unrelated regression (SUR)</b> system.</li>
+<li><b>Stationary and ergodic</b> variables (difference I(1) series first; or use a VECM if they're cointegrated — Lessons 3–4).</li>
+<li><b>OLS equation by equation</b> is efficient here because every equation has the same regressors.</li>
+</ol>
+<p>"k-dimensional VAR(p)": k series, p lags ⟹ k + k²p parameters (3 series × 9 lags = 84!). Stability: all eigenvalues of the companion matrix inside the unit circle.</p>
+
+<h3 id="l2-3">3. Application — Google, EUR/USD, US 10-year yield</h3>
+<div class="figrow">
+<figure class="fig"><img src="img/m6/l2_levels.jpg" alt="levels"><figcaption>Lesson Figure 1 — levels: trends / wandering.</figcaption></figure>
+<figure class="fig"><img src="img/m6/l2_logdiffs.jpg" alt="log diffs"><figcaption>Lesson Figure 3 — log differences: around 0 (10Y yield's March 2020 spike).</figcaption></figure>
+</div>
+<p>ADF (no constant) on levels: 3.05, 0.16, −0.81 vs −1.94 ⟹ unit roots. On log differences: −43.4, −39.5, −16.8 ⟹ stationary.</p>
+<table>
+<tr><th>Lags</th><th>AIC</th><th>BIC</th><th>FPE</th><th>HQIC</th></tr>
+<tr><td>0</td><td>−25.77</td><td><b>−25.76*</b></td><td>6.404e−12</td><td>−25.77</td></tr>
+<tr><td>1</td><td>−25.80</td><td>−25.75</td><td>6.260e−12</td><td><b>−25.78*</b></td></tr>
+<tr><td>9</td><td><b>−25.87*</b></td><td>−25.57</td><td><b>5.804e−12*</b></td><td>−25.76</td></tr>
+</table>
+<p>(Full table in the code block.) BIC → 0 lags, HQIC → 1, AIC/FPE → 9. The lesson uses VAR(1).</p>
+<table>
+<tr><th>VAR(1) equation</th><th>const</th><th>L1.GOOGLE</th><th>L1.EURUSD</th><th>L1.UST10Y</th></tr>
+<tr><td>GOOGLE</td><td>0.00099 (p 0.018)</td><td><b>−0.099</b> (p 0.000)</td><td>0.005 (p 0.96)</td><td><b>−0.035</b> (p 0.004)</td></tr>
+<tr><td>EURUSD</td><td>0.00002</td><td>0.012 (p 0.090)</td><td>−0.021 (p 0.42)</td><td><b>−0.013</b> (p 0.000)</td></tr>
+<tr><td>UST10Y</td><td>−0.0001</td><td><b>−0.179</b> (p 0.002)</td><td>0.272 (p 0.19)</td><td>0.002 (p 0.94)</td></tr>
+</table>
+<p>Residual correlation Google–10Y = <b>0.22</b> (same-day co-movement, contemporaneous), others ≈ 0.</p>
+<div class="sticky blue"><b>My checks.</b> Stable (largest eigenvalue modulus 0.14). <b>Granger causality</b> (F tests): UST10Y → GOOGLE p = 0.004; GOOGLE → UST10Y p = 0.002; UST10Y → EURUSD p = 0.0001; EURUSD → GOOGLE p = 0.95. Residual whiteness (Portmanteau, 10 lags) p ≈ 0 ⟹ VAR(1) leaves autocorrelation (AIC wanted 9 lags). VAR(9): AIC −25.88 vs −25.80; BIC −25.58 vs −25.75.</div>
+
+<h3 id="l2-4">4. Forecasts</h3>
+<figure class="fig"><img src="img/m6/l2_var_diff_forecast.jpg" alt="VAR diff forecast"><figcaption>Lesson Figure 7 — 100-step forecasts of the log differences with ±2 SE: flat almost immediately.</figcaption></figure>
+<div class="figrow">
+<figure class="fig"><img src="img/m6/l2_fc_goog.jpg" alt="Google forecast"><figcaption>Google level forecast (orange): rising.</figcaption></figure>
+<figure class="fig"><img src="img/m6/l2_fc_eur.jpg" alt="EUR forecast"><figcaption>EUR/USD: slightly up.</figcaption></figure>
+</div>
+<figure class="fig"><img src="img/m6/l2_fc_ust.jpg" alt="UST forecast"><figcaption>10-year yield: slightly <b>down</b>.</figcaption></figure>
+<p>Why flat differences: with a small lag effect the forecast reverts to the unconditional mean within a couple of days (my check: day-100 forecasts = sample means 0.00091, 0.00003, −0.00026). Cumulating them: Google 2920 → <b>3202 (+9.7%)</b>, EUR/USD 1.136 → 1.140, 10Y 1.515 → <b>1.479</b>.</p>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>Level forecasts described wrongly:</b> "Google seems to stay flat … the 10-year yield is slightly up". The plots and numbers show Google <b>rising ~10%</b> over 100 days (the drift) and the yield slightly <b>falling</b>.</li>
+<li><code>fit(maxlags=None, ic=None)</code> is <b>not</b> automatic lag selection — with no criterion statsmodels just uses <b>1 lag</b>. Use <code>fit(maxlags=12, ic="aic")</code> to select.</li>
+<li>"One lag and nine lags are the two options" — BIC picks <b>0</b> lags, HQIC 1, AIC and FPE 9. And the <code>x.summary()</code> output wasn't displayed in the notebook (I printed it).</li>
+<li>Second VAR equation typos: φx<sub>t−2</sub>, θy<sub>t−2</sub> → φ<sub>2</sub>, θ<sub>2</sub>. Ergodicity condition should use |γ(j)|.</li>
+<li>Exponentiating a forecast of log levels gives a <b>median</b> path (as in Module 4); and the level forecasts carry huge uncertainty bands that aren't plotted.</li>
+<li>Log-differencing a <b>yield</b> (0.5% → 3%) gives percentage changes of the yield — large near zero (±40% days in 2020). Plain differences in basis points are more usual.</li>
+<li>Significance of single VAR coefficients ≠ causality; use Granger tests, and remember the 0.22 contemporaneous correlation isn't captured by lags.</li>
+<li>Figure 7 title: "Difference of the Differenced" → just the differenced series.</li>
+</ul></div>
+
+<details class="code" id="code-l2"><summary>💻 Lesson 2 — full lab code &amp; outputs (+ Granger causality, stability, forecasts)</summary>
+<div class="cell">[4]–[5] Libraries and data</div>
+<pre>import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+from arch.unitroot import ADF
+from pandas.tseries.holiday import USFederalHolidayCalendar
+from pandas.tseries.offsets import CustomBusinessDay
+from statsmodels.tsa.api import VAR
+
+plt.rcParams[&quot;figure.figsize&quot;] = (16, 9) # Figure size and width
+
+m6_data = pd.read_csv(&quot;M6. goog_eur_10.csv&quot;)
+m6_data[&quot;Date2&quot;] = pd.to_datetime(m6_data[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+data_set = m6_data.loc[:,].set_index(&quot;Date2&quot;)
+
+goog = data_set.GOOGLE
+eur = data_set.EURUSD
+ust10 = data_set.UST10Y</pre>
+<div class="cell">[14] Figure 1 — the three levels</div>
+<pre>fig, axs = plt.subplots(2, 2)
+goog.plot(linewidth=1, xlabel=&quot;Date&quot;, ylabel=&quot;Google Stock Price&quot;,
+          title=&quot;Goolge Stock Price from 2016 to 2021&quot;, ax=axs[0, 0])
+eur.plot(linewidth=1, xlabel=&quot;Date&quot;, ylabel=&quot;EURUSD Forex Rate&quot;,
+         title=&quot;EURUSD Exchange Rate from 2016 to 2021&quot;, ax=axs[0, 1])
+ust10.plot(linewidth=1, xlabel=&quot;Date&quot;, ylabel=&quot;US 10 Year Treasury Yield&quot;,
+           title=&quot;US 10 Year Teasury Yield from 2016 to 2021&quot;, ax=axs[1, 0])
+axs[1, 1].axis(&quot;off&quot;)
+fig.tight_layout()
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[17] Figure 2 — ADF (no constant, BIC lags) on the levels</div>
+<pre>goog_adf = ADF(goog, trend=&quot;n&quot;, method=&quot;bic&quot;)
+eur_adf = ADF(eur, trend=&quot;n&quot;, method=&quot;bic&quot;)
+ust10_adf = ADF(ust10, trend=&quot;n&quot;, method=&quot;bic&quot;)
+
+pd.DataFrame(
+    {
+        &quot;Google Stock Price&quot;: (goog_adf.stat, goog_adf.critical_values[&quot;5%&quot;]),
+        &quot;| EURUSD Forex Rate&quot;: (eur_adf.stat, eur_adf.critical_values[&quot;5%&quot;]),
+        &quot;| US 10 Year Treasury Yield&quot;: (ust10_adf.stat, ust10_adf.critical_values[&quot;5%&quot;]),
+    },
+    index=[&quot;ADF Test Statistic&quot;, &quot;5% Critical Value&quot;],
+)</pre>
+<pre class="out">                    Google Stock Price  | EURUSD Forex Rate  | US 10 Year Treasury Yield
+ADF Test Statistic             3.04790            0.164388                   -0.810331
+5% Critical Value             -1.94118           -1.941180                   -1.941180</pre>
+<div class="cell">[20] Figure 3 — log differences</div>
+<pre>fig, axs = plt.subplots(2, 2)
+
+lgoog = np.log(goog).diff().dropna()
+lgoog.plot(linewidth=1, xlabel=&quot;Date&quot;, ylabel=&quot;Google Stock Price Log Difference&quot;,
+           title=&quot;Goolge Stock Price Log Difference from 2016 to 2021&quot;, ax=axs[0, 0])
+
+leur = np.log(eur).diff().dropna()
+leur.plot(linewidth=1, xlabel=&quot;Date&quot;, ylabel=&quot;EURUSD Exchange Rate Log Difference&quot;,
+          title=&quot;EURUSD Exchange Rate Log Difference from 2016 to 2021&quot;, ax=axs[0, 1])
+
+lust10 = np.log(ust10).diff().dropna()
+lust10.plot(linewidth=1, xlabel=&quot;Date&quot;, ylabel=&quot;US 10 Year Teasury Yield Log Difference&quot;,
+            title=&quot;US 10 Year Teasury Yield Log Difference from 2016 to 2021&quot;, ax=axs[1, 0])
+
+axs[1, 1].axis(&quot;off&quot;)
+fig.tight_layout()
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[23] Figure 4 — ADF on the log differences</div>
+<pre>lgoog_adf = ADF(lgoog, trend=&quot;n&quot;, method=&quot;bic&quot;)
+leur_adf = ADF(leur, trend=&quot;n&quot;, method=&quot;bic&quot;)
+lust10_adf = ADF(lust10, trend=&quot;n&quot;, method=&quot;bic&quot;)
+pd.DataFrame({...same layout as above...}, index=[&quot;ADF Test Statistic&quot;, &quot;5% Critical Value&quot;])</pre>
+<pre class="out">                    Google Stock Price  | EURUSD Forex Rate  | US 10 Year Treasury Yield
+ADF Test Statistic          -43.391403          -39.458187                 -16.826455
+5% Critical Value            -1.941180           -1.941180                  -1.941181</pre>
+<div class="cell">[26] Figure 5 — VAR lag selection (up to 12 lags, with constant)</div>
+<pre>diff_data = pd.concat([lgoog, leur, lust10], axis=1)
+model = VAR(diff_data)
+x = model.select_order(maxlags=12, trend=&quot;c&quot;)
+x.summary()          # in the saved notebook this displays only &quot;&lt;class SimpleTable&gt;&quot; — table below is from my run</pre>
+<pre class="out"> VAR Order Selection (* highlights the minimums)
+       AIC         BIC         FPE         HQIC
+0       -25.77     -25.76*   6.404e-12      -25.77
+1       -25.80      -25.75   6.260e-12     -25.78*
+2       -25.80      -25.72   6.247e-12      -25.77
+3       -25.80      -25.70   6.228e-12      -25.76
+4       -25.81      -25.67   6.197e-12      -25.76
+5       -25.81      -25.64   6.151e-12      -25.75
+6       -25.82      -25.62   6.112e-12      -25.75
+7       -25.86      -25.63   5.858e-12      -25.78
+8       -25.87      -25.60   5.825e-12      -25.77
+9      -25.87*      -25.57  5.804e-12*      -25.76
+10      -25.87      -25.54   5.810e-12      -25.75
+11      -25.87      -25.51   5.812e-12      -25.74
+12      -25.87      -25.47   5.842e-12      -25.72
+selected {&#x27;aic&#x27;: 9, &#x27;bic&#x27;: 0, &#x27;hqic&#x27;: 1, &#x27;fpe&#x27;: 9}</pre>
+<div class="cell">[29]–[30] Figure 6 — VAR(1) with constant, OLS</div>
+<pre>diff_mod = VAR(diff_data)
+diff_mod_var = diff_mod.fit(
+    maxlags=None,
+    # when maxlags=None criterion to use for VAR order selection is
+    # ic{&#x27;aic&#x27;, &#x27;fpe&#x27;, &#x27;hqic&#x27;, &#x27;bic&#x27;, None}
+    ic=None, # ic=None =&gt; automatic lag selection   (see corrections: it just uses 1 lag)
+    method=&quot;ols&quot;,
+    trend=&quot;c&quot;,
+    verbose=True,
+)
+diff_mod_var.summary()
+lag_order = diff_mod_var.k_ar
+print(lag_order)</pre>
+<pre class="out">No. of Equations: 3   Nobs: 1503   Log likelihood: 12999.5   AIC: -25.7957   BIC: -25.7532   HQIC: -25.7799
+Results for equation GOOGLE
+             coefficient    std. error    t-stat    prob
+const           0.000992      0.000420     2.362   0.018
+L1.GOOGLE      -0.098637      0.026278    -3.754   0.000
+L1.EURUSD       0.005368      0.094335     0.057   0.955
+L1.UST10Y      -0.035157      0.012097    -2.906   0.004
+Results for equation EURUSD
+const           0.000018      0.000114     0.159   0.874
+L1.GOOGLE       0.012124      0.007159     1.694   0.090
+L1.EURUSD      -0.020967      0.025700    -0.816   0.415
+L1.UST10Y      -0.013055      0.003296    -3.961   0.000
+Results for equation UST10Y
+const          -0.000106      0.000918    -0.115   0.908
+L1.GOOGLE      -0.179094      0.057409    -3.120   0.002
+L1.EURUSD       0.272183      0.206094     1.321   0.187
+L1.UST10Y       0.001932      0.026429     0.073   0.942
+Correlation matrix of residuals
+            GOOGLE    EURUSD    UST10Y
+GOOGLE    1.000000  0.013730  0.220933
+EURUSD    0.013730  1.000000 -0.016592
+UST10Y    0.220933 -0.016592  1.000000
+1</pre>
+<div class="cell">[33] Figure 7 — forecast of the log differences, 100 steps</div>
+<pre>diff_mod_var.plot_forecast(steps=100, alpha=0.05, plot_stderr=True)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[35] Figure 8 — back to levels: cumulate the forecast log differences</div>
+<pre>diff_data_val = diff_data.values[diff_mod_var.k_ar :]
+pred = diff_mod_var.forecast(y=diff_data_val, steps=100)
+
+us_bd = CustomBusinessDay(calendar=USFederalHolidayCalendar())
+idx = pd.date_range(&quot;2022-01-03&quot;, periods=100, freq=us_bd)
+df_forecast = pd.DataFrame(data=pred, index=idx, columns=[&quot;GOOGLE1d&quot;, &quot;EURUSD1d&quot;, &quot;UST10Y1d&quot;])
+
+last_log_goog = np.log(data_set[&quot;GOOGLE&quot;].iloc[-1])
+last_log_eur = np.log(data_set[&quot;EURUSD&quot;].iloc[-1])
+last_log_ust10 = np.log(data_set[&quot;UST10Y&quot;].iloc[-1])
+
+df_forecast[&quot;GOOGLE_log_level&quot;] = last_log_goog + df_forecast[&quot;GOOGLE1d&quot;].cumsum()
+df_forecast[&quot;EURUSD_log_level&quot;] = last_log_eur + df_forecast[&quot;EURUSD1d&quot;].cumsum()
+df_forecast[&quot;UST10Y_log_level&quot;] = last_log_ust10 + df_forecast[&quot;UST10Y1d&quot;].cumsum()
+
+df_forecast[&quot;GOOGLEForecast&quot;] = np.exp(df_forecast[&quot;GOOGLE_log_level&quot;])
+df_forecast[&quot;EURUSDForecast&quot;] = np.exp(df_forecast[&quot;EURUSD_log_level&quot;])
+df_forecast[&quot;UST10YForecast&quot;] = np.exp(df_forecast[&quot;UST10Y_log_level&quot;])
+
+for col in [&quot;GOOGLE&quot;, &quot;EURUSD&quot;, &quot;UST10Y&quot;]:
+    data_set[col].plot(figsize=(16, 5), legend=True)
+    df_forecast[col + &quot;Forecast&quot;].plot(legend=True)
+    plt.axvline(x=&quot;2022-01-03&quot;, color=&quot;b&quot;, alpha=0.5, linestyle=&quot;--&quot;)
+    plt.show()</pre>
+<pre class="out">[figure] [figure] [figure]</pre>
+<div class="cell">My check — stability, Granger causality, residual whiteness, what the level forecasts say</div>
+<pre>f = VAR(diff_data).fit(1, trend=&quot;c&quot;)
+print(&quot;stable&quot;, f.is_stable(), &quot;| largest eigenvalue modulus&quot;, np.round(1 / np.abs(f.roots).min(), 3))
+for c in [&quot;EURUSD&quot;, &quot;UST10Y&quot;]:
+    t = f.test_causality(&quot;GOOGLE&quot;, [c], kind=&quot;f&quot;); print(c, &quot;-&gt; GOOGLE  F&quot;, round(t.test_statistic, 3), &quot;p&quot;, round(t.pvalue, 4))
+for c in [&quot;GOOGLE&quot;, &quot;EURUSD&quot;]:
+    t = f.test_causality(&quot;UST10Y&quot;, [c], kind=&quot;f&quot;); print(c, &quot;-&gt; UST10Y  F&quot;, round(t.test_statistic, 3), &quot;p&quot;, round(t.pvalue, 4))
+t = f.test_causality(&quot;EURUSD&quot;, [&quot;UST10Y&quot;], kind=&quot;f&quot;); print(&quot;UST10Y -&gt; EURUSD  F&quot;, round(t.test_statistic, 3), &quot;p&quot;, round(t.pvalue, 4))
+print(&quot;Portmanteau whiteness test (10 lags) p&quot;, round(f.test_whiteness(nlags=10).pvalue, 4))
+fc = f.forecast(diff_data.values[-1:], 100)
+print(&quot;1-step forecast&quot;, fc[0].round(5), &quot;| step 100&quot;, fc[-1].round(5), &quot;| sample means&quot;, diff_data.mean().values.round(5))
+last = np.log(data_set[[&quot;GOOGLE&quot;, &quot;EURUSD&quot;, &quot;UST10Y&quot;]].iloc[-1].values); lev = np.exp(last + fc.cumsum(0)[-1])
+print(&quot;last levels&quot;, data_set[[&quot;GOOGLE&quot;, &quot;EURUSD&quot;, &quot;UST10Y&quot;]].iloc[-1].values.round(4), &quot;| 100-day forecast&quot;, lev.round(4))
+f9 = VAR(diff_data).fit(9, trend=&quot;c&quot;); print(&quot;AIC VAR(9)&quot;, round(f9.aic, 4), &quot;VAR(1)&quot;, round(f.aic, 4), &quot;| BIC&quot;, round(f9.bic, 4), round(f.bic, 4))</pre>
+<pre class="out">stable True | largest eigenvalue modulus 0.141
+EURUSD -&gt; GOOGLE  F 0.003 p 0.9546
+UST10Y -&gt; GOOGLE  F 8.446 p 0.0037
+GOOGLE -&gt; UST10Y  F 9.732 p 0.0018
+EURUSD -&gt; UST10Y  F 1.744 p 0.1867
+UST10Y -&gt; EURUSD  F 15.691 p 0.0001
+Portmanteau whiteness test (10 lags) p 0.0
+1-step forecast [0.002   0.00013 0.00156] | step 100 [ 9.1e-04  3.0e-05 -2.6e-04] | sample means [ 9.1e-04  3.0e-05 -2.6e-04]
+last levels [2920.05  1.136  1.515] | 100-day forecast [3201.7556  1.1398  1.4785]
+AIC VAR(9) -25.8757 VAR(1) -25.7957 | BIC -25.5774 -25.7532</pre>
+</details>
+
+<div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Cointegration and the Error Correction Model</h2>
+  <div class="kw">⏱ 60 min • 🔑 Spurious regression • Durbin–Watson • Cointegration • Long-run equilibrium • Engle–Granger two-step • Phillips–Ouliaris • Super-consistency • Error correction model (ECM) • Speed of adjustment λ</div>
+</div>
+
+<h3 id="l3-1">1. Spurious regression (Granger &amp; Newbold, 1974)</h3>
+<p>Regress one I(1) series on another <b>independent</b> I(1) series: y<sub>t</sub> = β<sub>0</sub> + β<sub>1</sub>x<sub>t</sub> + ε<sub>t</sub>. If ε<sub>t</sub> is I(1) (ε<sub>t</sub> = ε<sub>t−1</sub> + ν<sub>t</sub>), OLS breaks down: errors autocorrelated, variance grows with t, t-tests invalid.</p>
+<p>Symptoms: (a) "significant" β<sub>1</sub> although the true β<sub>1</sub> = 0, (b) significant t-test, (c) high R², (d) <b>very low Durbin–Watson</b>. Rule of thumb: <b>R² &gt; DW</b> ⟹ suspect.</p>
+<div class="formula"><span class="tag">🧮 Durbin–Watson</span>
+<div class="eq">DW = Σ(e<sub>t</sub> − e<sub>t−1</sub>)²/Σe<sub>t</sub>² ≈ 2(1 − ρ̂<sub>1</sub>) ∈ [0, 4]; &nbsp; ≈ 2: no autocorrelation</div>
+<div class="eq">DW &lt; d<sub>L</sub>: positive autocorrelation; d<sub>L</sub> ≤ DW ≤ d<sub>U</sub>: inconclusive; DW &gt; 4 − d<sub>L</sub>: negative</div></div>
+<div class="sticky blue"><b>My simulation:</b> 1000 pairs of <b>independent</b> random walks, n = 500. OLS "finds" a significant slope (|t| &gt; 1.96) in <b>90%</b> of them (should be 5%); median R² 0.19, median DW 0.03. Running the same regression on the <b>differences</b>: 5.6% — correct. Lesson: check stationarity before regressing.</div>
+<p>But two I(1) series don't always give I(1) errors. If the residual is <b>I(0)</b>, the series are <b>cointegrated</b>.</p>
+
+<h3 id="l3-2">2. Cointegration</h3>
+<div class="box def"><span class="tag">📌 Definition</span>x<sub>t</sub>, y<sub>t</sub> ~ I(1) are cointegrated if some linear combination y<sub>t</sub> − β<sub>0</sub> − β<sub>1</sub>x<sub>t</sub> is I(0). They share a common stochastic trend; deviations from the <b>long-run equilibrium</b> are temporary (<b>mean reversion</b>). Examples: long vs short interest rates (term spread), spot vs futures, the same stock on two exchanges, PPP, related currencies.</div>
+<div class="figrow">
+<figure class="fig"><img src="img/m6/l3_aud_nzd.jpg" alt="AUD NZD"><figcaption>Lesson Figure 1 — AUDUSD (green) and NZDUSD (red) move together.</figcaption></figure>
+<figure class="fig"><img src="img/m6/l3_spread.jpg" alt="spread"><figcaption>Lesson Figure 2 — AUDUSD − NZDUSD: wanders in a band 0.005–0.09.</figcaption></figure>
+</div>
+
+<h3 id="l3-3">3. Testing: Engle–Granger two-step / Phillips–Ouliaris</h3>
+<ol type="a">
+<li>Check both series are I(1) (ADF on levels: can't reject; on differences: reject).</li>
+<li>OLS y<sub>t</sub> = β<sub>0</sub> + β<sub>1</sub>x<sub>t</sub> + u<sub>t</sub> (β<sub>1</sub> = cointegrating coefficient, u<sub>t</sub> = equilibrium error).</li>
+<li>Unit-root test on û<sub>t</sub> with <b>special critical values</b> (β is estimated, which makes û look more stationary): Engle–Granger (ADF-based) or Phillips–Ouliaris (Phillips–Perron-based, Z<sub>α</sub>, Z<sub>t</sub>). H₀: û has a unit root = <b>no cointegration</b>.</li>
+</ol>
+<p>If cointegrated, OLS β̂<sub>1</sub> is <b>super-consistent</b>: it converges at rate T (instead of the usual √T), so the levels regression is meaningful.</p>
+<table>
+<tr><th>Step / test</th><th>AUDUSD</th><th>NZDUSD</th></tr>
+<tr><td>ADF level (no constant)</td><td>−0.37 (p 0.55)</td><td>−0.17 (p 0.62)</td></tr>
+<tr><td>ADF first difference</td><td>−38.6 (p 0.000)</td><td>−38.9 (p 0.000)</td></tr>
+</table>
+<table>
+<tr><th>Cointegration test (constant)</th><th>Statistic</th><th>p-value</th></tr>
+<tr><td>Phillips–Ouliaris Z<sub>α</sub> (lab)</td><td>−28.88</td><td><b>0.008</b></td></tr>
+<tr><td>Phillips–Ouliaris Z<sub>t</sub> (my check)</td><td>−3.96</td><td>0.008</td></tr>
+<tr><td>Engle–Granger (my check)</td><td>−4.03</td><td>0.007</td></tr>
+<tr><td>PO Z<sub>α</sub> with NZD on AUD (reversed)</td><td>−31.86</td><td>0.004</td></tr>
+</table>
+<p>Cointegrated. My OLS: AUD = −0.023 + <b>1.10</b>·NZD (R² 0.87, DW 0.04 — fine here because the residual is stationary, just persistent).</p>
+
+<h3 id="l3-4">4. Error correction model (ECM)</h3>
+<div class="formula"><span class="tag">🧮 From an ARDL(1,1) to the ECM</span>
+<div class="eq">y<sub>t</sub> = θ<sub>0</sub> + θ<sub>1</sub>x<sub>t</sub> + θ<sub>2</sub>x<sub>t−1</sub> + φy<sub>t−1</sub> + u<sub>t</sub></div>
+<div class="eq">subtract y<sub>t−1</sub>, add and subtract θ<sub>1</sub>x<sub>t−1</sub> and (1−φ)β<sub>0</sub>:</div>
+<div class="eq"><b>Δy<sub>t</sub> = α<sub>0</sub> + α<sub>1</sub>Δx<sub>t</sub> + λ[y<sub>t−1</sub> − β<sub>0</sub> − β<sub>1</sub>x<sub>t−1</sub>] + u<sub>t</sub> = α<sub>0</sub> + α<sub>1</sub>Δx<sub>t</sub> + λε<sub>t−1</sub> + u<sub>t</sub></b></div>
+<div class="eq">α<sub>0</sub> = θ<sub>0</sub> − (1−φ)β<sub>0</sub>, &nbsp; α<sub>1</sub> = θ<sub>1</sub>, &nbsp; λ = −(1 − φ), &nbsp; β<sub>1</sub> = (θ<sub>1</sub> + θ<sub>2</sub>)/(1 − φ)</div></div>
+<ul>
+<li>α<sub>1</sub>Δx<sub>t</sub> = <b>short-run</b> effect; λε<sub>t−1</sub> = <b>error-correction</b> (long-run) term.</li>
+<li>All terms are I(0) (Δ's of I(1) series and the stationary ε) ⟹ no spurious regression.</li>
+<li>If y was above equilibrium yesterday (ε<sub>t−1</sub> &gt; 0) and λ &lt; 0, then Δy<sub>t</sub> is pushed down — back toward equilibrium. Need <b>−1 &lt; λ &lt; 0</b>; |λ| = speed of adjustment; half-life of a deviation = ln 0.5 / ln(1 + λ). (Some texts write +λ with the minus sign pulled out.)</li>
+</ul>
+<svg class="dg" viewBox="0 0 860 210" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="m61" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1a4b8c"/></marker></defs>
+  <text x="430" y="20" text-anchor="middle" font-size="16" fill="#1a4b8c" font-weight="700">My diagram — which model for which data?</text>
+  <g font-size="12.5" text-anchor="middle">
+  <rect x="330" y="35" width="200" height="40" rx="8" fill="#e3f0fb" stroke="#1976d2"/><text x="430" y="60" font-weight="700">Unit-root tests (L1)</text>
+  <rect x="20" y="115" width="190" height="55" rx="8" fill="#e9f6ea" stroke="#2e7d32"/><text x="115" y="138" font-weight="700">all I(0)</text><text x="115" y="156">OLS / VAR in levels</text>
+  <rect x="230" y="115" width="190" height="55" rx="8" fill="#fff8dc" stroke="#e8a317"/><text x="325" y="138" font-weight="700">I(1), not cointegrated</text><text x="325" y="156">difference ⟹ VAR on Δ (L2)</text>
+  <rect x="440" y="115" width="190" height="55" rx="8" fill="#fde7ee" stroke="#c2185b"/><text x="535" y="138" font-weight="700">2 series, cointegrated</text><text x="535" y="156">Engle–Granger ⟹ ECM (L3)</text>
+  <rect x="650" y="115" width="190" height="55" rx="8" fill="#f2e8f9" stroke="#7b1fa2"/><text x="745" y="138" font-weight="700">≥ 3 series, I(1)</text><text x="745" y="156">Johansen ⟹ VECM (L4)</text>
+  <line x1="400" y1="75" x2="130" y2="112" stroke="#1a4b8c" stroke-width="2" marker-end="url(#m61)"/>
+  <line x1="420" y1="75" x2="330" y2="112" stroke="#1a4b8c" stroke-width="2" marker-end="url(#m61)"/>
+  <line x1="440" y1="75" x2="530" y2="112" stroke="#1a4b8c" stroke-width="2" marker-end="url(#m61)"/>
+  <line x1="460" y1="75" x2="740" y2="112" stroke="#1a4b8c" stroke-width="2" marker-end="url(#m61)"/>
+  <text x="430" y="198" fill="#555">mixed I(0) and I(1): difference the I(1) one (or use an ARDL / bounds approach)</text>
+  </g>
+</svg>
+
+<h3 id="l3-5">5. ECM: AUDUSD on NZDUSD</h3>
+<div class="formula"><div class="eq">ΔAUD<sub>t</sub> = 0.0001 − <b>0.0157</b>·AUD<sub>t−1</sub> + 0.0165·NZD<sub>t−1</sub> + <b>0.8275</b>·ΔNZD<sub>t</sub> + u<sub>t</sub> &nbsp;(UECM(1,1), t = 0.1, −3.47, 3.09, 53.6)</div>
+<div class="eq">λ = −0.0157 ⟹ long-run β<sub>1</sub> = 0.0165/0.0157 = 1.05; &nbsp; half-life ≈ 44 trading days</div></div>
+<ul>
+<li>Short run: a 1-cent move in NZDUSD comes with a 0.83-cent move in AUDUSD the same day.</li>
+<li>Long run: AUDUSD 1 cent above equilibrium ⟹ ≈ 0.016 cents of correction per day.</li>
+<li>Residual check (my OLS version of the same ECM): residual SD 0.0025, <b>DW 2.01</b>, Ljung–Box(10) p = 0.69 ⟹ white noise. Good model.</li>
+</ul>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>The "DW = 0.00003, residuals still serially correlated" conclusion is a software artefact.</b> <code>UECM(...).fit().resid</code> here returns values with mean 0.733 and SD 0.039 — i.e. the <b>AUDUSD level</b>, not the ECM residual (the summary's "S.D. of innovations 0.734" has the same problem). Re-estimating the identical ECM by OLS gives the same coefficients and <b>DW = 2.01</b>.</li>
+<li><b>Super-consistent</b> doesn't mean "converges to the true value" (that's plain consistency) — it means converging <b>faster</b> (rate T rather than √T).</li>
+<li>Title "Error <b>Correlation</b> Model" → Error <b>Correction</b>.</li>
+<li>Figure 2's axis says "NZDUSD − AUDUSD" but plots AUDUSD − NZDUSD.</li>
+<li>Engle–Granger in two steps uses ADF on the residual with EG critical values; Phillips–Ouliaris is a related residual test — the lab runs PO, not EG itself.</li>
+<li>Results can depend on which variable is the dependent one in step 2 (here both directions agree).</li>
+</ul></div>
+
+<details class="code" id="code-l3"><summary>💻 Lesson 3 — full lab code &amp; outputs (+ EG/PO checks, OLS ECM, spurious-regression simulation)</summary>
+<div class="cell">[4]–[5] Libraries and data (AUDUSD, NZDUSD, USDCAD; rows 64+ → 1 Apr 2016 – 31 Dec 2021, 1498 days)</div>
+<pre>import matplotlib.pyplot as plt
+import pandas as pd
+from arch.unitroot import ADF
+from arch.unitroot.cointegration import phillips_ouliaris
+from statsmodels.stats.stattools import durbin_watson
+from statsmodels.tsa.ardl import UECM
+
+plt.rcParams[&quot;figure.figsize&quot;] = (16, 9) # Figure size and width
+
+forex = pd.read_csv(&quot;M6. forex_1.csv&quot;)
+forex[&quot;Date2&quot;] = pd.to_datetime(forex[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+forex = forex.loc[:, [&quot;Date2&quot;, &quot;AUDUSD&quot;, &quot;NZDUSD&quot;, &quot;USDCAD&quot;]].set_index(&quot;Date2&quot;)[64:]</pre>
+<div class="cell">[12] Figure 1 — AUDUSD and NZDUSD</div>
+<pre>plt.plot(forex.AUDUSD, linewidth=1, c=&quot;g&quot;, label=&quot;AUDUSD&quot;)
+plt.plot(forex.NZDUSD, linewidth=1, c=&quot;r&quot;, label=&quot;NZDUSD&quot;)
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;NZDUSD &amp; AUDUSD Forex Rates&quot;)
+plt.legend()
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[15] Figure 2 — the spread AUDUSD − NZDUSD</div>
+<pre>plt.plot(forex.AUDUSD - forex.NZDUSD)
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;NZDUSD - AUDUSD&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[21] Figure 3 — ADF (no constant, BIC) on the levels</div>
+<pre>AUDUSD_adf = ADF(forex.AUDUSD, trend=&quot;n&quot;, method=&quot;bic&quot;)
+print(&quot;AUDUSD Augmented Dickey-Fuller Unit Root Test\n&quot;, AUDUSD_adf.regression.summary())
+print(&quot;\nTest statistics and critical values: \n&quot;, AUDUSD_adf)
+
+print(&quot;\n&quot;, &quot;# &quot; * 39, &quot;\n&quot;)
+NZDUSD_adf = ADF(forex.NZDUSD, trend=&quot;n&quot;, method=&quot;bic&quot;)
+print(&quot;NZDUSD Augmented Dickey-Fuller Unit Root Test\n&quot;, NZDUSD_adf.regression.summary())
+print(&quot;\nTest statistics and critical values: \n&quot;, NZDUSD_adf)</pre>
+<pre class="out">AUDUSD: Level.L1 coef -5.522e-05 (t -0.373), DW 1.996
+Augmented Dickey-Fuller Results   Test Statistic -0.373   P-value 0.547   Lags 0
+Critical Values: -2.57 (1%), -1.94 (5%), -1.62 (10%)
+Null Hypothesis: The process contains a unit root.
+
+NZDUSD: Level.L1 coef -2.676e-05 (t -0.173), DW 2.011
+Augmented Dickey-Fuller Results   Test Statistic -0.173   P-value 0.624   Lags 0
+Critical Values: -2.57 (1%), -1.94 (5%), -1.62 (10%)</pre>
+<div class="cell">[24] Figure 4 — ADF on the first differences</div>
+<pre>AUDUSD_d_adf = ADF(forex.AUDUSD.diff().dropna(), trend=&quot;n&quot;, method=&quot;bic&quot;)
+print(&quot;First Difference of AUDUSD Augmented Dickey-Fuller Unit Root Test\n&quot;, AUDUSD_d_adf.regression.summary())
+print(&quot;\nTest statistics and critical values: \n&quot;, AUDUSD_d_adf)
+
+print(&quot;\n&quot;, &quot;# &quot; * 39, &quot;\n&quot;)
+NZDUSD_d_adf = ADF(forex.NZDUSD.diff().dropna(), trend=&quot;n&quot;, method=&quot;bic&quot;)
+print(&quot;First Difference of NZDUSD Augmented Dickey-Fuller Unit Root Test\n&quot;, NZDUSD_d_adf.regression.summary())
+print(&quot;\nTest statistics and critical values: \n&quot;, NZDUSD_d_adf)</pre>
+<pre class="out">ΔAUDUSD: Level.L1 -0.9981 (se 0.026)   ADF -38.592   P-value 0.000   Lags 0
+ΔNZDUSD: Level.L1 -1.0056 (se 0.026)   ADF -38.886   P-value 0.000   Lags 0</pre>
+<div class="cell">[27] Figure 5 — Phillips–Ouliaris residual-based cointegration test</div>
+<pre>print(
+    phillips_ouliaris(
+        forex.AUDUSD, forex.NZDUSD, trend=&quot;c&quot;, test_type=&quot;Za&quot;, kernel=&quot;bartlett&quot;
+    )
+)</pre>
+<pre class="out">Phillips-Ouliaris Za Cointegration Test
+Statistic: -28.879606159222842
+P-value: 0.008370870568044947
+Null: No Cointegration, Alternative: Cointegration
+Kernel: Bartlett   Bandwidth: 6.4927   Trend: c   Distribution Order: 3</pre>
+<div class="cell">[34] Figure 6 — error correction model AUDUSD on NZDUSD (UECM, 1 lag each, constant)</div>
+<pre>ecm_model = UECM(
+    endog=pd.DataFrame(forex.AUDUSD),
+    lags=1,
+    exog=pd.DataFrame(forex.NZDUSD),
+    order=1,
+    trend=&quot;c&quot;,
+).fit()
+print(ecm_model.summary())</pre>
+<pre class="out">UECM Model Results   Dep. Variable: D.AUDUSD   No. Observations: 1498   Model: UECM(1, 1)
+Method: Conditional MLE   Log Likelihood 6872.820   S.D. of innovations 0.734
+AIC -13735.640   BIC -13709.084   HQIC -13725.746
+                  coef    std err          z      P&gt;|z|      [0.025      0.975]
+const           0.0001      0.001      0.099      0.921      -0.002       0.003
+AUDUSD.L1      -0.0157      0.005     -3.469      0.001      -0.025      -0.007
+NZDUSD.L1       0.0165      0.005      3.093      0.002       0.006       0.027
+D.NZDUSD.L0     0.8275      0.015     53.588      0.000       0.797       0.858</pre>
+<div class="cell">[37] Figure 7 — Durbin–Watson on the &quot;residuals&quot;</div>
+<pre>residuals = ecm_model.resid
+dw_stat = durbin_watson(residuals)
+print(f&quot;Durbin-Watson statistic: {dw_stat:.5f}&quot;)</pre>
+<pre class="out">Durbin-Watson statistic: 0.00003</pre>
+<div class="cell">My check 1 — Engle–Granger, Phillips–Ouliaris both ways, and the ECM by plain OLS</div>
+<pre>import numpy as np, statsmodels.api as sm
+from arch.unitroot.cointegration import engle_granger
+from statsmodels.stats.diagnostic import acorr_ljungbox
+f = forex
+ols = sm.OLS(f.AUDUSD, sm.add_constant(f.NZDUSD)).fit()
+print(&quot;OLS AUD ~ NZD&quot;, ols.params.round(4).to_dict(), &quot;R2&quot;, round(ols.rsquared, 3), &quot;DW&quot;, round(durbin_watson(ols.resid), 4))
+eg = engle_granger(f.AUDUSD, f.NZDUSD, trend=&quot;c&quot;); print(&quot;Engle-Granger stat&quot;, round(eg.stat, 3), &quot;p&quot;, round(eg.pvalue, 4))
+for tt in [&quot;Za&quot;, &quot;Zt&quot;]:
+    po = phillips_ouliaris(f.AUDUSD, f.NZDUSD, trend=&quot;c&quot;, test_type=tt, kernel=&quot;bartlett&quot;); print(&quot;PO&quot;, tt, round(po.stat, 3), &quot;p&quot;, round(po.pvalue, 4))
+po2 = phillips_ouliaris(f.NZDUSD, f.AUDUSD, trend=&quot;c&quot;, test_type=&quot;Za&quot;, kernel=&quot;bartlett&quot;); print(&quot;PO Za, NZD on AUD&quot;, round(po2.stat, 3), &quot;p&quot;, round(po2.pvalue, 4))
+r = ecm_model.resid
+print(&quot;UECM .resid: mean&quot;, round(float(np.mean(r)), 6), &quot;sd&quot;, round(float(np.std(r)), 6), &quot;first values&quot;, np.round(np.asarray(r)[:3], 5))
+d = f.diff()
+X = pd.DataFrame({&quot;const&quot;: 1.0, &quot;AUD_L1&quot;: f.AUDUSD.shift(1), &quot;NZD_L1&quot;: f.NZDUSD.shift(1), &quot;dNZD&quot;: d.NZDUSD}).dropna()
+e = sm.OLS(d.AUDUSD.loc[X.index], X).fit()
+print(&quot;ECM by OLS&quot;, e.params.round(4).to_dict(), &quot;| resid sd&quot;, round(e.resid.std(), 6), &quot;| DW&quot;, round(durbin_watson(e.resid), 4),
+      &quot;| Ljung-Box(10) p&quot;, round(acorr_ljungbox(e.resid, lags=[10]).lb_pvalue.values[0], 4))
+lam = e.params[&quot;AUD_L1&quot;]
+print(&quot;long-run β1 = −NZD_L1/λ =&quot;, round(-e.params[&quot;NZD_L1&quot;] / lam, 4), &quot;| half-life of a deviation&quot;, round(np.log(.5) / np.log(1 + lam), 1), &quot;days&quot;)
+print(&quot;ADF on the simple spread AUD − NZD (constant):&quot;, round(ADF(f.AUDUSD - f.NZDUSD, trend=&quot;c&quot;).stat, 3), &quot;p&quot;, round(ADF(f.AUDUSD - f.NZDUSD, trend=&quot;c&quot;).pvalue, 4))</pre>
+<pre class="out">OLS AUD ~ NZD {&#x27;const&#x27;: -0.0233, &#x27;NZDUSD&#x27;: 1.1005} R2 0.871 DW 0.0373
+Engle-Granger stat -4.031 p 0.0066
+PO Za -28.88 p 0.0084
+PO Zt -3.964 p 0.0082
+PO Za, NZD on AUD -31.856 p 0.0044
+UECM .resid: mean 0.733137 sd 0.039258 first values [0.76932 0.76739 0.75626]
+ECM by OLS {&#x27;const&#x27;: 0.0001, &#x27;AUD_L1&#x27;: -0.0157, &#x27;NZD_L1&#x27;: 0.0165, &#x27;dNZD&#x27;: 0.8275} | resid sd 0.002455 | DW 2.0122 | Ljung-Box(10) p 0.6913
+long-run β1 = −NZD_L1/λ = 1.0524 | half-life of a deviation 43.8 days
+ADF on the simple spread AUD − NZD (constant): -3.745 p 0.0035</pre>
+<div class="cell">My check 2 — spurious regression by simulation</div>
+<pre>rng = np.random.default_rng(610); rej = 0; R2 = []; DW = []
+for _ in range(1000):
+    x = np.cumsum(rng.normal(size=500)); y = np.cumsum(rng.normal(size=500))      # two INDEPENDENT random walks
+    r = sm.OLS(y, sm.add_constant(x)).fit(); rej += abs(r.tvalues[1]) &gt; 1.96; R2.append(r.rsquared); DW.append(durbin_watson(r.resid))
+print(&quot;independent random walks, n = 500, 1000 trials: share |t| &gt; 1.96 =&quot;, rej / 1000, &quot;| median R2&quot;, round(np.median(R2), 3), &quot;| median DW&quot;, round(np.median(DW), 3))
+rej2 = 0
+for _ in range(1000):
+    x = np.diff(np.cumsum(rng.normal(size=501))); y = np.diff(np.cumsum(rng.normal(size=501)))
+    r = sm.OLS(y, sm.add_constant(x)).fit(); rej2 += abs(r.tvalues[1]) &gt; 1.96
+print(&quot;same thing on the differences: share |t| &gt; 1.96 =&quot;, rej2 / 1000)</pre>
+<pre class="out">independent random walks, n = 500, 1000 trials: share |t| &gt; 1.96 = 0.899 | median R2 0.188 | median DW 0.031
+same thing on the differences: share |t| &gt; 1.96 = 0.056</pre>
+</details>
+
+<div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — Vector Error Correction Model and the Johansen Test</h2>
+  <div class="kw">⏱ 60 min • 🔑 Cointegrating vector β • VECM • Π = αβ′ • Rank • Adjustment (loading) coefficients α • Johansen trace test • Maximum-eigenvalue test</div>
+</div>
+
+<h3 id="l4-1">1. VECM</h3>
+<p>Three I(1) series x, y, z are cointegrated if β<sub>1</sub>x<sub>t</sub> + β<sub>2</sub>y<sub>t</sub> + β<sub>3</sub>z<sub>t</sub> = β′W<sub>t</sub> is I(0).</p>
+<div class="formula"><span class="tag">🧮 From VAR to VECM</span>
+<div class="eq">VAR(p): X<sub>t</sub> = C + Φ<sub>1</sub>X<sub>t−1</sub> + … + Φ<sub>p</sub>X<sub>t−p</sub> + ε<sub>t</sub></div>
+<div class="eq"><b>ΔX<sub>t</sub> = C + ΠX<sub>t−1</sub> + Σ<sub>i=1..p−1</sub> Γ<sub>i</sub>ΔX<sub>t−i</sub> + ε<sub>t</sub></b></div>
+<div class="eq">Π = Φ<sub>1</sub> + … + Φ<sub>p</sub> − I, &nbsp; Γ<sub>i</sub> = −(Φ<sub>i+1</sub> + … + Φ<sub>p</sub>) &nbsp; (a VAR(p) in levels ⟹ <b>p − 1</b> lagged differences)</div></div>
+<p>ΠX<sub>t−1</sub> = error-correction (long-run) part; ΓΔX = short-run dynamics. Since ΔX<sub>t</sub> is I(0), ΠX<sub>t−1</sub> must be I(0) too.</p>
+
+<h3 id="l4-2">2. The rank of Π (K series)</h3>
+<table>
+<tr><th>rank(Π)</th><th>Meaning</th><th>Model</th></tr>
+<tr><td>0 (Π = 0)</td><td>no cointegration; K unit roots</td><td>VAR in differences</td></tr>
+<tr><td>K (full)</td><td>all series stationary — no unit roots</td><td>VAR in levels</td></tr>
+<tr><td>0 &lt; m &lt; K</td><td><b>m cointegrating relations</b>, K − m common stochastic trends</td><td>VECM with Π = αβ′</td></tr>
+</table>
+<ul>
+<li>β (K×m): columns = <b>cointegrating vectors</b> (each β′X<sub>t</sub> stationary).</li>
+<li>α (K×m): <b>adjustment / loading coefficients</b> — how fast each variable reacts to last period's disequilibrium. rank(Π) = rank(α) = rank(β) = m.</li>
+<li>αβ′ is not unique (αG·G<sup>−1</sup>β′) ⟹ normalise, e.g. first element of β = 1.</li>
+</ul>
+
+<h3 id="l4-3">3. Johansen tests (likelihood-ratio, sequential)</h3>
+<figure class="fig"><img src="img/m6/l4_johansen_tests.jpg" alt="Johansen tests"><figcaption>Lesson Figure 1 — both tests start at H₀: r = 0 and step up until H₀ can't be rejected. Trace: H₁: r &gt; r₀. Max-eigenvalue: H₁: r = r₀ + 1.</figcaption></figure>
+<div class="formula"><div class="eq">Trace: LR(r₀) = −T Σ<sub>i=r₀+1..K</sub> ln(1 − λ̂<sub>i</sub>); &nbsp; Max-eig: LR(r₀, r₀+1) = −T ln(1 − λ̂<sub>r₀+1</sub>)</div>
+<div class="eq">λ̂<sub>i</sub> = ordered eigenvalues from the reduced-rank regression (squared canonical correlations between ΔX<sub>t</sub> and X<sub>t−1</sub>)</div></div>
+
+<h3 id="l4-4">4. Application — AUDUSD, NZDUSD, CADUSD (= 1/USDCAD)</h3>
+<p><i>The lab notebook had never been run (the <code>arch</code> package was missing and the file path was "../M6. forex_1.csv"); the results below are from my run with those two things fixed.</i></p>
+<div class="figrow">
+<figure class="fig"><img src="img/m6/l4_three_fx.jpg" alt="three fx"><figcaption>Lesson Figure 2 — the three rates (blue = CADUSD).</figcaption></figure>
+<figure class="fig"><img src="img/m6/l4_equilibrium_dev.jpg" alt="deviation"><figcaption>Lesson Figure 6 — the equilibrium deviation S: mean-reverting in ±0.04.</figcaption></figure>
+</div>
+<ul>
+<li>CADUSD: ADF level 0.02 (p 0.69), difference −38.3 ⟹ I(1).</li>
+<li>Lag selection for the levels VAR (max 7): AIC, BIC, FPE, HQIC all pick <b>1</b>.</li>
+</ul>
+<table>
+<tr><th>H₀</th><th>Trace stat</th><th>95% cv</th><th>Max-eig stat (my check)</th><th>95% cv</th></tr>
+<tr><td>r = 0</td><td><b>32.89</b></td><td>29.80 → reject</td><td>18.15</td><td>21.13 → can't reject</td></tr>
+<tr><td>r ≤ 1</td><td>14.74</td><td>15.49 → can't reject</td><td>10.14</td><td>14.26</td></tr>
+<tr><td>r ≤ 2</td><td>4.60</td><td>3.84</td><td>4.60</td><td>3.84</td></tr>
+</table>
+<p>Eigenvalues 0.0121, 0.0068, 0.0031. Trace ⟹ rank 1. VECM (k_ar_diff = 1, constant in the cointegrating relation):</p>
+<div class="formula"><div class="eq">S<sub>t</sub> = 0.1539 + 1·AUDUSD − <b>1.1497</b>·NZDUSD − 0.1245·CADUSD &nbsp; (β<sub>NZD</sub> z = −8.78; β<sub>CAD</sub> z = −0.69, p 0.49)</div>
+<div class="eq">loadings α: AUDUSD 0.0021 (p 0.79), <b>NZDUSD 0.0198 (p 0.009)</b>, CADUSD 0.0089 (p 0.17)</div>
+<div class="eq">ADF on S: −4.198 (p 0.000) ⟹ stationary; half-life ≈ 32 days</div></div>
+<div class="sticky blue"><b>My reading.</b> (1) CADUSD's coefficient is insignificant — the relation is essentially the <b>AUD–NZD</b> one from Lesson 3 (1.15 vs 1.05–1.10 there). (2) It's <b>NZD</b> that does the correcting here (α significant, positive: when AUD is "too high" relative to NZD, NZD rises), while AUD's α ≈ 0 — the single-equation ECM in Lesson 3 put all the adjustment on AUD because it only allowed AUD to adjust. (3) The evidence is <b>fragile</b>: max-eigenvalue test says rank 0; with the lag choice actually implied by the VAR(1) (k_ar_diff = 0) the trace test rejects r ≤ 2 too (30.2, 15.6, 4.2 vs 29.8, 15.5, 3.8) — all borderline.</div>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>Lag mismatch:</b> all criteria choose a VAR(1) in <b>levels</b>, which corresponds to <b>k_ar_diff = 0</b> in the VECM (p − 1 lagged differences). The lab uses k_ar_diff = 1.</li>
+<li><code>coint_johansen(det_order=0)</code> (unrestricted constant) and <code>VECM(deterministic="ci")</code> (constant inside the cointegration relation) are slightly different deterministic set-ups — keep them consistent.</li>
+<li>The lesson reports only the trace test; the maximum-eigenvalue test disagrees (rank 0). Report both, as the lesson itself advises.</li>
+<li>Full rank "the diagonal elements are all non-zero" — full rank means Π is invertible (non-zero determinant), not non-zero diagonals.</li>
+<li>β (and α) are <b>K×m</b> matrices — one column per cointegrating relation.</li>
+<li>ADF on S with standard critical values is optimistic (β was estimated) — fine here because −4.2 is far below.</li>
+<li>Typos: "Vector error <b>correlation</b> models"; "x<sub>t</sub>, y<sub>t</sub> and <b>x</b><sub>t</sub>" → z<sub>t</sub>; "R has the function" (the lab uses Python/statsmodels).</li>
+</ul></div>
+
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — full lab code &amp; outputs (my run, + max-eigen test and lag sensitivity)</summary>
+<div class="cell">[4]–[5] Libraries and data  (the saved notebook was never run: &#x27;arch&#x27; was missing and the path was &quot;../M6. forex_1.csv&quot; — outputs below are from my run in the lab VM)</div>
+<pre>import matplotlib.pyplot as plt
+import pandas as pd
+from arch.unitroot import ADF
+from statsmodels.tsa.api import VAR
+from statsmodels.tsa.vector_ar.vecm import VECM, coint_johansen
+
+plt.rcParams[&quot;figure.figsize&quot;] = (16, 9) # Figure size and width
+
+forex = pd.read_csv(&quot;M6. forex_1.csv&quot;)     # notebook: &quot;../M6. forex_1.csv&quot;
+forex[&quot;Date2&quot;] = pd.to_datetime(forex[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+forex = forex.loc[:, [&quot;Date2&quot;, &quot;AUDUSD&quot;, &quot;NZDUSD&quot;, &quot;USDCAD&quot;]].set_index(&quot;Date2&quot;)[64:]</pre>
+<div class="cell">[17] Figure 2 — AUDUSD, NZDUSD and CADUSD = 1/USDCAD</div>
+<pre>plt.plot(forex.AUDUSD, linewidth=1, c=&quot;g&quot;, label=&quot;AUDUSD&quot;)
+plt.plot(forex.NZDUSD, linewidth=1, c=&quot;r&quot;, label=&quot;NZDUSD&quot;)
+plt.plot(1 / forex.USDCAD, linewidth=1, c=&quot;b&quot;, label=&quot;USDCAD&quot;) # 1/USDCAD=CADUSD
+plt.xlabel(&quot;Time&quot;)
+plt.ylabel(&quot;NZDUSD &amp; AUDUSD &amp; USDCAD Forex Rates&quot;)
+plt.legend()
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[20] Figure 3 — ADF on CADUSD and its first difference</div>
+<pre>CADUSD_adf = ADF(1 / forex.USDCAD, trend=&quot;n&quot;, method=&quot;bic&quot;)
+print(&quot;CADUSD Augmented Dickey-Fuller Unit Root Test\n&quot;, CADUSD_adf.regression.summary())
+print(&quot;\nTest statistics and critical values: \n&quot;, CADUSD_adf)
+
+print(&quot;\n&quot;, &quot;# &quot; * 39, &quot;\n&quot;)
+CADUSD_d_adf = ADF((1 / forex.USDCAD).diff().dropna(), trend=&quot;n&quot;, method=&quot;bic&quot;)
+print(&quot;First Difference of CADUSD Augmented Dickey-Fuller Unit Root Test\n&quot;, CADUSD_d_adf.regression.summary())
+print(&quot;\nTest statistics and critical values: \n&quot;, CADUSD_d_adf)</pre>
+<pre class="out">CADUSD: Level.L1 2.691e-06 (t 0.023), DW 1.980   ADF 0.023   P-value 0.692   Lags 0
+Critical Values: -2.57 (1%), -1.94 (5%), -1.62 (10%)
+ΔCADUSD: Level.L1 -0.9905 (se 0.026)   ADF -38.301   P-value 0.000   Lags 0</pre>
+<div class="cell">[23] Figure 4 — lag selection for the VAR in levels</div>
+<pre>vecm_data = pd.concat(
+    [forex.AUDUSD, forex.NZDUSD, 1 / forex.USDCAD.rename(&quot;CADUSD&quot;)], axis=1
+)
+model = VAR(vecm_data)
+x = model.select_order(maxlags=7, trend=&quot;c&quot;)
+x.summary()</pre>
+<pre class="out">      AIC         BIC         FPE         HQIC
+0      -23.49      -23.48   6.278e-11      -23.49
+1     -34.83*     -34.79*  7.474e-16*     -34.81*
+2      -34.83      -34.75   7.490e-16      -34.80
+3      -34.83      -34.72   7.491e-16      -34.79
+4      -34.82      -34.68   7.538e-16      -34.77
+5      -34.81      -34.64   7.591e-16      -34.75
+6      -34.81      -34.60   7.644e-16      -34.73
+7      -34.80      -34.56   7.704e-16      -34.71
+{&#x27;aic&#x27;: 1, &#x27;bic&#x27;: 1, &#x27;hqic&#x27;: 1, &#x27;fpe&#x27;: 1}</pre>
+<div class="cell">[26] Figure 5 — Johansen trace test (constant, 1 lagged difference)</div>
+<pre>jtest = coint_johansen(vecm_data, det_order=0, k_ar_diff=1)
+print(f&quot;Eigenvalues of VECM coefficient matrix : {jtest.eig}\n&quot;)
+pd.DataFrame(
+    {
+        &quot;Test statistic&quot;: jtest.trace_stat,
+        &quot;Critical values (90%)&quot;: jtest.trace_stat_crit_vals[:, 0],
+        &quot;Critical values (95%)&quot;: jtest.trace_stat_crit_vals[:, 1],
+        &quot;Critical values (99%)&quot;: jtest.trace_stat_crit_vals[:, 2],
+    },
+    index=[&quot;rank=0&quot;, &quot;rank&lt;=1&quot;, &quot;rank&lt;=2&quot;],
+)</pre>
+<pre class="out">Eigenvalues of VECM coefficient matrix : [0.01205939 0.00675233 0.00307245]
+         Test statistic  Critical values (90%)  Critical values (95%)  Critical values (99%)
+rank=0          32.8897                27.0669                29.7961                35.4628
+rank&lt;=1         14.7392                13.4294                15.4943                19.9349
+rank&lt;=2          4.6035                 2.7055                 3.8415                 6.6349</pre>
+<div class="cell">[27] VECM with one cointegrating relation (constant inside it)</div>
+<pre>vecm_model = VECM(endog=vecm_data, k_ar_diff=1, deterministic=&quot;ci&quot;).fit()
+print(vecm_model.summary())</pre>
+<pre class="out">Short-run (lagged-difference) coefficients:
+  ΔAUDUSD:  L1.AUDUSD 0.0084 (p 0.861)  L1.NZDUSD -0.0666 (p 0.140)  L1.CADUSD 0.0878 (p 0.029)
+  ΔNZDUSD:  L1.AUDUSD 0.0317 (p 0.501)  L1.NZDUSD -0.0647 (p 0.143)  L1.CADUSD 0.0779 (p 0.047)
+  ΔCADUSD:  L1.AUDUSD 0.0405 (p 0.313)  L1.NZDUSD -0.0203 (p 0.589)  L1.CADUSD -0.0088 (p 0.793)
+Loading coefficients (alpha):  ec1 → AUDUSD 0.0021 (z 0.27, p 0.787) | NZDUSD 0.0198 (z 2.60, p 0.009) | CADUSD 0.0089 (z 1.37, p 0.172)
+Cointegration relations for loading-coefficients-column 1:
+  beta.1 1.0000 (normalised) | beta.2 -1.1497 (se 0.131, z -8.78) | beta.3 -0.1245 (se 0.180, z -0.69, p 0.490) | const 0.1539 (se 0.104, p 0.137)</pre>
+<div class="cell">[30] Figure 6 — the equilibrium deviation S = β&#x27;X + const</div>
+<pre>S = (
+    vecm_model.const_coint[0][0]
+    + vecm_model.beta[0][0] * vecm_data.AUDUSD
+    + vecm_model.beta[1][0] * vecm_data.NZDUSD
+    + vecm_model.beta[2][0] * vecm_data.CADUSD
+)
+plt.plot(S)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[33] Figure 7 — ADF on S</div>
+<pre>S_adf = ADF(S, trend=&quot;n&quot;, method=&quot;bic&quot;)
+print(&quot;Augmented Dickey-Fuller Unit Root Test\n&quot;, S_adf.regression.summary())
+print(&quot;\nTest statistics and critical values: \n&quot;, S_adf)</pre>
+<pre class="out">Level.L1 -0.0217 (se 0.005)   ADF -4.198   P-value 0.000   Lags 0
+Critical Values: -2.57 (1%), -1.94 (5%), -1.62 (10%)</pre>
+<div class="cell">My check — maximum-eigenvalue test, lag choice sensitivity, automatic rank selection</div>
+<pre>import numpy as np
+from statsmodels.tsa.vector_ar.vecm import select_coint_rank
+print(pd.DataFrame({&quot;Max-eig stat&quot;: jtest.max_eig_stat, &quot;cv90&quot;: jtest.max_eig_stat_crit_vals[:, 0],
+                    &quot;cv95&quot;: jtest.max_eig_stat_crit_vals[:, 1], &quot;cv99&quot;: jtest.max_eig_stat_crit_vals[:, 2]},
+                   index=[&quot;r=0&quot;, &quot;r=1&quot;, &quot;r=2&quot;]).round(4))
+j0 = coint_johansen(vecm_data, det_order=0, k_ar_diff=0)      # VAR(1) in levels ⇒ 0 lagged differences
+print(&quot;k_ar_diff=0 trace&quot;, j0.trace_stat.round(3), &quot;| 95% cv&quot;, j0.trace_stat_crit_vals[:, 1].round(3))
+print(&quot;select_coint_rank: trace →&quot;, select_coint_rank(vecm_data, det_order=0, k_ar_diff=1, method=&quot;trace&quot;, signif=0.05).rank,
+      &quot;| max-eig →&quot;, select_coint_rank(vecm_data, det_order=0, k_ar_diff=1, method=&quot;maxeig&quot;, signif=0.05).rank)
+print(&quot;S sd&quot;, round(float(S.std()), 4), &quot;| half-life from the ADF coefficient&quot;, round(np.log(.5) / np.log(1 - 0.0217), 1), &quot;days&quot;)</pre>
+<pre class="out">     Max-eig stat     cv90     cv95     cv99
+r=0       18.1505  18.8928  21.1314  25.8650
+r=1       10.1357  12.2971  14.2639  18.5200
+r=2        4.6035   2.7055   3.8415   6.6349
+k_ar_diff=0 trace [30.229 15.617  4.221] | 95% cv [29.796 15.494  3.842]
+select_coint_rank: trace → 1 | max-eig → 0
+S sd 0.014 | half-life from the ADF coefficient 31.6 days</pre>
+</details>
+
+<div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READINGS L2 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 2: VAR(p) Models</h2>
+  <div class="kw">PennState STAT 510 Applied Time Series Analysis — Lesson 11.2 “Vector Autoregressive Models VAR(p) Models” (≈ 30 min). Lesson 1 has no reading.</div>
+</div>
+<div class="reading"><span class="tag">📘 The model</span>
+<ul>
+<li>VAR = AR model for <b>several</b> time series at once: each variable is a linear function of past lags of <b>itself and of all the others</b>.</li>
+<li>Bivariate VAR(1): x<sub>t,1</sub> = α<sub>1</sub> + φ<sub>11</sub>x<sub>t−1,1</sub> + φ<sub>12</sub>x<sub>t−1,2</sub> + w<sub>t,1</sub>; x<sub>t,2</sub> = α<sub>2</sub> + φ<sub>21</sub>x<sub>t−1,1</sub> + φ<sub>22</sub>x<sub>t−1,2</sub> + w<sub>t,2</sub>. Matrix form x<sub>t</sub> = α + Φx<sub>t−1</sub> + w<sub>t</sub>; VAR(2) adds Φ<sub>2</sub>x<sub>t−2</sub>.</li>
+<li>Errors: w<sub>t</sub> ~ multivariate normal with mean 0 and covariance matrix Σ (errors may be correlated across equations, not over time).</li>
+<li>For a k-variable VAR(p): k + pk² coefficients — grows fast.</li>
+<li>Estimation: <b>multivariate least squares</b>, which here equals OLS equation by equation. In R: <code>vars::VAR(x, p, type="const")</code>; <code>VARselect</code> for lag order (AIC, HQ, SC = BIC, FPE).</li>
+<li>Stationarity: series should be stationary — otherwise difference (or detrend); the R package also allows type = "trend" / "both".</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Examples in the reading</span>
+<ul>
+<li><b>Example 1</b> — LA county weekly cardiovascular mortality (cmort), temperature (tempr) and particulate pollution (part), from Shumway &amp; Stoffer: a VAR(1) is fitted and each equation's coefficients are read off and interpreted.</li>
+<li><b>Example 2</b> — a simulated bivariate VAR(2) series: the estimated coefficients (e.g. 0.29, −0.19, −0.45, −0.64) are compared with the values used in the simulation, and the fitted model is used to forecast.</li>
+<li><b>Residual diagnostics</b>: look at ACF of each residual series and the cross-correlations; adequate model ⟹ residuals ≈ white noise.</li>
+<li>The page also revisits <b>ARCH/GARCH</b> (example GARCH(1,1) fit: ω ≈ 10.2, α<sub>1</sub> ≈ 0.51, β<sub>1</sub> ≈ 0.35) — revision of Module 5.</li>
+</ul></div>
+<div class="sticky blue"><b>Link to the lab:</b> the lab does the same thing in statsmodels — <code>VAR(df).select_order(12)</code> ↔ <code>VARselect</code>; <code>fit(1)</code> ↔ <code>VAR(x, p=1)</code>; <code>forecast_interval</code> ↔ <code>predict</code>. The PennState residual check is what flagged the lab's VAR(1) for me (Portmanteau p ≈ 0).</div>
+
+<div class="back-to-top"><a href="#l2">← Lesson 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r2">Next reading →</a></div>
+
+<!-- ================= READINGS L3–L4 ================= -->
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lessons 3 &amp; 4: Time Series Analysis III</h2>
+  <div class="kw">Kempthorne, MIT 18.S096 Topics in Mathematics with Applications in Finance, Fall 2013 — Lecture 12 notes: pp. 1–5 for Lesson 3 (cointegration), pp. 6–12 for Lesson 4 (VECM)</div>
+</div>
+<div class="reading"><span class="tag">📘 pp. 1–5 — integrated processes and cointegration</span>
+<ul>
+<li>A univariate series is <b>I(d)</b> if its d-th difference is stationary (and the (d−1)-th isn't); I(0) = stationary.</li>
+<li>Multivariate {X<sub>t</sub>} (m series), each component I(1), is <b>cointegrated</b> if some linear combination β′X<sub>t</sub> is I(0). β = <b>cointegrating vector</b>; it's only defined up to scale ⟹ <b>normalise</b> (e.g. β<sub>1</sub> = 1, so β′X<sub>t</sub> = X<sub>1t</sub> − β<sub>2</sub>X<sub>2t</sub> − … − β<sub>m</sub>X<sub>mt</sub> = u<sub>t</sub> ~ I(0)).</li>
+<li>Interpretation: X<sub>1t</sub> = β<sub>2</sub>X<sub>2t</sub> + … + u<sub>t</sub> is a <b>long-run equilibrium</b>; u<sub>t</sub> is the stationary disequilibrium error. There can be r linearly independent cointegrating vectors (0 &lt; r &lt; m) collected in an m×r matrix B.</li>
+<li>Economic examples: <b>term structure</b> of interest rates (yields of different maturities move together; spreads stationary); <b>purchasing power parity</b> (exchange rate vs price levels); <b>money demand</b> (money, income, prices, interest rate); <b>covered interest rate parity</b> (forward vs spot FX and the interest differential); <b>law of one price</b> (the same asset on two markets); <b>spot and futures prices</b> (futures = spot × carry).</li>
+</ul></div>
+<div class="reading" id="r3"><span class="tag">📘 pp. 6–12 — Vector Error Correction Model</span>
+<div class="formula">
+<div class="eq">VAR(p): X<sub>t</sub> = C + Φ<sub>1</sub>X<sub>t−1</sub> + … + Φ<sub>p</sub>X<sub>t−p</sub> + η<sub>t</sub></div>
+<div class="eq">VECM: ΔX<sub>t</sub> = C + ΠX<sub>t−1</sub> + Γ<sub>1</sub>ΔX<sub>t−1</sub> + … + Γ<sub>p−1</sub>ΔX<sub>t−p+1</sub> + η<sub>t</sub></div>
+<div class="eq">Π = −(I − Φ<sub>1</sub> − … − Φ<sub>p</sub>), &nbsp; Γ<sub>k</sub> = −(Φ<sub>k+1</sub> + … + Φ<sub>p</sub>), k = 1, …, p − 1</div>
+</div>
+<ul>
+<li>Derivation for VAR(2): subtract X<sub>t−1</sub>, add and subtract Φ<sub>2</sub>X<sub>t−1</sub> ⟹ ΔX<sub>t</sub> = C + (Φ<sub>1</sub> + Φ<sub>2</sub> − I)X<sub>t−1</sub> − Φ<sub>2</sub>ΔX<sub>t−1</sub> + η<sub>t</sub>. General p by induction.</li>
+<li>If X is I(1) then ΔX is I(0), so ΠX<sub>t−1</sub> must be I(0):
+<ul><li>rank(Π) = 0 ⟹ Π = 0, no cointegration: VAR in differences;</li>
+<li>rank(Π) = m (full) ⟹ X<sub>t</sub> itself stationary (I(0)): VAR in levels;</li>
+<li>0 &lt; rank(Π) = r &lt; m ⟹ <b>Π = αβ′</b>, α and β both m×r of rank r: β′X<sub>t</sub> holds the r stationary cointegrating relations, α holds the adjustment speeds.</li></ul></li>
+<li>The factorisation is <b>not unique</b> (αβ′ = (αH)(H<sup>−1</sup>β′) for any invertible H) — identify by normalising β.</li>
+<li>Estimation: if β is known, β′X<sub>t−1</sub> is an observed regressor and the VECM is estimated by <b>OLS</b>; if not, <b>maximum likelihood</b> (Johansen's reduced-rank regression), which also gives the trace / max-eigenvalue tests of r.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#l4">← Lesson 4</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#ffa726);">
+  <h2>⚡ Quick Revision Sheet — Module 6</h2>
+  <div class="kw">Everything on one page</div>
+</div>
+<div class="box keypt"><ol>
+<li><b>Trend-stationary</b>: detrend; shocks temporary. <b>Difference-stationary</b> (unit root): difference; shocks permanent. I(d) = needs d differences.</li>
+<li><b>DF</b>: ∇x<sub>t</sub> = [α<sub>0</sub> + α<sub>2</sub>t] + γx<sub>t−1</sub> + υ<sub>t</sub>; H₀ γ = 0 (unit root) vs H₁ γ &lt; 0; DF critical values (5%): −1.95 / −2.86 / −3.41. Joint: φ1 (γ = α<sub>0</sub> = 0, ≈4.59), φ2 (all three = 0, ≈4.68), φ3 (γ = α<sub>2</sub> = 0, ≈6.25).</li>
+<li><b>ADF</b> adds lagged ∇x's (choose by AIC/BIC); <b>PP</b> corrects non-parametrically; <b>KPSS</b> reverses H₀ (stationary). Use ADF + KPSS together.</li>
+<li>Google price/log price: unit root; log return: I(0) (ADF −43).</li>
+<li><b>Ergodic</b>: time averages of one path → population moments; sufficient: stationary + Σ|γ(j)| &lt; ∞. Stationary ≠ ergodic (x<sub>t</sub> = Z).</li>
+<li><b>VAR(p)</b>: X<sub>t</sub> = C + ΣΦ<sub>i</sub>X<sub>t−i</sub> + η<sub>t</sub>; stationary variables; contemporaneously correlated errors (SUR); OLS per equation; k + k²p parameters; stable if companion eigenvalues inside unit circle; Granger causality = joint F on a variable's lags.</li>
+<li>Lab VAR(1) on log diffs: AIC 9 lags, BIC 0, HQIC 1; Google ↔ 10Y Granger-cause each other; level forecast Google +9.7%/100 days.</li>
+<li><b>Spurious regression</b>: independent I(1) series ⟹ high R², significant t, DW ≈ 0; R² &gt; DW is a red flag (my sim: 90% false rejections).</li>
+<li><b>Cointegration</b>: I(1) series with an I(0) combination; Engle–Granger: OLS in levels, unit-root test on residuals with EG/PO critical values. OLS β super-consistent (rate T).</li>
+<li><b>ECM</b>: Δy<sub>t</sub> = α<sub>0</sub> + α<sub>1</sub>Δx<sub>t</sub> + λ(y − β<sub>0</sub> − β<sub>1</sub>x)<sub>t−1</sub> + u<sub>t</sub>; −1 &lt; λ &lt; 0; half-life ln 0.5 / ln(1 + λ).</li>
+<li>AUD/NZD: cointegrated (EG p 0.007); β<sub>1</sub> ≈ 1.05–1.10; λ = −0.016 (half-life ≈ 44 days); ECM residuals white (DW 2.01 — the lab's DW ≈ 0 is a <code>.resid</code> artefact).</li>
+<li><b>VECM</b>: ΔX<sub>t</sub> = C + ΠX<sub>t−1</sub> + ΣΓ<sub>i</sub>ΔX<sub>t−i</sub>; Π = ΣΦ − I; levels VAR(p) ⟹ p − 1 lagged differences; rank 0 / full / r with Π = αβ′ (β cointegrating vectors, α loadings).</li>
+<li><b>Johansen</b>: trace (H₁ r &gt; r₀) and max-eigen (H₁ r = r₀ + 1), sequential from r = 0.</li>
+<li>AUD/NZD/CAD: trace rank 1, max-eig rank 0 (fragile); β = (1, −1.15, −0.12 n.s.); NZD adjusts (α 0.020, p 0.009); half-life ≈ 32 days.</li>
+</ol></div>
+
+<div class="box reading"><span class="tag">🧭 Which model?</span>
+<table class="small">
+<tr><th>Situation</th><th>Model</th></tr>
+<tr><td>All series I(0)</td><td>VAR in levels</td></tr>
+<tr><td>I(1), no cointegration</td><td>VAR in differences</td></tr>
+<tr><td>2 series I(1), cointegrated</td><td>Engle–Granger + ECM</td></tr>
+<tr><td>K series I(1), rank 0 &lt; r &lt; K</td><td>Johansen + VECM</td></tr>
+</table></div>
+
+<div class="back-to-top"><a href="#r2">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 6 register • Next: Module 7 🚀 —</p>
+</div>
+</body>
+</html>
