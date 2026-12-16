@@ -103,6 +103,20 @@ tr:nth-child(even) td{background:#f4f8fb;}
   background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
 }
 .quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
 @media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
 @media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
 </style>
@@ -149,7 +163,7 @@ tr:nth-child(even) td{background:#f4f8fb;}
   <h2>Lesson 1 — Portfolio Returns &amp; Variance</h2>
   <div class="kw">🔑 Keywords: Matrix Notation • Percent vs Log Returns • Taylor Link • Arithmetic vs Geometric Mean • Annualising • Portfolio Variance wᵀΣw • Σ = DRD • Correlation &amp; Diversification • Efficient Frontier</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; data = daily adjusted closes of AAPL, AMZN, GOOGL, MSFT, TSLA, Jan 2018 – Dec 2022, 1,258 daily returns.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Portfolio returns in matrix form</h3>
 <ul>
@@ -267,6 +281,124 @@ Proof sketch: take ln of both sides; ln of a product = sum of lns; each ln(1 + r
 </ul>
 <div class="sticky blue"><b>My note — redundant assets:</b> if an asset is an exact linear combination of the others, it adds no new direction to the span and gives no new diversification. It can still be convenient (one ETF instead of many stocks, lower costs, easier rebalancing), but it also makes Σ singular, which breaks methods that invert the covariance matrix.</div>
 
+
+<h3>📓 Notebook walkthrough (VM) — code, my runs and diagram</h3>
+<p>The saved notebook for this lesson has <b>no executed outputs</b> (and its CSV preview is partial), so the figures below are my own runs of the same ideas.</p>
+<figure class="fig"><img src="img/m3/my_l1.png" alt="variance vs correlation and log vs simple"><figcaption>My charts — left: 100 assets, fixed weights and variances, uniform ρ from 0 to 0.8: portfolio variance rises linearly (×40 in my run; the lesson reports ≈ ×36 for its random draw). Right: ln(1+r) bends away from r for large moves — why log and simple returns diverge in crashes.</figcaption></figure>
+<svg class="dg" viewBox="0 0 720 170" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12.5">
+<rect x="10" y="10" width="340" height="150" rx="10" fill="#e3f2fd" stroke="#1565c0"/><rect x="370" y="10" width="340" height="150" rx="10" fill="#fff3e0" stroke="#e65100"/>
+<g text-anchor="middle"><text x="180" y="34" font-weight="bold">Simple (percent) returns</text><text x="180" y="58">additive across ASSETS: r_p = Σ wᵢ rᵢ</text><text x="180" y="80">compound over TIME: Π(1+rₜ) − 1</text><text x="180" y="102">average over time: geometric mean</text><text x="180" y="124">annual: (1 + r̄_geo)^N − 1</text><text x="180" y="146" font-size="11">bounded below by −100%, asymmetric</text>
+<text x="540" y="34" font-weight="bold">Log returns</text><text x="540" y="58">additive across TIME: Σ ln(pₜ/pₜ₋₁)</text><text x="540" y="80">NOT additive across assets</text><text x="540" y="102">average over time: arithmetic mean</text><text x="540" y="124">annual: N · r̄  (→ e^(N r̄) − 1)</text><text x="540" y="146" font-size="11">symmetric: ln(120/100) = −ln(100/120)</text></g>
+</svg>
+<div class="box reading"><span class="tag">✍️ Practice exercises in the notebook (ungraded, forum)</span>
+Meaning of Σw = 2 or 0 · own pct/log-return functions · TSLA version of Figure 1 · why weighted means of log returns ≠ portfolio return · cumulative return three ways · prove ln(1 + r̄<sub>geo</sub>) = mean log return · annualise TSLA · a near-zero-variance positive-return portfolio · your own efficient frontier · multicollinear assets · why the frontier uses arithmetic means.</div>
+<details class="code" id="code-l1"><summary>💻 Lesson 1 — notebook code (returns, annualising, wᵀΣw, correlation experiments, efficient frontier) + my checks</summary>
+<div class="cell">Data and portfolio returns r_p = r · w   (the VM&#x27;s saved notebook has no outputs for this lesson)</div>
+<pre>import numpy as np, pandas as pd, matplotlib.pyplot as plt, seaborn as sns
+sns.set()
+assets = [&#x27;MSFT&#x27;, &#x27;AAPL&#x27;, &#x27;AMZN&#x27;, &#x27;TSLA&#x27;, &#x27;GOOGL&#x27;]
+w = np.array([0.1, 0.2, 0.1, 0.4, 0.2])            # ⚠ see my check: CSV columns are AAPL, AMZN, GOOGL, MSFT, TSLA
+asset_prices = pd.read_csv(&quot;portfolio_prices.csv&quot;, index_col=&quot;Date&quot;, parse_dates=True)   # Jan 2018 → , daily closes
+r = asset_prices.pct_change().dropna()
+r_port = r @ w
+r_port.name = &#x27;portfolio_returns&#x27;</pre>
+<div class="cell">Figure 1 — 15-day rolling mean of (pct − log) returns vs the MSFT price</div>
+<pre>pct_returns_msft = asset_prices[&#x27;MSFT&#x27;].pct_change().dropna()
+log_returns_msft = np.log(asset_prices[&#x27;MSFT&#x27;] / asset_prices[&#x27;MSFT&#x27;].shift(1)).dropna()
+diff = pct_returns_msft.rolling(15).mean() - log_returns_msft.rolling(15).mean()
+fig, ax = plt.subplots(figsize=(12, 4)); ax.plot(asset_prices[&#x27;MSFT&#x27;], label=&#x27;MSFT Price&#x27;)
+ax2 = ax.twinx(); ax2.plot(diff, color=&#x27;red&#x27;, alpha=0.5, label=&#x27;pct − log&#x27;); plt.show()</pre>
+<div class="cell">Geometric mean of pct returns ⇔ arithmetic mean of log returns (TSLA, Jun–Sep 2020)</div>
+<pre>p = asset_prices[&#x27;TSLA&#x27;].loc[&quot;2020-06-01&quot;:&quot;2020-09-30&quot;]
+pct = p.pct_change().dropna(); lg = np.log(p / p.shift(1)).dropna()
+print(np.log((1 + pct).prod() ** (1 / len(pct))), lg.mean())        # identical</pre>
+<div class="cell">Annualising MSFT: percent (geometric) vs log (arithmetic × 252)</div>
+<pre>geom_mean_msft = (1 + pct_returns_msft).prod() ** (1 / len(pct_returns_msft)) - 1
+annual_pct_returns_msft = (1 + geom_mean_msft) ** 252 - 1
+annual_log_returns_msft = log_returns_msft.mean() * 252             # = ln(1 + annual_pct_returns_msft)</pre>
+<div class="cell">Portfolio variance σp² = wᵀ Σ w = wᵀ D R D w  (equals r_port.var())</div>
+<pre>port_var = w.T @ r.cov() @ w
+port_std = np.sqrt(port_var)
+print(np.isclose(port_var, r_port.var()))</pre>
+<div class="cell">Figure 3 — scale one asset&#x27;s returns: variance changes, correlations don&#x27;t</div>
+<pre>multipliers = np.linspace(0.1, 5, 100); portfolio_variances = []
+for m in multipliers:
+    temp = r * np.array([1, 1, 1, m, 1])                 # column 3 = MSFT in the CSV order
+    portfolio_variances.append(w.T @ temp.cov() @ w)     # quadratic in m
+    assert np.allclose(r.corr(), temp.corr())</pre>
+<div class="cell">100 assets with a uniform pairwise correlation ρ ∈ [0, 0.8]</div>
+<pre>n_assets = 100
+w = np.random.dirichlet(np.ones(n_assets), size=1)[0]
+variances = np.random.chisquare(df=8, size=n_assets); variances = variances / variances.max() * 0.003
+D = np.diag(np.sqrt(variances))
+portfolio_variances = []
+for corr in np.linspace(0, 0.8, 19):
+    R = np.full((n_assets, n_assets), corr); np.fill_diagonal(R, 1)
+    portfolio_variances.append(w.T @ D @ R @ D @ w)
+print(f&quot;Portfolio variance increases {portfolio_variances[-1] / portfolio_variances[0]:.1f}x&quot;)   # text: ≈ 36x</pre>
+<div class="cell">Efficient frontier — 20,000 Dirichlet portfolios + SLSQP minimum-variance curve (long-only)</div>
+<pre>from scipy.optimize import minimize
+weights = np.random.dirichlet(np.ones(5) * 0.7, size=20000)
+cov_matrix_ret = r.cov() * 252; expected_returns = r.mean() * 252
+
+def get_portfolio_stats(w, mu, cov):
+    return mu @ w, np.sqrt(w.T @ cov @ w)
+
+def efficient_frontier_point(mu, cov, target):
+    cons = ({&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: lambda w: w.sum() - 1},
+            {&#x27;type&#x27;: &#x27;eq&#x27;, &#x27;fun&#x27;: lambda w: get_portfolio_stats(w, mu, cov)[0] - target})
+    res = minimize(lambda w: get_portfolio_stats(w, mu, cov)[1], np.ones(len(mu)) / len(mu),
+                   method=&#x27;SLSQP&#x27;, bounds=[(0, 1)] * len(mu), constraints=cons)
+    return res.x
+# sweep target returns from the minimum-variance portfolio&#x27;s return up to max(mu), plot std vs return</pre>
+<div class="cell">My check — +20% then −18%: arithmetic vs geometric vs log</div>
+<pre>import numpy as np
+r = np.array([0.20, -0.18])
+print(&quot;arithmetic mean&quot;, r.mean(), &quot;| geometric mean&quot;, round(np.prod(1 + r) ** 0.5 - 1, 5),
+      &quot;| mean log return&quot;, round(np.log1p(r).mean(), 5), &quot;→ exp − 1 =&quot;, round(np.expm1(np.log1p(r).mean()), 5))
+print(&quot;end value from 100:&quot;, round(100 * np.prod(1 + r), 2))</pre>
+<pre class="out">arithmetic mean 0.010000000000000009 | geometric mean -0.00803 | mean log return -0.00806 → exp − 1 = -0.00803
+end value from 100: 98.4</pre>
+<div class="cell">My check — E[log r] ≈ E[simple r] − σ²/2 (σ² = variance of simple returns)</div>
+<pre>rng = np.random.default_rng(0)
+for vol in (0.01, 0.03, 0.10):
+    simple = rng.normal(0.0005, vol, 1_000_000)
+    print(f&quot;daily σ {vol:.0%}: E[log] {np.log1p(simple).mean():+.6f} vs E[simple] − σ²/2 {simple.mean() - simple.var() / 2:+.6f}&quot;)</pre>
+<pre class="out">daily σ 1%: E[log] +0.000460 vs E[simple] − σ²/2 +0.000460
+daily σ 3%: E[log] +0.000074 vs E[simple] − σ²/2 +0.000075
+daily σ 10%: E[log] -0.004711 vs E[simple] − σ²/2 -0.004636</pre>
+<div class="cell">My check — weights must follow the CSV&#x27;s column order</div>
+<pre>csv_columns = [&#x27;AAPL&#x27;, &#x27;AMZN&#x27;, &#x27;GOOGL&#x27;, &#x27;MSFT&#x27;, &#x27;TSLA&#x27;]          # order in portfolio_prices.csv
+intended = dict(zip([&#x27;MSFT&#x27;, &#x27;AAPL&#x27;, &#x27;AMZN&#x27;, &#x27;TSLA&#x27;, &#x27;GOOGL&#x27;], [0.1, 0.2, 0.1, 0.4, 0.2]))
+w_as_applied = dict(zip(csv_columns, [0.1, 0.2, 0.1, 0.4, 0.2]))
+print(&quot;intended :&quot;, intended)
+print(&quot;applied  :&quot;, w_as_applied)
+print(&quot;fix      : w = np.array([intended[c] for c in asset_prices.columns])  →&quot;, [intended[c] for c in csv_columns])</pre>
+<pre class="out">intended : {&#x27;MSFT&#x27;: 0.1, &#x27;AAPL&#x27;: 0.2, &#x27;AMZN&#x27;: 0.1, &#x27;TSLA&#x27;: 0.4, &#x27;GOOGL&#x27;: 0.2}
+applied  : {&#x27;AAPL&#x27;: 0.1, &#x27;AMZN&#x27;: 0.2, &#x27;GOOGL&#x27;: 0.1, &#x27;MSFT&#x27;: 0.4, &#x27;TSLA&#x27;: 0.2}
+fix      : w = np.array([intended[c] for c in asset_prices.columns])  → [0.2, 0.1, 0.2, 0.1, 0.4]</pre>
+<div class="cell">My run — portfolio variance vs a uniform pairwise correlation (100 assets)</div>
+<pre>rng = np.random.default_rng(42)
+n = 100
+w = rng.dirichlet(np.ones(n))
+var = rng.chisquare(8, n); var = var / var.max() * 0.003
+D = np.diag(np.sqrt(var))
+rhos = np.linspace(0, 0.8, 19); pv = []
+for rho in rhos:
+    R = np.full((n, n), rho); np.fill_diagonal(R, 1)
+    pv.append(w @ D @ R @ D @ w)
+print(f&quot;ratio at ρ=0.8 vs ρ=0: {pv[-1] / pv[0]:.1f}x  (lowest admissible uniform ρ = −1/(n−1) = {-1/(n-1):.4f})&quot;)</pre>
+<pre class="out">ratio at ρ=0.8 vs ρ=0: 40.1x  (lowest admissible uniform ρ = −1/(n−1) = -0.0101)</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections</span>
+<ul>
+<li><b>Weights are misaligned.</b> <code>w</code> is written for ['MSFT','AAPL','AMZN','TSLA','GOOGL'], but <code>r</code>'s columns follow the CSV order (AAPL, AMZN, GOOGL, MSFT, TSLA) and <code>r @ w</code> matches by position — so MSFT gets 40% instead of TSLA. Build <code>w</code> from the column names.</li>
+<li>𝔼(r<sub>log</sub>) ≈ 𝔼(r<sub>pct</sub>) − σ²/2 where σ² (not σ) is the variance; my simulation confirms it for daily σ up to ~3%, and shows the gap widening at 10%.</li>
+<li>No-shorting is w<sub>i</sub> ≥ 0, not &gt; 0 (the optimiser's bounds (0, 1) allow zeros).</li>
+<li>∂σ²<sub>p</sub>/∂ρ<sub>ij</sub> = <b>2</b>w<sub>i</sub>w<sub>j</sub>σ<sub>i</sub>σ<sub>j</sub> — the double sum over j ≠ i counts each pair twice. The sign conclusion is unchanged.</li>
+<li>Smaller: "ppropriate" → appropriate; "Volatlity"; the uniform-ρ lower bound is exactly −1/(n−1) = −0.0101 for n = 100.</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
 
 <!-- ================= LESSON 2 ================= -->
@@ -274,7 +406,7 @@ Proof sketch: take ln of both sides; ln of a product = sum of lns; each ln(1 + r
   <h2>Lesson 2 — Efficient Frontier, Sharpe Ratio &amp; Downside Risk</h2>
   <div class="kw">🔑 Keywords: Total &amp; Dividend-Adjusted Returns • Adjusted Close • Time-Weighted vs Money-Weighted Return • Excess Return • CAPM / APT / Fama–French • Jensen's Alpha • Tangency Portfolio • Capital Market Line • VaR (Historical, Parametric, Monte Carlo) • CVaR / Expected Shortfall</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; same five tech stocks 2018–22, 3-month T-bill yield ^IRX, BTC-USD daily Sep 2014 – Dec 2022, TSLA close prices.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Total and dividend-adjusted returns</h3>
 <div class="formula"><span class="tag">🧮 Returns with income</span>
@@ -382,6 +514,140 @@ $100,000, daily μ = 0.05%, σ = 2%, 10,000 normal draws (seed 2024) ⟹ 95% one
 <li>Two charts are labelled "Figure 1" (the TSLA split chart and the BTC histogram).</li>
 </ul></div>
 
+
+<h3>📓 Notebook walkthrough (VM) — code, my runs and diagrams</h3>
+<p>This notebook was also saved <b>without outputs</b>. The Monte Carlo VaR cell is self-contained (seeded), so I ran it exactly; the other figures are my own demonstrations of the same methods.</p>
+<figure class="fig"><img src="img/m3/my_l2.png" alt="MC VaR and CML"><figcaption>Left: the lesson's Monte Carlo P&amp;L for $100k (μ 0.05%, σ 2%, seed 2024) — 95% VaR −$3,253 (closed form −$3,240). Right: a toy 3-asset market, long-only portfolios coloured by Sharpe, the tangency portfolio and the CML from the risk-free point (σ = 0).</figcaption></figure>
+<svg class="dg" viewBox="0 0 720 190" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+<path d="M40,150 C150,150 200,40 320,30 C440,20 520,90 640,150" fill="#e3f2fd" stroke="#1565c0" stroke-width="2"/>
+<line x1="40" y1="150" x2="680" y2="150" stroke="#555"/>
+<line x1="190" y1="95" x2="190" y2="150" stroke="#e65100" stroke-width="2" stroke-dasharray="4"/><text x="190" y="170" text-anchor="middle" fill="#e65100">VaR (e.g. 5% quantile)</text>
+<path d="M40,150 C80,150 120,135 150,120 L150,150 Z" fill="#ef9a9a" opacity="0.6"/>
+<line x1="110" y1="130" x2="110" y2="150" stroke="#c62828" stroke-width="2"/><text x="100" y="185" text-anchor="middle" fill="#c62828">CVaR = mean beyond VaR</text>
+<text x="420" y="60">historical: empirical quantile, no distribution</text><text x="420" y="80">parametric: μ + σ·z (normal) or scaled t</text><text x="420" y="100">Monte Carlo: simulate, then take the quantile</text><text x="420" y="120">CVaR/ES: average of the tail losses</text>
+</svg>
+<details class="code" id="code-l2"><summary>💻 Lesson 2 — notebook code (split adjustment, TWR, Sharpe cloud, CML, VaR/CVaR) + my runs</summary>
+<div class="cell">Data: 5 tech stocks, 3-month T-bill (^IRX), TSLA close, BTC-USD   (saved notebook has no outputs)</div>
+<pre>import pandas as pd, numpy as np, matplotlib.pyplot as plt, seaborn as sns
+from scipy import stats
+assets = [&#x27;MSFT&#x27;, &#x27;AAPL&#x27;, &#x27;AMZN&#x27;, &#x27;TSLA&#x27;, &#x27;GOOGL&#x27;]
+asset_prices = pd.read_csv(&quot;portfolio_prices.csv&quot;, index_col=&quot;Date&quot;, parse_dates=True)
+risk_free = pd.read_csv(&quot;risk_free.csv&quot;, index_col=&quot;Date&quot;, parse_dates=True)
+r = asset_prices.pct_change().dropna()</pre>
+<div class="cell">Figure 1 — split-adjusting TSLA by hand (5:1 on 2020-08-31, 3:1 on 2022-08-25)</div>
+<pre>tsla = pd.read_csv(&quot;TSLA_stock_price.csv&quot;); tsla.set_index(&#x27;date&#x27;, inplace=True); tsla.index = pd.to_datetime(tsla.index)
+splits = {&#x27;2022-08-25&#x27;: 3, &#x27;2020-08-31&#x27;: 5}
+tsla[&#x27;Adjusted Close&#x27;] = tsla[&#x27;close&#x27;].copy()
+for date, split in splits.items():
+    cutoff = pd.to_datetime(date) - pd.Timedelta(days=1)
+    tsla.loc[:cutoff, &#x27;Adjusted Close&#x27;] = tsla.loc[:cutoff, &#x27;Adjusted Close&#x27;] / split   # divide all earlier prices
+tsla[[&#x27;close&#x27;, &#x27;Adjusted Close&#x27;]].loc[&quot;2016&quot;:].plot(figsize=(12, 8), subplots=True)</pre>
+<div class="cell">Time-weighted return (end-of-period cash flows) vs a naive return — equal-weight portfolio, 2020</div>
+<pre>portfolio_daily_returns = r.loc[&#x27;2020-01-01&#x27;:&#x27;2020-12-31&#x27;, assets].mean(axis=1)
+dates = pd.to_datetime([&#x27;2020-01-02&#x27;, &#x27;2020-03-23&#x27;, &#x27;2020-06-15&#x27;, &#x27;2020-12-31&#x27;])
+cash_flows_A = [0, 50000, 0, 0]; cash_flows_B = [0, 0, 50000, 0]
+
+def calculate_portfolio_values(initial_value, cash_flows, returns, dates):
+    values, v = [initial_value], initial_value
+    for i in range(len(dates) - 1):
+        for x in returns.loc[(returns.index &gt; dates[i]) &amp; (returns.index &lt;= dates[i + 1])]:
+            v *= 1 + x
+        v += cash_flows[i + 1]; values.append(v)
+    return values
+
+def calculate_twr(values, cash_flows):
+    sub = [(values[i + 1] - values[i] - cash_flows[i + 1]) / values[i] for i in range(len(values) - 1)]
+    return np.prod([1 + s for s in sub]) - 1</pre>
+<div class="cell">Figure 2 — 20,000 random portfolios coloured by Sharpe; best 5,000 / 1,000 / 100 highlighted</div>
+<pre>weights = np.random.dirichlet(np.ones(5) * 0.7, size=20000)
+cov_matrix_ret = r.cov() * 252; expected_returns = r.mean() * 252
+risk_free_rate = risk_free[&#x27;^IRX&#x27;].mean() / 100            # ^IRX is an annualised % yield
+rows = []
+for w in weights:
+    ret = expected_returns @ w; sd = np.sqrt(w @ cov_matrix_ret @ w)
+    rows.append([ret, sd, (ret - risk_free_rate) / sd])
+eff = pd.DataFrame(rows, columns=[&#x27;Returns&#x27;, &#x27;Standard Deviation&#x27;, &#x27;Sharpe Ratio&#x27;])
+highest_sharpe_ratio = eff.sort_values(&#x27;Sharpe Ratio&#x27;, ascending=False)</pre>
+<div class="cell">Capital Market Line: r = rf + Sharpe_T · σ</div>
+<pre>sigmas = np.linspace(0, 0.7, 100)
+CML = risk_free_rate + highest_sharpe_ratio[&#x27;Sharpe Ratio&#x27;].iloc[0] * sigmas</pre>
+<div class="cell">Historical VaR and CVaR (Expected Shortfall)</div>
+<pre>btcusd_returns = pd.read_csv(&quot;btcusd.csv&quot;, index_col=&quot;Date&quot;, parse_dates=True).pct_change().dropna()
+def getHistoricalVar(returns, cl):  return np.quantile(returns, 1 - cl)
+def getHistoricalCVar(returns, cl):
+    var = np.quantile(returns, 1 - cl)
+    return returns[returns &lt;= var].mean()</pre>
+<div class="cell">Parametric VaR — normal and standardised Student t</div>
+<pre>var_95_normal = stats.norm.ppf(0.05, btcusd_returns.mean(), btcusd_returns.std())
+def getTVar(returns, dof, cl):
+    # √((ν−2)/ν) rescales a t(ν) variable to unit variance before applying the sample σ
+    return np.sqrt((dof - 2) / dof) * stats.t.ppf(1 - cl, dof) * returns.std() + returns.mean()</pre>
+<div class="cell">Lesson cell, run exactly (self-contained) — Monte Carlo VaR, $100k, μ 0.05%, σ 2%, seed 2024</div>
+<pre>import numpy as np
+from scipy import stats
+initial_investment, mean_return, volatility, days = 100000, 0.0005, 0.02, 1
+num_simulations, confidence_level = 10000, 0.95
+np.random.seed(2024)
+random_returns = np.random.normal(loc=mean_return * days, scale=volatility * np.sqrt(days), size=num_simulations)
+portfolio_pnl = initial_investment * (1 + random_returns) - initial_investment
+VaR = np.percentile(portfolio_pnl, (1 - confidence_level) * 100)
+print(f&quot;Value at Risk (VaR) at {confidence_level * 100}% confidence level: -${abs(VaR):,.2f}&quot;)
+print(f&quot;closed form μ + σ·z: -${-initial_investment * (mean_return + volatility * stats.norm.ppf(0.05)):,.2f}&quot;)</pre>
+<pre class="out">Value at Risk (VaR) at 95.0% confidence level: -$3,253.02
+closed form μ + σ·z: -$3,239.71</pre>
+<div class="cell">Dividend-adjusted vs price return (stock X, 2021→2022)</div>
+<pre>p0, p1, d = 118, 116, 2.3
+print(f&quot;price return {(p1 - p0) / p0:.4f} | dividend-adjusted {(p1 - p0 + d) / p0:.4f}&quot;)</pre>
+<pre class="out">price return -0.0169 | dividend-adjusted 0.0025</pre>
+<div class="cell">My demo — TWR vs naive return for two investors with the same strategy (simulated daily returns)</div>
+<pre>rng = np.random.default_rng(7)
+ret = np.r_[rng.normal(-0.006, 0.012, 55), rng.normal(0.0035, 0.01, 200)]   # crash then recovery
+def path(cf_day, cf=50_000):
+    v, sub, start = 100_000.0, [], 100_000.0
+    for t, x in enumerate(ret):
+        v *= 1 + x
+        if t == cf_day:
+            sub.append(v / start - 1); v += cf; start = v
+    sub.append(v / start - 1)
+    return v, np.prod(1 + np.array(sub)) - 1
+for name, day in [(&quot;A deposits at the bottom (day 55)&quot;, 54), (&quot;B deposits later (day 120)&quot;, 119)]:
+    end, twr = path(day)
+    print(f&quot;{name}: end value {end:,.0f} | naive (end − start − CF)/start {(end - 150_000) / 100_000:.2%} | TWR {twr:.2%}&quot;)</pre>
+<pre class="out">A deposits at the bottom (day 55): end value 165,287 | naive (end − start − CF)/start 15.29% | TWR -9.84%
+B deposits later (day 120): end value 151,960 | naive (end − start − CF)/start 1.96% | TWR -9.84%</pre>
+<div class="cell">My demo — four VaR methods on fat-tailed (t, ν = 3) &#x27;BTC-like&#x27; daily returns</div>
+<pre>r = stats.t.rvs(3, loc=0.002, scale=0.025, size=3000, random_state=np.random.default_rng(11))
+for cl in (0.90, 0.95, 0.99):
+    hist = np.quantile(r, 1 - cl); cvar = r[r &lt;= hist].mean()
+    norm = stats.norm.ppf(1 - cl, r.mean(), r.std())
+    nu = 5; tvar = np.sqrt((nu - 2) / nu) * stats.t.ppf(1 - cl, nu) * r.std() + r.mean()
+    print(f&quot;{cl:.0%}: historical {hist:+.2%} | CVaR {cvar:+.2%} | normal {norm:+.2%} | t(5) {tvar:+.2%}&quot;)</pre>
+<pre class="out">90%: historical -3.96% | CVaR -7.15% | normal -5.50% | t(5) -4.87%
+95%: historical -5.69% | CVaR -9.64% | normal -7.17% | t(5) -6.78%
+99%: historical -10.61% | CVaR -17.71% | normal -10.28% | t(5) -11.56%</pre>
+<div class="cell">My demo — tangency portfolio and CML on a 3-asset toy market</div>
+<pre>mu = np.array([0.08, 0.12, 0.20]); sd = np.array([0.15, 0.20, 0.35])
+C = np.array([[1, .3, .2], [.3, 1, .4], [.2, .4, 1]]) * np.outer(sd, sd); rf = 0.03
+w_t = np.linalg.solve(C, mu - rf); w_t /= w_t.sum()            # max-Sharpe (shorting allowed)
+mt, st = w_t @ mu, np.sqrt(w_t @ C @ w_t)
+print(&quot;tangency weights&quot;, w_t.round(3), f&quot;| return {mt:.2%} σ {st:.2%} Sharpe {(mt - rf) / st:.3f}&quot;)
+for sp in (0.05, st, 0.30):
+    print(f&quot;CML σ {sp:.2%}: return {rf + (mt - rf) / st * sp:.2%}  (w_T = σp/σT = {sp / st:.2f}, w_rf = {1 - sp / st:.2f})&quot;)</pre>
+<pre class="out">tangency weights [0.356 0.363 0.281] | return 12.83% σ 16.72% Sharpe 0.588
+CML σ 5.00%: return 5.94%  (w_T = σp/σT = 0.30, w_rf = 0.70)
+CML σ 16.72%: return 12.83%  (w_T = σp/σT = 1.00, w_rf = 0.00)
+CML σ 30.00%: return 20.63%  (w_T = σp/σT = 1.79, w_rf = -0.79)</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections / reading notes</span>
+<ul>
+<li>The risk-free point is plotted at x = std(^IRX/252) — the variability of the T-bill <i>yield level</i>, not the volatility of holding the risk-free asset. It belongs at σ = 0, where the CML starts.</li>
+<li>"The greater we make our confidence level, the <b>lower</b> the VaR" — the quantile becomes more negative, i.e. the VaR <b>loss</b> gets larger.</li>
+<li>"we would expect the worst daily loss to be −$40 with 95% confidence" — VaR is the loss exceeded on 5% of days, not the worst loss; CVaR describes what happens beyond it.</li>
+<li>My VaR demo on fat-tailed data shows the usual pattern: the normal VaR is too <i>large</i> at 90–95% (σ is inflated by the tails) and too <i>small</i> at 99%, while CVaR is far beyond VaR.</li>
+<li>TWR: my demo has two investors with identical daily returns — naive returns +15.3% vs +2.0%, TWR −9.84% for both. Exercise 5 quotes weights from an unseeded random run, so your numbers will differ.</li>
+<li>Typos: "Bellow" → Below; "discussed on"; the $-amounts in the TWR convention example render as maths ("100,000, earns 2%, receives a $10,000 deposit at day's end").</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
 
 <!-- ================= LESSON 3 ================= -->
@@ -389,7 +655,7 @@ $100,000, daily μ = 0.05%, σ = 2%, 10,000 normal draws (seed 2024) ⟹ 95% one
   <h2>Lesson 3 — Tick Data</h2>
   <div class="kw">🔑 Keywords: Tick Size • Tick-by-Tick Trades • UNIX Time • Split Transactions &amp; VWAP • Taker Side (is_buyer_maker) • Level 1 / Top-of-Book • Serial Dates • Cleaning Filters • Order Flow Imbalance • Resampling to Time Bars • Aggregational Gaussianity</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; samples: BTC/USDT trades from Kraken, RVN/USDT trades from Binance (Apr–Jul 2023), AGLJ.J (Anglo American, JSE) Level 1 quotes + trades, 5 days in 2016.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. What is a "tick"?</h3>
 <ul>
@@ -485,6 +751,128 @@ OFI &gt; 0 ⟹ net buying pressure (more taker buys); OFI &lt; 0 ⟹ net selling
 </table>
 <div class="sticky blue"><b>My note — "aggregational Gaussianity".</b> The log return of a bar built from closing prices <b>is</b> the sum of all tick log returns inside that bar (log returns telescope), so using closes vs summing log returns gives the same numbers, except for empty bars (missing values). Strictly, the CLT needs roughly independent returns with finite variance; volatility clustering slows the convergence, which is why long bars still aren't normal.</div>
 
+
+<h3>📓 Notebook walkthrough (VM) — code, my simulation and diagram</h3>
+<p>The tick-data notebook was saved without outputs and its CSVs are far too large to preview, so I reproduced the key behaviours on a synthetic tick stream (Poisson arrivals, a 0.01 tick grid, trades at bid or ask, fat-tailed mid moves; ~21 days, 600k trades).</p>
+<figure class="fig"><img src="img/m3/my_l3.png" alt="tick simulation"><figcaption>My charts — left: 200 consecutive ticks bounce between bid and ask on a discrete grid; middle: SD of bar returns grows like √t; right: excess kurtosis falls from ≈ 26 (10-second bars) toward 0 (4-hour bars) and the bid-ask-bounce autocorrelation (−0.26 at 10 s) disappears with aggregation.</figcaption></figure>
+<svg class="dg" viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+<defs><marker id="a5" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#455a64"/></marker></defs>
+<g stroke="#1565c0" fill="#e3f2fd"><rect x="5" y="25" width="130" height="80" rx="8"/><rect x="150" y="25" width="130" height="80" rx="8"/><rect x="295" y="25" width="130" height="80" rx="8"/><rect x="440" y="25" width="130" height="80" rx="8"/><rect x="585" y="25" width="130" height="80" rx="8"/></g>
+<g text-anchor="middle"><text x="70" y="48" font-weight="bold">raw ticks</text><text x="70" y="66">trades (+ quotes)</text><text x="70" y="84" font-size="11">Unix s/ms/µs/ns</text>
+<text x="215" y="48" font-weight="bold">timestamps</text><text x="215" y="66">to_datetime(unit=…)</text><text x="215" y="84" font-size="11">sort, dedupe ids</text>
+<text x="360" y="48" font-weight="bold">clean</text><text x="360" y="66">≤ 0 prices/sizes</text><text x="360" y="84" font-size="11">negative spreads</text>
+<text x="505" y="48" font-weight="bold">aggregate</text><text x="505" y="66">split trades → VWAP</text><text x="505" y="84" font-size="11">last quote per stamp</text>
+<text x="650" y="48" font-weight="bold">bars / features</text><text x="650" y="66">resample OHLC</text><text x="650" y="84" font-size="11">signed volume, OFI</text></g>
+<g stroke="#455a64" marker-end="url(#a5)"><line x1="135" y1="65" x2="148" y2="65"/><line x1="280" y1="65" x2="293" y2="65"/><line x1="425" y1="65" x2="438" y2="65"/><line x1="570" y1="65" x2="583" y2="65"/></g>
+<text x="360" y="135" text-anchor="middle">is_buyer_maker = True ⟹ a SELLER took liquidity (seller-initiated); False ⟹ buyer-initiated</text>
+</svg>
+<details class="code" id="code-l3"><summary>💻 Lesson 3 — notebook code (three tick datasets, cleaning, OFI, resampling) + my checks and simulation</summary>
+<div class="cell">Dataset (1): Kraken BTC/USDT trades — Unix seconds → datetime   (saved notebook has no outputs)</div>
+<pre>import numpy as np, pandas as pd, matplotlib.pyplot as plt, seaborn as sns, glob
+btc_usdt = pd.read_csv(&quot;XBTUSDT.csv&quot;, names=[&#x27;UNIX_time&#x27;, &#x27;price&#x27;, &#x27;volume&#x27;])
+btc_usdt[&#x27;timestamp&#x27;] = pd.to_datetime(btc_usdt[&#x27;UNIX_time&#x27;], unit=&#x27;s&#x27;)     # 10 digits → seconds
+btc_usdt.set_index(&#x27;timestamp&#x27;, inplace=True)
+between_trades_interval = btc_usdt[&#x27;UNIX_time&#x27;].diff().dropna()</pre>
+<div class="cell">Split transactions: same-second trades → one VWAP trade (Figure 3)</div>
+<pre>dup = btc_usdt[&#x27;UNIX_time&#x27;].duplicated(keep=False)
+print(dup.sum(), dup.mean(), (dup * btc_usdt[&#x27;volume&#x27;]).sum() / btc_usdt[&#x27;volume&#x27;].sum())
+g = btc_usdt.groupby(&#x27;UNIX_time&#x27;)
+aggr_dataset_1 = pd.DataFrame({&#x27;volume&#x27;: g[&#x27;volume&#x27;].sum(),
+                               &#x27;price&#x27;: (btc_usdt[&#x27;price&#x27;] * btc_usdt[&#x27;volume&#x27;]).groupby(btc_usdt[&#x27;UNIX_time&#x27;]).sum() / g[&#x27;volume&#x27;].sum()})</pre>
+<div class="cell">Dataset (2): Binance RVN/USDT with the taker side (is_buyer_maker)</div>
+<pre>list_of_files = glob.glob(&#x27;RVNUSDT*&#x27;)                       # four MONTHLY files, 2023-04 … 2023-07
+cols = [&#x27;id&#x27;, &#x27;price&#x27;, &#x27;qty&#x27;, &#x27;base_qty&#x27;, &#x27;UNIX_time&#x27;, &#x27;is_buyer_maker&#x27;, &#x27;is_best_match&#x27;]
+rvn_usdt = pd.concat([pd.read_csv(f, names=cols) for f in list_of_files], ignore_index=True).sort_values(&#x27;UNIX_time&#x27;)
+rvn_usdt = rvn_usdt.drop(columns=[&#x27;id&#x27;, &#x27;is_best_match&#x27;, &#x27;base_qty&#x27;])          # after checking they carry no info
+rvn_usdt[&#x27;timestamp&#x27;] = pd.to_datetime(rvn_usdt[&#x27;UNIX_time&#x27;], unit=&#x27;ms&#x27;)       # 13 digits → milliseconds
+rvn_usdt.set_index(&#x27;timestamp&#x27;, inplace=True)
+buying_volume  = rvn_usdt[&#x27;qty&#x27;] * (~rvn_usdt[&#x27;is_buyer_maker&#x27;].astype(bool))  # taker = buyer
+selling_volume = rvn_usdt[&#x27;qty&#x27;] * rvn_usdt[&#x27;is_buyer_maker&#x27;].astype(bool)     # taker = seller</pre>
+<div class="cell">Dataset (3): JSE AGLJ.J Level-1 quotes + trades; MATLAB serial dates</div>
+<pre>from datetime import datetime, timedelta
+def convert_serial_to_datetime(serial):
+    days = int(serial); frac = serial - days
+    return (datetime(1, 1, 1) + timedelta(days=days - 367) + timedelta(seconds=frac * 86400)).strftime(&#x27;%Y-%m-%d %H:%M:%S&#x27;)
+aglj = pd.read_csv(&#x27;AGLJ_J_04-Jan-2016_TO_10-May-2016_5days.csv&#x27;,
+                   names=[&#x27;RIC&#x27;, &#x27;DateTimeL&#x27;, &#x27;Type&#x27;, &#x27;Price&#x27;, &#x27;Volume&#x27;, &#x27;L1 Bid&#x27;, &#x27;L1 Ask&#x27;, &#x27;Trade Sign&#x27;], skiprows=1)</pre>
+<div class="cell">Cleaning: drop non-positive prices/quotes/volumes and negative spreads; VWAP split trades; last quote per timestamp</div>
+<pre>quotes = aglj[aglj[&#x27;Type&#x27;] == &#x27; Quote&#x27;][[&#x27;L1 Bid&#x27;, &#x27;L1 Ask&#x27;]]
+aglj = aglj.drop(index=quotes[(quotes[&#x27;L1 Ask&#x27;] &lt;= 0) | (quotes[&#x27;L1 Bid&#x27;] &lt;= 0)].index)
+spreads = aglj[aglj[&#x27;Type&#x27;] == &#x27; Quote&#x27;][&#x27;L1 Ask&#x27;] - aglj[aglj[&#x27;Type&#x27;] == &#x27; Quote&#x27;][&#x27;L1 Bid&#x27;]
+aglj = aglj.drop(index=spreads[spreads &lt; 0].index)
+# … trades grouped by DateTimeL into VWAP prints, quotes reduced to the last per DateTimeL → aggr_dataset_2</pre>
+<div class="cell">Figure 6 — cumulative signed trade volume (&quot;OFI&quot;) vs price</div>
+<pre>trades = aggr_dataset_2[aggr_dataset_2[&#x27;Type&#x27;] == &#x27; Trade&#x27;]
+ofi = (trades[&#x27;Volume&#x27;] * trades[&#x27;Trade Sign&#x27;]).cumsum()
+print(np.corrcoef(trades[&#x27;Price&#x27;], ofi)[0, 1])            # the lesson finds OFI rising while price falls</pre>
+<div class="cell">Figure 8 — resample RVN/USDT to time bars and track the return statistics</div>
+<pre>def calculate_statistics(df, freq):
+    close = df[&#x27;price&#x27;].resample(freq, label=&#x27;right&#x27;).last()
+    lr = np.log(close / close.shift(1)).dropna()
+    return {&#x27;mean&#x27;: lr.mean(), &#x27;std&#x27;: lr.std(), &#x27;skewness&#x27;: lr.skew(), &#x27;kurt&#x27;: lr.kurt()}
+timeframes = [&#x27;1min&#x27;, &#x27;2min&#x27;, &#x27;5min&#x27;, &#x27;10min&#x27;, &#x27;15min&#x27;, &#x27;30min&#x27;, &#x27;1h&#x27;, &#x27;2h&#x27;, &#x27;4h&#x27;, &#x27;8h&#x27;, &#x27;12h&#x27;, &#x27;1D&#x27;, &#x27;2D&#x27;, &#x27;5D&#x27;]
+statistics = {tf: calculate_statistics(rvn_usdt, tf) for tf in timeframes}
+pd.DataFrame(statistics).T.plot(subplots=True, layout=(2, 2), figsize=(15, 5))</pre>
+<div class="cell">My checks — Unix-time precision and the MATLAB serial date in the AGLJ file</div>
+<pre>import pandas as pd, numpy as np
+from datetime import datetime, timedelta
+for ts, unit in [(1688169604, &#x27;s&#x27;), (1688169604123, &#x27;ms&#x27;), (1688169604123456, &#x27;us&#x27;), (1688169604123456789, &#x27;ns&#x27;)]:
+    print(f&quot;{len(str(ts)):2d} digits, unit=&#x27;{unit}&#x27;:&quot;, pd.to_datetime(ts, unit=unit))
+serial = 736333.382013                            # MATLAB datenum: day 1 = 1 Jan 0000
+d = datetime.fromordinal(int(serial) - 366) + timedelta(days=serial % 1)
+print(&quot;datenum 736333.382013 →&quot;, d.strftime(&#x27;%Y-%m-%d %H:%M:%S&#x27;), &quot;(Python ordinal = datenum − 366)&quot;)</pre>
+<pre class="out">10 digits, unit=&#x27;s&#x27;: 2023-07-01 00:00:04
+13 digits, unit=&#x27;ms&#x27;: 2023-07-01 00:00:04.123000
+16 digits, unit=&#x27;us&#x27;: 2023-07-01 00:00:04.123456
+19 digits, unit=&#x27;ns&#x27;: 2023-07-01 00:00:04.123456789
+datenum 736333.382013 → 2016-01-04 09:10:05 (Python ordinal = datenum − 366)</pre>
+<div class="cell">My demo — split transactions → one VWAP trade per timestamp</div>
+<pre>ticks = pd.DataFrame({&#x27;t&#x27;: [1, 1, 1, 2, 3, 3], &#x27;price&#x27;: [100.00, 100.01, 100.02, 100.01, 99.99, 100.00],
+                      &#x27;volume&#x27;: [0.5, 1.0, 0.5, 2.0, 1.0, 3.0]})
+agg = ticks.groupby(&#x27;t&#x27;).apply(lambda g: pd.Series({&#x27;volume&#x27;: g.volume.sum(),
+                                                     &#x27;vwap&#x27;: (g.price * g.volume).sum() / g.volume.sum()}))
+print(agg)</pre>
+<pre class="out">   volume      vwap
+t                  
+1     2.0  100.0100
+2     2.0  100.0100
+3     4.0   99.9975</pre>
+<div class="cell">My demo — synthetic tick stream (Poisson arrivals, 0.01 tick, bid-ask bounce, fat-tailed moves) → time bars</div>
+<pre>rng = np.random.default_rng(3)
+n = 600_000
+gaps = rng.exponential(3.0, n)                                   # seconds between trades
+t = pd.to_datetime(&#x27;2023-07-01&#x27;) + pd.to_timedelta(np.cumsum(gaps), unit=&#x27;s&#x27;)
+mid = 100 * np.exp(np.cumsum(0.00004 * rng.standard_t(3, n) / np.sqrt(3)))
+side = rng.choice([-1, 1], n)                                    # +1 buyer-initiated, −1 seller-initiated
+price = np.round(mid + side * 0.005, 2)                         # trades print at bid or ask, on a 0.01 grid
+px = pd.Series(price, index=t)
+rows = {}
+for f in [&#x27;10s&#x27;, &#x27;1min&#x27;, &#x27;5min&#x27;, &#x27;15min&#x27;, &#x27;1h&#x27;, &#x27;4h&#x27;]:
+    lr = np.log(px.resample(f, label=&#x27;right&#x27;).last()).diff().dropna()
+    rows[f] = {&#x27;std&#x27;: lr.std(), &#x27;excess kurt&#x27;: lr.kurt(), &#x27;lag-1 autocorr&#x27;: lr.autocorr()}
+stats_tf = pd.DataFrame(rows).T
+print(stats_tf.round(5))
+print(&quot;days covered:&quot;, round((t[-1] - t[0]).total_seconds() / 86400, 2),
+      &quot;| OFI (cum. signed volume) final:&quot;, int((side * rng.integers(1, 50, n)).sum()))</pre>
+<pre class="out">           std  excess kurt  lag-1 autocorr
+10s    0.00011     25.57890        -0.25802
+1min   0.00020     13.66787        -0.08727
+5min   0.00041      3.58654        -0.02200
+15min  0.00070      2.61831        -0.00736
+1h     0.00142      0.58659         0.02369
+4h     0.00294     -0.41513        -0.02100
+days covered: 20.89 | OFI (cum. signed volume) final: 26045</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections</span>
+<ul>
+<li>"the UNIX_time column, which <b>does</b> resemble time" → does <b>not</b>.</li>
+<li><code>base_qty</code> = price × qty is the amount in the <b>quote</b> currency (USDT); in RVN/USDT, RVN is the base currency. (Binance calls this column quote quantity.)</li>
+<li>The four RVN files are <b>monthly</b> (2023-04 … 2023-07), not "four daily files". Dataset (1)'s comment says BTC/USD but the file is XBT/USDT.</li>
+<li>"Level 1 data includes bid/ask volumes" — the AGLJ file only has L1 bid and ask <i>prices</i>.</li>
+<li>The "OFI" here is cumulative signed <b>trade</b> volume; the standard order-flow imbalance (Cont, Kukanov &amp; Stoikov) is built from changes in best bid/ask sizes and prices.</li>
+<li>Exercise 11's own point is right: kurtosis falling with bar length reflects aggregation of returns (CLT-like), but with very few long bars the estimates get noisy — my 1h/4h values bounce around 0.</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
 
 <!-- ================= LESSON 4 ================= -->
@@ -492,7 +880,7 @@ OFI &gt; 0 ⟹ net buying pressure (more taker buys); OFI &lt; 0 ⟹ net selling
   <h2>Lesson 4 — Singular Value Decomposition (SVD)</h2>
   <div class="kw">🔑 Keywords: A = UΣVᵀ • Singular Values • Left &amp; Right Singular Vectors • Rotate–Scale–Rotate • Rank • Full vs Economy SVD • Rank-k Approximation (Eckart–Young) • SVD ↔ Eigen-decomposition • SVD-based PCA</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; daily adjusted closes of AAPL, F, WMT, PFE, 2018–2023 ⟹ 1,508 daily returns × 4 stocks.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Why SVD?</h3>
 <ul>
@@ -564,6 +952,83 @@ Applied to a vector, Ax = U(Σ(Vᵀx)): first <b>Vᵀ</b> rotates/reflects the i
 <li>SVD on the data matrix avoids forming XᵀX, which <b>squares the condition number</b> ⟹ SVD is the more accurate route numerically.</li>
 </ul></div>
 <p class="doodle">(Correction to the notebook wording "PCA also standardizes the data": centring is required; standardising is a choice.)</p>
+
+
+<h3>📓 Notebook walkthrough (VM) — figures, code and my checks</h3>
+<div class="figrow">
+<figure class="fig"><img src="img/m3/l4_fig1_svd_geometry.png" alt="SVD geometry"><figcaption>Figure 1 — SVD as rotate → stretch → rotate. Note the order acting on a vector x is <b>Vᵀ first</b>, then Σ, then U (Ax = U(Σ(Vᵀx))); the figure's labels put U first.</figcaption></figure>
+<figure class="fig"><img src="img/m3/l4_fig2_full_economy.png" alt="full vs economy SVD"><figcaption>Figure 2 — full SVD (U is m×m, Σ padded with zero rows) vs economy SVD (keep only Û, m×n, and the n×n Σ̂).</figcaption></figure>
+</div>
+<figure class="fig"><img src="img/m3/my_l4.png" alt="explained variance and Eckart-Young"><figcaption>My charts — left: the lesson's eigenvalues as variance shares (PC1 47.4%, then 20.9%, 17.8%, 14.0%) — far less concentrated than Treasury yields (84%); right: on a 60×40 matrix, the best rank-k error equals √(Σ<sub>i&gt;k</sub> σᵢ²).</figcaption></figure>
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — notebook code &amp; outputs (SVD of returns, BᵀB, PCA via SVD vs eig) + my checks</summary>
+<div class="cell">Daily returns of AAPL, F, WMT, PFE (Jan 2018 – Dec 2023)</div>
+<pre>stocks = (pd.read_csv(&#x27;FD_M3_L4_stocks.csv&#x27;, index_col=&#x27;Date&#x27;, parse_dates=True)
+            .loc[datetime.date(2018, 1, 2):datetime.date(2023, 12, 31)].reindex(columns=[&quot;AAPL&quot;, &quot;F&quot;, &quot;WMT&quot;, &quot;PFE&quot;]))
+stocks_returns = stocks.dropna().pct_change().dropna()</pre>
+<div class="cell">Full SVD of the raw 1508 × 4 return matrix</div>
+<pre>U, s, VT = np.linalg.svd(stocks_returns)            # full_matrices=True by default
+print(stocks_returns.shape, U.shape, s, VT.shape)</pre>
+<pre class="out">(1508, 4) (1508, 1508) [1.11696739 0.72489554 0.55820564 0.47159228] (4, 4)</pre>
+<div class="cell">Standardise, then B = Z / √(n−1) so that BᵀB is the correlation matrix</div>
+<pre>standardized_returns = (stocks_returns - stocks_returns.mean()) / stocks_returns.std()
+B = standardized_returns / math.sqrt(len(standardized_returns) - 1)
+B.T @ B</pre>
+<pre class="out">          AAPL         F       WMT       PFE
+AAPL  1.000000  0.376460  0.365246  0.324438
+F     0.376460  1.000000  0.185248  0.224384
+WMT   0.365246  0.185248  1.000000  0.296375
+PFE   0.324438  0.224384  0.296375  1.000000</pre>
+<div class="cell">PCA two ways: SVD of B vs eigen-decomposition of BᵀB</div>
+<pre>U_b, s_b, VT_b = np.linalg.svd(B)
+print(s_b ** 2); print(VT_b.T)
+eigenvalues, eigenvectors = LA.eig(B.T @ B)
+idx = np.argsort(eigenvalues)[::-1]; eigenvalues, eigenvectors = eigenvalues[idx], eigenvectors[:, idx]</pre>
+<pre class="out">σ² = λ = [1.8947492  0.83555338 0.71064931 0.55904811]
+V (SVD)        [[ 0.566  0.140 -0.216 -0.783]      eig: first column has the opposite sign
+                [ 0.460  0.758  0.018  0.463]      [-0.566, -0.460, -0.486, -0.482] — same direction
+                [ 0.486 -0.532 -0.559  0.411]
+                [ 0.482 -0.351  0.801  0.064]]</pre>
+<div class="cell">My check — explained variance from the lesson&#x27;s eigenvalues (AAPL, F, WMT, PFE correlation matrix)</div>
+<pre>import numpy as np
+ev = np.array([1.8947492, 0.83555338, 0.71064931, 0.55904811])
+print(&quot;sum =&quot;, ev.sum().round(6), &quot;(= 4 = trace of a 4×4 correlation matrix)&quot;)
+print(&quot;shares:&quot;, (ev / ev.sum()).round(4), &quot;cumulative:&quot;, (ev.cumsum() / ev.sum()).round(4))</pre>
+<pre class="out">sum = 4.0 (= 4 = trace of a 4×4 correlation matrix)
+shares: [0.4737 0.2089 0.1777 0.1398] cumulative: [0.4737 0.6826 0.8602 1.    ]</pre>
+<div class="cell">My check — SVD ⇔ PCA on simulated returns with the lesson&#x27;s correlation matrix</div>
+<pre>R = np.array([[1, .37646, .365246, .324438], [.37646, 1, .185248, .224384],
+              [.365246, .185248, 1, .296375], [.324438, .224384, .296375, 1]])
+X = np.random.default_rng(0).multivariate_normal(np.zeros(4), R, 1508)
+Z = (X - X.mean(0)) / X.std(0, ddof=1)
+B = Z / np.sqrt(len(Z) - 1)
+U, s, VT = np.linalg.svd(B, full_matrices=False)          # economy SVD: U is 1508×4, not 1508×1508
+w, V = np.linalg.eigh(B.T @ B)
+print(&quot;σ² :&quot;, (s ** 2).round(4)); print(&quot;λ  :&quot;, w[::-1].round(4))
+print(&quot;|V_svd| == |V_eig| (signs arbitrary):&quot;, np.allclose(np.abs(VT.T), np.abs(V[:, ::-1])))</pre>
+<pre class="out">σ² : [1.926  0.7755 0.742  0.5564]
+λ  : [1.926  0.7755 0.742  0.5564]
+|V_svd| == |V_eig| (signs arbitrary): True</pre>
+<div class="cell">My check — Eckart–Young: truncated SVD is the best rank-k approximation</div>
+<pre>A = np.random.default_rng(1).standard_normal((60, 40)) @ np.diag(np.linspace(3, 0.1, 40)) @ np.random.default_rng(2).standard_normal((40, 40))
+U, s, VT = np.linalg.svd(A, full_matrices=False)
+for k in (1, 5, 10, 20, 40):
+    Ak = (U[:, :k] * s[:k]) @ VT[:k]
+    print(f&quot;rank {k:2d}: ‖A − A_k‖_F = {np.linalg.norm(A - Ak):8.3f} = √(Σ_{{i&gt;k}} σᵢ²) = {np.sqrt((s[k:] ** 2).sum()):8.3f} | numbers stored {k * (60 + 40 + 1):5d} vs {60 * 40}&quot;)</pre>
+<pre class="out">rank  1: ‖A − A_k‖_F =  507.175 = √(Σ_{i&gt;k} σᵢ²) =  507.175 | numbers stored   101 vs 2400
+rank  5: ‖A − A_k‖_F =  365.335 = √(Σ_{i&gt;k} σᵢ²) =  365.335 | numbers stored   505 vs 2400
+rank 10: ‖A − A_k‖_F =  233.678 = √(Σ_{i&gt;k} σᵢ²) =  233.678 | numbers stored  1010 vs 2400
+rank 20: ‖A − A_k‖_F =   86.722 = √(Σ_{i&gt;k} σᵢ²) =   86.722 | numbers stored  2020 vs 2400
+rank 40: ‖A − A_k‖_F =    0.000 = √(Σ_{i&gt;k} σᵢ²) =    0.000 | numbers stored  4040 vs 2400</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections</span>
+<ul>
+<li>Σ's diagonal holds <b>non-negative</b> values (zeros allowed), not "non-zero"; the number of non-zero singular values is the rank (Property 2). Property 4's "the number of non-zero singular values is min(m, n)" contradicts this — Σ has min(m, n) diagonal <i>slots</i>.</li>
+<li>A = Σ σₖuₖvₖᵀ is just the outer-product (dyadic) form of the SVD. The <b>Eckart–Young theorem</b> is the statement that truncating it after k terms gives the best rank-k approximation, with error √(Σ<sub>i&gt;k</sub>σᵢ²) in the Frobenius norm (my check).</li>
+<li>Ã has the same shape as A; what shrinks is the number of stored values, k(m + n + 1) instead of mn.</li>
+<li>"We would use the eigen method for least squares" — the reverse is standard practice: least squares is solved via QR or the SVD pseudo-inverse; forming XᵀX squares the condition number.</li>
+<li>PCA requires <b>centring</b>; standardising is a choice (correlation- vs covariance-based PCA). SVD of uncentred data is not PCA.</li>
+<li>Bᵀ = VΣᵀUᵀ; with large m use <code>full_matrices=False</code> — the full U here is 1508 × 1508 for nothing. "simply SVD to a reduced form" → simplify; "manytimes" → many times.</li>
+</ul></div>
 
 <div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
 
