@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 610 — Module 5: Time Series Modeling II — GARCH | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">L1</a>
+  <a href="#l2">L2</a>
+  <a href="#l3">L3</a>
+  <a href="#l4">L4</a>
+  <a href="#r1">📖 Readings</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE 610 — Financial Econometrics ✦ Register Notes (full version)</div>
+  <h1>🌪️ MODULE 5 📊</h1>
+  <div class="sub">Time Series Modeling II: GARCH</div>
+  <div><span class="badge">L1: ARCH Model</span><span class="badge">L2: GARCH Model</span><span class="badge">L3: Bayesian GARCH (MCMC)</span><span class="badge">L4: State Space &amp; Kalman Filter</span><span class="badge">+ Readings 📚</span><span class="badge">+ Full lab code 💻</span></div>
+  <p class="doodle">“Returns are almost unpredictable — their <i>size</i> is not. Model the variance.” 🎯</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — ARCH Model</a> — <a href="#l1-1">stylised facts</a> · <a href="#l1-2">conditional mean/variance</a> · <a href="#l1-3">ARCH(1)</a> · <a href="#l1-4">properties</a> · <a href="#l1-5">ARCH(m)</a> · <a href="#l1-6">simulation</a> · <a href="#code-l1">💻 code</a></li>
+    <li><a href="#l2">Lesson 2 — GARCH Model</a> — <a href="#l2-1">GARCH(1,1)</a> · <a href="#l2-2">properties</a> · <a href="#l2-3">GARCH(p,q)</a> · <a href="#l2-4">diagnostics</a> · <a href="#l2-5">Google: normal vs t</a> · <a href="#l2-6">VaR &amp; forecast</a> · <a href="#code-l2">💻 code</a></li>
+    <li><a href="#l3">Lesson 3 — Bayesian Estimation for GARCH</a> — <a href="#l3-1">Bayes vs frequentist</a> · <a href="#l3-2">MCMC</a> · <a href="#l3-3">t-GARCH model</a> · <a href="#l3-4">PyMC example</a> · <a href="#l3-5">comparison</a> · <a href="#code-l3">💻 code</a></li>
+    <li><a href="#l4">Lesson 4 — GARCH under a State Space Model</a> — <a href="#l4-1">SSM</a> · <a href="#l4-2">Kalman filter</a> · <a href="#l4-3">forecasting</a> · <a href="#l4-4">Kalman-GARCH</a> · <a href="#l4-5">my example</a> · <a href="#code-l4">💻 code</a></li>
+    <li><a href="#r1">📖 Readings L2 — Volatility Modeling (MIT 18.S096, Lecture 9)</a></li>
+    <li><a href="#r2">📖 Readings L3 — Bayesian Updating (MIT 18.05, Classes 11–13) &amp; Bayesian Inference (MIT 14.384, Lec 23–24)</a></li>
+    <li><a href="#r3">📖 Readings L4 — State-Space Models and the Kalman Filter (MIT 14.384, Lec 21)</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<div class="box reading"><span class="tag">🗃️ The data — "M5. goog_eur_10.csv"</span>
+<p>Same file as Module 4: 1505 trading days, 4 Jan 2016 – 30 Dec 2021 (GOOGLE adjusted close, Volume, EURUSD, UST10Y). We model <b>Google daily returns</b>: 1504 values, mean +0.10%/day, SD 1.64%/day, skew −0.11, <b>kurtosis 9.2</b>.</p></div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — ARCH Model</h2>
+  <div class="kw">⏱ 60 min • 🔑 Asset returns • Volatility clustering • Heavy tails • Conditional mean • Conditional variance • Variance function model • ARCH(1) • ARCH(m)</div>
+</div>
+
+<h3 id="l1-1">1. Stylised facts of asset returns</h3>
+<div class="figrow">
+<figure class="fig"><img src="img/m5/l1_goog_price.jpg" alt="price"><figcaption>Google price: trending, non-stationary.</figcaption></figure>
+<figure class="fig"><img src="img/m5/l1_goog_return.jpg" alt="returns"><figcaption>Google daily return: around 0, but calm and stormy <b>clusters</b>.</figcaption></figure>
+</div>
+<ol>
+<li><b>Use returns, not prices</b>: (a) same scale for every asset, easy to compare; (b) far more stable (stationary); (c) small returns ≈ log differences: r<sub>t</sub> = (p<sub>t</sub> − p<sub>t−1</sub>)/p<sub>t−1</sub> ≈ ln p<sub>t</sub> − ln p<sub>t−1</sub>. (Largest gap on this data: 0.67 percentage points, on the biggest days.)</li>
+<li><b>Volatility clustering</b>: big moves follow big moves (either sign). Variance changes over time ⟹ heteroskedasticity. Returns themselves are nearly uncorrelated (ACF lag 1 = −0.12), but <b>squared</b> returns are clearly autocorrelated (lags 1–5: 0.28, 0.23, 0.16, 0.15, 0.18).</li>
+<li><b>Heavy tails</b>: more extreme days than a normal allows.</li>
+</ol>
+<figure class="fig"><img src="img/m5/l1_hist_qq.jpg" alt="hist qq"><figcaption>Lesson Figure 2 — histogram with the fitted normal (taller peak, fatter tails than the red curve) and normal QQ plot (S-shape = fat tails both sides).</figcaption></figure>
+
+<h3 id="l1-2">2. Conditional mean and conditional variance</h3>
+<div class="formula"><span class="tag">🧮 Discrete X, Y</span>
+<div class="eq">μ<sub>Y|X</sub> = Σ Y f(Y|X) = E(Y|X), &nbsp; σ²<sub>Y|X</sub> = Σ Y² f(Y|X) − μ²<sub>Y|X</sub> = E(Y²|X) − μ²<sub>Y|X</sub></div></div>
+<p>Same formulas as usual, but weighted with the conditional probability f(Y|X). In time series, "X" = the past.</p>
+<div class="formula"><span class="tag">🧮 From constant variance to a variance function</span>
+<div class="eq">AR(p): X<sub>t</sub> = f(X<sub>t−1</sub>, …, X<sub>t−p</sub>) + e<sub>t</sub>, &nbsp; Var(X<sub>t</sub> | past) = σ² (constant)</div>
+<div class="eq">Variance function model: X<sub>t</sub> = f(past) + σ(past)<sub>t</sub>·e<sub>t</sub>, &nbsp; e<sub>t</sub>: mean 0, variance 1</div></div>
+<p>f(·) = conditional mean (Module 4: ARMA); σ(·) = conditional SD, must be ≥ 0. For returns the conditional mean ≈ 0, so we focus on σ<sub>t</sub>. ARCH and GARCH are variance function models.</p>
+
+<h3 id="l1-3">3. ARCH(1)</h3>
+<div class="formula"><span class="tag">🧮 Autoregressive Conditional Heteroskedasticity (Engle, 1982)</span>
+<div class="eq">r<sub>t</sub> = σ<sub>t</sub>e<sub>t</sub>, &nbsp; e<sub>t</sub> ~ iid N(0,1) &nbsp;(or Student's t)</div>
+<div class="eq">σ<sub>t</sub>² = α<sub>0</sub> + α<sub>1</sub>r<sub>t−1</sub>², &nbsp; α<sub>0</sub> &gt; 0, &nbsp; 0 ≤ α<sub>1</sub> &lt; 1</div></div>
+<p>α<sub>0</sub> &gt; 0, α<sub>1</sub> ≥ 0 ⟹ variance positive; α<sub>1</sub> &lt; 1 ⟹ stationary with finite variance. "1" = one lagged squared return.</p>
+<svg class="dg" viewBox="0 0 820 150" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="m51" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1a4b8c"/></marker></defs>
+  <text x="410" y="20" text-anchor="middle" font-size="16" fill="#1a4b8c" font-weight="700">My diagram — the ARCH feedback loop behind volatility clustering</text>
+  <g font-size="13" text-anchor="middle">
+  <rect x="20" y="45" width="170" height="70" rx="10" fill="#fde7ee" stroke="#c2185b"/><text x="105" y="73" font-weight="700">big move today</text><text x="105" y="93">r(t−1)² large</text>
+  <rect x="235" y="45" width="170" height="70" rx="10" fill="#fff8dc" stroke="#e8a317"/><text x="320" y="73" font-weight="700">variance tomorrow</text><text x="320" y="93">σ(t)² = α0 + α1 r(t−1)² ↑</text>
+  <rect x="450" y="45" width="170" height="70" rx="10" fill="#e3f0fb" stroke="#1976d2"/><text x="535" y="73" font-weight="700">tomorrow's draw</text><text x="535" y="93">r(t) = σ(t)·e(t): wider</text>
+  <rect x="665" y="45" width="140" height="70" rx="10" fill="#e9f6ea" stroke="#2e7d32"/><text x="735" y="73" font-weight="700">likely big again</text><text x="735" y="93">sign still random</text>
+  <line x1="190" y1="80" x2="232" y2="80" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m51)"/>
+  <line x1="405" y1="80" x2="447" y2="80" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m51)"/>
+  <line x1="620" y1="80" x2="662" y2="80" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m51)"/>
+  <path d="M735,115 Q735,145 420,142 Q105,145 105,118" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#m51)"/>
+  </g>
+</svg>
+
+<h3 id="l1-4">4. Properties of ARCH(1)</h3>
+<table>
+<tr><th>Property</th><th>Result</th></tr>
+<tr><td>Strictly stationary (iterate the definition)</td><td>r<sub>t</sub>² = α<sub>0</sub>e<sub>t</sub>² + α<sub>1</sub>e<sub>t</sub>²r<sub>t−1</sub>² ⟹ r<sub>t</sub> = e<sub>t</sub>√(α<sub>0</sub>(1 + Σ<sub>j≥1</sub> α<sub>1</sub><sup>j</sup> e<sub>t−1</sub>²⋯e<sub>t−j</sub>²))</td></tr>
+<tr><td>Conditionally normal</td><td>E(r<sub>t</sub> | past) = 0; &nbsp; r<sub>t</sub> | r<sub>t−1</sub> ~ N(0, α<sub>0</sub> + α<sub>1</sub>r<sub>t−1</sub>²) ⟹ volatility clustering</td></tr>
+<tr><td>White noise (unconditionally)</td><td>E(r<sub>t</sub>) = 0, &nbsp; Var(r<sub>t</sub>) = α<sub>0</sub>(1 + α<sub>1</sub> + α<sub>1</sub>² + …) = <b>α<sub>0</sub>/(1 − α<sub>1</sub>)</b>, &nbsp; Cov(r<sub>t+h</sub>, r<sub>t</sub>) = 0 ⟹ r<sub>t</sub> ~ WN(0, α<sub>0</sub>/(1 − α<sub>1</sub>)). <b>Conditionally heteroskedastic, unconditionally homoskedastic.</b></td></tr>
+<tr><td>Not i.i.d.</td><td>E(r<sub>t</sub>² | r<sub>t−1</sub>) = α<sub>0</sub> + α<sub>1</sub>r<sub>t−1</sub>² — zero correlation but <b>dependent</b> (zero covariance ≠ independence)</td></tr>
+<tr><td>r<sub>t</sub>² is a (non-Gaussian) AR(1)</td><td>r<sub>t</sub>² = α<sub>0</sub> + α<sub>1</sub>r<sub>t−1</sub>² + ν<sub>t</sub>, &nbsp; ν<sub>t</sub> = σ<sub>t</sub>²(e<sub>t</sub>² − 1) (shifted χ²<sub>1</sub>, white noise). If E(r<sup>4</sup>) &lt; ∞: ρ<sub>r²</sub>(h) = α<sub>1</sub><sup>|h|</sup></td></tr>
+<tr><td>Heavier tails than normal</td><td>if 3α<sub>1</sub>² &lt; 1: kurtosis = 3(1 − α<sub>1</sub>²)/(1 − 3α<sub>1</sub>²) &gt; 3 (any α<sub>1</sub> &gt; 0)</td></tr>
+</table>
+<div class="sticky blue"><b>Identification rule for ARCH:</b> returns look like white noise (flat ACF/PACF), but the <b>PACF of squared returns</b> cuts off after lag m ⟹ ARCH(m). (Like AR(p), applied to r².)</div>
+
+<h3 id="l1-5">5. ARCH(m)</h3>
+<div class="formula"><div class="eq">r<sub>t</sub> = σ<sub>t</sub>e<sub>t</sub>, &nbsp; σ<sub>t</sub>² = α<sub>0</sub> + α<sub>1</sub>r<sub>t−1</sub>² + α<sub>2</sub>r<sub>t−2</sub>² + … + α<sub>m</sub>r<sub>t−m</sub>²</div></div>
+<p>With suitable restrictions (α<sub>i</sub> ≥ 0, Σα<sub>i</sub> &lt; 1), r<sub>t</sub>² is AR(m). Drawback: real data need many lags (my fit on Google: ARCH(5) has AIC 5472 vs 5594 for ARCH(1), with α<sub>5</sub> = 0.21 still large) ⟹ motivation for GARCH.</p>
+
+<h3 id="l1-6">6. Simulation: ARCH(1) with α<sub>0</sub> = 5, α<sub>1</sub> = 0.5, n = 1000</h3>
+<div class="split">
+<figure class="fig"><img src="img/m5/l1_arch1_sim.jpg" alt="ARCH sim"><figcaption>Lesson Figure 3 — around 0, with bursts (e.g. near t = 600).</figcaption></figure>
+<figure class="fig"><img src="img/m5/l1_arch1_acf_pacf.jpg" alt="ARCH ACF"><figcaption>Lesson Figure 4 — ACF/PACF of r: ≈ white noise.</figcaption></figure>
+</div>
+<figure class="fig"><img src="img/m5/l1_arch1_sq_acf_pacf.jpg" alt="ARCH squared ACF"><figcaption>Lesson Figure 5 — ACF/PACF of r²: ACF decays, PACF cuts off after lag 1 ⟹ AR(1) in r² ⟹ ARCH(1).</figcaption></figure>
+<table>
+<tr><th>My check</th><th>Theory</th><th>Simulation</th></tr>
+<tr><td>Unconditional variance α<sub>0</sub>/(1 − α<sub>1</sub>)</td><td>10</td><td>10.11</td></tr>
+<tr><td>ACF of r², lags 1–4</td><td>0.5, 0.25, 0.125, 0.0625</td><td>0.418, 0.165, 0.027, −0.037</td></tr>
+<tr><td>Kurtosis 3(1 − α²)/(1 − 3α²)</td><td>9</td><td>4.26 (sample kurtosis is very noisy &amp; biased low for heavy tails)</td></tr>
+<tr><td>ARCH(1) re-estimated by MLE</td><td>(5, 0.5)</td><td>α̂<sub>0</sub> = 4.90 (se 0.40), α̂<sub>1</sub> = 0.573 (se 0.074)</td></tr>
+</table>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>Heading 3.6 is wrong:</b> "heavier tails than normal if α<sub>1</sub> &lt; 1/3". The condition for a finite fourth moment is <b>3α<sub>1</sub>² &lt; 1</b> (α<sub>1</sub> &lt; 1/√3 ≈ 0.577); then kurtosis = 3(1 − α<sub>1</sub>²)/(1 − 3α<sub>1</sub>²) &gt; 3 for <i>every</i> α<sub>1</sub> &gt; 0. For α<sub>1</sub> ≥ 0.577 the tails are so heavy the kurtosis is infinite.</li>
+<li>"We notice that there is autocorrelation of asset returns" — it's the <b>squared/absolute</b> returns (the volatility) that are autocorrelated; returns themselves hardly are.</li>
+<li>ρ<sub>r²</sub>(h) = α<sub>1</sub><sup>|h|</sup> needs E(r⁴) &lt; ∞, i.e. 3α<sub>1</sub>² &lt; 1 — the text writes only "α<sub>1</sub> &lt; 1".</li>
+<li>The lab simulation passes <code>"beta[1]": 0.0</code> to a pure ARCH model; that entry is ignored.</li>
+<li>Typos: "several pass time periods" → past; "1.1 … 3.5 IS A non-Gaussian" headings.</li>
+</ul></div>
+
+<details class="code" id="code-l1"><summary>💻 Lesson 1 — full lab code &amp; outputs (+ theory checks and ARCH fits)</summary>
+<div class="cell">[4]–[5] Libraries and data</div>
+<pre>import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+from arch.univariate import ARCH, ConstantMean, Normal
+from scipy import stats
+
+plt.rcParams[&quot;figure.figsize&quot;] = (16, 9) # Figure size and width
+# note that !pip install arch was previously run in this notebook to make the following possible
+
+m5_data = pd.read_csv(&quot;M5. goog_eur_10.csv&quot;)
+m5_data[&quot;Date2&quot;] = pd.to_datetime(m5_data[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+goog = m5_data.loc[:, [&quot;Date2&quot;, &quot;GOOGLE&quot;]].set_index(&quot;Date2&quot;)</pre>
+<div class="cell">[11] Figure 1 — Google price and daily return</div>
+<pre>plt.plot(goog.GOOGLE)
+plt.ylabel(&quot;Google Stock Price&quot;)
+plt.show()
+
+goog[&quot;GOOGLE_R&quot;] = goog.GOOGLE.pct_change()
+plt.plot(goog.GOOGLE_R)
+plt.ylabel(&quot;Google Stock Return&quot;)
+plt.show()</pre>
+<pre class="out">[figure] [figure]</pre>
+<div class="cell">[18] Figure 2 — histogram with fitted normal, and normal QQ plot</div>
+<pre>fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 5))
+goog_r = goog.GOOGLE_R.dropna()
+
+x = np.linspace(min(goog_r), max(goog_r), len(goog_r))
+(mu, sigma) = stats.norm.fit(goog_r)
+values, bins, _ = ax1.hist(goog_r, bins=25) # Histogram
+ax1.plot(x, stats.norm.pdf(x, mu, sigma) * sum(values * np.diff(bins)), &quot;r&quot;) # Density
+ax1.set(title=&quot;Google Stock Return Histogram&quot;)
+
+sm.qqplot(goog_r, stats.norm, fit=True, line=&quot;q&quot;, ax=ax2)
+ax2.set(title=&quot;Normal QQ Plot for Google Stock Return&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[40] Figure 3 — simulate ARCH(1): ω = α0 = 5, α1 = 0.5, n = 1000</div>
+<pre>rs = np.random.RandomState([12345, 77777])
+dist = Normal(seed=rs)
+vol = ARCH(p=1)
+repro_mod = ConstantMean(None, volatility=vol, distribution=dist)
+params = pd.Series({&quot;mu&quot;: 0.0, &quot;omega&quot;: 5, &quot;alpha[1]&quot;: 0.5, &quot;beta[1]&quot;: 0.0})
+
+arch1_sim = repro_mod.simulate(params, nobs=1000)
+plt.plot(arch1_sim.data)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[43] Figure 4 — ACF / PACF of the simulated returns</div>
+<pre>fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 5))
+sm.graphics.tsa.plot_acf(arch1_sim.data.dropna(), lags=20, ax=ax1)
+ax1.set(title=&quot;ACF of ARCH(1) Simulated Time Series&quot;)
+ax1.set_ylim([-0.2, 0.2])
+
+sm.graphics.tsa.plot_pacf(arch1_sim.data.dropna(), lags=20, ax=ax2)
+ax2.set(title=&quot;PACF of ARCH(1) Simulated Time Series&quot;)
+ax2.set_ylim([-0.2, 0.2])
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[45] Figure 5 — ACF / PACF of the SQUARED simulated returns</div>
+<pre>fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(16, 5))
+sm.graphics.tsa.plot_acf(arch1_sim.data.dropna() ** 2, lags=20, ax=ax1)
+ax1.set(title=&quot;ACF of Squared ARCH(1) Simulated Time Series&quot;)
+ax1.set_ylim([-0.5, 0.5])
+
+sm.graphics.tsa.plot_pacf(arch1_sim.data.dropna() ** 2, lags=20, ax=ax2)
+ax2.set(title=&quot;PACF of Squared ARCH(1) Simulated Time Series&quot;)
+ax2.set_ylim([-0.5, 0.5])
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">My check — Google return facts, simulation vs theory, and ARCH fits</div>
+<pre>import warnings; warnings.filterwarnings(&quot;ignore&quot;)
+from arch import arch_model
+from statsmodels.tsa.stattools import acf, pacf
+from statsmodels.stats.diagnostic import het_arch
+r = goog_r.values
+print(&quot;n&quot;, len(r), &quot;mean %&quot;, round(r.mean() * 100, 4), &quot;sd %&quot;, round(r.std() * 100, 3),
+      &quot;skew&quot;, round(stats.skew(r), 3), &quot;kurtosis&quot;, round(stats.kurtosis(r, fisher=False), 2))
+print(&quot;ACF r lags 1-3&quot;, acf(r, nlags=3)[1:].round(3), &quot;| ACF r² lags 1-5&quot;, acf(r**2, nlags=5)[1:].round(3))
+print(&quot;ARCH-LM(5) p-value&quot;, het_arch(r, nlags=5)[1])
+lr = np.diff(np.log(goog.GOOGLE.values)); print(&quot;largest |simple − log return|&quot;, round(np.max(np.abs(r - lr)) * 100, 4), &quot;%&quot;)
+s = arch1_sim.data.values
+print(&quot;sim variance&quot;, round(s.var(), 2), &quot;(theory α0/(1−α1) = 10) | kurtosis&quot;, round(stats.kurtosis(s, fisher=False), 2),
+      &quot;(theory 3(1−α1²)/(1−3α1²) = 9)&quot;)
+print(&quot;sim ACF r² 1-4&quot;, acf(s**2, nlags=4)[1:].round(3), &quot;| PACF r² 1-4&quot;, pacf(s**2, nlags=4)[1:].round(3), &quot;| theory 0.5, 0.25, 0.125, 0.0625&quot;)
+f = arch_model(s, mean=&quot;Zero&quot;, vol=&quot;ARCH&quot;, p=1).fit(disp=&quot;off&quot;); print(&quot;ARCH(1) on the simulation&quot;, f.params.round(3).to_dict())
+g = arch_model(r * 100, mean=&quot;Constant&quot;, vol=&quot;ARCH&quot;, p=1).fit(disp=&quot;off&quot;); print(&quot;ARCH(1) on Google (%)&quot;, g.params.round(4).to_dict())
+g5 = arch_model(r * 100, mean=&quot;Constant&quot;, vol=&quot;ARCH&quot;, p=5).fit(disp=&quot;off&quot;); print(&quot;ARCH(5) on Google (%)&quot;, g5.params.round(3).to_dict())
+print(&quot;AIC ARCH(1)&quot;, round(g.aic, 1), &quot;| ARCH(5)&quot;, round(g5.aic, 1))</pre>
+<pre class="out">n 1504 mean % 0.1046 sd % 1.637 skew -0.109 kurtosis 9.15
+ACF r lags 1-3 [-0.117  0.022 -0.01 ] | ACF r² lags 1-5 [0.281 0.232 0.163 0.148 0.178]
+ARCH-LM(5) p-value 1.1977124770056124e-37
+largest |simple − log return| 0.6659 %
+sim variance 10.11 (theory α0/(1−α1) = 10) | kurtosis 4.26 (theory 3(1−α1²)/(1−3α1²) = 9)
+sim ACF r² 1-4 [ 0.418  0.165  0.027 -0.037] | PACF r² 1-4 [ 0.418 -0.012 -0.045 -0.038] | theory 0.5, 0.25, 0.125, 0.0625
+ARCH(1) on the simulation {&#x27;omega&#x27;: 4.898, &#x27;alpha[1]&#x27;: 0.573}
+ARCH(1) on Google (%) {&#x27;mu&#x27;: 0.1191, &#x27;omega&#x27;: 1.8667, &#x27;alpha[1]&#x27;: 0.3198}
+ARCH(5) on Google (%) {&#x27;mu&#x27;: 0.152, &#x27;omega&#x27;: 1.033, &#x27;alpha[1]&#x27;: 0.135, &#x27;alpha[2]&#x27;: 0.085, &#x27;alpha[3]&#x27;: 0.111, &#x27;alpha[4]&#x27;: 0.119, &#x27;alpha[5]&#x27;: 0.212}
+AIC ARCH(1) 5593.6 | ARCH(5) 5472.3</pre>
+</details>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — GARCH Model</h2>
+  <div class="kw">⏱ 60 min • 🔑 GARCH(1,1) • GARCH(p,q) • Persistence • Infinite memory • Ljung–Box • AIC/BIC • Log-likelihood • Engle's ARCH-LM test • Nyblom stability • Sign bias • Adjusted Pearson goodness-of-fit</div>
+</div>
+
+<h3 id="l2-1">1. GARCH(1,1)</h3>
+<div class="formula"><span class="tag">🧮 Generalized ARCH (Bollerslev, 1986)</span>
+<div class="eq">r<sub>t</sub> = σ<sub>t</sub>e<sub>t</sub>, &nbsp; e<sub>t</sub> ~ iid N(0,1)</div>
+<div class="eq">σ<sub>t</sub>² = α<sub>0</sub> + α<sub>1</sub>r<sub>t−1</sub>² + β<sub>1</sub>σ<sub>t−1</sub>², &nbsp; α<sub>0</sub> &gt; 0, α<sub>1</sub>, β<sub>1</sub> ≥ 0, &nbsp; <b>α<sub>1</sub> + β<sub>1</sub> &lt; 1</b></div></div>
+<ul>
+<li>Analogy: ARCH ↔ AR (the r<sub>t−1</sub>² term), GARCH ↔ ARMA (adds the lagged variance σ<sub>t−1</sub>², "MA-like").</li>
+<li>Why: ARCH needs many lags to fit real data; GARCH(1,1) captures the same long memory with <b>3 parameters</b>.</li>
+<li>α<sub>1</sub> = reaction to yesterday's news; β<sub>1</sub> = how much of yesterday's variance carries over; <b>α<sub>1</sub> + β<sub>1</sub> = persistence</b>.</li>
+</ul>
+
+<h3 id="l2-2">2. Properties of GARCH(1,1)</h3>
+<div class="formula"><span class="tag">🧮 Key results</span>
+<div class="eq">Conditionally normal: r<sub>t</sub> | past ~ N(0, α<sub>0</sub> + α<sub>1</sub>r<sub>t−1</sub>² + β<sub>1</sub>σ<sub>t−1</sub>²)</div>
+<div class="eq">r<sub>t</sub>² is ARMA(1,1): &nbsp; r<sub>t</sub>² = α<sub>0</sub> + (α<sub>1</sub> + β<sub>1</sub>)r<sub>t−1</sub>² + ν<sub>t</sub> − β<sub>1</sub>ν<sub>t−1</sub>, &nbsp; ν<sub>t</sub> = σ<sub>t</sub>²(e<sub>t</sub>² − 1)</div>
+<div class="eq">(use σ<sub>t−1</sub>² = r<sub>t−1</sub>² − ν<sub>t−1</sub>); &nbsp; stationary if 0 &lt; α<sub>1</sub> + β<sub>1</sub> &lt; 1</div>
+<div class="eq">White noise: r<sub>t</sub> ~ WN(0, <b>α<sub>0</sub>/(1 − α<sub>1</sub> − β<sub>1</sub>)</b>) — the long-run variance σ̄²</div>
+<div class="eq">Infinite memory: σ<sub>t</sub>² = α<sub>0</sub>(1 + β<sub>1</sub> + β<sub>1</sub>² + …) + α<sub>1</sub> Σ<sub>i≥1</sub> β<sub>1</sub><sup>i−1</sup> r<sub>t−i</sub>² = α<sub>0</sub>/(1 − β<sub>1</sub>) + α<sub>1</sub>Σβ<sub>1</sub><sup>i−1</sup>r<sub>t−i</sub>²</div>
+<div class="eq">h-step forecast: E(σ<sub>t+h</sub>²) = σ̄² + (α<sub>1</sub> + β<sub>1</sub>)<sup>h−1</sup>(σ<sub>t+1</sub>² − σ̄²) &nbsp; ⟹ half-life = ln 0.5 / ln(α<sub>1</sub> + β<sub>1</sub>)</div></div>
+<p>So GARCH(1,1) = an ARCH(∞) whose weights on past squared returns decay geometrically (an exponentially weighted moving average plus a constant).</p>
+<svg class="dg" viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg">
+<text x="430.0" y="22" text-anchor="middle" font-size="16" fill="#1a4b8c" font-weight="700">My plot — GARCH(1,1) volatility forecasts revert to the long-run level (σ̄ = 1.6%/day)</text>
+<line x1="70" y1="250" x2="810" y2="250" stroke="#999"/><line x1="70" y1="40" x2="70" y2="250" stroke="#999"/>
+<text x="62" y="254.0" font-size="11" text-anchor="end" fill="#555">0%</text><line x1="70" y1="250.0" x2="810" y2="250.0" stroke="#eee"/>
+<text x="62" y="204.0" font-size="11" text-anchor="end" fill="#555">1%</text><line x1="70" y1="200.0" x2="810" y2="200.0" stroke="#eee"/>
+<text x="62" y="154.0" font-size="11" text-anchor="end" fill="#555">2%</text><line x1="70" y1="150.0" x2="810" y2="150.0" stroke="#eee"/>
+<text x="62" y="104.0" font-size="11" text-anchor="end" fill="#555">3%</text><line x1="70" y1="100.0" x2="810" y2="100.0" stroke="#eee"/>
+<text x="62" y="54.0" font-size="11" text-anchor="end" fill="#555">4%</text><line x1="70" y1="50.0" x2="810" y2="50.0" stroke="#eee"/>
+<text x="70.0" y="266" font-size="11" text-anchor="middle" fill="#555">0</text>
+<text x="193.3" y="266" font-size="11" text-anchor="middle" fill="#555">25</text>
+<text x="316.7" y="266" font-size="11" text-anchor="middle" fill="#555">50</text>
+<text x="440.0" y="266" font-size="11" text-anchor="middle" fill="#555">75</text>
+<text x="563.3" y="266" font-size="11" text-anchor="middle" fill="#555">100</text>
+<text x="686.7" y="266" font-size="11" text-anchor="middle" fill="#555">125</text>
+<text x="810.0" y="266" font-size="11" text-anchor="middle" fill="#555">150</text>
+<text x="440.0" y="284" font-size="12" text-anchor="middle">forecast horizon h (days)</text>
+<line x1="70" y1="170.0" x2="810" y2="170.0" stroke="#2e7d32" stroke-dasharray="6,4" stroke-width="2"/><text x="805" y="164.0" font-size="12" text-anchor="end" fill="#2e7d32">long-run σ̄ = √(α0/(1−α−β))</text>
+<polyline points="70.0,50.0 74.9,54.2 79.9,58.4 84.8,62.4 89.7,66.2 94.7,70.0 99.6,73.7 104.5,77.2 109.5,80.6 114.4,83.9 119.3,87.2 124.3,90.3 129.2,93.3 134.1,96.2 139.1,99.1 144.0,101.8 148.9,104.4 153.9,107.0 158.8,109.5 163.7,111.9 168.7,114.2 173.6,116.4 178.5,118.6 183.5,120.7 188.4,122.7 193.3,124.6 198.3,126.5 203.2,128.3 208.1,130.0 213.1,131.7 218.0,133.3 222.9,134.9 227.9,136.4 232.8,137.8 237.7,139.2 242.7,140.5 247.6,141.8 252.5,143.1 257.5,144.2 262.4,145.4 267.3,146.5 272.3,147.5 277.2,148.5 282.1,149.5 287.1,150.4 292.0,151.3 296.9,152.2 301.9,153.0 306.8,153.7 311.7,154.5 316.7,155.2 321.6,155.9 326.5,156.5 331.5,157.2 336.4,157.8 341.3,158.3 346.3,158.9 351.2,159.4 356.1,159.9 361.1,160.4 366.0,160.8 370.9,161.3 375.9,161.7 380.8,162.1 385.7,162.5 390.7,162.8 395.6,163.2 400.5,163.5 405.5,163.8 410.4,164.1 415.3,164.4 420.3,164.7 425.2,164.9 430.1,165.2 435.1,165.4 440.0,165.6 444.9,165.8 449.9,166.1 454.8,166.2 459.7,166.4 464.7,166.6 469.6,166.8 474.5,166.9 479.5,167.1 484.4,167.2 489.3,167.4 494.3,167.5 499.2,167.6 504.1,167.7 509.1,167.8 514.0,167.9 518.9,168.1 523.9,168.1 528.8,168.2 533.7,168.3 538.7,168.4 543.6,168.5 548.5,168.6 553.5,168.6 558.4,168.7 563.3,168.8 568.3,168.8 573.2,168.9 578.1,168.9 583.1,169.0 588.0,169.0 592.9,169.1 597.9,169.1 602.8,169.2 607.7,169.2 612.7,169.3 617.6,169.3 622.5,169.3 627.5,169.4 632.4,169.4 637.3,169.4 642.3,169.5 647.2,169.5 652.1,169.5 657.1,169.5 662.0,169.6 666.9,169.6 671.9,169.6 676.8,169.6 681.7,169.6 686.7,169.7 691.6,169.7 696.5,169.7 701.5,169.7 706.4,169.7 711.3,169.7 716.3,169.7 721.2,169.8 726.1,169.8 731.1,169.8 736.0,169.8 740.9,169.8 745.9,169.8 750.8,169.8 755.7,169.8 760.7,169.8 765.6,169.8 770.5,169.9 775.5,169.9 780.4,169.9 785.3,169.9 790.3,169.9 795.2,169.9 800.1,169.9 805.1,169.9 810.0,169.9" fill="none" stroke="#1976d2" stroke-width="2.5"/>
+<polyline points="70.0,50.0 74.9,50.8 79.9,51.7 84.8,52.5 89.7,53.3 94.7,54.2 99.6,55.0 104.5,55.8 109.5,56.6 114.4,57.4 119.3,58.2 124.3,59.0 129.2,59.8 134.1,60.6 139.1,61.3 144.0,62.1 148.9,62.9 153.9,63.7 158.8,64.4 163.7,65.2 168.7,65.9 173.6,66.7 178.5,67.4 183.5,68.2 188.4,68.9 193.3,69.6 198.3,70.4 203.2,71.1 208.1,71.8 213.1,72.5 218.0,73.2 222.9,73.9 227.9,74.6 232.8,75.3 237.7,76.0 242.7,76.7 247.6,77.4 252.5,78.1 257.5,78.7 262.4,79.4 267.3,80.1 272.3,80.7 277.2,81.4 282.1,82.0 287.1,82.7 292.0,83.3 296.9,84.0 301.9,84.6 306.8,85.3 311.7,85.9 316.7,86.5 321.6,87.1 326.5,87.8 331.5,88.4 336.4,89.0 341.3,89.6 346.3,90.2 351.2,90.8 356.1,91.4 361.1,92.0 366.0,92.6 370.9,93.2 375.9,93.7 380.8,94.3 385.7,94.9 390.7,95.5 395.6,96.0 400.5,96.6 405.5,97.1 410.4,97.7 415.3,98.3 420.3,98.8 425.2,99.3 430.1,99.9 435.1,100.4 440.0,101.0 444.9,101.5 449.9,102.0 454.8,102.5 459.7,103.1 464.7,103.6 469.6,104.1 474.5,104.6 479.5,105.1 484.4,105.6 489.3,106.1 494.3,106.6 499.2,107.1 504.1,107.6 509.1,108.1 514.0,108.6 518.9,109.1 523.9,109.5 528.8,110.0 533.7,110.5 538.7,111.0 543.6,111.4 548.5,111.9 553.5,112.3 558.4,112.8 563.3,113.3 568.3,113.7 573.2,114.2 578.1,114.6 583.1,115.0 588.0,115.5 592.9,115.9 597.9,116.3 602.8,116.8 607.7,117.2 612.7,117.6 617.6,118.0 622.5,118.5 627.5,118.9 632.4,119.3 637.3,119.7 642.3,120.1 647.2,120.5 652.1,120.9 657.1,121.3 662.0,121.7 666.9,122.1 671.9,122.5 676.8,122.9 681.7,123.3 686.7,123.6 691.6,124.0 696.5,124.4 701.5,124.8 706.4,125.1 711.3,125.5 716.3,125.9 721.2,126.2 726.1,126.6 731.1,127.0 736.0,127.3 740.9,127.7 745.9,128.0 750.8,128.4 755.7,128.7 760.7,129.1 765.6,129.4 770.5,129.7 775.5,130.1 780.4,130.4 785.3,130.7 790.3,131.1 795.2,131.4 800.1,131.7 805.1,132.0 810.0,132.4" fill="none" stroke="#c62828" stroke-width="2.5"/>
+<polyline points="70.0,210.0 74.9,207.1 79.9,204.5 84.8,202.2 89.7,200.1 94.7,198.2 99.6,196.4 104.5,194.8 109.5,193.3 114.4,191.9 119.3,190.6 124.3,189.4 129.2,188.3 134.1,187.3 139.1,186.3 144.0,185.4 148.9,184.5 153.9,183.7 158.8,183.0 163.7,182.3 168.7,181.6 173.6,181.0 178.5,180.4 183.5,179.8 188.4,179.3 193.3,178.8 198.3,178.3 203.2,177.9 208.1,177.5 213.1,177.1 218.0,176.7 222.9,176.4 227.9,176.0 232.8,175.7 237.7,175.4 242.7,175.1 247.6,174.9 252.5,174.6 257.5,174.4 262.4,174.2 267.3,174.0 272.3,173.8 277.2,173.6 282.1,173.4 287.1,173.2 292.0,173.0 296.9,172.9 301.9,172.7 306.8,172.6 311.7,172.5 316.7,172.3 321.6,172.2 326.5,172.1 331.5,172.0 336.4,171.9 341.3,171.8 346.3,171.7 351.2,171.6 356.1,171.5 361.1,171.5 366.0,171.4 370.9,171.3 375.9,171.3 380.8,171.2 385.7,171.1 390.7,171.1 395.6,171.0 400.5,171.0 405.5,170.9 410.4,170.9 415.3,170.8 420.3,170.8 425.2,170.8 430.1,170.7 435.1,170.7 440.0,170.6 444.9,170.6 449.9,170.6 454.8,170.6 459.7,170.5 464.7,170.5 469.6,170.5 474.5,170.4 479.5,170.4 484.4,170.4 489.3,170.4 494.3,170.4 499.2,170.3 504.1,170.3 509.1,170.3 514.0,170.3 518.9,170.3 523.9,170.3 528.8,170.3 533.7,170.2 538.7,170.2 543.6,170.2 548.5,170.2 553.5,170.2 558.4,170.2 563.3,170.2 568.3,170.2 573.2,170.2 578.1,170.2 583.1,170.1 588.0,170.1 592.9,170.1 597.9,170.1 602.8,170.1 607.7,170.1 612.7,170.1 617.6,170.1 622.5,170.1 627.5,170.1 632.4,170.1 637.3,170.1 642.3,170.1 647.2,170.1 652.1,170.1 657.1,170.1 662.0,170.1 666.9,170.1 671.9,170.1 676.8,170.1 681.7,170.1 686.7,170.0 691.6,170.0 696.5,170.0 701.5,170.0 706.4,170.0 711.3,170.0 716.3,170.0 721.2,170.0 726.1,170.0 731.1,170.0 736.0,170.0 740.9,170.0 745.9,170.0 750.8,170.0 755.7,170.0 760.7,170.0 765.6,170.0 770.5,170.0 775.5,170.0 780.4,170.0 785.3,170.0 790.3,170.0 795.2,170.0 800.1,170.0 805.1,170.0 810.0,170.0" fill="none" stroke="#1976d2" stroke-width="2.5"/>
+<polyline points="70.0,210.0 74.9,209.4 79.9,208.8 84.8,208.3 89.7,207.7 94.7,207.2 99.6,206.6 104.5,206.1 109.5,205.6 114.4,205.1 119.3,204.6 124.3,204.1 129.2,203.7 134.1,203.2 139.1,202.8 144.0,202.3 148.9,201.9 153.9,201.5 158.8,201.1 163.7,200.7 168.7,200.3 173.6,199.9 178.5,199.5 183.5,199.1 188.4,198.7 193.3,198.4 198.3,198.0 203.2,197.6 208.1,197.3 213.1,197.0 218.0,196.6 222.9,196.3 227.9,196.0 232.8,195.6 237.7,195.3 242.7,195.0 247.6,194.7 252.5,194.4 257.5,194.1 262.4,193.8 267.3,193.5 272.3,193.2 277.2,193.0 282.1,192.7 287.1,192.4 292.0,192.2 296.9,191.9 301.9,191.6 306.8,191.4 311.7,191.1 316.7,190.9 321.6,190.6 326.5,190.4 331.5,190.1 336.4,189.9 341.3,189.7 346.3,189.5 351.2,189.2 356.1,189.0 361.1,188.8 366.0,188.6 370.9,188.4 375.9,188.1 380.8,187.9 385.7,187.7 390.7,187.5 395.6,187.3 400.5,187.1 405.5,186.9 410.4,186.7 415.3,186.6 420.3,186.4 425.2,186.2 430.1,186.0 435.1,185.8 440.0,185.6 444.9,185.5 449.9,185.3 454.8,185.1 459.7,185.0 464.7,184.8 469.6,184.6 474.5,184.5 479.5,184.3 484.4,184.1 489.3,184.0 494.3,183.8 499.2,183.7 504.1,183.5 509.1,183.4 514.0,183.2 518.9,183.1 523.9,182.9 528.8,182.8 533.7,182.7 538.7,182.5 543.6,182.4 548.5,182.3 553.5,182.1 558.4,182.0 563.3,181.9 568.3,181.7 573.2,181.6 578.1,181.5 583.1,181.4 588.0,181.2 592.9,181.1 597.9,181.0 602.8,180.9 607.7,180.8 612.7,180.6 617.6,180.5 622.5,180.4 627.5,180.3 632.4,180.2 637.3,180.1 642.3,180.0 647.2,179.9 652.1,179.8 657.1,179.7 662.0,179.6 666.9,179.4 671.9,179.3 676.8,179.2 681.7,179.2 686.7,179.1 691.6,179.0 696.5,178.9 701.5,178.8 706.4,178.7 711.3,178.6 716.3,178.5 721.2,178.4 726.1,178.3 731.1,178.2 736.0,178.1 740.9,178.1 745.9,178.0 750.8,177.9 755.7,177.8 760.7,177.7 765.6,177.6 770.5,177.6 775.5,177.5 780.4,177.4 785.3,177.3 790.3,177.2 795.2,177.2 800.1,177.1 805.1,177.0 810.0,176.9" fill="none" stroke="#c62828" stroke-width="2.5"/>
+<text x="227.9" y="112.5" font-size="12" fill="#1976d2">α+β = 0.95: half-life ≈ 13.5 days</text>
+<text x="366.0" y="57.5" font-size="12" fill="#c62828">α+β = 0.99: half-life ≈ 69 days</text>
+<text x="84.8" y="227.5" font-size="11" fill="#555">start calm (0.8%) → rises</text><text x="84.8" y="47.5" font-size="11" fill="#555">start in a crisis (4%)</text>
+</svg>
+
+<h3 id="l2-3">3. GARCH(p, q)</h3>
+<div class="formula"><div class="eq">σ<sub>t</sub>² = α<sub>0</sub> + α<sub>1</sub>r<sub>t−1</sub>² + … + α<sub>p</sub>r<sub>t−p</sub>² + β<sub>1</sub>σ<sub>t−1</sub>² + … + β<sub>q</sub>σ<sub>t−q</sub>², &nbsp; α<sub>0</sub> &gt; 0, α<sub>i</sub>, β<sub>j</sub> ≥ 0</div>
+<div class="eq">σ<sub>t</sub>² = α<sub>0</sub> + α(B)r<sub>t</sub>² + β(B)σ<sub>t</sub>², &nbsp; α(B) = α<sub>1</sub>B + … + α<sub>p</sub>B<sup>p</sup>, &nbsp; β(B) = β<sub>1</sub>B + … + β<sub>q</sub>B<sup>q</sup></div>
+<div class="eq">covariance-stationary ⟺ Σα<sub>i</sub> + Σβ<sub>j</sub> &lt; 1</div></div>
+<p>Careful with software conventions: in Python's <code>arch</code>, <b>p</b> = number of ARCH (r²) lags and <b>q</b> = number of GARCH (σ²) lags.</p>
+
+<h3 id="l2-4">4. Diagnostic tests</h3>
+<table>
+<tr><th>Test</th><th>Checks</th><th>H₀</th><th>Good model ⟹</th></tr>
+<tr><td>Ljung–Box on standardized residuals ê<sub>t</sub> = r̂<sub>t</sub>/σ̂<sub>t</sub></td><td>left-over autocorrelation in the mean</td><td>no serial correlation</td><td>p &gt; 0.05</td></tr>
+<tr><td>Ljung–Box on ê<sub>t</sub>²</td><td>left-over volatility clustering</td><td>no serial correlation</td><td>p &gt; 0.05</td></tr>
+<tr><td>Engle's ARCH-LM</td><td>regress ê² on its lags; LM = nR² ~ χ²<sub>m</sub></td><td>no ARCH effect</td><td>p &gt; 0.05</td></tr>
+<tr><td>AIC / BIC</td><td>fit vs complexity</td><td>—</td><td>lower</td></tr>
+<tr><td>Log-likelihood</td><td>fit (ML)</td><td>—</td><td><b>higher</b></td></tr>
+<tr><td>Nyblom stability</td><td>are parameters constant over time (no regime change)?</td><td>parameter variance = 0</td><td>p &gt; 0.05</td></tr>
+<tr><td>Sign bias (Engle–Ng)</td><td>do positive/negative or large/small shocks affect volatility differently (asymmetry the model misses)?</td><td>no effect</td><td>p &gt; 0.05</td></tr>
+<tr><td>Adjusted Pearson GoF</td><td>χ² comparison of ê's distribution with the assumed one (normal, t …)</td><td>same distribution</td><td>p &gt; 0.05</td></tr>
+</table>
+
+<h3 id="l2-5">5. Google returns — GARCH(1,1) with normal vs Student's t errors</h3>
+<div class="figrow">
+<figure class="fig"><img src="img/m5/l2_returns.jpg" alt="returns"><figcaption>Lesson Figure 1 — daily log returns.</figcaption></figure>
+<figure class="fig"><img src="img/m5/l2_sq_returns.jpg" alt="squared"><figcaption>Lesson Figure 4 — squared returns: spikes cluster (early 2016, 2018–19, <b>March 2020</b>).</figcaption></figure>
+</div>
+<div class="figrow">
+<figure class="fig"><img src="img/m5/l2_hist.jpg" alt="hist"><figcaption>Lesson Figure 2 — peaked, fat-tailed histogram.</figcaption></figure>
+<figure class="fig"><img src="img/m5/l2_qq.jpg" alt="qq"><figcaption>Lesson Figure 3 — normal QQ: tails far off the line.</figcaption></figure>
+</div>
+<figure class="fig"><img src="img/m5/l2_acf_pacf_r_r2.jpg" alt="ACF PACF r r2"><figcaption>Lesson Figure 5 — top: returns (small spikes at lags 1, 6–9, 16); bottom: squared returns — slowly decaying ACF and a PACF that tails off ⟹ ARMA-type pattern in r² ⟹ GARCH(1,1).</figcaption></figure>
+<table>
+<tr><th>Data in % (rescale = True)</th><th>Normal errors</th><th>Student's t errors</th></tr>
+<tr><td>Mean μ</td><td>0.111 (t 2.77)</td><td>0.149 (t 5.31)</td></tr>
+<tr><td>ω = α<sub>0</sub></td><td>0.125 (t 1.34, p 0.18 — <b>not significant</b>)</td><td>0.062 (t 2.07)</td></tr>
+<tr><td>α<sub>1</sub></td><td>0.082 (t 2.17)</td><td>0.104 (t 4.11)</td></tr>
+<tr><td>β<sub>1</sub></td><td>0.867 (t 12.5)</td><td>0.887 (t 33.6)</td></tr>
+<tr><td>ν (degrees of freedom)</td><td>—</td><td><b>3.64</b> (very fat tails)</td></tr>
+<tr><td>Log-likelihood / AIC / BIC</td><td>−2727.9 / 5463.9 / 5485.1</td><td><b>−2604.8 / 5219.7 / 5246.3</b></td></tr>
+<tr><td>Ljung–Box ê (lags 1–10)</td><td>p &lt; 0.05 at lags 8–9</td><td>all p &gt; 0.05 (lag 8: 0.052)</td></tr>
+<tr><td>Ljung–Box ê² / ARCH-LM</td><td>all p &gt; 0.93 / p = 0.90</td><td>all p &gt; 0.84 / p = 0.96</td></tr>
+<tr><td>Persistence α<sub>1</sub> + β<sub>1</sub> (my check)</td><td>0.949 — half-life 13 days</td><td>0.990 — half-life 72 days</td></tr>
+<tr><td>Implied long-run daily vol √(ω/(1 − α − β))</td><td>1.57% (sample 1.64%)</td><td>2.54% (≈ 40%/yr — unstable when persistence ≈ 1)</td></tr>
+</table>
+<p>The t model wins clearly (ΔAIC ≈ 244, all parameters significant); both models remove the ARCH effects (squared standardized residuals are white noise).</p>
+<div class="figrow">
+<figure class="fig"><img src="img/m5/l2_diag_normal.jpg" alt="diag normal"><figcaption>Lesson Figure 7 — normal model: returns with ±2σ<sub>t</sub> and 1% VaR bands; conditional SD (peak in March 2020); ACFs; QQ plot still fat-tailed.</figcaption></figure>
+<figure class="fig"><img src="img/m5/l2_diag_t.jpg" alt="diag t"><figcaption>Lesson Figure 9 — t model: same panels; the Student-t QQ plot lies on the line.</figcaption></figure>
+</div>
+
+<h3 id="l2-6">6. VaR bands and the 20-day forecast</h3>
+<div class="sticky blue"><b>My checks.</b><br>
+• Conditional volatility peaks at <b>6.26%/day on 17 March 2020</b> (COVID crash); minimum 0.83%.<br>
+• A 1% VaR needs the 1% quantile of the <b>fitted</b> error distribution. Normal: −2.326. Standardized t with ν = 3.64: t<sub>0.01,ν</sub>·√((ν−2)/ν) = <b>−2.658</b>. The lab uses t with df = n − 1 = 1504 (= −2.329, basically the normal).<br>
+• Back-test of the t-GARCH 1% VaR: breached on <b>1.93%</b> of days with the normal quantile vs <b>1.40%</b> with the proper t quantile (target 1%). The normal-GARCH breaches 1.80%.<br>
+• Forecast: last conditional vol 1.36% → 1.32% tomorrow → 1.59% at h = 20 (rising toward the long-run level). Cumulative 20-day vol √Σσ²<sub>t+h</sub> = 6.5%.</div>
+<figure class="fig"><img src="img/m5/l2_forecast.jpg" alt="forecast"><figcaption>Lesson Figure 10 — the lab's "forecast volatility" band (see correction below).</figcaption></figure>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>"The lower the log likelihood, the better the fit"</b> — it's the opposite: a <b>higher</b> log-likelihood is better (−2604.8 beats −2727.9). Lower <i>AIC/BIC</i> (or lower <i>negative</i> log-likelihood) is better.</li>
+<li><b>Stationarity:</b> 0 ≤ α<sub>1</sub> &lt; 1 and 0 ≤ β<sub>1</sub> &lt; 1 separately are not enough — you need <b>α<sub>1</sub> + β<sub>1</sub> &lt; 1</b> (the lesson states it later, and also writes "stationary (0 ≤ α<sub>1</sub> &lt; 1)" by mistake).</li>
+<li>"Most properties similar to the <b>ARCH(1,1)</b>" → ARCH(1). σ<sub>t^2</sub> in the derivation → σ<sub>t</sub>².</li>
+<li><code>mean="AR"</code> with no lags is just a <b>constant mean</b> (the summary still says "AR").</li>
+<li><b>VaR quantile:</b> <code>stats.t(df=len(goog.GOOGLE_R) − 1)</code> uses ~1504 degrees of freedom — essentially the normal. The model's ν̂ = 3.64 should be used, scaled to unit variance (above).</li>
+<li><b>"Empirical density of standardized residuals"</b> panel just draws the N(0,1) pdf — no data is plotted. The QQ plots use raw residuals (<code>resid</code>) rather than standardized ones (<code>std_resid</code>).</li>
+<li><b>Forecast band:</b> <code>googr.values[-1] * (1 ± 2·σ·√h)</code> multiplies the <i>last return</i> (−0.34%) by (1 ± 2 × volatility in %) — dimensionally meaningless; its width just happens to look plausible. A band for the day-h return is μ ± 2σ<sub>t+h</sub> (≈ ±3.2% at h = 20); for the cumulative 20-day return ±2√Σσ² ≈ ±13%. The text also says "1-sigma bands" while the code uses 2σ.</li>
+<li>The Nyblom, sign-bias and adjusted-Pearson tests are described but never run (they come from R's <i>rugarch</i>; Python's <i>arch</i> doesn't report them).</li>
+<li>With persistence 0.99 the long-run variance ω/(1 − α − β) is very sensitive: a small change in α + β moves it a lot — don't read the 40%/yr literally.</li>
+</ul></div>
+
+<details class="code" id="code-l2"><summary>💻 Lesson 2 — full lab code &amp; outputs (+ persistence, VaR back-test, forecast check)</summary>
+<div class="cell">[4]–[5] Libraries and data (log returns)</div>
+<pre>import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+from arch import arch_model
+from scipy import stats
+from statsmodels.stats.diagnostic import acorr_ljungbox
+
+plt.rcParams[&quot;figure.figsize&quot;] = (16, 9) # Figure size and width
+
+m5_data = pd.read_csv(&quot;M5. goog_eur_10.csv&quot;)
+m5_data[&quot;Date2&quot;] = pd.to_datetime(m5_data[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+goog = m5_data.loc[:, [&quot;Date2&quot;, &quot;GOOGLE&quot;]].set_index(&quot;Date2&quot;)
+
+goog[&quot;GOOGLE_R&quot;] = np.log(goog[&quot;GOOGLE&quot;]).diff().dropna()</pre>
+<div class="cell">[41] Figure 1 — daily log returns</div>
+<pre>plt.plot(goog.GOOGLE_R)
+plt.ylabel(&quot;stock price return&quot;)
+plt.title(&quot;Plot of 2016-2021 daily Google stock return&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[44] Figure 2 — histogram with fitted normal</div>
+<pre>plt.figure(figsize=(11, 5))
+goog_r = goog.GOOGLE_R.dropna()
+
+x = np.linspace(min(goog_r), max(goog_r), len(goog_r))
+values, bins, _ = plt.hist(goog_r, bins=25) # Histogram
+
+(mu, sigma) = stats.norm.fit(goog_r)
+plt.plot(x, stats.norm.pdf(x, mu, sigma) * sum(values * np.diff(bins)), &quot;r&quot;) # Density
+
+plt.title(&quot;Google Stock Return Histogram&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[47] Figure 3 — normal QQ plot</div>
+<pre>qq = sm.qqplot(goog_r, stats.norm, fit=True, line=&quot;q&quot;)
+qq.set_size_inches((7, 5))
+plt.title(&quot;Normal QQ Plot for Google Stock Return&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[50] Figure 4 — squared returns</div>
+<pre>plt.plot(goog.GOOGLE_R**2)
+plt.ylabel(&quot;square of stock price return&quot;)
+plt.title(&quot;Plot of 2016-2021 daily Google stock squared return&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[53] Figure 5 — ACF/PACF of returns and squared returns</div>
+<pre>fig, ax = plt.subplots(2, 2)
+
+sm.graphics.tsa.plot_acf(goog.GOOGLE_R.dropna(), lags=20, ax=ax[0, 0])
+ax[0, 0].set(title=&quot;ACF plot of Google stock return&quot;)
+ax[0, 0].set_ylim([-0.5, 0.5])
+
+sm.graphics.tsa.plot_pacf(goog.GOOGLE_R.dropna(), lags=20, ax=ax[0, 1])
+ax[0, 1].set(title=&quot;PACF plot of Google stock return&quot;)
+ax[0, 1].set_ylim([-0.5, 0.5])
+
+sm.graphics.tsa.plot_acf(goog.GOOGLE_R.dropna() ** 2, lags=20, ax=ax[1, 0])
+ax[1, 0].set(title=&quot;ACF plot of Google stock squared return&quot;)
+ax[1, 0].set_ylim([-0.5, 0.5])
+
+sm.graphics.tsa.plot_pacf(goog.GOOGLE_R.dropna() ** 2, lags=20, ax=ax[1, 1])
+ax[1, 1].set(title=&quot;PACF plot of Google stock squared return&quot;)
+ax[1, 1].set_ylim([-0.5, 0.5])
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[57] Figure 6 — GARCH(1,1), normal errors (data rescaled ×100 → % returns)</div>
+<pre>garch11_spec = arch_model(
+    goog.GOOGLE_R.dropna(),
+    vol=&quot;GARCH&quot;,
+    p=1,
+    q=1,
+    mean=&quot;AR&quot;,
+    dist=&quot;Normal&quot;,
+    rescale=True,
+)
+garch11_fit = garch11_spec.fit()
+garch11_fit.summary()</pre>
+<pre class="out">Iteration: 1 … 12  (Neg. LLF falls from 4.8e10 to 2727.937)   Optimization terminated successfully (Exit mode 0)
+AR - GARCH Model Results   Dep. Variable: GOOGLE_R   Distribution: Normal   Method: Maximum Likelihood
+Log-Likelihood: -2727.94   AIC: 5463.87   BIC: 5485.14   No. Observations: 1504
+                 coef    std err        t       P&gt;|t|      95.0% Conf. Int.
+Const          0.1114  4.019e-02    2.772   5.578e-03   [3.262e-02,  0.190]
+omega          0.1250  9.366e-02    1.335       0.182   [-5.858e-02, 0.309]
+alpha[1]       0.0822  3.786e-02    2.170   2.999e-02   [7.960e-03,  0.156]
+beta[1]        0.8671  6.959e-02   12.461   1.223e-35   [ 0.731,     1.004]
+Covariance estimator: robust</pre>
+<div class="cell">[58] Diagnostic tests — normal model</div>
+<pre>print(&quot;GARCH(1,1) Model with Normal White Noise\n&quot;)
+print(&quot;Ljung-Box and Box-Pierce tests on stanrdized residuals&quot;)
+print(acorr_ljungbox(garch11_fit.std_resid, boxpierce=True))
+print(&quot;\nLjung-Box and Box-Pierce tests on stanrdized squared residuals&quot;)
+print(acorr_ljungbox(garch11_fit.std_resid**2, boxpierce=True))
+print(&quot;\nARCH LM test for conditional heteroskedasticity&quot;)
+print(garch11_fit.arch_lm_test(standardized=True))</pre>
+<pre class="out">Ljung-Box and Box-Pierce tests on stanrdized residuals
+      lb_stat  lb_pvalue    bp_stat  bp_pvalue
+1    0.453025   0.500902   0.452122   0.501329
+2    0.576445   0.749595   0.575215   0.750056
+3    1.467876   0.689704   1.463686   0.690677
+4    2.000287   0.735706   1.993976   0.736867
+5    6.544690   0.256763   6.517257   0.259087
+6    7.905635   0.245099   7.870972   0.247710
+7   13.250117   0.066244  13.183515   0.067761
+8   17.537745   0.024972  17.442672   0.025816
+9   17.725621   0.038494  17.629176   0.039728
+10  18.162461   0.052284  18.062535   0.053918
+
+Ljung-Box and Box-Pierce tests on stanrdized squared residuals
+      lb_stat  lb_pvalue    bp_stat  bp_pvalue
+1    0.006413   0.936170   0.006401   0.936234
+5    0.636968   0.986248   0.634224   0.986383
+10   3.119505   0.978470   3.100818   0.978951
+(lags 2–4, 6–9 all p &gt; 0.93)
+
+ARCH-LM Test   H0: Standardized residuals are homoskedastic.
+Statistic: 15.7513   P-value: 0.8968</pre>
+<div class="cell">[61] Figure 7 — 4×3 diagnostic panel, normal model</div>
+<pre>fig, ax = plt.subplots(4, 3, figsize=(16, 12))
+
+# Row 1: returns ± 2 conditional SD, ± 1% VaR, conditional SD
+ax[0, 0].plot(goog.GOOGLE_R)
+ax[0, 0].plot(2.0 * garch11_fit.conditional_volatility / 100.0, c=&quot;r&quot;)
+ax[0, 0].plot(-2.0 * garch11_fit.conditional_volatility / 100.0, c=&quot;r&quot;)
+ax[0, 0].tick_params(labelrotation=45)
+ax[0, 0].set_title(&quot;Series with 2 conditional SD&quot;)
+ax[0, 0].set_ylabel(&quot;Return&quot;)
+
+VaR_1 = stats.norm.ppf(0.99)
+ax[0, 1].plot(goog.GOOGLE_R)
+ax[0, 1].plot(VaR_1 * garch11_fit.conditional_volatility / 100.0, c=&quot;r&quot;)
+ax[0, 1].plot(-VaR_1 * garch11_fit.conditional_volatility / 100.0, c=&quot;r&quot;)
+ax[0, 1].tick_params(labelrotation=45)
+ax[0, 1].set_title(&quot;Series with 1% VaR Limits&quot;)
+ax[0, 1].set_ylabel(&quot;Return&quot;)
+
+ax[0, 2].plot(garch11_fit.conditional_volatility / 100.0)
+ax[0, 2].set_title(&quot;Conditional SD&quot;)
+ax[0, 2].tick_params(labelrotation=45)
+
+# Row 2: ACF of residuals, squared residuals, absolute residuals
+sm.graphics.tsa.plot_acf(garch11_fit.resid / 100.0, lags=20, ax=ax[1, 0])
+ax[1, 0].set_title(&quot;ACF of Observations&quot;)
+ax[1, 0].set_ylim([-0.3, 0.3])
+sm.graphics.tsa.plot_acf(garch11_fit.resid**2, lags=20, ax=ax[1, 1])
+ax[1, 1].set_title(&quot;ACF of Squared Observations&quot;)
+ax[1, 1].set_ylim([-0.3, 0.3])
+sm.graphics.tsa.plot_acf(np.abs(garch11_fit.resid), lags=20, ax=ax[1, 2])
+ax[1, 2].set_title(&quot;ACF of Absolute Observations&quot;)
+ax[1, 2].set_ylim([-0.3, 0.3])
+
+# Row 3: cross-correlation, &quot;empirical density&quot;, QQ plot
+ax[2, 0].xcorr(
+    garch11_fit.resid**2,
+    garch11_fit.resid,
+    usevlines=True,
+    maxlags=30,
+    normed=True,
+    lw=2,
+)
+ax[2, 0].set_title(&quot;Cross-Correlation of Squared Observations \n vs Actual Observation&quot;)
+
+standaraized_residuals = garch11_fit.std_resid
+min_val = np.min(standaraized_residuals)
+max_val = np.max(standaraized_residuals)
+empirical_density = np.linspace(min_val, max_val, len(standaraized_residuals))
+ax[2, 1].plot(empirical_density, stats.norm.pdf(empirical_density), lw=1)
+ax[2, 1].set_title(&quot;Empirical density of \n standardized residuals&quot;)
+
+sm.qqplot(garch11_fit.resid, stats.norm, fit=True, line=&quot;q&quot;, ax=ax[2, 2])
+ax[2, 2].set_title(&quot;Normal QQ-plot&quot;)
+
+# Row 4: ACF of standardized residuals and their squares
+sm.graphics.tsa.plot_acf(garch11_fit.std_resid, lags=20, ax=ax[3, 0])
+ax[3, 0].set_title(&quot;ACF of Standardized Residuals&quot;)
+ax[3, 0].set_ylim([-0.12, 0.12])
+sm.graphics.tsa.plot_acf((garch11_fit.std_resid) ** 2, lags=20, ax=ax[3, 1])
+ax[3, 1].set_title(&quot;ACF of Squared Standardized Residuals&quot;)
+ax[3, 1].set_ylim([-0.12, 0.12])
+
+ax[3, 2].axis(&quot;off&quot;)
+fig.tight_layout()
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[64] Figure 8 — GARCH(1,1), Student&#x27;s t errors</div>
+<pre>garch11_t_spec = arch_model(
+    goog.GOOGLE_R.dropna(),
+    vol=&quot;GARCH&quot;,
+    p=1,
+    q=1,
+    mean=&quot;AR&quot;,
+    dist=&quot;StudentsT&quot;, # power=2.0,
+    rescale=True,
+)
+garch11_t_fit = garch11_t_spec.fit()
+garch11_t_fit.summary()</pre>
+<pre class="out">Iteration: 1 … 17  (Neg. LLF → 2604.845)   Optimization terminated successfully (Exit mode 0)
+AR - GARCH Model Results   Distribution: Standardized Student&#x27;s t
+Log-Likelihood: -2604.84   AIC: 5219.69   BIC: 5246.27   No. Observations: 1504
+                 coef    std err        t       P&gt;|t|      95.0% Conf. Int.
+Const          0.1487  2.799e-02    5.313   1.081e-07   [9.383e-02, 0.204]
+omega          0.0616  2.976e-02    2.071   3.838e-02   [3.297e-03, 0.120]
+alpha[1]       0.1039  2.528e-02    4.111   3.943e-05   [5.438e-02, 0.153]
+beta[1]        0.8865  2.642e-02   33.552  8.404e-247   [ 0.835,    0.938]
+nu             3.6441      0.364   10.013   1.338e-23   [ 2.931,    4.357]
+Covariance estimator: robust</pre>
+<div class="cell">[65] Diagnostic tests — t model</div>
+<pre>print(&quot;GARCH(1,1) Model with StudentsT White Noise\n&quot;)
+print(&quot;Ljung-Box and Box-Pierce tests on standardized residuals&quot;)
+print(acorr_ljungbox(garch11_t_fit.std_resid, boxpierce=True))
+print(&quot;\nLjung-Box and Box-Pierce tests on standardized squared residuals&quot;)
+print(acorr_ljungbox(garch11_t_fit.std_resid**2, boxpierce=True))
+print(&quot;\nARCH LM test for conditional heteroskedasticity for&quot;)
+print(garch11_t_fit.arch_lm_test(standardized=True))</pre>
+<pre class="out">Ljung-Box on standardized residuals: p-values 0.817, 0.903, 0.736, 0.787, 0.273, 0.287, 0.119, 0.052, 0.080, 0.102 (lags 1–10)
+Ljung-Box on squared standardized residuals: p-values 0.918 … 0.958 (all &gt; 0.84)
+ARCH-LM Test   Statistic: 13.3881   P-value: 0.9593</pre>
+<div class="cell">[68] Figure 9 — same 4×3 panel for the t model</div>
+<pre># identical to cell [61] with garch11_t_fit, except:
+VaR_1 = stats.t(df=len(goog.GOOGLE_R) - 1).ppf(0.99)
+# VaR_1 = stats.norm.ppf(0.99)
+...
+sm.qqplot(garch11_t_fit.resid, stats.t, fit=True, line=&quot;q&quot;, ax=ax[2, 2])
+ax[2, 2].set_title(&quot;StudentsT QQ-plot&quot;)</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[72] Figure 10 — 20-step-ahead volatility forecast</div>
+<pre>horizon = 20
+garch_forecast = garch11_t_fit.forecast(
+    reindex=False, horizon=horizon, method=&quot;simulation&quot;
+)
+
+googr = goog.GOOGLE_R.copy()
+googr.index = list(range(len(goog_r) + 1))
+
+forc_mean = pd.Series(garch_forecast.mean.dropna().squeeze())
+forc_mean.index = list(range(len(googr), len(googr) + horizon))
+
+variance_fct = pd.DataFrame(data={&quot;Forecast&quot;: garch_forecast.variance.values[0]})
+variance_fct.index = list(range(len(googr), len(googr) + horizon))
+std_fct = [np.sqrt(variance_fct.values[i] * (i + 1)) for i in range(len(variance_fct))]
+volatility_fct = pd.DataFrame(std_fct)
+
+upper_band = googr.values[-1] * (1.0 + 2 * volatility_fct)
+upper_band.index = variance_fct.index
+lower_band = googr.values[-1] * (1.0 - 2 * volatility_fct)
+lower_band.index = variance_fct.index
+
+plt.figure(figsize=(16, 7))
+plt.xlim(1400, len(googr) + 21)
+plt.ylim(-0.05, 0.05)
+googr.plot(ylabel=&quot;Google Log Return&quot;, title=&quot;Forecast Volatility&quot;)
+plt.plot((upper_band + lower_band) / 2, &quot;r--&quot;)
+plt.fill_between(
+    upper_band.index.tolist(),
+    upper_band.values.T[0],
+    lower_band.values.T[0],
+    color=&quot;orange&quot;,
+    alpha=0.5,
+)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">My check — persistence, implied long-run volatility, honest VaR quantiles and the forecast</div>
+<pre>import warnings; warnings.filterwarnings(&quot;ignore&quot;)
+r = np.diff(np.log(m5_data.GOOGLE.values)) * 100      # % log returns
+fn = arch_model(r, vol=&quot;GARCH&quot;, p=1, q=1, mean=&quot;Constant&quot;, dist=&quot;normal&quot;).fit(disp=&quot;off&quot;)
+ft = arch_model(r, vol=&quot;GARCH&quot;, p=1, q=1, mean=&quot;Constant&quot;, dist=&quot;t&quot;).fit(disp=&quot;off&quot;)
+for nm, f in [(&quot;normal&quot;, fn), (&quot;t&quot;, ft)]:
+    p = f.params; per = p[&quot;alpha[1]&quot;] + p[&quot;beta[1]&quot;]; uv = p[&quot;omega&quot;] / (1 - per)
+    print(nm, &quot;LL&quot;, round(f.loglikelihood, 2), &quot;AIC&quot;, round(f.aic, 2), &quot;persistence α+β&quot;, round(per, 4),
+          &quot;half-life (days)&quot;, round(np.log(.5) / np.log(per), 1), &quot;long-run daily vol %&quot;, round(np.sqrt(uv), 3))
+print(&quot;sample daily vol %&quot;, round(r.std(), 3))
+nu = ft.params[&quot;nu&quot;]; q_t = stats.t.ppf(0.01, nu) * np.sqrt((nu - 2) / nu)
+print(&quot;1% quantile: normal&quot;, round(stats.norm.ppf(.01), 3), &quot;| standardized t(ν=%.2f)&quot; % nu, round(q_t, 3),
+      &quot;| lesson&#x27;s t(df=n−1)&quot;, round(stats.t(df=1504).ppf(0.01), 3))
+cv = ft.conditional_volatility; mu = ft.params[&quot;mu&quot;]
+for nm, q in [(&quot;normal z&quot;, stats.norm.ppf(.01)), (&quot;standardized t&quot;, q_t)]:
+    print(&quot;t-GARCH 1% VaR breaches with&quot;, nm, &quot;quantile:&quot;, round(np.mean(r &lt; mu + q * cv) * 100, 2), &quot;% (target 1%)&quot;)
+print(&quot;normal-GARCH breaches:&quot;, round(np.mean(r &lt; fn.params[&quot;mu&quot;] + stats.norm.ppf(.01) * fn.conditional_volatility) * 100, 2), &quot;%&quot;)
+i = int(np.argmax(cv)); print(&quot;peak conditional vol&quot;, round(cv.max(), 2), &quot;% on&quot;, m5_data.Date.values[1 + i], &quot;| lowest&quot;, round(cv.min(), 2), &quot;%&quot;)
+fc = ft.forecast(horizon=20, reindex=False); v = fc.variance.values[0]
+print(&quot;last cond. vol&quot;, round(cv[-1], 3), &quot;| forecast vol h=1&quot;, round(np.sqrt(v[0]), 3), &quot;h=20&quot;, round(np.sqrt(v[-1]), 3),
+      &quot;| 20-day cumulative vol&quot;, round(np.sqrt(v.sum()), 2), &quot;| last return&quot;, round(r[-1], 3))</pre>
+<pre class="out">normal LL -2727.94 AIC 5463.87 persistence α+β 0.9493 half-life (days) 13.3 long-run daily vol % 1.57
+t LL -2604.84 AIC 5219.69 persistence α+β 0.9904 half-life (days) 72.2 long-run daily vol % 2.539
+sample daily vol % 1.639
+1% quantile: normal -2.326 | standardized t(ν=3.64) -2.658 | lesson&#x27;s t(df=n−1) -2.329
+t-GARCH 1% VaR breaches with normal z quantile: 1.93 % (target 1%)
+t-GARCH 1% VaR breaches with standardized t quantile: 1.4 % (target 1%)
+normal-GARCH breaches: 1.8 %
+peak conditional vol 6.26 % on 3/17/2020 | lowest 0.83 %
+last cond. vol 1.363 | forecast vol h=1 1.316 h=20 1.587 | 20-day cumulative vol 6.54 | last return -0.343</pre>
+</details>
+
+<div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Bayesian Estimation for the GARCH Model</h2>
+  <div class="kw">⏱ 60 min • 🔑 Bayesian vs frequentist statistics • Prior • Likelihood • Posterior • MCMC • Metropolis–Hastings • Gibbs • Slice sampling • Chains • Burn-in • Gelman–Rubin R̂ • Effective sample size</div>
+</div>
+
+<h3 id="l3-1">1. Frequentist vs Bayesian</h3>
+<table>
+<tr><th></th><th>Frequentist (MLE so far)</th><th>Bayesian</th></tr>
+<tr><td>Parameters</td><td>fixed but unknown</td><td><b>random variables</b> with distributions</td></tr>
+<tr><td>Input</td><td>data (likelihood)</td><td>data + <b>prior</b> p(θ)</td></tr>
+<tr><td>Output</td><td>point estimate + standard error / CI</td><td><b>posterior</b> p(θ | data): mean, median, credible interval (HDI)</td></tr>
+<tr><td>Probability means</td><td>long-run frequency over repeated samples</td><td>degree of belief given the observed data</td></tr>
+<tr><td>Criticism</td><td>—</td><td>subjective choice of prior</td></tr>
+</table>
+<div class="formula"><span class="tag">🧮 Bayes' rule for parameters</span>
+<div class="eq">p(θ | data) = p(data | θ)·p(θ) / p(data) &nbsp; ⟹ &nbsp; posterior ∝ likelihood × prior</div></div>
+
+<h3 id="l3-2">2. Sampling the posterior — MCMC</h3>
+<ul>
+<li>The posterior of a GARCH model has no closed form and is multi-dimensional ⟹ draw <b>samples</b> from it and summarise them (histograms, means, intervals).</li>
+<li><b>Markov chain Monte Carlo:</b> Monte Carlo = random sampling; Markov chain = each draw depends on the previous one ⟹ draws are <b>autocorrelated</b>. After enough steps the chain's draws come from the posterior.</li>
+<li>Algorithms: <b>Metropolis–Hastings</b> (propose a move, accept with probability min(1, posterior ratio)), <b>Gibbs</b> (draw each parameter from its full conditional), and — what the lab actually uses — PyMC's <b>slice sampler</b>.</li>
+<li>Starting values matter: early draws can wander ⟹ discard them (<b>burn-in</b>); run several <b>chains</b> from different starts and check they agree (<b>convergence diagnostics</b>).</li>
+</ul>
+<svg class="dg" viewBox="0 0 860 150" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="m52" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1a4b8c"/></marker></defs>
+  <text x="430" y="20" text-anchor="middle" font-size="16" fill="#1a4b8c" font-weight="700">My diagram — Bayesian GARCH workflow</text>
+  <g font-size="12.5" text-anchor="middle">
+  <rect x="10" y="40" width="150" height="85" rx="10" fill="#e3f0fb" stroke="#1976d2"/><text x="85" y="62" font-weight="700">Priors</text><text x="85" y="80">α0, α1 ~ N⁺(μα, Σα)</text><text x="85" y="96">β ~ N⁺(μβ, Σβ)</text><text x="85" y="112">(ν ~ shifted Exp)</text>
+  <rect x="180" y="40" width="150" height="85" rx="10" fill="#fff8dc" stroke="#e8a317"/><text x="255" y="62" font-weight="700">Likelihood</text><text x="255" y="80">GARCH(1,1) density</text><text x="255" y="96">of the returns</text>
+  <rect x="350" y="40" width="150" height="85" rx="10" fill="#f2e8f9" stroke="#7b1fa2"/><text x="425" y="62" font-weight="700">MCMC</text><text x="425" y="80">2+ chains × 3000</text><text x="425" y="96">slice / MH / Gibbs</text>
+  <rect x="520" y="40" width="160" height="85" rx="10" fill="#fde7ee" stroke="#c2185b"/><text x="600" y="62" font-weight="700">Diagnostics</text><text x="600" y="80">trace plots, burn-in</text><text x="600" y="96">R̂ ≈ 1, ESS large</text>
+  <rect x="700" y="40" width="150" height="85" rx="10" fill="#e9f6ea" stroke="#2e7d32"/><text x="775" y="62" font-weight="700">Posterior</text><text x="775" y="80">means, HDIs,</text><text x="775" y="96">P(α1+β &lt; 1)</text>
+  <line x1="160" y1="82" x2="177" y2="82" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m52)"/>
+  <line x1="330" y1="82" x2="347" y2="82" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m52)"/>
+  <line x1="500" y1="82" x2="517" y2="82" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m52)"/>
+  <line x1="680" y1="82" x2="697" y2="82" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m52)"/>
+  <path d="M600,125 Q600,148 430,145 Q425,145 425,128" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#m52)"/>
+  <text x="520" y="143" fill="#c62828">not converged ⟹ longer runs / better starts</text>
+  </g>
+</svg>
+
+<h3 id="l3-3">3. GARCH(1,1) with Student-t innovations (Ardia &amp; Hoogerheide, 2010)</h3>
+<div class="formula"><span class="tag">🧮 Scale-mixture form</span>
+<div class="eq">r<sub>t</sub> = ε<sub>t</sub>·√(((ν − 2)/ν)·ω<sub>t</sub>·σ<sub>t</sub>²), &nbsp; ε<sub>t</sub> ~ iid N(0,1), &nbsp; ω<sub>t</sub> ~ iid Inverse-Gamma(ν/2, ν/2)</div>
+<div class="eq">σ<sub>t</sub>² = α<sub>0</sub> + α<sub>1</sub>r<sub>t−1</sub>² + βσ<sub>t−1</sub>², &nbsp; α<sub>0</sub> &gt; 0, α<sub>1</sub>, β ≥ 0, ν &gt; 2</div>
+<div class="eq">p(α<sub>0</sub>, α<sub>1</sub>, β, ν, ω | r) = l(r | α<sub>0</sub>, α<sub>1</sub>, β, ν, ω)·p(α<sub>0</sub>, α<sub>1</sub>, β, ν, ω) / p(r)</div></div>
+<ul>
+<li>Mixing a normal with an inverse-gamma variance ω<sub>t</sub> makes r<sub>t</sub> conditionally <b>Student-t with ν d.f.</b>; the factor (ν − 2)/ν makes σ<sub>t</sub>² the conditional variance.</li>
+<li>Priors: truncated normals (≥ 0) for α<sub>0</sub>, α<sub>1</sub>, β; a translated exponential for ν. These give positive variance but <b>not</b> stationarity — check α<sub>1</sub> + β &lt; 1 afterwards.</li>
+<li>R package <i>bayesGARCH</i> does this with Metropolis–Hastings. The lab instead uses <b>PyMC's built-in GARCH11</b> — which has <b>normal</b> innovations and zero mean.</li>
+</ul>
+
+<h3 id="l3-4">4. The PyMC example on Google returns (% log returns)</h3>
+<p>Two chains × 3000 draws. Round 1: prior means ≈ 0 ("blank canvas"). Round 2: prior means set to the normal-GARCH MLE (0.125, 0.082, 0.867) and initial volatility 1.64.</p>
+<figure class="fig"><img src="img/m5/l3_trace_round1.jpg" alt="trace round 1"><figcaption>Lesson Figure 1 — round 1 (no tuning): left = posterior densities per chain (grey line = MLE), right = trace plots. Both chains start near 0 and take ~300 draws to reach the bulk; slow, sticky mixing.</figcaption></figure>
+<figure class="fig"><img src="img/m5/l3_trace_round2.jpg" alt="trace round 2"><figcaption>Lesson Figure 3 — round 2: chain 1 still <b>starts far away</b> (α<sub>0</sub> ≈ 2.3, β ≈ 0) before settling — the "MLE starting values" did not set the starting point (see corrections).</figcaption></figure>
+<figure class="fig"><img src="img/m5/l3_trace_burnin.jpg" alt="trace burn-in"><figcaption>Lesson Figure 5 — round 2 with tune = 250 (burn-in): the start-up transient is gone; chains overlap. (This cell wasn't run in the saved notebook — I ran it in the lab VM.)</figcaption></figure>
+<table>
+<tr><th>Run</th><th>α<sub>0</sub> mean (94% HDI)</th><th>α<sub>1</sub></th><th>β</th><th>R̂ (max)</th><th>ESS bulk (min)</th></tr>
+<tr><td>Round 1, tune = 0</td><td>0.145 (0.059–0.263)</td><td>0.090</td><td>0.853</td><td>1.075</td><td>45</td></tr>
+<tr><td>Round 2, tune = 0</td><td>0.151 (0.068–0.241)</td><td>0.092</td><td>0.848</td><td>1.031</td><td>76</td></tr>
+<tr><td><b>Round 2, tune = 250</b> (my run)</td><td><b>0.144</b> (0.075–0.232)</td><td><b>0.090</b> (0.058–0.128)</td><td><b>0.853</b> (0.787–0.908)</td><td>1.009</td><td>98</td></tr>
+</table>
+<div class="sticky blue"><b>My check on the posterior:</b> P(α<sub>1</sub> + β &lt; 1) = 1.0 (every draw stationary); persistence mean 0.943, 94% HDI 0.910–0.975 — close to the normal-MLE value 0.949. Posterior medians: α<sub>0</sub> 0.137, α<sub>1</sub> 0.088, β 0.858. The densities of α<sub>0</sub>, α<sub>1</sub> are right-skewed and β left-skewed (bounded by 0 and by stationarity), so mean ≠ median ≠ MLE.</div>
+
+<h3 id="l3-5">5. MLE vs Bayesian</h3>
+<table>
+<tr><th></th><th>MLE (normal)</th><th>MLE (Student t)</th><th>Bayesian (normal, PyMC)</th></tr>
+<tr><td>ω / α<sub>0</sub></td><td>0.1250</td><td>0.0616</td><td>0.1436</td></tr>
+<tr><td>α<sub>1</sub></td><td>0.0822</td><td>0.1039</td><td>0.0901</td></tr>
+<tr><td>β</td><td>0.8671</td><td>0.8865</td><td>0.8530</td></tr>
+</table>
+<p>The Bayesian result is close to the <b>normal</b> MLE — as it should be: same likelihood family and nearly flat priors. Compare it with the t-MLE only if the Bayesian model also has t errors.</p>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>"Starting values" were never set.</b> Round 2 only moves the <b>prior means</b>; with prior SD √1000 ≈ 31.6 the priors are essentially flat, so moving their centre by 0.1 changes almost nothing. Real starting values are passed with <code>pm.sample(..., initvals={...})</code>. The trace plot proves it: round 2's chain 1 starts at α<sub>0</sub> ≈ 2.3, β ≈ 0. Round 2's better R̂ is mostly from a different random path, not from the "starting values".</li>
+<li>"The software uses the Metropolis–Hastings algorithm" — the code uses <code>pm.Slice()</code> (slice sampling); MH is what <i>bayesGARCH</i> uses.</li>
+<li><b>Convergence standard:</b> "R̂ &lt; 1.2 is okay" is the old rule. Current practice (Vehtari et al. 2021, cited in PyMC's own warning): R̂ &lt; 1.01 and effective sample size ≳ 400. Rounds 1–2 fail it (R̂ 1.03–1.07, ESS 45–92); even with burn-in ESS is only ~100 from 6000 draws ⟹ run longer and use ≥ 4 chains.</li>
+<li>In PyMC, <code>tune</code> draws are discarded <b>and</b> used to adapt the sampler — "burn-in" plus tuning.</li>
+<li>The model has <b>normal</b> innovations and no mean term, unlike the Student-t theory in §2 and the MLE with a constant mean.</li>
+<li><code>pm.math.switch(mvn &gt; 0, mvn, −inf)</code> turns negative proposals into −∞ parameters (rejected via an invalid likelihood) — a hack for truncation; <code>pm.TruncatedNormal</code> for each parameter is cleaner.</li>
+<li>Table caption "Figure 6: <b>First</b> Round … with Adjustment" → second round. Reference "Ardia and Hoogerheide (2006)" → Ardia (2006).</li>
+<li>"By carefully selecting starting values we can control the behaviour of the estimated coefficients" — starting values should <b>not</b> change the posterior; if they do, the chains haven't converged.</li>
+</ul></div>
+
+<details class="code" id="code-l3"><summary>💻 Lesson 3 — full lab code &amp; outputs (+ the un-run burn-in cell, persistence check)</summary>
+<div class="cell">[4]–[6] Packages and data</div>
+<pre>pip install arviz pymc pytensor
+
+import arviz as az
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import pymc as pm
+from pymc import GARCH11
+from pytensor import shared
+import pytensor
+pytensor.config.mode = &#x27;NUMBA&#x27;
+
+m5_data = pd.read_csv(&quot;M5. goog_eur_10.csv&quot;)
+m5_data[&quot;Date2&quot;] = pd.to_datetime(m5_data[&quot;Date&quot;], format=&quot;%m/%d/%Y&quot;)
+goog = m5_data.loc[:, [&quot;Date2&quot;, &quot;GOOGLE&quot;]].set_index(&quot;Date2&quot;)
+goog[&quot;GOOGLE_R&quot;] = np.log(goog.GOOGLE).diff().dropna()</pre>
+<pre class="out">Requirement already satisfied: arviz (0.21.0), pymc (5.22.0), pytensor (2.30.3) …</pre>
+<div class="cell">[16] Round 1 — the &quot;blank canvas&quot; model (prior means ≈ 0)</div>
+<pre>alpha_mu = shared(np.array([0.000001, 0.000001], dtype=np.float64))
+alpha_sigma = shared(np.array([[1000.0, 0.0], [0.0, 1000.0]], dtype=np.float64))
+
+beta_mu = shared(np.array(0.000001, dtype=np.float64))
+beta_sigma = shared(np.array(1000.0, dtype=np.float64))
+
+# initial volatility
+ivolatility = shared(np.array(0.000001, dtype=np.float64))
+ivolatility_vol = shared(np.array(10.0, dtype=np.float64))
+
+mcmc0 = pm.Model()
+
+with mcmc0:
+    # multivariate normal prior: p(α) ∝ φN2(α|µα,Σα) 1{α ∈ R²+}
+    mvn = pm.MvNormal(&quot;mvNormal&quot;, mu=alpha_mu, cov=alpha_sigma, shape=2)
+
+    # restrict the two coefficients to be greater than zero
+    alp0 = pm.Deterministic(&quot;alpha0&quot;, pm.math.switch(mvn[0] &gt; 0, mvn[0], -np.inf))
+    alp1 = pm.Deterministic(&quot;alpha1&quot;, pm.math.switch(mvn[1] &gt; 0, mvn[1], -np.inf))
+
+    # truncated normal prior: p(β) ∝ φN1(β|µβ,Σβ) 1{β ∈ R+}
+    nTruncated = pm.TruncatedNormal(&quot;beta&quot;, mu=beta_mu, sigma=beta_sigma, lower=0)
+    volTruncated = pm.TruncatedNormal(
+        &quot;volatility&quot;, mu=ivolatility, sigma=ivolatility_vol, lower=0
+    )
+
+    # likelihood (PyMC&#x27;s GARCH(1,1) with NORMAL innovations, zero mean)
+    likelihood = GARCH11(
+        &quot;GARCH&quot;,
+        omega=alp0,
+        alpha_1=alp1,
+        beta_1=nTruncated,
+        initial_vol=volTruncated,
+        observed=goog.GOOGLE_R.dropna() * 100,
+    )</pre>
+<div class="cell">[17] Figure 1 — sample 2 chains × 3000, no tuning; trace plot (grey lines = MLE)</div>
+<pre>with mcmc0:
+    step_mcmc0 = pm.Slice()
+    trace_mcmc0 = pm.sample(
+        3000,
+        cores=2,
+        step=step_mcmc0,
+        tune=0, # tune=0 =&gt; no burn-in
+        return_inferencedata=True,
+        random_seed=12345,
+    )
+    az.plot_trace(
+        trace_mcmc0,
+        var_names=[&quot;alpha0&quot;, &quot;alpha1&quot;, &quot;beta&quot;],
+        lines=[
+            (&quot;alpha0&quot;, {}, [0.124993]),
+            (&quot;alpha1&quot;, {}, [0.082160]),
+            (&quot;beta&quot;, {}, [0.867127]),
+        ],
+        compact=False,
+        legend=True,
+        figsize=(16, 7),
+    )
+    plt.tight_layout()
+    plt.show()</pre>
+<pre class="out">Multiprocess sampling (2 chains in 2 jobs)   CompoundStep  &gt;Slice: [mvNormal]  &gt;Slice: [beta]  &gt;Slice: [volatility]
+Sampling 2 chains for 0 tune and 3_000 draw iterations (0 + 6_000 draws total) took 105 seconds.
+We recommend running at least 4 chains for robust computation of convergence diagnostics
+The rhat statistic is larger than 1.01 for some parameters. This indicates problems during sampling.
+The effective sample size per chain is smaller than 100 for some parameters.
+[figure]</pre>
+<div class="cell">[20] Figure 2 — round-1 summary</div>
+<pre>az.summary(trace_mcmc0, round_to=7).loc[[&quot;alpha0&quot;, &quot;alpha1&quot;, &quot;beta&quot;], :]</pre>
+<pre class="out">            mean        sd    hdi_3%   hdi_97%  mcse_mean   mcse_sd   ess_bulk   ess_tail     r_hat
+alpha0  0.145094  0.053294  0.059351  0.262754   0.007721  0.004627  47.599936  51.832998  1.068832
+alpha1  0.089880  0.025170  0.048496  0.141094   0.003876  0.002370  47.796746  48.588985  1.066640
+beta    0.852806  0.042358  0.757265  0.916286   0.006640  0.004178  44.814853  48.402712  1.074747</pre>
+<div class="cell">[23] Round 2 — prior means moved to the MLE values</div>
+<pre>alpha_mu = shared(np.array([0.124993, 0.082160], dtype=np.float64))
+alpha_sigma = shared(np.array([[1000.0, 0.0], [0.0, 1000.0]], dtype=np.float64))
+
+beta_mu = shared(np.array(0.867127, dtype=np.float64))
+beta_sigma = shared(np.array(1000.0, dtype=np.float64))
+
+ivolatility = shared(
+    np.array(1.63865, dtype=np.float64)
+) # np.std(goog[&quot;GOOGLE_R&quot;].dropna()*100)
+ivolatility_vol = shared(np.array(10.0, dtype=np.float64))
+
+mcmc = pm.Model()
+
+with mcmc:
+    mvn = pm.MvNormal(&quot;mvNormal&quot;, mu=alpha_mu, cov=alpha_sigma, shape=2)
+    alp0 = pm.Deterministic(&quot;alpha0&quot;, pm.math.switch(mvn[0] &gt; 0, mvn[0], -np.inf))
+    alp1 = pm.Deterministic(&quot;alpha1&quot;, pm.math.switch(mvn[1] &gt; 0, mvn[1], -np.inf))
+    nTruncated = pm.TruncatedNormal(&quot;beta&quot;, mu=beta_mu, sigma=beta_sigma, lower=0)
+    volTruncated = pm.TruncatedNormal(
+        &quot;volatility&quot;, mu=ivolatility, sigma=ivolatility_vol, lower=0
+    )
+    likelihood = GARCH11(
+        &quot;garch&quot;,
+        omega=alp0,
+        alpha_1=alp1,
+        beta_1=nTruncated,
+        initial_vol=volTruncated,
+        observed=goog.GOOGLE_R.dropna() * 100,
+    )</pre>
+<div class="cell">[24] Figure 3 — round-2 sampling and trace plot</div>
+<pre>with mcmc:
+    step_mmc = pm.Slice()
+    trace_mmc = pm.sample(
+        3000,
+        cores=2,
+        step=step_mmc,
+        tune=0, # no burn-in
+        return_inferencedata=True,
+        random_seed=12345,
+    )
+    az.plot_trace(trace_mmc, var_names=[&quot;alpha0&quot;, &quot;alpha1&quot;, &quot;beta&quot;],
+                  lines=[(&quot;alpha0&quot;, {}, [0.124993]), (&quot;alpha1&quot;, {}, [0.082160]), (&quot;beta&quot;, {}, [0.867127])],
+                  compact=False, legend=True, figsize=(16, 7))
+    plt.tight_layout()
+    plt.show()</pre>
+<pre class="out">Sampling 2 chains for 0 tune and 3_000 draw iterations (0 + 6_000 draws total) took 102 seconds.
+The rhat statistic is larger than 1.01 for some parameters …  The effective sample size per chain is smaller than 100 …
+[figure]</pre>
+<div class="cell">[27] Figure 4 — round-2 summary</div>
+<pre>az.summary(trace_mmc, round_to=7).loc[[&quot;alpha0&quot;, &quot;alpha1&quot;, &quot;beta&quot;], :]</pre>
+<pre class="out">            mean        sd    hdi_3%   hdi_97%  mcse_mean   mcse_sd   ess_bulk    ess_tail     r_hat
+alpha0  0.151440  0.091908  0.067844  0.240691   0.007156  0.043919  82.938764  221.227579  1.029334
+alpha1  0.092149  0.024706  0.054129  0.132585   0.002455  0.002861  92.183544  318.266329  1.024602
+beta    0.848298  0.051242  0.782080  0.913977   0.004892  0.015678  75.874103  231.988360  1.030617</pre>
+<div class="cell">[30] Figure 5 — same model with 250 tuning (burn-in) draws  (not run in the saved notebook — output from my run in the lab VM)</div>
+<pre>with mcmc:
+    step_mmc_a = pm.Slice()
+    trace_mmc_a = pm.sample(
+        3000,
+        cores=2,
+        step=step_mmc_a,
+        tune=250, # burn-in = 250 steps
+        return_inferencedata=True,
+        random_seed=12345,
+    )
+    az.plot_trace(trace_mmc_a, var_names=[&quot;alpha0&quot;, &quot;alpha1&quot;, &quot;beta&quot;],
+                  lines=[(&quot;alpha0&quot;, {}, [0.124993]), (&quot;alpha1&quot;, {}, [0.082160]), (&quot;beta&quot;, {}, [0.867127])],
+                  compact=False, legend=True, figsize=(16, 7))
+    plt.tight_layout()
+    plt.show()</pre>
+<pre class="out">Sampling 2 chains for 250 tune and 3_000 draw iterations (500 + 6_000 draws total) took 86 seconds.
+The effective sample size per chain is smaller than 100 for some parameters.
+[figure]</pre>
+<div class="cell">[33] Figure 6 — final summary (my run)</div>
+<pre>az.summary(trace_mmc_a, round_to=7).loc[[&quot;alpha0&quot;, &quot;alpha1&quot;, &quot;beta&quot;], :]</pre>
+<pre class="out">          mean      sd  hdi_3%  hdi_97%  mcse_mean  mcse_sd  ess_bulk  ess_tail   r_hat
+alpha0  0.1436  0.0434  0.0746   0.2316     0.0041   0.0023  108.2312  235.1465  1.0088
+alpha1  0.0902  0.0197  0.0579   0.1282     0.0018   0.0011  119.9962  301.2321  1.0038
+beta    0.8530  0.0329  0.7869   0.9077     0.0033   0.0019   97.7621  211.7927  1.0073</pre>
+<div class="cell">My check — what the posterior says about persistence</div>
+<pre>post = trace_mmc_a.posterior
+pers = (post[&quot;alpha1&quot;] + post[&quot;beta&quot;]).values.ravel()
+print(&quot;P(alpha1 + beta &lt; 1)&quot;, round((pers &lt; 1).mean(), 4), &quot;| persistence mean&quot;, round(pers.mean(), 4),
+      &quot;| 94% HDI&quot;, az.hdi(pers, 0.94).round(4))
+print(&quot;posterior medians&quot;, {k: round(float(post[k].median()), 4) for k in [&quot;alpha0&quot;, &quot;alpha1&quot;, &quot;beta&quot;]})</pre>
+<pre class="out">P(alpha1 + beta &lt; 1) 1.0 | persistence mean 0.9432 | 94% HDI [0.9097 0.9748]
+posterior medians {&#x27;alpha0&#x27;: 0.1365, &#x27;alpha1&#x27;: 0.0875, &#x27;beta&#x27;: 0.8577}</pre>
+</details>
+
+<div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — GARCH Model under a State Space Model Construct</h2>
+  <div class="kw">⏱ 60 min • 🔑 State space model (DLM) • States vs observations • Observation &amp; state equations • Markov process • Predicting / filtering / smoothing • Kalman filter • Kalman gain • FFBS</div>
+</div>
+
+<h3 id="l4-1">1. State space models</h3>
+<div class="formula"><span class="tag">🧮 Two equations</span>
+<div class="eq">Observation: y<sub>t</sub> = A<sub>t</sub>x<sub>t</sub> + v<sub>t</sub>, &nbsp; v<sub>t</sub> ~ WN(0, V<sub>t</sub>) &nbsp; (measurement noise)</div>
+<div class="eq">State: x<sub>t</sub> = Φ<sub>t</sub>x<sub>t−1</sub> + w<sub>t</sub>, &nbsp; w<sub>t</sub> ~ WN(0, W<sub>t</sub>) &nbsp; (system noise)</div></div>
+<figure class="fig"><img src="img/m5/l4_ssm_diagram.jpg" alt="SSM diagram"><figcaption>Lesson Figure 1 — hidden states x<sub>t</sub> evolve by the state equation; we only see y<sub>t</sub>, linked to x<sub>t</sub> by the observation equation.</figcaption></figure>
+<ul>
+<li>v's independent over time, w's independent over time, v and w uncorrelated at all lags.</li>
+<li>Any number of states / observations; linear or non-linear; A<sub>t</sub>, Φ<sub>t</sub> time-varying or fixed (time-invariant).</li>
+<li>Three goals: <b>predicting</b> (future states), <b>filtering</b> (current state given data to now), <b>smoothing</b> (past states given all data).</li>
+<li>Properties: (a) x<sub>t</sub> is <b>Markov</b>: P(x<sub>t</sub> | x<sub>t−1</sub>, …, x<sub>0</sub>) = P(x<sub>t</sub> | x<sub>t−1</sub>); (b) y<sub>t</sub> depends only on x<sub>t</sub>. ⟹ P(x<sub>0:t</sub>, y<sub>1:t</sub>) = P(x<sub>0</sub>) Π P(x<sub>i</sub> | x<sub>i−1</sub>)P(y<sub>i</sub> | x<sub>i</sub>).</li>
+<li>Benefits: recursive (only the last posterior needed to update), time-varying coefficients (regime change), missing values, multivariate systems, non-stationary series. Parameters (A, Φ, V, W) by MLE or Bayesian methods.</li>
+</ul>
+
+<h3 id="l4-2">2. The Kalman filter (linear, Gaussian)</h3>
+<div class="formula"><span class="tag">🧮 Model (time-invariant)</span>
+<div class="eq">y<sub>t</sub> = F′x<sub>t</sub> + v<sub>t</sub>, v<sub>t</sub> ~ N(0, V); &nbsp; x<sub>t</sub> = Gx<sub>t−1</sub> + w<sub>t</sub>, w<sub>t</sub> ~ N(0, W); &nbsp; x<sub>0</sub> ~ N(m<sub>0</sub>, C<sub>0</sub>)</div>
+<div class="eq">x<sub>t</sub>: r×1 state, &nbsp; y<sub>t</sub>: n×1 observation, &nbsp; F: r×n design matrix, &nbsp; G: r×r transition matrix</div></div>
+<p>Filtering is Bayesian updating: P(x<sub>t</sub> | y<sub>t</sub>, D<sub>t−1</sub>) ∝ P(y<sub>t</sub> | x<sub>t</sub>) · P(x<sub>t</sub> | D<sub>t−1</sub>) — posterior ∝ likelihood × prior, where D<sub>t−1</sub> = all information up to t−1.</p>
+<div class="formula"><span class="tag">🧮 Kalman recursion (consistent notation)</span>
+<div class="eq">Prior: &nbsp; x<sub>t</sub> | D<sub>t−1</sub> ~ N(a<sub>t</sub>, R<sub>t</sub>), &nbsp; a<sub>t</sub> = Gm<sub>t−1</sub>, &nbsp; R<sub>t</sub> = GC<sub>t−1</sub>G′ + W</div>
+<div class="eq">One-step forecast: &nbsp; y<sub>t</sub> | D<sub>t−1</sub> ~ N(f<sub>t</sub>, Q<sub>t</sub>), &nbsp; f<sub>t</sub> = F′a<sub>t</sub>, &nbsp; Q<sub>t</sub> = F′R<sub>t</sub>F + V</div>
+<div class="eq">Posterior: &nbsp; x<sub>t</sub> | D<sub>t</sub> ~ N(m<sub>t</sub>, C<sub>t</sub>), &nbsp; e<sub>t</sub> = y<sub>t</sub> − f<sub>t</sub>, &nbsp; <b>K<sub>t</sub> = R<sub>t</sub>FQ<sub>t</sub><sup>−1</sup></b></div>
+<div class="eq">m<sub>t</sub> = a<sub>t</sub> + K<sub>t</sub>e<sub>t</sub>, &nbsp; C<sub>t</sub> = R<sub>t</sub> − K<sub>t</sub>Q<sub>t</sub>K<sub>t</sub>′ = (I − K<sub>t</sub>F′)R<sub>t</sub></div></div>
+<svg class="dg" viewBox="0 0 820 170" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="m53" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1a4b8c"/></marker></defs>
+  <text x="410" y="20" text-anchor="middle" font-size="16" fill="#1a4b8c" font-weight="700">My diagram — predict → compare → update, once per period</text>
+  <g font-size="12.5" text-anchor="middle">
+  <rect x="20" y="45" width="210" height="85" rx="10" fill="#e3f0fb" stroke="#1976d2"/><text x="125" y="67" font-weight="700">PREDICT (prior)</text><text x="125" y="86">a = G m(t−1)</text><text x="125" y="104">R = G C(t−1) G′ + W</text>
+  <rect x="305" y="45" width="210" height="85" rx="10" fill="#fff8dc" stroke="#e8a317"/><text x="410" y="67" font-weight="700">FORECAST &amp; COMPARE</text><text x="410" y="86">f = F′a, Q = F′RF + V</text><text x="410" y="104">error e = y(t) − f</text>
+  <rect x="590" y="45" width="210" height="85" rx="10" fill="#e9f6ea" stroke="#2e7d32"/><text x="695" y="67" font-weight="700">UPDATE (posterior)</text><text x="695" y="86">K = R F Q⁻¹</text><text x="695" y="104">m = a + K e, C = (I − KF′)R</text>
+  <line x1="230" y1="88" x2="302" y2="88" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m53)"/>
+  <line x1="515" y1="88" x2="587" y2="88" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m53)"/>
+  <path d="M695,130 Q695,165 410,160 Q125,165 125,133" fill="none" stroke="#c62828" stroke-width="2" stroke-dasharray="6,4" marker-end="url(#m53)"/>
+  <text x="410" y="155" fill="#c62828">t → t + 1 (only m, C are carried forward)</text>
+  <text x="410" y="38" fill="#7b1fa2" font-size="12">new observation y(t) enters here</text>
+  </g>
+</svg>
+<p><b>Intuition:</b> m<sub>t</sub> = a<sub>t</sub> + K<sub>t</sub>(y<sub>t</sub> − f<sub>t</sub>) is a weighted average of "what we expected" and "what we saw". Scalar case: K = R/(R + V) ∈ (0, 1) — noisy measurements (big V) ⟹ small K, trust the model; a fast-moving state (big W ⟹ big R) ⟹ big K, trust the data.</p>
+
+<h3 id="l4-3">3. Forecasting</h3>
+<div class="formula"><div class="eq">h = 1: &nbsp; a<sub>t+1</sub> = Gm<sub>t</sub>, R<sub>t+1</sub> = GC<sub>t</sub>G′ + W; &nbsp; f<sub>t+1</sub> = F′a<sub>t+1</sub>, Q<sub>t+1</sub> = F′R<sub>t+1</sub>F + V</div>
+<div class="eq">h &gt; 1 (no new data, so no update): &nbsp; a<sub>t</sub>(h) = G·a<sub>t</sub>(h−1), &nbsp; R<sub>t</sub>(h) = G·R<sub>t</sub>(h−1)·G′ + W; &nbsp; f<sub>t</sub>(h) = F′a<sub>t</sub>(h), Q<sub>t</sub>(h) = F′R<sub>t</sub>(h)F + V</div></div>
+<p>Forecast uncertainty grows with h because W is added at every step.</p>
+
+<h3 id="l4-4">4. Kalman filter + GARCH(1,1)</h3>
+<div class="formula"><div class="eq">y<sub>t</sub> = F′x<sub>t</sub> + z<sub>t</sub>, &nbsp; x<sub>t</sub> = Gx<sub>t−1</sub> + w<sub>t</sub>, w<sub>t</sub> ~ N(0, W)</div>
+<div class="eq">z<sub>t</sub> = s<sub>t</sub>ε<sub>t</sub>, ε<sub>t</sub> ~ N(0,1), &nbsp; s<sub>t</sub>² = α<sub>0</sub> + α<sub>1</sub>z<sub>t−1</sub>² + β<sub>1</sub>s<sub>t−1</sub>²</div>
+<div class="eq">Same posterior for the state; only the observation variance changes: &nbsp; Q<sub>t</sub> = F′R<sub>t</sub>F + <b>s<sub>t</sub>²</b></div></div>
+<p>The measurement noise is a GARCH process. Estimation: sample the parameters by Gibbs / Metropolis–Hastings and the hidden states by <b>forward-filtering backward-sampling (FFBS)</b> (Carter &amp; Kohn 1994; Frühwirth-Schnatter 1994; details in Omar 2019). A Shiny app in the module fits GARCH(1,1) to Google, EUR/USD or the 10-year yield with normal, t, skew-normal or skew-t errors.</p>
+
+<h3 id="l4-5">5. My example — a Kalman filter in 15 lines</h3>
+<p>The lesson has no code, so I ran a scalar <b>local-level</b> model (F = G = 1, V = 1, W = 0.05) in the lab:</p>
+<figure class="fig"><img src="img/m5/l4_kalman_demo.jpg" alt="kalman demo"><figcaption>Left: noisy observations (grey), true hidden state (black), Kalman estimate (red). Right: the gain K<sub>t</sub> settles quickly — 0.20 when W = 0.05, 0.62 when W = 1.</figcaption></figure>
+<ul>
+<li>RMSE against the true state: raw observations 1.05 → filtered 0.43.</li>
+<li>Steady-state gain matches theory: P = (W + √(W² + 4WV))/2 = 0.25 ⟹ K = P/(P + V) = <b>0.20</b>.</li>
+</ul>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>Transposes are mixed up.</b> With y<sub>t</sub> = F′x<sub>t</sub> + v<sub>t</sub>: likelihood is N(<b>F′</b>x<sub>t</sub>, V) (lesson: Fx<sub>t</sub>); f<sub>t</sub> = <b>F′</b>a<sub>t</sub>; R<sub>t</sub> = <b>G</b>C<sub>t−1</sub><b>G′</b> + W (lesson: G′CG); C<sub>t</sub> = R<sub>t</sub> − K<sub>t</sub>Q<sub>t</sub>K<sub>t</sub>′ = (I − K<sub>t</sub>F′)R<sub>t</sub> (lesson: K′QK and "(1 − KF)"). In the scalar case none of this matters.</li>
+<li>One-step forecast is y<sub>t</sub> | <b>D<sub>t−1</sub></b> (all past data), not y<sub>t</sub> | y<sub>t−1</sub>.</li>
+<li><b>Multi-step forecasts</b> can't use m<sub>t+d−1</sub>, C<sub>t+d−1</sub> (those need future data): iterate a and R as above.</li>
+<li>"Only the most recent information is needed ⟹ less data" — the <i>filter update</i> is recursive, but estimating the parameters still uses the whole sample (likelihood via prediction-error decomposition, <a href="#r3">Reading 3</a>).</li>
+<li>In the Kalman-GARCH model z<sub>t−1</sub> = y<sub>t−1</sub> − F′x<sub>t−1</sub> is <b>not observed</b> (x is hidden), so s<sub>t</sub>² isn't known exactly — that's why the model is non-linear and needs MCMC/FFBS rather than the plain Kalman filter.</li>
+<li>The table lists F as "r×n … at time t" though the model is time-invariant; "pass" → past.</li>
+</ul></div>
+
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — my Kalman filter example (code &amp; output)</summary>
+<div class="cell">(No code in this lesson&#x27;s notebook — the cells below are my own example, run in the M5-L4 lab)</div>
+<pre># A scalar Kalman filter for the local-level model
+#   observation:  y_t = x_t + v_t,      v_t ~ N(0, V)
+#   state:        x_t = x_{t-1} + w_t,  w_t ~ N(0, W)      (F = G = 1)</pre>
+<div class="cell">My example — simulate, filter, plot</div>
+<pre>import numpy as np, matplotlib.pyplot as plt
+rng = np.random.default_rng(610)
+T, V, W = 200, 1.0, 0.05
+x = np.cumsum(rng.normal(0, np.sqrt(W), T))      # hidden state (random walk)
+y = x + rng.normal(0, np.sqrt(V), T)             # noisy observations
+
+def kalman(y, V, W, m0=0.0, C0=10.0):
+    m, C = m0, C0; ms, Ks, Qs = [], [], []
+    for yt in y:
+        a, R = m, C + W          # prior            a_t = G m_{t-1},  R_t = G C_{t-1} G&#x27; + W
+        f, Q = a, R + V          # 1-step forecast  f_t = F&#x27;a_t,      Q_t = F&#x27; R_t F + V
+        K = R / Q                # Kalman gain      K_t = R_t F Q_t^-1
+        m = a + K * (yt - f)     # posterior mean   m_t = a_t + K_t e_t
+        C = R - K * Q * K        # posterior var    C_t = R_t − K_t Q_t K_t&#x27; = (1 − K_t) R_t
+        ms.append(m); Ks.append(K); Qs.append(Q)
+    return np.array(ms), np.array(Ks), np.array(Qs)
+
+m, K, Q = kalman(y, V, W)
+P = (W + np.sqrt(W**2 + 4*W*V)) / 2
+print(&quot;steady-state gain K ≈&quot;, round(K[-1], 4), &quot;| theory P/(P+V) with P = (W + sqrt(W² + 4WV))/2:&quot;, round(P / (P + V), 4))
+print(&quot;RMSE vs true state: raw y&quot;, round(np.sqrt(np.mean((y - x)**2)), 3), &quot;| filtered m&quot;, round(np.sqrt(np.mean((m - x)**2)), 3))
+m2, K2, _ = kalman(y, V, 1.0); print(&quot;if W = 1 (state noisier): gain&quot;, round(K2[-1], 3), &quot;-&gt; filter follows the data more&quot;)
+
+fig, ax = plt.subplots(1, 2, figsize=(16, 5))
+ax[0].plot(y, &quot;.&quot;, color=&quot;grey&quot;, ms=4, label=&quot;observations y&quot;); ax[0].plot(x, &quot;k&quot;, lw=2, label=&quot;true state x&quot;)
+ax[0].plot(m, &quot;r&quot;, lw=2, label=&quot;Kalman filtered m&quot;); ax[0].legend(); ax[0].set_title(&quot;Local-level model: filtering the hidden state&quot;)
+ax[1].plot(K, label=&quot;W = 0.05&quot;); ax[1].plot(K2, label=&quot;W = 1.0&quot;); ax[1].set_title(&quot;Kalman gain K_t&quot;); ax[1].set_xlabel(&quot;t&quot;); ax[1].legend()
+plt.show()</pre>
+<pre class="out">steady-state gain K ≈ 0.2 | theory P/(P+V) with P = (W + sqrt(W² + 4WV))/2: 0.2
+RMSE vs true state: raw y 1.049 | filtered m 0.425
+if W = 1 (state noisier): gain 0.618 -&gt; filter follows the data more
+[figure]</pre>
+</details>
+
+<div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READINGS L2 ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 2: Volatility Modeling</h2>
+  <div class="kw">Kempthorne et al., MIT 18.S096 Topics in Mathematics with Applications in Finance, Fall 2013 — Lecture 9 notes (entire lecture, ≈ 1 h)</div>
+</div>
+<div class="reading"><span class="tag">📘 Volatility and historical estimators</span>
+<ul>
+<li>Volatility = <b>annualized</b> SD of price changes. Sources: historical/sample estimates, geometric Brownian motion, jump diffusions, ARCH/GARCH, stochastic volatility, and option-implied volatility.</li>
+<li>R<sub>t</sub> = ln(P<sub>t</sub>/P<sub>t−1</sub>), σ̂ = √(Σ(R<sub>t</sub> − R̄)²/(T−1)); annualize × √252 (daily), √52 (weekly), √12 (monthly). With daily data a one-day "estimate" is just R<sub>t</sub>².</li>
+<li>Forecasting σ²<sub>t+1</sub>: historical average, simple moving average of the last m, exponential moving average (decay β), EWMA over m, or a regression on lagged σ̂². Trade-off: more data (precision) vs recent data (relevance); judge out-of-sample by MSE/MAE/MAPE. Benchmark: <b>RiskMetrics</b> (EWMA).</li>
+<li><b>GBM</b>: dS = μS dt + σS dW ⟹ log returns ~ N((μ − σ²/2)Δ, σ²Δ); MLE: μ̂ from R̄, σ̂² = (1/n)Σ(R − R̄)².</li>
+<li><b>Range estimators</b> (Garman–Klass) using open/high/low/close: Parkinson (H − L)²/(4 ln 2) is ~5× as efficient as close-to-close; composite estimators reach ~6–8×.</li>
+<li><b>Poisson jump diffusion</b>: dS/S = μdt + σdW + γσZ dΠ (Π Poisson with rate λ) — likelihood = Poisson mixture of normals, fitted with EM.</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 ARCH and GARCH</span>
+<div class="formula">
+<div class="eq">ARCH(p): y<sub>t</sub> = μ<sub>t</sub> + ε<sub>t</sub>, ε<sub>t</sub> = Z<sub>t</sub>σ<sub>t</sub>, &nbsp; σ<sub>t</sub>² = α<sub>0</sub> + α<sub>1</sub>ε<sub>t−1</sub>² + … + α<sub>p</sub>ε<sub>t−p</sub>² &nbsp; ⟹ ε<sub>t</sub>² is AR(p) with u<sub>t</sub> = ε<sub>t</sub>² − σ<sub>t</sub>²</div>
+<div class="eq">LM test: regress ε̂<sub>t</sub>² on p lags; LM = nR² ~ χ²<sub>p</sub> under H₀: α<sub>1</sub> = … = α<sub>p</sub> = 0</div>
+<div class="eq">GARCH(1,1): σ<sub>t</sub>² = α<sub>0</sub> + α<sub>1</sub>ε<sub>t−1</sub>² + β<sub>1</sub>σ<sub>t−1</sub>² ⟹ ε<sub>t</sub>² is ARMA(1,1); stationary if α<sub>1</sub> + β<sub>1</sub> &lt; 1; long-run variance σ*² = α<sub>0</sub>/(1 − α<sub>1</sub> − β<sub>1</sub>)</div></div>
+<ul>
+<li>Stylised features reproduced: <b>volatility clustering</b>, <b>mean reversion</b> of variance toward σ*², <b>fat tails</b> (a scale mixture of normals has kurtosis &gt; 3).</li>
+<li>Estimation: Gaussian MLE (QMLE if errors aren't normal) with α, β ≥ 0 constraints. Diagnostics: standardized residuals and their squares uncorrelated; normality via QQ, Jarque–Bera, Shapiro–Wilk, KS; choose by AIC/BIC.</li>
+<li>Extensions named: <b>EGARCH</b> (Nelson 1992), <b>TGARCH/GJR</b> (Glosten–Jagannathan–Runkle 1993) for leverage/asymmetry, PGARCH, GARCH-in-mean; t and GED innovations.</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#l4">← Lessons</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r2">Next: Readings L3 →</a></div>
+
+<!-- ================= READINGS L3 ================= -->
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 3: Bayesian Updating and Bayesian Inference</h2>
+  <div class="kw">Orloff &amp; Bloom, MIT 18.05 (Spring 2022) — Class 11 "Bayesian Updating with Discrete Priors", Class 12 "Probabilistic Prediction", Class 13 "Bayesian Updating with Continuous Priors" • Mikusheva, MIT 14.384 Time Series Analysis — Lectures 23–24 (≈ 1 h each)</div>
+</div>
+<div class="reading"><span class="tag">📘 Discrete priors — the Bayes table</span>
+<p>Hypotheses θ: coin types A (P(H) = 0.5), B (0.6), C (0.9). Prior 0.4 / 0.4 / 0.2. Data: one toss.</p>
+<table class="small">
+<tr><th>H</th><th>Prior</th><th>Likelihood P(heads|H)</th><th>Bayes numerator</th><th>Posterior</th></tr>
+<tr><td>A</td><td>0.4</td><td>0.5</td><td>0.20</td><td>0.3226</td></tr>
+<tr><td>B</td><td>0.4</td><td>0.6</td><td>0.24</td><td><b>0.3871</b></td></tr>
+<tr><td>C</td><td>0.2</td><td>0.9</td><td>0.18</td><td>0.2903</td></tr>
+<tr><td colspan="3">P(data) = sum</td><td>0.62</td><td>1</td></tr>
+</table>
+<ul>
+<li>Likelihood column need not sum to 1 (it's not a pmf over hypotheses). MLE = C, but the most probable hypothesis after one head is B — "the MLE is not the whole story".</li>
+<li>One tail instead: posteriors 0.526 / 0.421 / 0.053. Two heads in a row (posterior becomes the new prior): 0.246 / 0.355 / <b>0.399</b> — now C leads. You may normalise only at the end.</li>
+<li>Base-rate example: sensitivity 99%, false-positive 2%, prevalence 0.5% ⟹ P(disease | +) = 0.00495/0.02485 ≈ <b>20%</b>.</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Predictive probabilities</span>
+<div class="formula"><div class="eq">prior predictive: P(D) = Σ<sub>H</sub> P(D | H)P(H); &nbsp; posterior predictive: P(D₂ | D₁) = Σ<sub>H</sub> P(D₂ | H)P(H | D₁)</div></div>
+<p>Drawer with 2 A, 1 B, 1 C coins (prior 0.5 / 0.25 / 0.25): P(heads) = 0.625. After one head the posteriors are 0.40 / 0.24 / 0.36 and P(head on 2nd flip) = <b>0.668</b> (tails 0.332). Priors/posteriors are about <i>hypotheses</i>; predictive probabilities are about <i>future data</i>.</p></div>
+<div class="reading"><span class="tag">📘 Continuous priors</span>
+<div class="formula"><div class="eq">p(x) = ∫ p(x | θ)f(θ) dθ, &nbsp; f(θ | x) = p(x | θ)f(θ)/p(x) &nbsp; — posterior ∝ likelihood × prior</div></div>
+<ul>
+<li>Bent coin, prior f(θ) = 2θ: P(heads) = 2/3. Data HTT: likelihood θ(1−θ)², p(x) = 1/10, posterior f(θ | x) = 20θ³(1−θ).</li>
+<li>Flat prior f(θ) = 1, one head ⟹ posterior 2θ; P(θ &gt; 0.5) rises from 1/2 to 3/4. Prior predictive P(x<sub>1</sub> = 1) = 2/3 under the 2θ prior; after one head the posterior is 3θ² and P(x<sub>2</sub> = 1 | x<sub>1</sub> = 1) = 3/4.</li>
+<li>Discretising [0,1] into 4, 8, 20 bins turns the continuous update into the discrete table — histograms converge to the pdfs.</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Bayesian vs frequentist inference (14.384, Lec 23–24)</span>
+<ul>
+<li>p(θ | Y) = f(Y | θ)p(θ)/p(Y), p(Y) = ∫ f(Y | θ)p(θ)dθ. Point estimates: posterior <b>mean</b> (quadratic loss), <b>mode</b> (0–1 loss), <b>median/quantile</b> (absolute / check loss). A set with posterior probability ≥ 1 − α is a <b>credible set</b>.</li>
+<li>Frequentist coverage is an ex-ante property over repeated samples; Bayesian probability is about θ given the one observed sample — natural for time series, where we see a single history.</li>
+<li>Why Bayesian: philosophy (conditionality), priors wash out asymptotically (posterior concentrates around the MLE limit), decision theory (Bayes rules are admissible), nuisance parameters are integrated out, and <b>implementation</b> — MCMC can be easier than hard ML optimisation (e.g. DSGE).</li>
+<li><b>Conjugate prior</b> example (regression, prior θ ~ N(0, τ²I)): posterior mean (X′X + I/τ²)<sup>−1</sup>X′Y — ridge regression (Module 2)! τ → ∞ gives OLS, τ → 0 shrinks to 0.</li>
+<li>Testing: posterior odds treat H₀ and H₁ symmetrically; a point null needs a prior point mass. Asymptotically the Bayes test accepts a true null, while a fixed-size frequentist test keeps rejecting true nulls occasionally — "every null can be rejected with enough data".</li>
+</ul></div>
+
+<div class="back-to-top"><a href="#r1">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r3">Next: Readings L4 →</a></div>
+
+<!-- ================= READINGS L4 ================= -->
+<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Readings — Lesson 4: State-Space Models and the Kalman Filter</h2>
+  <div class="kw">Mikusheva, MIT 14.384 Time Series Analysis (Fall 2007) — Lecture 21 (entire lecture, ≈ 1.5 h)</div>
+</div>
+<div class="reading"><span class="tag">📘 Framework and filtering</span>
+<ul>
+<li>Examples: <b>local level</b> y<sub>t</sub> = μ<sub>t</sub> + ε<sub>t</sub>, μ<sub>t</sub> = μ<sub>t−1</sub> + η<sub>t</sub> (my example in Lesson 4); <b>Markov switching</b> y<sub>t</sub> = β<sub>0</sub> + β<sub>1</sub>S<sub>t</sub> + ε<sub>t</sub>, S<sub>t</sub> ∈ {0,1}. Goals: estimate parameters, extract the hidden state, forecast.</li>
+<li>Likelihood by <b>prediction-error decomposition</b>: f(y<sub>1</sub>, …, y<sub>T</sub>) = f(y<sub>1</sub>) Π<sub>t≥2</sub> f(y<sub>t</sub> | Y<sub>t−1</sub>).</li>
+<li>Three general steps each period: (1) predict the state f(α<sub>t</sub> | Y<sub>t−1</sub>) = ∫F(α<sub>t</sub> | α<sub>t−1</sub>)f(α<sub>t−1</sub> | Y<sub>t−1</sub>)dα<sub>t−1</sub>; (2) density of the new observation f(y<sub>t</sub> | Y<sub>t−1</sub>); (3) Bayes update f(α<sub>t</sub> | Y<sub>t</sub>). Closed form for discrete states (sums) and for Gaussian linear models (Kalman); otherwise e.g. particle filters.</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Kalman filter (notation of the reading)</span>
+<div class="formula">
+<div class="eq">α<sub>t</sub> = Tα<sub>t−1</sub> + Rη<sub>t</sub>, &nbsp; y<sub>t</sub> = Zα<sub>t</sub> + Sξ<sub>t</sub>, &nbsp; η ~ N(0, Q), ξ ~ N(0, H)</div>
+<div class="eq">predict: α<sub>t|t−1</sub> = Tα<sub>t−1|t−1</sub>, &nbsp; P<sub>t|t−1</sub> = TP<sub>t−1|t−1</sub>T′ + RQR′</div>
+<div class="eq">forecast: y<sub>t|t−1</sub> = Zα<sub>t|t−1</sub>, &nbsp; F<sub>t</sub> = ZP<sub>t|t−1</sub>Z′ + SHS′</div>
+<div class="eq">update: α<sub>t|t</sub> = α<sub>t|t−1</sub> + P<sub>t|t−1</sub>Z′F<sub>t</sub><sup>−1</sup>(y<sub>t</sub> − y<sub>t|t−1</sub>), &nbsp; P<sub>t|t</sub> = P<sub>t|t−1</sub> − P<sub>t|t−1</sub>Z′F<sub>t</sub><sup>−1</sup>ZP<sub>t|t−1</sub></div>
+<div class="eq">log L = −(T/2)ln 2π − ½Σ(ln|F<sub>t</sub>| + v<sub>t</sub>′F<sub>t</sub><sup>−1</sup>v<sub>t</sub>), &nbsp; v<sub>t</sub> = y<sub>t</sub> − y<sub>t|t−1</sub></div>
+<div class="eq">smoother (backward): α<sub>t|T</sub> = α<sub>t|t</sub> + J<sub>t</sub>(α<sub>t+1|T</sub> − α<sub>t+1|t</sub>), &nbsp; J<sub>t</sub> = P<sub>t|t</sub>T′P<sub>t+1|t</sub><sup>−1</sup></div></div>
+<p>Built from the Gaussian conditioning rule x<sub>1</sub> | x<sub>2</sub> ~ N(μ<sub>1</sub> + Σ<sub>12</sub>Σ<sub>22</sub><sup>−1</sup>(x<sub>2</sub> − μ<sub>2</sub>), Σ<sub>11</sub> − Σ<sub>12</sub>Σ<sub>22</sub><sup>−1</sup>Σ<sub>21</sub>). The filter runs forward, the smoother backward; y<sub>t|t−1</sub> is the best <b>linear</b> forecast even with non-normal errors.</p></div>
+<div class="reading"><span class="tag">📘 Writing models in state-space form</span>
+<table class="small">
+<tr><th>Model</th><th>State α<sub>t</sub></th><th>Matrices</th></tr>
+<tr><td>AR(p)</td><td>(y<sub>t</sub>, …, y<sub>t−p+1</sub>)′</td><td>T: first row (φ<sub>1</sub> … φ<sub>p</sub>), ones below the diagonal; Z = (1, 0, …, 0)</td></tr>
+<tr><td>MA(1)</td><td>(ε<sub>t</sub>, ε<sub>t−1</sub>)′</td><td>T = [[0,0],[1,0]], R = (1,0)′, Z = (1, θ)</td></tr>
+<tr><td>ARMA(2,1)</td><td>2×1</td><td>T = [[φ<sub>1</sub>, 1],[φ<sub>2</sub>, 0]], R = (1, θ)′, Z = (1, 0)</td></tr>
+<tr><td>Errors-in-variables</td><td>ex-ante real rate ξ<sub>t</sub> = φξ<sub>t−1</sub> + u<sub>t</sub></td><td>observed i<sub>t</sub> − π<sub>t</sub> = ξ<sub>t</sub> + (inflation surprise)</td></tr>
+<tr><td>Missing data</td><td colspan="2">replace missing y<sub>t</sub> by an uninformative dummy — the filter simply skips the update; e.g. AR(1) observed at t = 1, 3, 4, 5: α<sub>2|2</sub> = φy<sub>1</sub>, F<sub>3</sub> = (1 + φ²)σ²</td></tr>
+</table></div>
+
+<div class="back-to-top"><a href="#r2">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat Sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#ffa726);">
+  <h2>⚡ Quick Revision Sheet — Module 5</h2>
+  <div class="kw">Everything on one page</div>
+</div>
+<div class="box keypt"><span class="tag">🔑 Key facts</span>
+<ol>
+<li>Returns: stationary, ≈ uncorrelated, but <b>volatility clusters</b> (ACF of r² &gt; 0) and tails are fat (Google kurtosis 9.2).</li>
+<li>Variance function model: X<sub>t</sub> = f(past) + σ(past)e<sub>t</sub>.</li>
+<li>ARCH(1): r<sub>t</sub> = σ<sub>t</sub>e<sub>t</sub>, σ<sub>t</sub>² = α<sub>0</sub> + α<sub>1</sub>r<sub>t−1</sub>²; Var = α<sub>0</sub>/(1 − α<sub>1</sub>); r white noise but not iid; r² is AR(1), ρ<sub>r²</sub>(h) = α<sub>1</sub><sup>h</sup>; kurtosis 3(1 − α<sub>1</sub>²)/(1 − 3α<sub>1</sub>²) if 3α<sub>1</sub>² &lt; 1.</li>
+<li>Identify ARCH(m): flat ACF of r, PACF of r² cuts off at m.</li>
+<li>GARCH(1,1): σ<sub>t</sub>² = α<sub>0</sub> + α<sub>1</sub>r<sub>t−1</sub>² + β<sub>1</sub>σ<sub>t−1</sub>²; stationary iff α<sub>1</sub> + β<sub>1</sub> &lt; 1; r² is ARMA(1,1); long-run variance α<sub>0</sub>/(1 − α<sub>1</sub> − β<sub>1</sub>); infinite memory; half-life ln 0.5/ln(α<sub>1</sub> + β<sub>1</sub>).</li>
+<li>Diagnostics: Ljung–Box on ê and ê², ARCH-LM, AIC/BIC (lower), log-likelihood (<b>higher</b>), Nyblom, sign bias, Pearson GoF.</li>
+<li>Google: normal GARCH α = 0.082, β = 0.867 (ω insignificant); t-GARCH α = 0.104, β = 0.887, ν = 3.64, AIC 5220 vs 5464 ⟹ t wins. Vol peak 6.3%/day on 17 Mar 2020.</li>
+<li>VaR needs the quantile of the fitted distribution: standardized t(3.64) 1% = −2.66 (not −2.33).</li>
+<li>Bayesian: parameters random; posterior ∝ likelihood × prior; MCMC (MH, Gibbs, slice) with ≥ 2 chains, burn-in, R̂ ≈ 1 (&lt; 1.01 today), large ESS.</li>
+<li>Bayesian GARCH (normal, PyMC): α<sub>0</sub> 0.144, α<sub>1</sub> 0.090, β 0.853 ≈ normal MLE. Changing prior <i>means</i> ≠ setting starting values.</li>
+<li>State space: y<sub>t</sub> = F′x<sub>t</sub> + v<sub>t</sub>, x<sub>t</sub> = Gx<sub>t−1</sub> + w<sub>t</sub>; x Markov; goals: predict, filter, smooth.</li>
+<li>Kalman: a = Gm, R = GCG′ + W; f = F′a, Q = F′RF + V; K = RFQ<sup>−1</sup>; m = a + K(y − f); C = (I − KF′)R. Big V ⟹ small K.</li>
+<li>Kalman-GARCH: measurement noise follows GARCH ⟹ Q<sub>t</sub> = F′R<sub>t</sub>F + s<sub>t</sub>²; estimate with MCMC + FFBS.</li>
+</ol></div>
+
+<div class="back-to-top"><a href="#r3">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 5 register • Next: Time Series Modeling III — Stationarity &amp; Cointegration 🔗 —</p>
+</div>
+</body>
+</html>
