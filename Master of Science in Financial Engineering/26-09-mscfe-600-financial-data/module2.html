@@ -103,6 +103,20 @@ tr:nth-child(even) td{background:#f4f8fb;}
   background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
 }
 .quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
 @media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
 @media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
 </style>
@@ -152,7 +166,7 @@ tr:nth-child(even) td{background:#f4f8fb;}
   <h2>Lesson 1 — Financial Asset Data</h2>
   <div class="kw">🔑 Keywords: yfinance • Stocks vs Bitcoin vs Bond ETF • Simple &amp; Log Returns • Geometric Annualisation • Future Value • High–Low • Moving-Average Distance • Standard Deviation • Growth vs Value • Domestic vs Foreign</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; data Aug 2019 – Jul 2024 from a CSV snapshot of Yahoo Finance "Adj Close".)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Getting and inspecting price data</h3>
 <ul>
@@ -229,6 +243,157 @@ Log returns: mean daily × 252 = annual; FV = 1000·e<sup>annual × 5</sup>. Sam
 <div class="keypt"><span class="tag">🎯 Long vs short windows</span>
 Long windows are usually better, but: market dynamics change (tech, regulation, geopolitics), investor horizon matters, short-term opportunities exist, and long histories suffer from <b>survivorship bias</b>. Use both.</div>
 
+
+<h3>📓 Notebook walkthrough (VM) — figures and code</h3>
+<figure class="fig"><img src="img/m2/l1_prices2023.png" alt="AMZN BTC F 2023"><figcaption>2023 prices on three y-axes — useful for shape, useless for comparing assets (scales differ by 1,000×). The gaps in AMZN and F are the weekend NaNs: the frame is on Bitcoin's 7-day calendar.</figcaption></figure>
+<figure class="fig"><img src="img/m2/l1_sp500_ma50.png" alt="S&P 500 and 50-day MA"><figcaption>S&amp;P 500 with its 50-day moving average (Aug 2019 – Jul 2024): the MA lags the COVID crash and the 2022 drawdown.</figcaption></figure>
+<svg class="dg" viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12.5">
+<rect x="10" y="15" width="220" height="120" rx="10" fill="#e3f2fd" stroke="#1565c0"/><rect x="250" y="15" width="220" height="120" rx="10" fill="#e8f5e9" stroke="#2e7d32"/><rect x="490" y="15" width="220" height="120" rx="10" fill="#fff3e0" stroke="#e65100"/>
+<g text-anchor="middle"><text x="120" y="38" font-weight="bold">High − Low</text><text x="120" y="60">(max − min over last 12 m)</text><text x="120" y="78">÷ last price</text><text x="120" y="104" font-size="11">uses only 2 prices · ignores path</text><text x="120" y="120" font-size="11">same value for any start date!</text>
+<text x="360" y="38" font-weight="bold">MA-50 deviation</text><text x="360" y="60">mean |P − MA50| / P</text><text x="360" y="78">trend-relative dispersion</text><text x="360" y="104" font-size="11">depends on window length</text><text x="360" y="120" font-size="11">NaN if gaps are not dropped</text>
+<text x="600" y="38" font-weight="bold">Standard deviation</text><text x="600" y="60">SD of daily (log) returns</text><text x="600" y="78">× √252 to annualise</text><text x="600" y="104" font-size="11">the standard measure</text><text x="600" y="120" font-size="11">treats up and down alike</text></g>
+</svg>
+<details class="code" id="code-l1"><summary>💻 Lesson 1 — notebook code &amp; outputs ($1,000 test, BLV, FV, three volatility metrics, investCompare) + my fix</summary>
+<div class="cell">Imports and data (local CSV copy of Yahoo &quot;Adj Close&quot; — swap in yfinance for live data)</div>
+<pre>import datetime
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import seaborn as sns
+import yfinance as yfin
+pd.options.display.float_format = &quot;{:,.6f}&quot;.format
+
+start, end = datetime.date(2019, 8, 1), datetime.date(2024, 8, 1)
+# df = yfin.download([&quot;AMZN&quot;, &quot;F&quot;, &quot;BTC-USD&quot;], start, end, auto_adjust=False)[&quot;Adj Close&quot;]
+df = (pd.read_csv(&#x27;FD_M2_L1_stocks_data.csv&#x27;, index_col=&#x27;Date&#x27;, parse_dates=True)
+        .loc[start:end].reindex(columns=[&quot;AMZN&quot;, &quot;F&quot;, &quot;BTC-USD&quot;]))
+df.index = df.index.tz_localize(&#x27;UTC&#x27;)
+df.head(5)</pre>
+<pre class="out">                               AMZN        F       BTC-USD
+Date
+2019-08-01 00:00:00+00:00 92.765999 6.833697 10,399.668945
+2019-08-02 00:00:00+00:00 91.162003 6.811677 10,518.174805
+2019-08-03 00:00:00+00:00       NaN      NaN 10,821.726562   ← weekend: stocks closed, BTC trades 24/7
+2019-08-04 00:00:00+00:00       NaN      NaN 10,970.184570
+2019-08-05 00:00:00+00:00 88.256500 6.774976 11,805.653320</pre>
+<div class="cell">Summary statistics</div>
+<pre>df.describe()</pre>
+<pre class="out">          AMZN         F       BTC-USD
+count 1,258.00  1,258.00      1,827.00
+mean    137.85      9.45     30,854.08
+std      31.73      2.87     18,350.84
+min      81.82      3.04      4,970.79
+max     200.00     19.21     73,083.50</pre>
+<div class="cell">Three assets, three y-axes (2023)</div>
+<pre>fig = plt.figure(figsize=(13, 7)); ax1 = fig.add_subplot(111); ax2 = ax1.twinx(); ax3 = ax1.twinx()
+df[&quot;2023-01-01&quot;:&quot;2023-12-31&quot;].plot(ax=ax1, y=&#x27;AMZN&#x27;)
+df[&quot;2023-01-01&quot;:&quot;2023-12-31&quot;].plot(ax=ax2, y=&#x27;BTC-USD&#x27;, color=&#x27;g&#x27;)
+df[&quot;2023-01-01&quot;:&quot;2023-12-31&quot;].plot(ax=ax3, y=&#x27;F&#x27;, color=&#x27;r&#x27;)
+ax1.set_ylabel(&#x27;AMZN&#x27;); ax2.set_ylabel(&#x27;BTC-USD&#x27;); ax3.set_ylabel(&#x27;F&#x27;)
+ax3.spines[&#x27;right&#x27;].set_position((&#x27;outward&#x27;, 60))
+plt.show()</pre>
+<div class="cell">$1,000 in each asset on 1 Aug 2019</div>
+<pre>first_row, last_row = df.iloc[0], df.iloc[-1]
+for t in [&quot;AMZN&quot;, &quot;F&quot;, &quot;BTC-USD&quot;]:
+    shares = 1000 / first_row[t]
+    value = shares * last_row[t]
+    print(f&quot;{t:8s} buy {first_row[t]:&gt;10,.3f}  shares {shares:8.3f}  end {last_row[t]:&gt;10,.3f}  value {value:&gt;9,.2f}  return {value / 1000 - 1:7.2%}&quot;)</pre>
+<pre class="out">AMZN     buy     92.766  shares   10.780  end    186.980  value  2,015.61  return 101.56%
+F        buy      6.834  shares  146.334  end      9.786  value  1,432.04  return  43.20%
+BTC-USD  buy 10,399.669  shares    0.096  end 64,619.250  value  6,213.59  return 521.36%</pre>
+<div class="cell">Add the BLV long-term bond ETF; stock and crypto returns on their own calendars</div>
+<pre>df = df.join(pd.read_csv(&#x27;FD_M2_L1_stocks_data.csv&#x27;, index_col=&#x27;Date&#x27;, parse_dates=True)
+             .loc[start:end].reindex(columns=[&quot;BLV&quot;]).tz_localize(&#x27;UTC&#x27;))
+returns_stocks_BLV = df[[&#x27;AMZN&#x27;, &#x27;F&#x27;, &#x27;BLV&#x27;]].dropna().pct_change()   # trading days only
+returns_BTC = df[[&#x27;BTC-USD&#x27;]].pct_change()                            # every calendar day
+returns = returns_BTC.join(returns_stocks_BLV, how=&#x27;outer&#x27;)[1:]
+returns.describe().loc[[&#x27;count&#x27;, &#x27;mean&#x27;, &#x27;std&#x27;, &#x27;min&#x27;, &#x27;max&#x27;]]</pre>
+<pre class="out">        BTC-USD      AMZN         F       BLV
+count  1,826     1,257     1,257     1,257
+mean   0.001579  0.000803  0.000671 -0.000034
+std    0.033707  0.022175  0.027760  0.009179
+min   -0.371695 -0.140494 -0.183614 -0.075169
+max    0.187465  0.135359  0.234414  0.049139</pre>
+<div class="cell">Annualise with the geometric mean: (Π(1+r))^(N/T) − 1, N = 365 for BTC, 252 for stocks</div>
+<pre>(np.prod(returns_BTC + 1, axis=0) ** (1 / len(returns_BTC))) ** 365 - 1
+(np.prod(returns_stocks_BLV + 1, axis=0) ** (1 / len(returns_stocks_BLV))) ** 252 - 1</pre>
+<pre class="out">BTC-USD 0.440439
+AMZN 0.150742 · F 0.074584 · BLV -0.018936</pre>
+<div class="cell">BLV over the same 5 years</div>
+<pre>blv_return_rate = (df.iloc[-1][&quot;BLV&quot;] - df.iloc[0][&quot;BLV&quot;]) / df.iloc[0][&quot;BLV&quot;]
+print(f&quot;{blv_return_rate:.3%}  → $1,000 becomes ${1000 * (1 + blv_return_rate):,.2f}&quot;)</pre>
+<pre class="out">-9.103%  → $1,000 becomes $908.97</pre>
+<div class="cell">S&amp;P 500 vs Russell 2000: log returns and future value FV = PV·e^(r̄·n)</div>
+<pre>prices = (pd.read_csv(&#x27;FD_M2_L1_stocks_data.csv&#x27;, index_col=&#x27;Date&#x27;, parse_dates=True)
+            .loc[start:end].reindex(columns=[&quot;^GSPC&quot;, &quot;^RUT&quot;])
+            .rename(columns={&quot;^GSPC&quot;: &quot;SP500&quot;, &quot;^RUT&quot;: &quot;Russell2000&quot;}))
+prices = prices.dropna()
+df = (np.log(prices) - np.log(prices.shift(1))).iloc[1:]
+avg_returns = df.mean() * 252
+print(1000 * np.exp(avg_returns * 5))       # identical to using mean daily × 1,260 days</pre>
+<pre class="out">SP500          1872.504198
+Russell2000    1455.089217</pre>
+<div class="cell">Volatility metric 1 — last-year high − low, scaled by the last price</div>
+<pre>currYear = prices.loc[pd.Timestamp(end) - datetime.timedelta(365): pd.Timestamp(end)]
+(currYear.max() - currYear.min()) / prices.iloc[-1]</pre>
+<pre class="out">SP500 0.280649 · Russell2000 0.277993</pre>
+<div class="cell">Volatility metric 2 — mean |price − 50-day MA| / price</div>
+<pre>prices[&quot;SP500 50 day_rolling_avg&quot;] = prices.SP500.rolling(50).mean()
+((abs(prices - prices.rolling(50).mean())) / prices).mean()</pre>
+<pre class="out">SP500 0.037068 · Russell2000 0.048725 · (MA column itself 0.028209)</pre>
+<div class="cell">Volatility metric 3 — SD of daily log returns</div>
+<pre>df.std()</pre>
+<pre class="out">SP500 0.013458 · Russell2000 0.017503</pre>
+<div class="cell">investCompare(start, end, {ticker: name}) — the notebook&#x27;s function (condensed)</div>
+<pre>def investCompare(startTime, endTime, tickers):
+    startTime = pd.Timestamp(startTime).tz_localize(&#x27;UTC&#x27;); endTime = pd.Timestamp(endTime).tz_localize(&#x27;UTC&#x27;)
+    prices = (pd.read_csv(&#x27;FD_M2_L1_stocks_data.csv&#x27;, index_col=&#x27;Date&#x27;, parse_dates=True)
+                .tz_localize(&#x27;UTC&#x27;).loc[startTime:endTime].reindex(columns=list(tickers)).rename(columns=tickers))
+    # ⚠ no dropna(): weekend rows (from the BTC column in the CSV) are still in `prices`
+    returns = (np.log(prices) - np.log(prices.shift(1))).iloc[1:]
+    currYear = prices.loc[endTime - datetime.timedelta(365): endTime]
+    out = pd.DataFrame({
+        &quot;HighMinusLow&quot;: (currYear.max() - currYear.min()) / prices.iloc[-1],
+        &quot;MovingAverageVolatility&quot;: ((abs(prices - prices.rolling(50).mean())) / prices).mean(),
+        &quot;StandardDeviation&quot;: returns.std(),
+        &quot;Daily Return Percentage&quot;: returns.mean()})
+    return out
+
+investCompare(datetime.date(2019, 8, 1), datetime.date(2024, 8, 1), {&quot;^GSPC&quot;: &quot;SP500&quot;, &quot;^RUT&quot;: &quot;Russell2000&quot;, &quot;AAPL&quot;: &quot;Apple&quot;})</pre>
+<pre class="out">             HighMinusLow  MovingAverageVolatility  StandardDeviation  Daily Return Percentage
+SP500              0.2806                     nan%             1.314%                   0.058%
+Russell2000        0.278                      nan%             1.711%                   0.036%
+Apple              0.3154                     nan%             1.957%                   0.104%</pre>
+<div class="cell">More comparisons from the notebook</div>
+<pre>--- out
+2022-08 → 2024-08   Growth (VUG) SD 1.352%, mean 0.064%  |  Value (VTV) SD 0.857%, mean 0.039%
+2010-08 → 2024-08   Growth SD 1.194%, mean 0.065%, MA-vol 2.847%  |  Value SD 1.018%, mean 0.051%, MA-vol 2.825%
+2022-08 → 2024-08   SP500 1.033% / 0.045%  |  Europe ETF (SPEU) 1.095% / 0.051%  |  China ETF (GXC) 1.626% / −0.001%
+2010-08 → 2024-08   SP500 1.06% / 0.051%   |  Europe 1.229% / 0.037%  |  China 1.526% / 0.026%</pre>
+<div class="cell">My fix for investCompare — drop non-trading rows first</div>
+<pre>def investCompare_fixed(startTime, endTime, tickers, csv=&#x27;FD_M2_L1_stocks_data.csv&#x27;):
+    prices = (pd.read_csv(csv, index_col=&#x27;Date&#x27;, parse_dates=True)
+                .loc[str(startTime):str(endTime)].reindex(columns=list(tickers))
+                .rename(columns=tickers).dropna())            # ← the missing step
+    r = np.log(prices).diff().dropna()
+    last = prices.loc[prices.index[-1] - pd.Timedelta(days=365):]
+    return pd.DataFrame({
+        &quot;HighMinusLow (last 12m, ÷ last price)&quot;: (last.max() - last.min()) / prices.iloc[-1],
+        &quot;MA50 deviation&quot;: (abs(prices - prices.rolling(50).mean()) / prices).mean(),
+        &quot;daily SD&quot;: r.std(), &quot;daily mean&quot;: r.mean(),
+        &quot;annualised SD&quot;: r.std() * np.sqrt(252)})</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook bugs and slips</span>
+<ul>
+<li><b>investCompare never drops non-trading rows.</b> The CSV holds a BTC column, so it has weekend rows from 2014 on. Consequences: every Monday log return is NaN (Sunday is NaN), so SD and mean skip Mondays (S&amp;P SD 1.314% vs 1.346% from the clean series); the 50-day MA is NaN whenever a window contains a weekend ⟹ "nan%" for 2019–24, and for 2010–24 the MA metric reflects only 2010–14. Add <code>.dropna()</code> (my fixed version).</li>
+<li>HighMinusLow always uses the <b>last 365 days</b>, so it is identical for 2010–24 and 2022–24 (0.2806, 0.3582…). It is a one-year range, not a "daily volatility level".</li>
+<li>5.6 says "the three volatility metrics showed the Russell 2000 to be more volatile" — the high-low metric actually shows the S&amp;P slightly higher (0.281 vs 0.278).</li>
+<li>BLV text: "(1 − 9.103) × 1000" → (1 − 0.09103) × 1000. BLV's −9% reflects the 2022 rate shock (Adj Close already includes distributions), not merely "bonds paying coupons".</li>
+<li>Comment "need 20 times multiple due to stock split" is stale — adjusted prices are already split-adjusted (AMZN 20-for-1, June 2022).</li>
+<li>S&amp;P criteria change: multiple share classes became eligible again in April 2023 (the 2017 exclusion was reversed), and the market-cap threshold is revised periodically — check the current methodology. Russell is moving from annual to semi-annual reconstitution from 2026.</li>
+<li>"nuls" → nulls; "Hogh-Low" → High-Low; "innitial" → initial; 3.1 heading says log returns but computes simple ones.</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
 
 <!-- ================= LESSON 2 ================= -->
@@ -236,7 +401,7 @@ Long windows are usually better, but: market dynamics change (tech, regulation, 
   <h2>Lesson 2 — Financial Asset &amp; Return Analysis</h2>
   <div class="kw">🔑 Keywords: Simple vs Log Returns • Variance &amp; Std Dev • Covariance &amp; Pearson Correlation • Sharpe Ratio • Semivariance • Symmetry • Non-constant Volatility • Normality Tests (D'Agostino–Pearson, Jarque–Bera) • Fat Tails • Student's t</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; S&amp;P 500, NASDAQ, Bitcoin Aug 2019 – Jul 2024; S&amp;P 500 2004–2024 for the distribution part.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Why returns, and which kind?</h3>
 <ul>
@@ -320,6 +485,112 @@ Mean = median = mode; symmetric; ≈ 68% / 95% / 99.7% of data within ±1 / 2 / 
 </ul>
 <div class="keypt"><span class="tag">🎯 Takeaway</span> Assuming normality <b>underestimates extreme losses</b>. Check tails, use fat-tailed distributions and downside measures.</div>
 
+
+<h3>📓 Notebook walkthrough (VM) — figures and code</h3>
+<figure class="fig"><img src="img/m2/l2_btc_returns.png" alt="Bitcoin daily returns"><figcaption>Figure 2 — Bitcoin daily log returns on the same axis as the S&amp;P (−0.5 to 0.4): the March 2020 crash (−46%) dominates. Figure 1 (S&amp;P) is nearly flat on this scale.</figcaption></figure>
+<div class="figrow">
+<figure class="fig"><img src="img/m2/l2_fig4_sp_btc.png" alt="S&P vs Bitcoin scatter"><figcaption>Figure 4 — S&amp;P vs Bitcoin daily returns: a loose cloud with a mildly positive slope (ρ = 0.36). Figure 3 (S&amp;P vs NASDAQ, ρ = 0.95) is a tight line.</figcaption></figure>
+<figure class="fig"><img src="img/m2/l2_rolling_vol.png" alt="rolling 50-day vol"><figcaption>Rolling 50-day SD of S&amp;P 500 log returns, 2004–2024: spikes in 2008, 2011, 2020 and 2022 — volatility is anything but constant.</figcaption></figure>
+</div>
+<div class="figrow">
+<figure class="fig"><img src="img/m2/l2_tail_normal.png" alt="left tail vs normal"><figcaption>Left tail (−7.5% to −4%): actual S&amp;P density (blue) vs a normal sample with the same mean and SD (orange) — the normal has essentially no mass there.</figcaption></figure>
+<figure class="fig"><img src="img/m2/l2_tail_t.png" alt="left tail vs t"><figcaption>Same window with a Student t fitted by MLE: the fitted t tracks the empirical tail closely.</figcaption></figure>
+</div>
+<details class="code" id="code-l2"><summary>💻 Lesson 2 — notebook code &amp; outputs (returns, cov/corr, Sharpe, semivariance, normality, t-fit) + my checks</summary>
+<div class="cell">Load S&amp;P 500, NASDAQ, Bitcoin; drop weekends; daily log returns</div>
+<pre>df = (pd.read_csv(&#x27;FD_M2_L2_stocks_data.csv&#x27;, index_col=&#x27;Date&#x27;, parse_dates=True)
+        .loc[datetime.date(2019, 8, 1):datetime.date(2024, 8, 1)]
+        .reindex(columns=[&quot;^GSPC&quot;, &quot;^IXIC&quot;, &quot;BTC-USD&quot;]))
+df.dropna(inplace=True)                                   # ⚠ also removes BTC&#x27;s weekend prices
+df[&quot;SP500&quot;]   = np.log(df[&quot;^GSPC&quot;]) - np.log(df[&quot;^GSPC&quot;].shift(1))
+df[&quot;NASDAQ&quot;]  = np.log(df[&quot;^IXIC&quot;]) - np.log(df[&quot;^IXIC&quot;].shift(1))
+df[&quot;Bitcoin&quot;] = np.log(df[&quot;BTC-USD&quot;]) - np.log(df[&quot;BTC-USD&quot;].shift(1))
+df = df.drop(columns=[&quot;^GSPC&quot;, &quot;^IXIC&quot;, &quot;BTC-USD&quot;]).dropna()
+df.describe().loc[[&quot;count&quot;, &quot;mean&quot;, &quot;std&quot;, &quot;min&quot;, &quot;max&quot;]]</pre>
+<pre class="out">          SP500     NASDAQ    Bitcoin
+count  1257       1257       1257
+mean   0.000498   0.000616   0.001453
+std    0.013458   0.015952   0.041542
+min   -0.127652  -0.131492  -0.464730
+max    0.089683   0.089347   0.191527</pre>
+<div class="cell">Figures 1–2: returns on the same y-limits</div>
+<pre>ax1 = df.plot(figsize=(15, 3), y=&quot;SP500&quot;, title=&quot;Figure 1: S&amp;P 500 Daily Returns&quot;); ax1.set_ylim(-0.5, 0.4)
+ax2 = df.plot(figsize=(15, 3), y=&quot;Bitcoin&quot;, title=&quot;Figure 2: Bitcoin Daily Returns&quot;); ax2.set_ylim(-0.5, 0.4)</pre>
+<div class="cell">Covariance and correlation matrices</div>
+<pre>df.cov(); round(df.corr(), 3)</pre>
+<pre class="out">cov       SP500     NASDAQ    Bitcoin        corr    SP500  NASDAQ  Bitcoin
+SP500   0.000181  0.000203  0.000200         SP500   1.000   0.947   0.358
+NASDAQ  0.000203  0.000254  0.000253         NASDAQ  0.947   1.000   0.381
+Bitcoin 0.000200  0.000253  0.001726         Bitcoin 0.358   0.381   1.000</pre>
+<div class="cell">Figures 3–4: scatter + regression line</div>
+<pre>sns.regplot(x=&quot;SP500&quot;, y=&quot;NASDAQ&quot;, data=df).set(title=&quot;Figure 3: Daily S&amp;P 500 Returns vs NASDAQ Returns&quot;)
+sns.regplot(x=&quot;SP500&quot;, y=&quot;Bitcoin&quot;, data=df).set(title=&quot;Figure 4: Daily S&amp;P 500 Returns vs Bitcoin Returns&quot;)
+plt.axvline(0, linestyle=&quot;--&quot;, color=&quot;grey&quot;); plt.axhline(0, linestyle=&quot;--&quot;, color=&quot;grey&quot;)</pre>
+<div class="cell">Sharpe ratio with Rf = 0 (daily)</div>
+<pre>print(df[&quot;SP500&quot;].mean() / df[&quot;SP500&quot;].std(), df[&quot;Bitcoin&quot;].mean() / df[&quot;Bitcoin&quot;].std())</pre>
+<pre class="out">Sharpe Ratio of S&amp;P 500:  0.03699
+Sharpe Ratio of Bitcoin:  0.03498</pre>
+<div class="cell">Semivariance (as coded: mean over the below-mean subset)</div>
+<pre>sp500mean, BTCmean = df[&quot;SP500&quot;].mean(), df[&quot;Bitcoin&quot;].mean()
+sp500_semivariance = ((df[df[&quot;SP500&quot;] &lt; sp500mean][&quot;SP500&quot;] - sp500mean) ** 2).mean()
+BTC_semivariance   = ((df[df[&quot;Bitcoin&quot;] &lt; BTCmean][&quot;Bitcoin&quot;] - BTCmean) ** 2).mean()</pre>
+<pre class="out">Semivariance of S&amp;P 500:  0.00021
+Semivariance of Bitcoin:  0.00181</pre>
+<div class="cell">20 years of S&amp;P 500 (Aug 2004 – Jul 2024): symmetry and rolling volatility</div>
+<pre>prices = (pd.read_csv(&#x27;FD_M2_L2_stocks_data.csv&#x27;, index_col=&#x27;Date&#x27;, parse_dates=True)
+            .loc[datetime.date(2004, 8, 1):datetime.date(2024, 8, 1)].reindex(columns=[&quot;^GSPC&quot;])
+            .dropna().rename(columns={&quot;^GSPC&quot;: &quot;SP500&quot;}))
+df = (np.log(prices) - np.log(prices.shift(1))).iloc[1:]
+print(len(df[df.SP500 &gt; df.SP500.mean()]) / len(df))
+vols = df.SP500.rolling(50).std()          # plotted below</pre>
+<pre class="out">0.5235446056030201</pre>
+<div class="cell">Normality tests</div>
+<pre>stats.normaltest(np.array(df.SP500)); stats.jarque_bera(np.array(df.SP500)).pvalue</pre>
+<pre class="out">NormaltestResult(statistic=1234.7310969195069, pvalue=7.61288004534643e-269)
+np.float64(0.0)</pre>
+<div class="cell">Extremes in σ units, and the ±3σ count</div>
+<pre>z_max = (df.SP500.max() - df.SP500.mean()) / df.SP500.std()
+z_min = (df.SP500.min() - df.SP500.mean()) / df.SP500.std()
+upper = 3 * df.SP500.std() + df.SP500.mean(); lower = -3 * df.SP500.std() + df.SP500.mean()
+print(round(z_max, 5), round(z_min, 5), stats.norm.cdf(-10.60), round(upper, 5), round(lower, 5),
+      len(df[(df.SP500 &lt; lower) | (df.SP500 &gt; upper)]))</pre>
+<pre class="out">max 0.10957 (z = 9.0497) · min -0.12765 (z = -10.60025) · Φ(-10.6) = 1.49e-26
+bounds -0.0359 … 0.03654 · outside ±3σ: 84 of 5,031 (normal would give ≈ 15)</pre>
+<div class="cell">Kurtosis, and fitting a Student t by maximum likelihood</div>
+<pre>df.SP500.kurt()                            # pandas: EXCESS kurtosis (normal = 0)
+params = stats.t.fit(df.SP500)             # (ν, loc, scale)
+df[&#x27;t-Sample *Fitted*&#x27;] = stats.t.rvs(*params, size=len(df))
+df[[&#x27;SP500&#x27;, &#x27;t-Sample *Fitted*&#x27;]].plot(kind=&#x27;kde&#x27;, figsize=(12, 4), xlim=(-0.075, -0.04), ylim=(-1, 2))</pre>
+<pre class="out">np.float64(13.18083916908493)</pre>
+<div class="cell">My checks — annualised Sharpe, semivariance denominators, excess vs raw kurtosis</div>
+<pre>import numpy as np
+from scipy import stats
+# Sharpe ratios in the notebook are DAILY; annualise with √252
+for name, sr in [(&quot;S&amp;P 500&quot;, 0.03699), (&quot;Bitcoin&quot;, 0.03498)]:
+    print(f&quot;{name}: daily {sr:.5f} → annual ≈ {sr * np.sqrt(252):.2f}&quot;)
+# Semivariance: formula divides by n (all obs); the notebook&#x27;s .mean() divides by the number BELOW the mean
+rng = np.random.default_rng(1)
+r = stats.t.rvs(3, scale=0.008, size=5000, random_state=rng)
+below = r[r &lt; r.mean()]
+print(f&quot;variance {r.var(ddof=1):.6f} | semivar ÷ n {((below - r.mean())**2).sum() / len(r):.6f} | semivar ÷ n_below {((below - r.mean())**2).mean():.6f}&quot;)
+# pandas .kurt() is EXCESS kurtosis (normal = 0), scipy kurtosis(fisher=False) is raw (normal = 3)
+z = rng.standard_normal(100_000)
+print(f&quot;normal sample: excess {stats.kurtosis(z):.3f}, raw {stats.kurtosis(z, fisher=False):.3f}&quot;)</pre>
+<pre class="out">S&amp;P 500: daily 0.03699 → annual ≈ 0.59
+Bitcoin: daily 0.03498 → annual ≈ 0.56
+variance 0.000182 | semivar ÷ n 0.000090 | semivar ÷ n_below 0.000178
+normal sample: excess 0.027, raw 3.027</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections</span>
+<ul>
+<li><b>pandas <code>.kurt()</code> is excess kurtosis</b> (normal = 0). 13.18 is already the excess, i.e. raw kurtosis ≈ 16.2; "leptokurtic ⟺ kurtosis &gt; 3" applies to raw kurtosis, not to this number.</li>
+<li><b>Semivariance code ≠ formula.</b> The formula divides by n (all observations); <code>.mean()</code> on the below-mean subset divides by n<sub>below</sub>, roughly doubling it. That's why the S&amp;P "semivariance" 0.00021 exceeds its <i>variance</i> 0.000181 — impossible under the formula (my simulation: 0.000090 vs 0.000178).</li>
+<li>Dropping weekend rows before computing Bitcoin returns makes Monday's BTC return a 3-day return; BTC's SD becomes 4.15% instead of ~3.4% on its 7-day calendar. Bitcoin's SD is ≈ <b>3×</b> the S&amp;P's here, not "almost five times".</li>
+<li>Sharpe ratios printed are <b>daily</b> (≈ 0.59 and 0.56 annualised with √252). "Interest rates so low ⟹ Rf = 0" was not true for 2022–24 (T-bills ~5%).</li>
+<li>Symmetry: the output is 0.5235 (52.4%, text says 52.6%); "&gt;0.5 suggests negative skew (more returns <i>below</i> the mean)" → more returns <b>above</b> the mean, with a long left tail pulling the mean down.</li>
+<li>"expect about 15 (i.e., .03% of 5,031)" → <b>0.3%</b>. Normal coverage is 68.27%, not 68.25%. Φ(−10.6) is the chance of a move as <b>large</b> as −12.77%, not "as small as".</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#l1">← Lesson 1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
 
 <!-- ================= LESSON 3 ================= -->
@@ -327,7 +598,7 @@ Mean = median = mode; symmetric; ≈ 68% / 95% / 99.7% of data within ±1 / 2 / 
   <h2>Lesson 3 — Special Matrices for Equity Analysis</h2>
   <div class="kw">🔑 Keywords: Symmetric Matrices • Orthogonal Eigenvectors • Diagonalisation • Covariance ⇄ Correlation • Triangular Matrices • Positive (Semi-)Definite • Cholesky Factorisation • Correlated Monte Carlo</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; data = Apple, Ford, Walmart daily returns 2018–2023.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Symmetric matrices</h3>
 <div class="def"><span class="tag">📘 Definition</span> Square matrix with <b>A = Aᵀ</b>, i.e. a<sub>ij</sub> = a<sub>ji</sub>.</div>
@@ -396,6 +667,97 @@ S = [[25, 15, −5], [15, 18, 0], [−5, 0, 11]] ⟹ l<sub>11</sub> = 5, l<sub>2
 </ol>
 <p>With 10,000 samples the simulated correlation ≈ 0.376 (heat maps match; the scatter plot is an elongated cloud). <span class="doodle">Scale each row by its σ (or use the covariance matrix) to simulate returns, not just standardised shocks.</span></p>
 
+
+<h3>📓 Notebook walkthrough (VM) — figures and code</h3>
+<div class="figrow">
+<figure class="fig"><img src="img/m2/l3_corr_heatmaps.png" alt="original vs sample correlation"><figcaption>Original AAPL–F correlation (0.38) vs the correlation of 10,000 Cholesky-simulated pairs (0.40, sampling noise).</figcaption></figure>
+<figure class="fig"><img src="img/m2/l3_mc_scatter.png" alt="simulated scatter"><figcaption>The simulated pairs: an upward-tilted ellipse. Note the axes run −4 to 4 — these are standard-normal <b>z-scores</b>, not returns (see my fix).</figcaption></figure>
+</div>
+<svg class="dg" viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12.5">
+<defs><marker id="a3" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="#455a64"/></marker></defs>
+<g stroke="#1565c0" fill="#e3f2fd"><rect x="10" y="30" width="150" height="70" rx="8"/><rect x="200" y="30" width="150" height="70" rx="8"/><rect x="390" y="30" width="150" height="70" rx="8"/><rect x="580" y="30" width="130" height="70" rx="8"/></g>
+<g text-anchor="middle"><text x="85" y="55" font-weight="bold">Σ (or R)</text><text x="85" y="75">symmetric, PD</text><text x="275" y="55" font-weight="bold">L = chol(Σ)</text><text x="275" y="75">Σ = L Lᵀ, L lower-△</text><text x="465" y="55" font-weight="bold">Z ~ N(0, I)</text><text x="465" y="75">independent draws</text><text x="645" y="55" font-weight="bold">X = μ + L Z</text><text x="645" y="75">cov(X) = L I Lᵀ = Σ</text></g>
+<g stroke="#455a64" marker-end="url(#a3)"><line x1="160" y1="65" x2="198" y2="65"/><line x1="350" y1="65" x2="388" y2="65"/><line x1="540" y1="65" x2="578" y2="65"/></g>
+<text x="360" y="130" text-anchor="middle">use the covariance Σ to get returns with the right volatilities; the correlation R gives unit-variance z-scores</text>
+</svg>
+<details class="code" id="code-l3"><summary>💻 Lesson 3 — notebook code &amp; outputs (cov/corr symmetry, conversions, PD checks, Cholesky, correlated simulation) + my checks</summary>
+<div class="cell">AAPL, F, WMT adjusted closes (Jan 2018 – Dec 2023) → daily simple returns</div>
+<pre>stocks = (pd.read_csv(&#x27;FD_M2_L3_stocks_data.csv&#x27;, index_col=&#x27;Date&#x27;, parse_dates=True)
+            .loc[datetime.date(2018, 1, 2):datetime.date(2023, 12, 31)].reindex(columns=[&quot;AAPL&quot;, &quot;F&quot;, &quot;WMT&quot;]))
+stocks_returns = stocks.dropna().pct_change().dropna()</pre>
+<div class="cell">Covariance and correlation matrices are symmetric</div>
+<pre>cov = stocks_returns.cov(); corr = stocks_returns.corr()
+print(cov); print(np.allclose(cov, cov.T)); print(corr); print(np.allclose(corr, corr.T))</pre>
+<pre class="out">          AAPL         F       WMT                 AAPL        F       WMT
+AAPL  0.000398  0.000194  0.000103        AAPL  1.000000 0.376461 0.365246
+F     0.000194  0.000668  0.000068        F     0.376461 1.000000 0.185249
+WMT   0.000103  0.000068  0.000199        WMT   0.365246 0.185249 1.000000
+True                                      True</pre>
+<div class="cell">Converting between covariance and correlation: C = D R D, D = diag(σ)</div>
+<pre>def cov_to_corr(cov_matrix):
+    d = np.sqrt(np.diag(cov_matrix))
+    return cov_matrix / np.outer(d, d)
+
+def corr_to_cov(corr_matrix, std_devs):
+    return corr_matrix * np.outer(std_devs, std_devs)
+
+corr_to_cov(corr, stocks_returns.std())     # gives back `cov`</pre>
+<div class="cell">Positive (semi)definite checks via eigenvalues</div>
+<pre>def is_positive_definite(m):     return np.all(np.linalg.eigvals(m) &gt; 0)
+def is_positive_semidefinite(m): return np.all(np.linalg.eigvals(m) &gt;= 0)
+A = corr
+print(is_positive_definite(A), np.linalg.eigvals(A), np.linalg.det(A), np.linalg.matrix_rank(A))</pre>
+<pre class="out">True [1.62523847 0.5598973  0.81486423] 0.7414992574989508 3</pre>
+<div class="cell">Cholesky by hand vs NumPy</div>
+<pre>S = np.array([[25, 15, -5], [15, 18, 0], [-5, 0, 11]])
+np.linalg.cholesky(S)</pre>
+<pre class="out">[[ 5.  0.  0.]
+ [ 3.  3.  0.]
+ [-1.  1.  3.]]</pre>
+<div class="cell">Correlated Monte Carlo: X = L Z with L = chol(correlation of AAPL, F)</div>
+<pre>def generate_correlated_samples(n_samples, correlation_matrix):
+    L = np.linalg.cholesky(correlation_matrix)
+    Z = np.random.standard_normal((correlation_matrix.shape[0], n_samples))
+    return L @ Z
+
+original_correlation = stocks_returns[[&quot;AAPL&quot;, &quot;F&quot;]].corr()
+X = pd.DataFrame(generate_correlated_samples(10_000, original_correlation).T, columns=[&quot;AAPL&quot;, &quot;F&quot;])
+X.corr()           # ≈ 0.38–0.40, plotted as side-by-side heat maps + a scatter</pre>
+<div class="cell">My checks — diagonalisation, why det &gt; 0 is not a PD test, Sylvester, SPD product, simulating actual returns</div>
+<pre>import numpy as np
+M = np.array([[6, -2, -1], [-2, 6, -1], [-1, -1, 5]])
+B = np.column_stack([[-1, 1, 0] / np.sqrt(2), [-1, -1, 2] / np.sqrt(6), [1, 1, 1] / np.sqrt(3)])
+print(&quot;B Λ Bᵀ == M:&quot;, np.allclose(B @ np.diag([8, 6, 3]) @ B.T, M), &quot;| Bᵀ B == I:&quot;, np.allclose(B.T @ B, np.eye(3)))
+# det &gt; 0 is NOT enough for positive definiteness
+N = np.diag([-1.0, -2.0])
+print(&quot;det(N) =&quot;, np.linalg.det(N), &quot;but eigenvalues&quot;, np.linalg.eigvalsh(N), &quot;→ negative definite&quot;)
+# Sylvester: all LEADING principal minors &gt; 0  ⟺  PD
+S = np.array([[25, 15, -5], [15, 18, 0], [-5, 0, 11]])
+print(&quot;leading minors of S:&quot;, [float(round(np.linalg.det(S[:k, :k]), 1)) for k in (1, 2, 3)])
+# the product of two SPD matrices need not be symmetric
+P, Q = np.array([[2, 1], [1, 2]]), np.array([[3, 0], [0, 1]])
+print(&quot;P·Q =&quot;, (P @ Q).tolist(), &quot;symmetric?&quot;, np.allclose(P @ Q, (P @ Q).T))
+# Simulate RETURNS (not z-scores): Cholesky of the COVARIANCE, using the lesson&#x27;s AAPL/F numbers
+cov = np.array([[0.000398, 0.000194], [0.000194, 0.000668]])
+L = np.linalg.cholesky(cov)
+X = (L @ np.random.default_rng(3).standard_normal((2, 100_000))).T
+print(&quot;simulated daily SDs:&quot;, X.std(0).round(4), &quot; target:&quot;, np.sqrt(np.diag(cov)).round(4), &quot; corr:&quot;, np.corrcoef(X.T)[0, 1].round(3))</pre>
+<pre class="out">B Λ Bᵀ == M: True | Bᵀ B == I: True
+det(N) = 2.0 but eigenvalues [-2. -1.] → negative definite
+leading minors of S: [25.0, 225.0, 2025.0]
+P·Q = [[6, 1], [3, 2]] symmetric? False
+simulated daily SDs: [0.0199 0.0258]  target: [0.0199 0.0258]  corr: 0.376</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections</span>
+<ul>
+<li><b>"Check the determinant to see if a symmetric matrix is PD/PSD" is wrong.</b> diag(−1, −2) has determinant +2 but is negative definite; a zero determinant doesn't make a matrix PSD either. Use eigenvalues, or Sylvester's criterion (all <b>leading principal minors</b> &gt; 0 ⟺ PD; S above: 25, 225, 2025). [[3,4],[4,5]] is indeed not PD — but because an eigenvalue is negative.</li>
+<li>"The summation <b>and multiplication</b> of two SPD matrices is SPD" — sums yes, products generally aren't even symmetric (my P·Q example).</li>
+<li>Naming: "SPD" normally means symmetric positive <b>definite</b>; the lesson uses it for semidefinite (usually PSD).</li>
+<li>Eigenvectors of a symmetric matrix are orthogonal for <b>distinct</b> eigenvalues; with repeated ones they can be <i>chosen</i> orthogonal.</li>
+<li>LLᵀ expansion typos: entry (1,3) should be l₁₁l₃₁, entry (2,2) l₂₁² + l₂₂² is right, S's lower entries are s₂₁, s₃₁, s₃₂.</li>
+<li>The simulation draws X twice (the first is discarded), labels a column "APPL", and simulates z-scores, not returns — scale with Cholesky of the <b>covariance</b> (my last cell: SDs 1.99% and 2.58%, ρ 0.376). "Choleksy", "algorithum", "stimulated" are typos.</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#l2">← Lesson 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
 
 <!-- ================= LESSON 4 ================= -->
@@ -427,6 +789,57 @@ True daily P&amp;L: +5, −1, +1, −3 (total +2). Hold back 4 from the +5 as a 
 <div class="def"><span class="tag">📘 Spoofing</span>
 Placing large orders you never intend to fill, to move prices: others see a "motivated seller", pull and lower their quotes, prices cascade, and the spoofer profits on the other side. A criminal offence; exchanges now have more controls.</div>
 <div class="keypt"><span class="tag">🎯 Takeaway</span> Reputations are slow to build and quick to fall — and the internet never forgets. Practise good ethics in data and in action.</div>
+
+
+<h3>📓 Notebook (VM) — my demos and diagram</h3>
+<p>This lesson's notebook is text only (no code). Two of its ideas are easy to make concrete:</p>
+<figure class="fig"><img src="img/m2/my_l4_benford.png" alt="Benford's law"><figcaption>My chart — first-digit shares for data spanning many orders of magnitude follow Benford's law; invented numbers tend toward uniform digits (dashed line). Grammatikos &amp; Papanikolaou use deviations from this pattern to flag manipulated bank accounts.</figcaption></figure>
+<div class="sticky blue"><b>Smoothing (§7), quantified:</b> true P&amp;L +5, −1, +1, −3 vs reported +1, 0, +1, 0 — same total (+2), but the SD falls from 3.42 to 0.58, so mean/SD jumps from 0.15 to 0.87. Smoothing manufactures Sharpe ratio.</div>
+<svg class="dg" viewBox="0 0 720 200" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+<g stroke="#ad1457" fill="#fce4ec"><rect x="10" y="10" width="225" height="180" rx="10"/><rect x="248" y="10" width="225" height="180" rx="10" fill="#fff3e0" stroke="#e65100"/><rect x="486" y="10" width="225" height="180" rx="10" fill="#e3f2fd" stroke="#1565c0"/></g>
+<g text-anchor="middle" font-weight="bold"><text x="122" y="32">Creating / inflating data</text><text x="360" y="32">Distorting / hiding data</text><text x="598" y="32">Taking / leaking data</text></g>
+<g text-anchor="middle"><text x="122" y="58">1 misleading data (spoofing)</text><text x="122" y="80">2 fake reviews / touting</text><text x="122" y="102">4 simulated shown as real</text><text x="122" y="124">5 adding "good" data</text><text x="122" y="146">3 undisclosed fees/conflicts</text>
+<text x="360" y="58">6 hiding data (debt, outliers)</text><text x="360" y="80">7 smoothing P&amp;L</text><text x="360" y="102">8 extrapolating past tests</text><text x="360" y="124">10 knowingly using bad data</text>
+<text x="598" y="58">9 stealing data / code</text><text x="598" y="80">11 collecting without consent</text><text x="598" y="102">12 disclosing without consent</text></g>
+<text x="360" y="178" text-anchor="middle" font-size="11.5">my grouping of the lesson's 12 practices · numbers = lesson sections</text>
+</svg>
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — my demos (smoothing vs SD/Sharpe, Benford's law)</summary>
+<div class="cell">My demos — what smoothing does to SD/Sharpe, and Benford&#x27;s first-digit law</div>
+<pre>import numpy as np
+# Lesson §7: smoothing +5, −1, +1, −3 into +1, 0, +1, 0 (reserve absorbs the difference)
+true = np.array([5, -1, 1, -3]); reported = np.array([1, 0, 1, 0])
+print(&quot;totals:&quot;, true.sum(), reported.sum(), &quot;| SD true&quot;, true.std(ddof=1).round(2), &quot;vs reported&quot;, reported.std(ddof=1).round(2))
+print(&quot;&#x27;Sharpe&#x27; (mean/SD):&quot;, (true.mean() / true.std(ddof=1)).round(2), &quot;→&quot;, (reported.mean() / reported.std(ddof=1)).round(2))
+# Benford&#x27;s law: P(first digit = d) = log10(1 + 1/d)
+rng = np.random.default_rng(5)
+amounts = np.exp(rng.normal(8, 2.5, 50_000))              # many-orders-of-magnitude data (like loan books)
+first = np.array([int(str(f&quot;{a:e}&quot;)[0]) for a in amounts])
+obs = np.bincount(first, minlength=10)[1:] / len(first)
+ben = np.log10(1 + 1 / np.arange(1, 10))
+fake = rng.integers(1, 10, 50_000)                          # &quot;made-up&quot; digits: uniform
+print(&quot;digit  Benford  observed  uniform-fake&quot;)
+for d in range(1, 10):
+    print(f&quot;  {d}    {ben[d-1]:.3f}    {obs[d-1]:.3f}     {np.mean(fake == d):.3f}&quot;)</pre>
+<pre class="out">totals: 2 2 | SD true 3.42 vs reported 0.58
+&#x27;Sharpe&#x27; (mean/SD): 0.15 → 0.87
+digit  Benford  observed  uniform-fake
+  1    0.301    0.300     0.110
+  2    0.176    0.177     0.111
+  3    0.125    0.125     0.111
+  4    0.097    0.098     0.112
+  5    0.079    0.079     0.110
+  6    0.067    0.065     0.111
+  7    0.058    0.057     0.110
+  8    0.051    0.053     0.111
+  9    0.046    0.047     0.114</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li>Sarao pleaded guilty (2016) to spoofing and wire fraud; in 2020 he was sentenced to <b>time served plus one year of home confinement</b> — not a prison term — and regulators judged his orders one contributor to the Flash Crash, not its sole cause.</li>
+<li>The smoothing paragraph says the reserve "mitigates the −2 to a −1" — there is no −2 in the series; the −1 becomes 0 and the −3 becomes 0.</li>
+<li>Hertz is not "the world's largest rental car company" (Enterprise Holdings is larger).</li>
+<li>Typos: "crate misleading data" → create; "Ernst Young" → Ernst &amp; Young (EY).</li>
+</ul></div>
 
 <div class="back-to-top"><a href="#l3">← Lesson 3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
 
