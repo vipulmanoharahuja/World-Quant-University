@@ -103,6 +103,20 @@ tr:nth-child(even) td{background:#f4f8fb;}
   background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
 }
 .quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
 @media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
 @media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
 </style>
@@ -122,20 +136,20 @@ tr:nth-child(even) td{background:#f4f8fb;}
 </nav>
 
 <div class="cover" id="top">
-  <div class="sub">MScFE — Financial Econometrics ✦ Register Notes</div>
+  <div class="sub">MScFE 610 — Financial Econometrics ✦ Register Notes (full version)</div>
   <h1>⚖️ MODULE 2 🤖</h1>
   <div class="sub">From Econometrics to Machine Learning: Parameters, Penalties and Predictions</div>
-  <div><span class="badge">Lesson 1: OLS Assumptions &amp; WLS</span><span class="badge">Lesson 2: Robust Regression</span><span class="badge">Lesson 3: Penalized Regression</span><span class="badge">Lesson 4: Non-parametric Regression</span><span class="badge">+ Required Readings 📚</span></div>
+  <div><span class="badge">L1: OLS Assumptions &amp; WLS</span><span class="badge">L2: Robust Regression</span><span class="badge">L3: Ridge &amp; Lasso</span><span class="badge">L4: LOESS</span><span class="badge">+ Readings 📚</span><span class="badge">+ Full lab code 💻</span></div>
   <p class="doodle">“Every OLS assumption you break has its own fix: unequal variance → WLS, outliers → robust, too many x's → ridge/lasso, a curve → LOESS.” 🔧</p>
 </div>
 
 <div class="toc" id="toc">
   <h3>🗂️ Index</h3>
   <ol>
-    <li><a href="#l1">Lesson 1 — OLS Assumptions &amp; Weighted Least Squares (heteroskedasticity)</a></li>
-    <li><a href="#l2">Lesson 2 — Robust Regression (M-estimation: Huber, bisquare, IRLS)</a></li>
-    <li><a href="#l3">Lesson 3 — Penalized Regression (ridge, lasso, k-fold CV)</a></li>
-    <li><a href="#l4">Lesson 4 — Non-parametric Regression (local averaging, LOESS)</a></li>
+    <li><a href="#l1">Lesson 1 — OLS Assumptions &amp; Weighted Least Squares</a> — <a href="#l1-1">assumptions</a> · <a href="#l1-2">heteroskedasticity</a> · <a href="#l1-3">WLS</a> · <a href="#l1-4">DXY example</a> · <a href="#l1-5">derivation</a> · <a href="#code-l1">💻 code</a></li>
+    <li><a href="#l2">Lesson 2 — Robust Regression</a> — <a href="#l2-1">why</a> · <a href="#l2-2">M-estimation &amp; IRLS</a> · <a href="#l2-3">Huber &amp; bisquare</a> · <a href="#l2-4">DXY example</a> · <a href="#code-l2">💻 code</a></li>
+    <li><a href="#l3">Lesson 3 — Penalized Regression</a> — <a href="#l3-1">overfitting</a> · <a href="#l3-2">penalty &amp; λ</a> · <a href="#l3-3">k-fold CV</a> · <a href="#l3-4">ridge vs lasso</a> · <a href="#l3-5">DXY example</a> · <a href="#code-l3">💻 code</a></li>
+    <li><a href="#l4">Lesson 4 — Non-parametric Regression</a> — <a href="#l4-1">idea</a> · <a href="#l4-2">local averaging</a> · <a href="#l4-3">LOESS</a> · <a href="#l4-4">span</a> · <a href="#l4-5">DXY example</a> · <a href="#code-l4">💻 code</a></li>
     <li><a href="#r1">📖 Readings L1 — Weighted Least Squares (PennState STAT 501, 13.1–13.2)</a></li>
     <li><a href="#r2">📖 Readings L2 — Robust Regression (PennState STAT 501, Topic 1)</a></li>
     <li><a href="#r3">📖 Readings L3 — Ridge &amp; Lasso (PennState STAT 508, 6.1 &amp; 6.4)</a></li>
@@ -143,291 +157,835 @@ tr:nth-child(even) td{background:#f4f8fb;}
   </ol>
 </div>
 
-<p class="doodle">Running example for the whole module: <b>"M2. module_2_data.csv"</b> — 250 daily returns from 2016: DXY (US Dollar Index), METALS (gold &amp; silver index), OIL, US_STK (S&amp;P 500), INTL_STK, X13W_TB (13-week T-bill), X10Y_TBY (10-year Treasury yield), EURUSD. Main question: how does the 10-year yield move the dollar?</p>
+<div class="box reading"><span class="tag">🗃️ The data — "M2. module_2_data.csv"</span>
+<p><b>250 trading days of 2016</b> (4 Jan → 30 Dec), all daily returns:</p>
+<table class="small">
+<tr><th>Column</th><th>Meaning</th><th>SD</th></tr>
+<tr><td><b>DXY</b></td><td>US Dollar Index (dependent variable all module)</td><td>0.0048</td></tr>
+<tr><td>METALS</td><td>gold &amp; silver index</td><td>0.0309</td></tr>
+<tr><td>OIL</td><td>oil</td><td>0.0297</td></tr>
+<tr><td>US_STK / INTL_STK</td><td>S&amp;P 500 / international stocks</td><td>0.0082 / 0.0106</td></tr>
+<tr><td>X13W_TB</td><td>13-week T-bill yield change</td><td>0.0817</td></tr>
+<tr><td><b>X10Y_TBY</b></td><td>10-year Treasury yield change</td><td>0.0246</td></tr>
+<tr><td>EURUSD</td><td>euro / dollar</td><td>0.0054</td></tr>
+</table>
+<p>Main question: <b>how does the 10-year yield move the dollar?</b> Higher US yields attract foreign money ⟹ the dollar should rise.</p></div>
 
 <!-- ================= LESSON 1 ================= -->
 <div class="lesson-hd" id="l1">
   <h2>Lesson 1 — OLS Assumptions &amp; Weighted Least Squares</h2>
-  <div class="kw">🔑 Keywords: OLS assumptions • Homoskedasticity • Heteroskedasticity • Residual plot • Breusch–Pagan test • White test • Weights • Objective function • WLS</div>
+  <div class="kw">⏱ 60 min • 🔑 OLS assumptions • Homoscedasticity • Heteroskedasticity • i.i.d. errors • Residual plot • Breusch–Pagan test • White test • Objective function • Weights • WLS</div>
 </div>
 
-<h3>1. The OLS assumptions (recap)</h3>
-<ol>
-<li><b>Linearity</b> — y is linear in the coefficients.</li>
-<li><b>No (perfect) multicollinearity</b> among the regressors.</li>
-<li><b>Independent errors</b> (no autocorrelation).</li>
-<li><b>Normal errors</b>, with <b>mean zero</b>: E[e] = 0.</li>
-<li><b>Homoskedasticity</b> — every error has the same variance: e ~ N(0, σ²).</li>
-</ol>
-<p>This module takes the assumptions one by one: L1 breaks #5, L2 deals with outliers, L3 with too many (correlated) regressors, L4 with non-linearity.</p>
-<div class="sticky blue"><b>My note.</b> Normality is needed only for exact t/F inference in small samples. OLS is still unbiased (and BLUE, by Gauss–Markov) without it; what breaks under heteroskedasticity is the <b>efficiency</b> and the <b>standard errors</b>, not the unbiasedness.</div>
-
-<h3>2. Heteroskedasticity</h3>
-<div class="box def"><span class="tag">📌 Definition</span><b>Heteroskedasticity</b> = the error variance changes across observations, Var(e<sub>i</sub>) = σ<sub>i</sub>². Classic picture: a <b>cone / megaphone</b> in the residuals-vs-fitted plot.</div>
-<ul>
-<li><b>Consequence:</b> coefficients stay unbiased but the usual SEs are wrong ⟹ t-tests, p-values and CIs can mislead.</li>
-<li><b>Breusch–Pagan (BP) test:</b> regress the <b>squared residuals</b> on the X's; LM = n·R² of that auxiliary regression ~ χ²<sub>k</sub>. H₀: homoskedastic. Small p ⟹ heteroskedasticity.</li>
-<li><b>White test:</b> same idea but the auxiliary regression also includes squares and cross-products of the X's ⟹ catches more general (non-linear) forms.</li>
-</ul>
-
-<h3>3. Weighted least squares (WLS)</h3>
-<div class="formula"><span class="tag">🧮 Objective functions</span>
-<div class="eq">OLS: min Σ (Y<sub>i</sub> − β<sub>0</sub> − β<sub>1</sub>X<sub>i</sub>)²</div>
-<div class="eq">WLS: min Σ w<sub>i</sub>(Y<sub>i</sub> − β<sub>0</sub> − β<sub>1</sub>X<sub>i</sub>)², &nbsp; Var(e<sub>i</sub>) = σ²/w<sub>i</sub> ⟹ w<sub>i</sub> = 1/σ<sub>i</sub>²</div>
-<div class="eq">β̂<sub>WLS</sub> = (XᵀWX)⁻¹XᵀWY, &nbsp; W = diag(w<sub>1</sub>, …, w<sub>n</sub>)</div></div>
-<ul>
-<li>Noisy observations (large σ<sub>i</sub>) get <b>small</b> weights; precise ones get large weights.</li>
-<li><b>OLS = WLS with all w<sub>i</sub> = 1.</b></li>
-<li>Simple-regression solution uses <b>weighted means</b>: x̄<sub>w</sub> = Σw<sub>i</sub>x<sub>i</sub>/Σw<sub>i</sub>, ȳ<sub>w</sub> likewise; β̂<sub>1</sub> = Σw<sub>i</sub>(x<sub>i</sub> − x̄<sub>w</sub>)(y<sub>i</sub> − ȳ<sub>w</sub>) / Σw<sub>i</sub>(x<sub>i</sub> − x̄<sub>w</sub>)², β̂<sub>0</sub> = ȳ<sub>w</sub> − β̂<sub>1</sub>x̄<sub>w</sub>.</li>
-</ul>
-<h4>Recipe when σ<sub>i</sub> is unknown (the notebook's steps)</h4>
-<ol>
-<li>Fit OLS.</li>
-<li>Plot residuals vs fitted; run the BP test.</li>
-<li>Regress <b>|residuals|</b> on the fitted values ⟹ its fitted values estimate σ<sub>i</sub>.</li>
-<li>Weight = 1/(fitted |res|)² and run WLS.</li>
-</ol>
-<pre><code>model_1 = smf.ols("DXY ~ X10Y_TBY", data=data_set).fit()
-data_set["abs_residuals"] = np.abs(model_1.resid)
-data_set["fitted_values"] = model_1.fittedvalues
-model_temp = smf.ols("abs_residuals ~ fitted_values", data=data_set).fit()
-data_set["weights"] = model_temp.fittedvalues ** -2
-model_WLS = sm.WLS(Y, sm.add_constant(X), data_set["weights"]).fit()</code></pre>
-
-<h3>4. Results — DXY on the 10-year yield</h3>
+<h3 id="l1-1">1. The six OLS assumptions</h3>
+<div class="formula"><span class="tag">🧮 The model</span>
+<div class="eq">Y = β<sub>0</sub> + β<sub>1</sub>X<sub>1</sub> + β<sub>2</sub>X<sub>2</sub> + β<sub>3</sub>X<sub>3</sub> + e</div></div>
 <table>
-<tr><th>Model</th><th>Coef on X10Y_TBY</th><th>SE</th><th>t / p</th><th>R²</th></tr>
-<tr><td>OLS</td><td>0.0336</td><td>0.012</td><td>p = 0.006</td><td>0.030 (adj. 0.026)</td></tr>
-<tr><td><b>WLS</b></td><td><b>0.0516</b></td><td>0.010</td><td>t = 5.25</td><td>0.100</td></tr>
+<tr><th>#</th><th>Assumption</th><th>Meaning</th><th>If broken…</th></tr>
+<tr><td>1</td><td>Linearity</td><td>Y is linear in the coefficients</td><td>transform (M1 L3) or <a href="#l4">LOESS</a></td></tr>
+<tr><td>2</td><td>No multicollinearity</td><td>regressors not (nearly) linear combinations of each other</td><td>VIF/drop, PCA (M1), <a href="#l3">ridge/lasso</a></td></tr>
+<tr><td>3</td><td>Independent errors</td><td>e<sub>1</sub>, e<sub>2</sub> unrelated; if not ⟹ <b>autocorrelated</b></td><td>time-series models (M4)</td></tr>
+<tr><td>4</td><td>Normal errors</td><td>e ~ normal</td><td>large samples / robust methods</td></tr>
+<tr><td>5</td><td>Mean zero</td><td>E[e] = 0</td><td>—</td></tr>
+<tr><td>6</td><td><b>Homoscedasticity</b></td><td>all errors have the same variance</td><td><b>WLS (this lesson)</b>, robust SEs</td></tr>
+</table>
+<p>Together 3–6 ⟹ errors are <b>i.i.d.</b>: e ~ N(0, σ²). Mean function E(Y|X) = Xβ; variance Var(Y|X) = Var(e|X) = σ². For n observations Var(e) is the n×n matrix <b>σ²I</b>: σ² on the diagonal (equal variances), 0 off the diagonal (independence).</p>
+<div class="sticky blue"><b>What each assumption buys.</b> OLS is <b>unbiased</b> with 1, 2, 5 (and exogenous X). Adding 3 and 6 makes it <b>BLUE</b> (Gauss–Markov: lowest variance among linear unbiased estimators) and makes the usual standard errors right. Normality (4) is only needed for exact t/F tests in small samples. So heteroskedasticity doesn't bias the coefficients — it breaks <b>efficiency</b> and the <b>standard errors</b>.</div>
+
+<h3 id="l1-2">2. Heteroskedasticity — detecting it</h3>
+<figure class="fig"><img src="img/m2/l1_homo_hetero.jpg" alt="homo vs hetero"><figcaption>Lesson Figure 1 — residuals vs predicted values. Left: an even band around 0 (homoscedastic). Right: a <b>cone / megaphone</b> — spread grows with the prediction (heteroskedastic).</figcaption></figure>
+<ul>
+<li><b>Residual</b> = observed y − predicted ŷ. Plot residuals against fitted values after an OLS fit.</li>
+<li><b>Breusch–Pagan (BP) test</b>: regress the <b>squared residuals</b> on the X's (assumes the variance is a linear function of the X's). H₀: homoscedastic; H₁: heteroskedastic. LM = n·R²<sub>aux</sub> ~ χ²<sub>k</sub>. p &lt; 0.05 ⟹ heteroskedasticity.</li>
+<li><b>White test</b>: same hypotheses, but the auxiliary regression also includes squares and cross-products of the X's ⟹ no linear form assumed.</li>
+</ul>
+
+<h3 id="l1-3">3. Weighted least squares</h3>
+<div class="formula"><span class="tag">🧮 Heteroskedastic errors and the WLS objective</span>
+<div class="eq">Var(e) = diag(σ<sub>1</sub>², σ<sub>2</sub>², …, σ<sub>n</sub>²), &nbsp; Var(e<sub>i</sub>) = σ²/w<sub>i</sub> &nbsp;(w<sub>i</sub> known, positive)</div>
+<div class="eq">RSS<sub>w</sub>(β<sub>0</sub>, β<sub>1</sub>) = Σ w<sub>i</sub>(Y<sub>i</sub> − β<sub>0</sub> − β<sub>1</sub>X<sub>i</sub>)² &nbsp;&nbsp; — the <b>objective function</b> to minimise</div>
+<div class="eq">w<sub>i</sub> = σ²/σ<sub>i</sub>² ∝ 1/σ<sub>i</sub>² &nbsp;(only relative sizes matter, so set σ² = 1)</div></div>
+<ul>
+<li>A noisy observation (large σ<sub>i</sub>) gets a <b>small</b> weight; a precise one gets a <b>large</b> weight.</li>
+<li><b>OLS = WLS with all w<sub>i</sub> = 1.</b></li>
+</ul>
+<div class="split">
+<figure class="fig"><img src="img/m2/l1_weighting.jpg" alt="weighting"><figcaption>Lesson Figure 2 — OLS (green) is pulled toward the widely scattered points; WLS (blue) follows where the data are precise.</figcaption></figure>
+<div><h4>Recipe when σ<sub>i</sub> is unknown</h4>
+<ol><li>Fit OLS.</li>
+<li>Plot residuals vs fitted values.</li>
+<li>Look for a megaphone; run Breusch–Pagan.</li>
+<li>Estimate σ<sub>i</sub>: regress <b>|residuals|</b> on the fitted values; the new fitted values ≈ σ̂<sub>i</sub>. Weight = 1/σ̂<sub>i</sub>².</li>
+<li>Run WLS with those weights.</li></ol></div></div>
+<svg class="dg" viewBox="0 0 860 120" xmlns="http://www.w3.org/2000/svg">
+  <defs><marker id="m21" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0,0 L10,4 L0,8 Z" fill="#1a4b8c"/></marker></defs>
+  <g font-size="13" text-anchor="middle">
+  <rect x="5" y="25" width="150" height="70" rx="10" fill="#e3f0fb" stroke="#1976d2"/><text x="80" y="52" font-weight="700">OLS fit</text><text x="80" y="72">residuals e, fitted ŷ</text>
+  <rect x="180" y="25" width="160" height="70" rx="10" fill="#fde7ee" stroke="#c2185b"/><text x="260" y="52" font-weight="700">Diagnose</text><text x="260" y="72">plot + BP / White</text>
+  <rect x="365" y="25" width="170" height="70" rx="10" fill="#fff8dc" stroke="#e8a317"/><text x="450" y="50" font-weight="700">Variance model</text><text x="450" y="68">|e| = γ0 + γ1·ŷ</text><text x="450" y="84">σ̂ = fitted |e|</text>
+  <rect x="560" y="25" width="130" height="70" rx="10" fill="#f2e8f9" stroke="#7b1fa2"/><text x="625" y="52" font-weight="700">Weights</text><text x="625" y="72">w = 1/σ̂²</text>
+  <rect x="715" y="25" width="140" height="70" rx="10" fill="#e9f6ea" stroke="#2e7d32"/><text x="785" y="52" font-weight="700">WLS fit</text><text x="785" y="72">(XᵀWX)⁻¹XᵀWY</text>
+  <line x1="155" y1="60" x2="177" y2="60" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m21)"/>
+  <line x1="340" y1="60" x2="362" y2="60" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m21)"/>
+  <line x1="535" y1="60" x2="557" y2="60" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m21)"/>
+  <line x1="690" y1="60" x2="712" y2="60" stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#m21)"/>
+  </g>
+</svg>
+
+<h3 id="l1-4">4. Example — does the 10-year yield move the dollar?</h3>
+<div class="split">
+<figure class="fig"><img src="img/m2/l1_scatter_dxy_10y.jpg" alt="scatter"><figcaption>Lesson Figure 3 — DXY (x-axis) vs 10Y yield (y-axis): weak positive slope; spread widens at large |DXY|.</figcaption></figure>
+<figure class="fig"><img src="img/m2/l1_ols_resid_fitted.jpg" alt="ols residuals"><figcaption>Lesson Figure 5 — OLS residuals vs fitted: more spread for very negative fitted values (below −0.002).</figcaption></figure>
+</div>
+<table>
+<tr><th>Model</th><th>Slope on X10Y_TBY</th><th>SE</th><th>t</th><th>R²</th></tr>
+<tr><td>OLS</td><td>0.0336</td><td>0.0121</td><td>2.78 (p = 0.006)</td><td>0.030</td></tr>
+<tr><td>OLS + <b>HC3 robust SE</b> (my check)</td><td>0.0336</td><td>0.0208</td><td><b>1.62 (not significant)</b></td><td>—</td></tr>
+<tr><td><b>WLS</b></td><td><b>0.0516</b></td><td>0.0098</td><td>5.25</td><td>0.100 (weighted)</td></tr>
 </table>
 <ul>
-<li>OLS: F = 7.74, Durbin–Watson 1.91 (no autocorrelation), Jarque–Bera 94.9 (residuals far from normal — fat tails).</li>
-<li><b>BP test:</b> LM = 13.90, p = 0.00019; F = 14.60, p = 0.00017 ⟹ reject homoskedasticity.</li>
-<li>WLS raises the slope and its t-stat: a 1% rise in the 10-year yield goes with ~0.05% rise in the dollar index.</li>
+<li>OLS: F = 7.74, Durbin–Watson 1.91 (no autocorrelation), Jarque–Bera 94.9 (residual kurtosis 5.9 — fat tails, not normal).</li>
+<li><b>Breusch–Pagan:</b> LM = 13.90, p = 0.0002 (F = 14.60, p = 0.0002) ⟹ reject homoscedasticity. My White test agrees (LM 55.5, p ≈ 0).</li>
+<li>Variance model (my check): |res| = 0.0035 − 0.545·fitted — bigger errors where the fitted value is low; all fitted |res| positive, so the weights are valid.</li>
+<li>WLS: a 1% rise in the 10-year yield goes with about a 0.05% rise in the dollar index.</li>
 </ul>
+<figure class="fig"><img src="img/m2/l1_wls_resid_fitted.jpg" alt="wls residuals"><figcaption>Lesson Figure 8 — WLS standardized residuals vs fitted values: still a few large points on the left (one at +5.3 SD — 24 June 2016, see Lesson 2).</figcaption></figure>
+
+<h3 id="l1-5">5. Deriving the WLS estimator</h3>
+<div class="formula"><span class="tag">🧮 Simple regression (one X)</span>
+<div class="eq">min Σ w<sub>i</sub>(Y<sub>i</sub> − β<sub>0</sub> − β<sub>1</sub>X<sub>i</sub>)² &nbsp;⟹&nbsp; set ∂/∂β<sub>0</sub> = ∂/∂β<sub>1</sub> = 0</div>
+<div class="eq">X̄<sub>w</sub> = Σw<sub>i</sub>X<sub>i</sub>/Σw<sub>i</sub>, &nbsp; Ȳ<sub>w</sub> = Σw<sub>i</sub>Y<sub>i</sub>/Σw<sub>i</sub> &nbsp;(weighted means)</div>
+<div class="eq">β̂<sub>1</sub> = Σ w<sub>i</sub>(X<sub>i</sub> − X̄<sub>w</sub>)(Y<sub>i</sub> − Ȳ<sub>w</sub>) / Σ w<sub>i</sub>(X<sub>i</sub> − X̄<sub>w</sub>)², &nbsp;&nbsp; β̂<sub>0</sub> = Ȳ<sub>w</sub> − β̂<sub>1</sub>X̄<sub>w</sub></div></div>
+<div class="formula"><span class="tag">🧮 Matrix form (any number of X's)</span>
+<div class="eq">Y = Xβ + e, &nbsp; Var(e) = σ²W⁻¹, &nbsp; W = diag(w<sub>1</sub>, …, w<sub>n</sub>)</div>
+<div class="eq">RSS<sub>w</sub>(β) = (Y − Xβ)ᵀW(Y − Xβ) &nbsp;⟹&nbsp; Σ w<sub>i</sub>e<sub>i</sub>X<sub>i</sub>ᵀ = 0 &nbsp;⟹&nbsp; <b>β̂<sub>WLS</sub> = (XᵀWX)⁻¹XᵀWY</b></div></div>
+<p>Equivalent view: multiply each row by √w<sub>i</sub> and run plain OLS on the transformed data — the transformed errors are homoscedastic.</p>
+
 <div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
 <ul>
-<li>The variance model is written "|res| = 1 + γ·fitted" in places; it should be <b>|res| = γ<sub>0</sub> + γ<sub>1</sub>·fitted</b> (both estimated).</li>
-<li><b>Weighted R² (0.100) is not comparable</b> with OLS R² (0.030): it measures fit of the <i>weighted</i> data. Don't say "WLS explains 3× more".</li>
-<li>If the fitted |res| is ≤ 0 for some point, 1/fitted² blows up or flips meaning — check the fitted values are all positive.</li>
-<li>WLS weights here depend on the <b>fitted value</b>, not on how far a point is from the line, so WLS is a heteroskedasticity fix, <b>not</b> an outlier method by itself.</li>
-<li>In the notebook's scatter plot DXY (the dependent variable) is put on the x-axis — swap mentally when reading it.</li>
+<li><b>The plain OLS significance doesn't survive robust SEs:</b> HC3 standard errors (valid under heteroskedasticity) give t = 1.62. Under heteroskedasticity the usual OLS SE is too small here.</li>
+<li>The variance model is written "|res| = 1 + γ·fitted"; it should be <b>|res| = γ<sub>0</sub> + γ<sub>1</sub>·fitted</b> (both estimated) — which is what the code does.</li>
+<li><b>Weighted R² (0.100) is not comparable</b> with OLS R² (0.030): it measures the fit of the <i>weighted</i> data.</li>
+<li>"WLS is a good method to handle outliers" — WLS here weights by the <b>fitted value</b> (a variance model), not by how far a point is from the line. It's a heteroskedasticity fix, not an outlier method (that's Lesson 2).</li>
+<li>If the fitted |res| were ≤ 0 anywhere, 1/fitted² would blow up — always check (fine here: min 0.0014).</li>
+<li>The scatter in Figure 3 puts the dependent variable (DXY) on the x-axis.</li>
+<li>A simpler common alternative in finance: keep OLS and use robust (White / HC) standard errors — <code>.fit(cov_type="HC3")</code>. WLS is more efficient only if the variance model is right.</li>
 </ul></div>
-<div class="sticky blue"><b>My note.</b> An easier alternative used a lot in finance: keep OLS coefficients and use <b>heteroskedasticity-robust (White / HC) standard errors</b> — <code>.fit(cov_type="HC3")</code>. WLS gains efficiency only if the variance model is right.</div>
+
+<details class="code" id="code-l1"><summary>💻 Lesson 1 — full lab code &amp; outputs (+ HC3 / White checks)</summary>
+<div class="cell">[4]–[5] Libraries and data</div>
+<pre># Libraries
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+import statsmodels.stats.api as sms
+
+plt.rcParams[&quot;figure.figsize&quot;] = (14, 8)  # Figure size and width
+
+# Import data
+data_set = pd.read_csv(&quot;M2. module_2_data.csv&quot;)</pre>
+<div class="cell">[34] Figure 3 — scatter DXY vs 10Y yield</div>
+<pre># Create scatter plot
+scatt = data_set.plot.scatter(x=&quot;DXY&quot;, y=&quot;X10Y_TBY&quot;)
+scatt.set(xlabel=&quot;DXY&quot;, ylabel=&quot;X10Y_TBY&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[37]–[38] Figure 4 — OLS DXY ~ X10Y_TBY</div>
+<pre># OLS model
+model_1 = smf.ols(&quot;DXY ~ X10Y_TBY&quot;, data=data_set).fit()
+model_1.summary()
+print(model_1.summary2().tables[1])</pre>
+<pre class="out">R-squared: 0.030   Adj. R-squared: 0.026   F-statistic: 7.738   Prob (F-statistic): 0.00582   n = 250
+Durbin-Watson: 1.909   Jarque-Bera: 94.918 (p 2.45e-21)   Skew: 0.322   Kurtosis: 5.949
+              Coef.  Std.Err.         t     P&gt;|t|    [0.025    0.975]
+Intercept  0.000141  0.000297  0.474101  0.635845 -0.000444  0.000725
+X10Y_TBY   0.033568  0.012067  2.781725  0.005823  0.009800  0.057336</pre>
+<div class="cell">[41] Figure 5 — OLS residuals vs fitted values</div>
+<pre># Fitted values and residuals
+model_fitted_y = model_1.fittedvalues
+model_resid_y = model_1.resid
+
+# Plot
+plt.scatter(x=model_fitted_y, y=model_resid_y)
+plt.title(&quot;OLS Residuals vs OLS Fitted Values&quot;)
+plt.xlabel(&quot;OLS Fitted values&quot;)
+plt.ylabel(&quot;OLS Residuals&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[44] Figure 6 — Breusch–Pagan test</div>
+<pre># Breusch-Pagan Test
+name = [&quot;Lagrange multiplier statistic&quot;, &quot;p-value&quot;, &quot;f-value&quot;, &quot;f p-value&quot;]
+test = sms.het_breuschpagan(model_1.resid, model_1.model.exog)
+pd.DataFrame(test, index=name, columns=[&quot;&quot;])</pre>
+<pre class="out">Lagrange multiplier statistic  13.897238
+p-value                         0.000193
+f-value                        14.597521
+f p-value                       0.000168</pre>
+<div class="cell">[47] Figure 7 — WLS with estimated weights</div>
+<pre># Add Absolute residuals and fitted values to dataset columns
+data_set[&quot;abs_residuals&quot;] = np.abs(model_1.resid)
+data_set[&quot;fitted_values&quot;] = model_1.fittedvalues
+
+# Fit OLS model with absolute residuals and fitted values
+model_temp = smf.ols(&quot;abs_residuals ~ fitted_values&quot;, data=data_set).fit()
+
+# Compute weights and add it to the data_set column
+weights = model_temp.fittedvalues
+weights = weights**-2
+data_set[&quot;weights&quot;] = weights
+
+# Fit WLS model
+Y = data_set[&quot;DXY&quot;].tolist()
+X = data_set[&quot;X10Y_TBY&quot;].tolist()
+X = sm.add_constant(X)  # add a intercept point
+
+model_WLS = sm.WLS(Y, X, data_set[&quot;weights&quot;]).fit()
+model_WLS.summary()</pre>
+<pre class="out">R-squared: 0.100   Adj. R-squared: 0.096   F-statistic: 27.59   Prob (F-statistic): 3.23e-07
+              coef    std err          t      P&gt;|t|      [0.025      0.975]
+const       0.0001      0.000      0.346      0.730      -0.000       0.001
+x1          0.0516      0.010      5.253      0.000       0.032       0.071
+Durbin-Watson: 1.965   Jarque-Bera: 23.475 (p 7.99e-06)   Kurtosis: 4.496</pre>
+<div class="cell">[50] Figure 8 — WLS standardized residuals vs fitted</div>
+<pre># WLS fitted values and standardized residuals
+fitted_valuesWLS = model_WLS.fittedvalues
+model_residWLS = model_WLS.resid
+std_model_residWLS = model_residWLS / model_residWLS.std(ddof=1)
+
+# Plot WLS fitted v. vs standardized res. scatterplot
+plt.scatter(fitted_valuesWLS, std_model_residWLS)
+plt.xlabel(&quot;WLS fitted Values&quot;)
+plt.ylabel(&quot;WLS Standardized Residuals&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">My check (not in the notebook) — robust SEs, White test, the variance model</div>
+<pre>m = model_1
+print(&quot;HC3 SE:&quot;, m.get_robustcov_results(&quot;HC3&quot;).bse, &quot;t:&quot;, m.get_robustcov_results(&quot;HC3&quot;).tvalues)
+print(&quot;White test (LM, p, F, p):&quot;, sms.het_white(m.resid, m.model.exog))
+print(&quot;aux model |res| = g0 + g1*fitted:&quot;, model_temp.params.to_dict(), &quot;min fitted:&quot;, model_temp.fittedvalues.min())</pre>
+<pre class="out">HC3 SE: [0.00030 0.02077]  t: [0.462 1.616]
+White test (LM, p, F, p): [55.51 0.000 35.25 0.000]
+aux model |res| = g0 + g1*fitted: {&#x27;Intercept&#x27;: 0.003512, &#x27;fitted_values&#x27;: -0.545210}  min fitted: 0.00137 (all positive -&gt; weights OK)</pre>
+</details>
 
 <div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
 
 <!-- ================= LESSON 2 ================= -->
 <div class="lesson-hd" id="l2">
   <h2>Lesson 2 — Robust Regression</h2>
-  <div class="kw">🔑 Keywords: Objective function • Robust regression • Quadratic function • M-estimation • ρ / ψ / weight functions • Huber • Bisquare (Tukey) • MAD • IRLS • Bounded-influence regression</div>
+  <div class="kw">⏱ 90 min • 🔑 Objective function • Quadratic function • Robust regression • M-estimation • ρ / ψ (influence) / weight functions • Huber • Bisquare (Tukey) • Tuning constant • MAD • IRLS • Bounded-influence regression</div>
 </div>
 
-<h3>1. Why OLS hates extreme points</h3>
+<h3 id="l2-1">1. Why OLS struggles with extreme points</h3>
 <ul>
-<li>Extreme points can be bad data (typos, measurement error) — or real (abnormal returns are a research topic!). After cleaning, real extremes remain.</li>
-<li>Recap: <b>outlier</b> = extreme in y; <b>leverage point</b> = extreme in x; <b>influential point</b> = changes the fit.</li>
-<li>OLS squares the residuals ⟹ the point farthest from the line dominates the sum ⟹ the line is <b>pulled toward the outlier</b>.</li>
-<li>With many extreme points you can't find/remove them by hand ⟹ need a method that down-weights them automatically.</li>
+<li>Extreme points can be bad data (typing errors, measurement errors) — or real: abnormal returns are a research topic in themselves. After cleaning, real extremes remain.</li>
+<li>Recap (M1 L1): <b>outlier</b> = extreme in y; <b>leverage point</b> = extreme in x; <b>influential point</b> = changes the fit.</li>
+<li>OLS minimises <b>squared</b> residuals ⟹ the point farthest from the line dominates the sum ⟹ the line is <b>pulled toward it</b>.</li>
+<li>With many extremes you can't find and remove them by hand ⟹ need a method that down-weights them automatically.</li>
 </ul>
+<figure class="fig"><img src="img/m2/l2_outlier_leverage.jpg" alt="outlier and leverage impact"><figcaption>Lesson Figure 1 — an outlier (left) pulls the OLS line up; a leverage point (right) tilts it.</figcaption></figure>
 
-<h3>2. M-estimation</h3>
-<div class="formula"><span class="tag">🧮 Replace e² by ρ(e)</span>
-<div class="eq">min<sub>β</sub> Σ ρ(e<sub>i</sub>) = Σ ρ(Y<sub>i</sub> − X<sub>i</sub>ᵀβ)</div>
-<div class="eq">ψ(e) = ρ′(e) (influence function) &nbsp;|&nbsp; w(e) = ψ(e)/e (weight function)</div>
-<div class="eq">First-order condition: Σ ψ(e<sub>i</sub>)X<sub>i</sub> = 0 ⟺ Σ w<sub>i</sub>e<sub>i</sub>X<sub>i</sub> = 0 ⟹ the WLS normal equations!</div></div>
-<p>Properties of ρ: ρ(e) ≥ 0, ρ(0) = 0, symmetric ρ(e) = ρ(−e), non-decreasing in |e|. Examples: e² (OLS), |e| (L1 / LAD).</p>
-<h4>IRLS — Iteratively Reweighted Least Squares</h4>
-<p>Weights depend on residuals → residuals on β → β on weights: a circle. So iterate:</p>
-<ol>
-<li>OLS ⟹ initial β.</li>
-<li>Residuals ⟹ weights w(e<sub>i</sub>).</li>
-<li>WLS with those weights ⟹ new β.</li>
-<li>Repeat 2–3 until β converges.</li>
-</ol>
+<h3 id="l2-2">2. M-estimation</h3>
+<div class="formula"><span class="tag">🧮 Replace e² by a gentler ρ(e)</span>
+<div class="eq">OLS: min Σ e<sub>i</sub>² = Σ(Y<sub>i</sub> − β<sub>0</sub> − β<sub>1</sub>X<sub>i</sub>)² &nbsp;(quadratic function)</div>
+<div class="eq">M-estimation: min Σ ρ(e<sub>i</sub>) = Σ ρ(Y<sub>i</sub> − X<sub>i</sub>ᵀβ)</div>
+<div class="eq">first-order condition: Σ ψ(e<sub>i</sub>)X<sub>i</sub>ᵀ = 0, &nbsp; ψ = ρ′ (<b>influence function</b>)</div>
+<div class="eq">define w(e) = ψ(e)/e ⟹ Σ w<sub>i</sub>e<sub>i</sub>X<sub>i</sub>ᵀ = 0 &nbsp; — the <b>WLS normal equations</b>!</div></div>
+<p>Properties of ρ: (1) ρ(e) ≥ 0; (2) ρ(0) = 0; (3) symmetric ρ(e) = ρ(−e); (4) monotone: |e<sub>i</sub>| &gt; |e<sub>j</sub>| ⟹ ρ(e<sub>i</sub>) ≥ ρ(e<sub>j</sub>). Examples: e² (OLS) and |e| (L1 / least absolute deviations).</p>
+<h4>IRLS — iteratively reweighted least squares</h4>
+<p>The weights depend on the residuals, the residuals on β, and β on the weights — a circle. So iterate:</p>
+<ol><li>OLS ⟹ initial β.</li><li>Residuals ⟹ weights w(e<sub>i</sub>).</li><li>WLS with those weights ⟹ new β.</li><li>Repeat 2–3 until β stops changing (here 18–19 iterations).</li></ol>
 
-<h3>3. Huber vs bisquare</h3>
+<h3 id="l2-3">3. Huber and bisquare</h3>
 <table>
 <tr><th></th><th>Huber</th><th>Bisquare (Tukey biweight)</th></tr>
-<tr><td>ρ(e)</td><td>½e² if |e| ≤ k; k|e| − ½k² if |e| &gt; k</td><td>(k²/6)[1 − (1 − (e/k)²)³] if |e| ≤ k; k²/6 if |e| &gt; k</td></tr>
-<tr><td>w(e)</td><td>1 if |e| ≤ k; k/|e| if |e| &gt; k</td><td>(1 − (e/k)²)² if |e| ≤ k; <b>0</b> if |e| &gt; k</td></tr>
-<tr><td>Tuning k</td><td>1.345σ</td><td>4.685σ</td></tr>
-<tr><td>Big outliers</td><td>down-weighted, never zero</td><td>weight → <b>0</b> (rejected)</td></tr>
-<tr><td>Objective</td><td>convex ⟹ unique solution</td><td>non-convex ⟹ depends on start values</td></tr>
+<tr><td>ρ(e)</td><td>½e² if |e| ≤ k; &nbsp;k|e| − ½k² if |e| &gt; k</td><td>(k²/6)[1 − (1 − (e/k)²)³] if |e| ≤ k; &nbsp;k²/6 if |e| &gt; k</td></tr>
+<tr><td>w(e)</td><td>1 if |e| ≤ k; &nbsp;k/|e| if |e| &gt; k</td><td>(1 − (e/k)²)² if |e| ≤ k; &nbsp;<b>0</b> if |e| &gt; k</td></tr>
+<tr><td>Tuning constant k</td><td>1.345σ</td><td>4.685σ</td></tr>
+<tr><td>Big outliers</td><td>down-weighted, never to zero</td><td>weight → <b>0</b> (ignored)</td></tr>
+<tr><td>Objective</td><td>convex ⟹ unique solution</td><td>non-convex ⟹ depends on the starting values</td></tr>
 </table>
-<ul>
-<li>Smaller k ⟹ more resistant to outliers (less efficient on clean data).</li>
-<li>OLS in this language: ρ = e², w = 1 for every point.</li>
-<li>Tip from the lesson: start bisquare from the <b>Huber</b> solution (avoids bad local minima).</li>
-<li>Bonus: the final weights flag outliers (low weight = suspicious point).</li>
-<li>M-estimators still <b>don't handle leverage points</b> well ⟹ bounded-influence methods: least trimmed squares (LTS), least median of squares (LMS)…</li>
-</ul>
-<div class="box alert"><span class="tag">⚠️ Corrections</span>
-<ul>
-<li><b>What "95% efficiency" means:</b> with normal errors, the Huber (k = 1.345) and bisquare (k = 4.685) estimators have 95% of the efficiency of <b>OLS</b> (asymptotic variance only ~5% bigger) — you pay a little on clean data for protection against outliers. OLS itself is 100% efficient under normality, not "95%". I checked both numbers by integration: 0.950 ✓.</li>
-<li><b>MAD as σ:</b> median|residual| alone underestimates σ. The robust scale is <b>σ̂ = median|r − median(r)| / 0.6745</b> (0.6745 = Φ⁻¹(0.75)). statsmodels' <code>mad</code> does this normalisation.</li>
-<li>k is applied to <b>standardised</b> residuals e/σ̂ (statsmodels: <code>HuberT(t=1.345)</code>, <code>TukeyBiweight(c=4.685)</code>).</li>
-<li>The intro promises "L1 regression" but the lesson never covers it: <b>LAD</b> minimises Σ|e<sub>i</sub>| (median regression; <code>smf.quantreg(…).fit(q=0.5)</code>).</li>
-<li>"Huber and bisquare are better than OLS" — only when there are outliers / fat tails; on clean normal data OLS wins slightly.</li>
-</ul></div>
+<div class="split">
+<figure class="fig"><img src="img/m2/l2_huber_weights.jpg" alt="Huber weights"><figcaption>Lesson Figure 2 — Huber weight: flat at 1 inside ±1.345, then k/|e|.</figcaption></figure>
+<figure class="fig"><img src="img/m2/l2_bisquare_weights.jpg" alt="Bisquare weights"><figcaption>Lesson Figure 3 — bisquare weight: falls smoothly from the start, 0 beyond ±4.685.</figcaption></figure>
+</div>
+<svg class="dg" viewBox="0 0 860 260" xmlns="http://www.w3.org/2000/svg">
+<text x="430" y="22" text-anchor="middle" font-size="18" fill="#1a4b8c" font-weight="700">My plot — loss ρ(e) and weight w(e) for OLS, Huber (k = 1.345) and bisquare (k = 4.685), e in σ units</text>
+<g font-size="12" text-anchor="middle">
+<line x1="40" y1="215" x2="380" y2="215" stroke="#333"/><line x1="210" y1="215" x2="210" y2="40" stroke="#bbb"/>
+<polyline points="96.7,45.0 98.1,49.2 99.5,53.4 100.9,57.5 102.3,61.6 103.8,65.6 105.2,69.5 106.6,73.4 108.0,77.3 109.4,81.1 110.8,84.8 112.3,88.5 113.7,92.2 115.1,95.8 116.5,99.3 117.9,102.8 119.3,106.2 120.8,109.6 122.2,112.9 123.6,116.2 125.0,119.4 126.4,122.5 127.8,125.6 129.2,128.7 130.7,131.7 132.1,134.6 133.5,137.5 134.9,140.4 136.3,143.2 137.8,145.9 139.2,148.6 140.6,151.2 142.0,153.8 143.4,156.3 144.8,158.8 146.2,161.2 147.7,163.6 149.1,165.9 150.5,168.1 151.9,170.3 153.3,172.5 154.8,174.6 156.2,176.6 157.6,178.6 159.0,180.6 160.4,182.5 161.8,184.3 163.2,186.1 164.7,187.8 166.1,189.5 167.5,191.1 168.9,192.7 170.3,194.2 171.8,195.6 173.2,197.0 174.6,198.4 176.0,199.7 177.4,200.9 178.8,202.1 180.2,203.3 181.7,204.4 183.1,205.4 184.5,206.4 185.9,207.3 187.3,208.2 188.8,209.0 190.2,209.8 191.6,210.5 193.0,211.2 194.4,211.8 195.8,212.3 197.3,212.8 198.7,213.3 200.1,213.7 201.5,214.0 202.9,214.3 204.3,214.6 205.8,214.8 207.2,214.9 208.6,215.0 210.0,215.0 211.4,215.0 212.8,214.9 214.2,214.8 215.7,214.6 217.1,214.3 218.5,214.0 219.9,213.7 221.3,213.3 222.8,212.8 224.2,212.3 225.6,211.8 227.0,211.2 228.4,210.5 229.8,209.8 231.2,209.0 232.7,208.2 234.1,207.3 235.5,206.4 236.9,205.4 238.3,204.4 239.8,203.3 241.2,202.1 242.6,200.9 244.0,199.7 245.4,198.4 246.8,197.0 248.2,195.6 249.7,194.2 251.1,192.7 252.5,191.1 253.9,189.5 255.3,187.8 256.8,186.1 258.2,184.3 259.6,182.5 261.0,180.6 262.4,178.6 263.8,176.6 265.2,174.6 266.7,172.5 268.1,170.3 269.5,168.1 270.9,165.9 272.3,163.6 273.8,161.2 275.2,158.8 276.6,156.3 278.0,153.8 279.4,151.2 280.8,148.6 282.2,145.9 283.7,143.2 285.1,140.4 286.5,137.5 287.9,134.6 289.3,131.7 290.8,128.7 292.2,125.6 293.6,122.5 295.0,119.4 296.4,116.2 297.8,112.9 299.2,109.6 300.7,106.2 302.1,102.8 303.5,99.3 304.9,95.8 306.3,92.2 307.8,88.5 309.2,84.8 310.6,81.1 312.0,77.3 313.4,73.4 314.8,69.5 316.2,65.6 317.7,61.6 319.1,57.5 320.5,53.4 321.9,49.2 323.3,45.0" fill="none" stroke="#1a4b8c" stroke-width="2.5"/>
+<polyline points="40.0,62.7 41.4,64.2 42.8,65.6 44.3,67.0 45.7,68.4 47.1,69.9 48.5,71.3 49.9,72.7 51.3,74.2 52.8,75.6 54.2,77.0 55.6,78.5 57.0,79.9 58.4,81.3 59.8,82.7 61.2,84.2 62.7,85.6 64.1,87.0 65.5,88.5 66.9,89.9 68.3,91.3 69.8,92.7 71.2,94.2 72.6,95.6 74.0,97.0 75.4,98.5 76.8,99.9 78.2,101.3 79.7,102.7 81.1,104.2 82.5,105.6 83.9,107.0 85.3,108.5 86.8,109.9 88.2,111.3 89.6,112.8 91.0,114.2 92.4,115.6 93.8,117.0 95.3,118.5 96.7,119.9 98.1,121.3 99.5,122.8 100.9,124.2 102.3,125.6 103.8,127.0 105.2,128.5 106.6,129.9 108.0,131.3 109.4,132.8 110.8,134.2 112.3,135.6 113.7,137.0 115.1,138.5 116.5,139.9 117.9,141.3 119.3,142.8 120.8,144.2 122.2,145.6 123.6,147.0 125.0,148.5 126.4,149.9 127.8,151.3 129.2,152.8 130.7,154.2 132.1,155.6 133.5,157.1 134.9,158.5 136.3,159.9 137.8,161.3 139.2,162.8 140.6,164.2 142.0,165.6 143.4,167.1 144.8,168.5 146.2,169.9 147.7,171.3 149.1,172.8 150.5,174.2 151.9,175.6 153.3,177.1 154.8,178.5 156.2,179.9 157.6,181.3 159.0,182.8 160.4,184.2 161.8,185.6 163.2,187.1 164.7,188.5 166.1,189.9 167.5,191.3 168.9,192.8 170.3,194.2 171.8,195.6 173.2,197.0 174.6,198.4 176.0,199.7 177.4,200.9 178.8,202.1 180.2,203.3 181.7,204.4 183.1,205.4 184.5,206.4 185.9,207.3 187.3,208.2 188.8,209.0 190.2,209.8 191.6,210.5 193.0,211.2 194.4,211.8 195.8,212.3 197.3,212.8 198.7,213.3 200.1,213.7 201.5,214.0 202.9,214.3 204.3,214.6 205.8,214.8 207.2,214.9 208.6,215.0 210.0,215.0 211.4,215.0 212.8,214.9 214.2,214.8 215.7,214.6 217.1,214.3 218.5,214.0 219.9,213.7 221.3,213.3 222.8,212.8 224.2,212.3 225.6,211.8 227.0,211.2 228.4,210.5 229.8,209.8 231.2,209.0 232.7,208.2 234.1,207.3 235.5,206.4 236.9,205.4 238.3,204.4 239.8,203.3 241.2,202.1 242.6,200.9 244.0,199.7 245.4,198.4 246.8,197.0 248.2,195.6 249.7,194.2 251.1,192.8 252.5,191.3 253.9,189.9 255.3,188.5 256.8,187.1 258.2,185.6 259.6,184.2 261.0,182.8 262.4,181.3 263.8,179.9 265.2,178.5 266.7,177.1 268.1,175.6 269.5,174.2 270.9,172.8 272.3,171.3 273.8,169.9 275.2,168.5 276.6,167.1 278.0,165.6 279.4,164.2 280.8,162.8 282.2,161.3 283.7,159.9 285.1,158.5 286.5,157.1 287.9,155.6 289.3,154.2 290.8,152.8 292.2,151.3 293.6,149.9 295.0,148.5 296.4,147.0 297.8,145.6 299.2,144.2 300.7,142.8 302.1,141.3 303.5,139.9 304.9,138.5 306.3,137.0 307.8,135.6 309.2,134.2 310.6,132.8 312.0,131.3 313.4,129.9 314.8,128.5 316.2,127.0 317.7,125.6 319.1,124.2 320.5,122.8 321.9,121.3 323.3,119.9 324.8,118.5 326.2,117.0 327.6,115.6 329.0,114.2 330.4,112.8 331.8,111.3 333.2,109.9 334.7,108.5 336.1,107.0 337.5,105.6 338.9,104.2 340.3,102.7 341.8,101.3 343.2,99.9 344.6,98.5 346.0,97.0 347.4,95.6 348.8,94.2 350.2,92.7 351.7,91.3 353.1,89.9 354.5,88.5 355.9,87.0 357.3,85.6 358.8,84.2 360.2,82.7 361.6,81.3 363.0,79.9 364.4,78.5 365.8,77.0 367.2,75.6 368.7,74.2 370.1,72.7 371.5,71.3 372.9,69.9 374.3,68.4 375.8,67.0 377.2,65.6 378.6,64.2 380.0,62.7" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
+<polyline points="40.0,137.3 41.4,137.3 42.8,137.3 44.3,137.3 45.7,137.3 47.1,137.3 48.5,137.3 49.9,137.3 51.3,137.3 52.8,137.3 54.2,137.3 55.6,137.3 57.0,137.3 58.4,137.3 59.8,137.3 61.2,137.3 62.7,137.3 64.1,137.3 65.5,137.3 66.9,137.3 68.3,137.3 69.8,137.3 71.2,137.3 72.6,137.3 74.0,137.3 75.4,137.3 76.8,137.3 78.2,137.3 79.7,137.3 81.1,137.3 82.5,137.3 83.9,137.3 85.3,137.4 86.8,137.5 88.2,137.6 89.6,137.7 91.0,137.9 92.4,138.0 93.8,138.3 95.3,138.5 96.7,138.8 98.1,139.1 99.5,139.5 100.9,139.9 102.3,140.4 103.8,140.9 105.2,141.4 106.6,142.0 108.0,142.6 109.4,143.3 110.8,144.0 112.3,144.7 113.7,145.5 115.1,146.3 116.5,147.2 117.9,148.1 119.3,149.1 120.8,150.1 122.2,151.1 123.6,152.1 125.0,153.2 126.4,154.4 127.8,155.5 129.2,156.7 130.7,157.9 132.1,159.2 133.5,160.4 134.9,161.7 136.3,163.0 137.8,164.4 139.2,165.7 140.6,167.1 142.0,168.5 143.4,169.8 144.8,171.3 146.2,172.7 147.7,174.1 149.1,175.5 150.5,176.9 151.9,178.4 153.3,179.8 154.8,181.2 156.2,182.6 157.6,184.0 159.0,185.4 160.4,186.8 161.8,188.2 163.2,189.5 164.7,190.8 166.1,192.2 167.5,193.5 168.9,194.7 170.3,196.0 171.8,197.2 173.2,198.4 174.6,199.6 176.0,200.7 177.4,201.8 178.8,202.8 180.2,203.9 181.7,204.9 183.1,205.8 184.5,206.7 185.9,207.6 187.3,208.4 188.8,209.2 190.2,209.9 191.6,210.6 193.0,211.2 194.4,211.8 195.8,212.4 197.3,212.9 198.7,213.3 200.1,213.7 201.5,214.0 202.9,214.3 204.3,214.6 205.8,214.8 207.2,214.9 208.6,215.0 210.0,215.0 211.4,215.0 212.8,214.9 214.2,214.8 215.7,214.6 217.1,214.3 218.5,214.0 219.9,213.7 221.3,213.3 222.8,212.9 224.2,212.4 225.6,211.8 227.0,211.2 228.4,210.6 229.8,209.9 231.2,209.2 232.7,208.4 234.1,207.6 235.5,206.7 236.9,205.8 238.3,204.9 239.8,203.9 241.2,202.8 242.6,201.8 244.0,200.7 245.4,199.6 246.8,198.4 248.2,197.2 249.7,196.0 251.1,194.7 252.5,193.5 253.9,192.2 255.3,190.8 256.8,189.5 258.2,188.2 259.6,186.8 261.0,185.4 262.4,184.0 263.8,182.6 265.2,181.2 266.7,179.8 268.1,178.4 269.5,176.9 270.9,175.5 272.3,174.1 273.8,172.7 275.2,171.3 276.6,169.8 278.0,168.5 279.4,167.1 280.8,165.7 282.2,164.4 283.7,163.0 285.1,161.7 286.5,160.4 287.9,159.2 289.3,157.9 290.8,156.7 292.2,155.5 293.6,154.4 295.0,153.2 296.4,152.1 297.8,151.1 299.2,150.1 300.7,149.1 302.1,148.1 303.5,147.2 304.9,146.3 306.3,145.5 307.8,144.7 309.2,144.0 310.6,143.3 312.0,142.6 313.4,142.0 314.8,141.4 316.2,140.9 317.7,140.4 319.1,139.9 320.5,139.5 321.9,139.1 323.3,138.8 324.8,138.5 326.2,138.3 327.6,138.0 329.0,137.9 330.4,137.7 331.8,137.6 333.2,137.5 334.7,137.4 336.1,137.3 337.5,137.3 338.9,137.3 340.3,137.3 341.8,137.3 343.2,137.3 344.6,137.3 346.0,137.3 347.4,137.3 348.8,137.3 350.2,137.3 351.7,137.3 353.1,137.3 354.5,137.3 355.9,137.3 357.3,137.3 358.8,137.3 360.2,137.3 361.6,137.3 363.0,137.3 364.4,137.3 365.8,137.3 367.2,137.3 368.7,137.3 370.1,137.3 371.5,137.3 372.9,137.3 374.3,137.3 375.8,137.3 377.2,137.3 378.6,137.3 380.0,137.3" fill="none" stroke="#c62828" stroke-width="2.5"/>
+<text x="210" y="240">ρ(e): squared grows fastest; Huber turns linear; bisquare caps</text>
+<text x="60" y="232">−6</text><text x="360" y="232">6</text>
+<line x1="470" y1="215" x2="810" y2="215" stroke="#333"/><line x1="640" y1="215" x2="640" y2="40" stroke="#bbb"/>
+<line x1="470" y1="65" x2="810" y2="65" stroke="#1a4b8c" stroke-width="2.5"/>
+<polyline points="470.0,181.4 471.4,181.1 472.8,180.8 474.2,180.5 475.7,180.2 477.1,179.9 478.5,179.6 479.9,179.3 481.3,179.0 482.8,178.6 484.2,178.3 485.6,178.0 487.0,177.6 488.4,177.3 489.8,176.9 491.2,176.6 492.7,176.2 494.1,175.8 495.5,175.4 496.9,175.0 498.3,174.7 499.8,174.2 501.2,173.8 502.6,173.4 504.0,173.0 505.4,172.5 506.8,172.1 508.2,171.6 509.7,171.1 511.1,170.7 512.5,170.2 513.9,169.7 515.3,169.1 516.8,168.6 518.2,168.1 519.6,167.5 521.0,167.0 522.4,166.4 523.8,165.8 525.2,165.2 526.7,164.6 528.1,163.9 529.5,163.3 530.9,162.6 532.3,161.9 533.8,161.2 535.2,160.5 536.6,159.7 538.0,159.0 539.4,158.2 540.8,157.4 542.2,156.5 543.7,155.7 545.1,154.8 546.5,153.9 547.9,152.9 549.3,152.0 550.8,151.0 552.2,149.9 553.6,148.9 555.0,147.8 556.4,146.6 557.8,145.4 559.2,144.2 560.7,142.9 562.1,141.6 563.5,140.3 564.9,138.9 566.3,137.4 567.8,135.9 569.2,134.3 570.6,132.7 572.0,130.9 573.4,129.1 574.8,127.3 576.2,125.3 577.7,123.3 579.1,121.2 580.5,118.9 581.9,116.6 583.3,114.1 584.8,111.5 586.2,108.8 587.6,105.9 589.0,102.9 590.4,99.7 591.8,96.3 593.2,92.7 594.7,88.9 596.1,84.8 597.5,80.5 598.9,75.9 600.3,70.9 601.8,65.6 603.2,65.0 604.6,65.0 606.0,65.0 607.4,65.0 608.8,65.0 610.2,65.0 611.7,65.0 613.1,65.0 614.5,65.0 615.9,65.0 617.3,65.0 618.8,65.0 620.2,65.0 621.6,65.0 623.0,65.0 624.4,65.0 625.8,65.0 627.2,65.0 628.7,65.0 630.1,65.0 631.5,65.0 632.9,65.0 634.3,65.0 635.8,65.0 637.2,65.0 638.6,65.0 640.0,65.0 641.4,65.0 642.8,65.0 644.2,65.0 645.7,65.0 647.1,65.0 648.5,65.0 649.9,65.0 651.3,65.0 652.8,65.0 654.2,65.0 655.6,65.0 657.0,65.0 658.4,65.0 659.8,65.0 661.2,65.0 662.7,65.0 664.1,65.0 665.5,65.0 666.9,65.0 668.3,65.0 669.8,65.0 671.2,65.0 672.6,65.0 674.0,65.0 675.4,65.0 676.8,65.0 678.2,65.6 679.7,70.9 681.1,75.9 682.5,80.5 683.9,84.8 685.3,88.9 686.8,92.7 688.2,96.3 689.6,99.7 691.0,102.9 692.4,105.9 693.8,108.8 695.2,111.5 696.7,114.1 698.1,116.6 699.5,118.9 700.9,121.2 702.3,123.3 703.8,125.3 705.2,127.3 706.6,129.1 708.0,130.9 709.4,132.7 710.8,134.3 712.2,135.9 713.7,137.4 715.1,138.9 716.5,140.3 717.9,141.6 719.3,142.9 720.8,144.2 722.2,145.4 723.6,146.6 725.0,147.8 726.4,148.9 727.8,149.9 729.2,151.0 730.7,152.0 732.1,152.9 733.5,153.9 734.9,154.8 736.3,155.7 737.8,156.5 739.2,157.4 740.6,158.2 742.0,159.0 743.4,159.7 744.8,160.5 746.2,161.2 747.7,161.9 749.1,162.6 750.5,163.3 751.9,163.9 753.3,164.6 754.8,165.2 756.2,165.8 757.6,166.4 759.0,167.0 760.4,167.5 761.8,168.1 763.2,168.6 764.7,169.1 766.1,169.7 767.5,170.2 768.9,170.7 770.3,171.1 771.8,171.6 773.2,172.1 774.6,172.5 776.0,173.0 777.4,173.4 778.8,173.8 780.2,174.2 781.7,174.7 783.1,175.0 784.5,175.4 785.9,175.8 787.3,176.2 788.8,176.6 790.2,176.9 791.6,177.3 793.0,177.6 794.4,178.0 795.8,178.3 797.2,178.6 798.7,179.0 800.1,179.3 801.5,179.6 802.9,179.9 804.3,180.2 805.8,180.5 807.2,180.8 808.6,181.1 810.0,181.4" fill="none" stroke="#2e7d32" stroke-width="2.5"/>
+<polyline points="470.0,215.0 471.4,215.0 472.8,215.0 474.2,215.0 475.7,215.0 477.1,215.0 478.5,215.0 479.9,215.0 481.3,215.0 482.8,215.0 484.2,215.0 485.6,215.0 487.0,215.0 488.4,215.0 489.8,215.0 491.2,215.0 492.7,215.0 494.1,215.0 495.5,215.0 496.9,215.0 498.3,215.0 499.8,215.0 501.2,215.0 502.6,215.0 504.0,215.0 505.4,215.0 506.8,215.0 508.2,215.0 509.7,214.8 511.1,214.5 512.5,214.1 513.9,213.6 515.3,212.9 516.8,212.1 518.2,211.3 519.6,210.3 521.0,209.2 522.4,208.0 523.8,206.8 525.2,205.4 526.7,204.0 528.1,202.5 529.5,200.9 530.9,199.2 532.3,197.4 533.8,195.6 535.2,193.8 536.6,191.8 538.0,189.8 539.4,187.8 540.8,185.7 542.2,183.6 543.7,181.4 545.1,179.2 546.5,176.9 547.9,174.6 549.3,172.3 550.8,170.0 552.2,167.6 553.6,165.2 555.0,162.8 556.4,160.4 557.8,157.9 559.2,155.5 560.7,153.0 562.1,150.6 563.5,148.1 564.9,145.6 566.3,143.2 567.8,140.7 569.2,138.3 570.6,135.8 572.0,133.4 573.4,131.0 574.8,128.6 576.2,126.2 577.7,123.9 579.1,121.5 580.5,119.2 581.9,116.9 583.3,114.7 584.8,112.5 586.2,110.3 587.6,108.1 589.0,106.0 590.4,103.9 591.8,101.9 593.2,99.9 594.7,97.9 596.1,96.0 597.5,94.2 598.9,92.4 600.3,90.6 601.8,88.9 603.2,87.2 604.6,85.6 606.0,84.0 607.4,82.5 608.8,81.1 610.2,79.7 611.7,78.4 613.1,77.1 614.5,75.9 615.9,74.7 617.3,73.6 618.8,72.6 620.2,71.6 621.6,70.7 623.0,69.9 624.4,69.1 625.8,68.4 627.2,67.8 628.7,67.2 630.1,66.7 631.5,66.2 632.9,65.9 634.3,65.5 635.8,65.3 637.2,65.1 638.6,65.0 640.0,65.0 641.4,65.0 642.8,65.1 644.2,65.3 645.7,65.5 647.1,65.9 648.5,66.2 649.9,66.7 651.3,67.2 652.8,67.8 654.2,68.4 655.6,69.1 657.0,69.9 658.4,70.7 659.8,71.6 661.2,72.6 662.7,73.6 664.1,74.7 665.5,75.9 666.9,77.1 668.3,78.4 669.8,79.7 671.2,81.1 672.6,82.5 674.0,84.0 675.4,85.6 676.8,87.2 678.2,88.9 679.7,90.6 681.1,92.4 682.5,94.2 683.9,96.0 685.3,97.9 686.8,99.9 688.2,101.9 689.6,103.9 691.0,106.0 692.4,108.1 693.8,110.3 695.2,112.5 696.7,114.7 698.1,116.9 699.5,119.2 700.9,121.5 702.3,123.9 703.8,126.2 705.2,128.6 706.6,131.0 708.0,133.4 709.4,135.8 710.8,138.3 712.2,140.7 713.7,143.2 715.1,145.6 716.5,148.1 717.9,150.6 719.3,153.0 720.8,155.5 722.2,157.9 723.6,160.4 725.0,162.8 726.4,165.2 727.8,167.6 729.2,170.0 730.7,172.3 732.1,174.6 733.5,176.9 734.9,179.2 736.3,181.4 737.8,183.6 739.2,185.7 740.6,187.8 742.0,189.8 743.4,191.8 744.8,193.8 746.2,195.6 747.7,197.4 749.1,199.2 750.5,200.9 751.9,202.5 753.3,204.0 754.8,205.4 756.2,206.8 757.6,208.0 759.0,209.2 760.4,210.3 761.8,211.3 763.2,212.1 764.7,212.9 766.1,213.6 767.5,214.1 768.9,214.5 770.3,214.8 771.8,215.0 773.2,215.0 774.6,215.0 776.0,215.0 777.4,215.0 778.8,215.0 780.2,215.0 781.7,215.0 783.1,215.0 784.5,215.0 785.9,215.0 787.3,215.0 788.8,215.0 790.2,215.0 791.6,215.0 793.0,215.0 794.4,215.0 795.8,215.0 797.2,215.0 798.7,215.0 800.1,215.0 801.5,215.0 802.9,215.0 804.3,215.0 805.8,215.0 807.2,215.0 808.6,215.0 810.0,215.0" fill="none" stroke="#c62828" stroke-width="2.5"/>
+<text x="640" y="240">w(e) = ψ(e)/e: OLS 1 everywhere; Huber k/|e|; bisquare → 0 beyond k</text>
+<text x="462" y="69" text-anchor="end">1</text><text x="490" y="232">−6</text><text x="790" y="232">6</text>
+<rect x="690" y="48" width="160" height="62" fill="#fff" stroke="#ccc"/>
+<line x1="700" y1="62" x2="725" y2="62" stroke="#1a4b8c" stroke-width="3"/><text x="780" y="66">OLS</text>
+<line x1="700" y1="80" x2="725" y2="80" stroke="#2e7d32" stroke-width="3"/><text x="780" y="84">Huber</text>
+<line x1="700" y1="98" x2="725" y2="98" stroke="#c62828" stroke-width="3"/><text x="780" y="102">Bisquare</text>
+</g></svg>
 
-<h3>4. Results — DXY on the 10-year yield</h3>
-<pre><code>sm.RLM(data_set["DXY"], sm.add_constant(data_set["X10Y_TBY"]), M=sm.robust.norms.HuberT()).fit()
-sm.RLM(..., M=sm.robust.norms.TukeyBiweight()).fit()</code></pre>
+<ul>
+<li>Smaller k ⟹ more resistant to outliers, less efficient on clean data.</li>
+<li>OLS in this language: ρ = e², w = 1 for every point.</li>
+<li><b>σ is estimated robustly</b> with the MAD (median absolute deviation) — the ordinary SD would itself be inflated by outliers.</li>
+<li>Start bisquare from the <b>Huber</b> solution to avoid bad local minima.</li>
+<li>Bonus: the final weights <b>flag outliers</b> (low weight = suspicious point).</li>
+<li>M-estimators still don't handle <b>leverage points</b> well ⟹ bounded-influence methods: least trimmed squares (LTS), least median of squares (LMS)…</li>
+</ul>
+
+<h3 id="l2-4">4. DXY on the 10-year yield — four methods</h3>
 <table>
-<tr><th>Method</th><th>Slope on X10Y_TBY</th><th>SE</th><th>z / t</th><th>Iterations</th></tr>
-<tr><td>OLS</td><td>0.0336</td><td>0.012</td><td>—</td><td>—</td></tr>
+<tr><th>Method</th><th>Slope</th><th>SE</th><th>z / t</th><th>Iterations</th></tr>
+<tr><td>OLS</td><td>0.0336</td><td>0.012</td><td>2.78</td><td>—</td></tr>
 <tr><td>Huber</td><td>0.0446</td><td>0.011</td><td>4.15</td><td>19</td></tr>
 <tr><td><b>Bisquare</b></td><td><b>0.0515</b></td><td>0.011</td><td>4.80</td><td>18</td></tr>
-<tr><td>WLS (L1)</td><td>0.0516</td><td>0.010</td><td>5.25</td><td>—</td></tr>
+<tr><td>WLS (Lesson 1)</td><td>0.0516</td><td>0.010</td><td>5.25</td><td>—</td></tr>
 </table>
+<figure class="fig"><img src="img/m2/l2_four_lines.jpg" alt="four regression lines"><figcaption>Lesson Figure 7 — OLS (blue), WLS (orange, hidden under red), Huber (green), bisquare (red). OLS and Huber are flatter — pulled by the upper-left points.</figcaption></figure>
+<div class="sticky blue"><b>My check — who are the outliers?</b> Sorting by bisquare weight: the only zero-weight day is <b>24 June 2016</b> (DXY +2.05%, 10Y yield −9.2%) — the morning after the <b>Brexit referendum</b>; 27 June 2016 (the next trading day) has weight 0.08. A flight to safety: investors bought both US dollars and US Treasuries (yields fall), the opposite of the normal "higher yields ⟹ stronger dollar" pattern. Those two days alone flatten OLS. Huber down-weights 54 of 250 days.</div>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
 <ul>
-<li>Scale estimate: MAD; covariance type H1; intercepts ≈ 0 and insignificant everywhere.</li>
-<li>Plot: WLS and bisquare lines nearly overlap and stay away from the outliers in the upper left; OLS and Huber are flatter (pulled toward them). The lesson's verdict: WLS or bisquare beat OLS/Huber here.</li>
-</ul>
-<div class="box alert"><span class="tag">⚠️ Careful with the explanation</span>The notebook says WLS ≈ bisquare "because both give different weights to all points". Their weights come from <b>different ideas</b>: bisquare down-weights by residual size; the L1 WLS weights by the fitted value (variance model). The near-identical slopes are partly <b>coincidence</b> in this sample — don't generalise it.</div>
+<li><b>"95% efficiency similar to OLS (95%)"</b> — garbled. With normal errors, Huber (k = 1.345) and bisquare (k = 4.685) have <b>95% of OLS's efficiency</b>; OLS itself is 100% efficient under normality. You pay ~5% on clean data for protection against outliers.</li>
+<li><b>MAD:</b> median|residual| alone underestimates σ. The robust scale is <b>σ̂ = median|r − median(r)| / 0.6745</b>; statsmodels' <code>mad</code> does this.</li>
+<li>k is applied to <b>standardised</b> residuals e/σ̂.</li>
+<li>The intro promises L1 regression but never covers it: <b>LAD</b> minimises Σ|e<sub>i</sub>| (median regression; <code>smf.quantreg(…).fit(q=0.5)</code>).</li>
+<li>"Huber and bisquare are better than OLS" — only with outliers / fat tails; on clean normal data OLS wins slightly.</li>
+<li>"WLS ≈ bisquare because both weight all points": their weights come from different ideas (variance model vs residual size). The near-identical slopes are partly a <b>coincidence</b> of this sample.</li>
+<li>"Bisquare starts to decrease the weight when error begins to show up" ✓, but Huber's weight starts dropping only beyond k.</li>
+</ul></div>
+
+<details class="code" id="code-l2"><summary>💻 Lesson 2 — full lab code &amp; outputs (+ outlier weights)</summary>
+<div class="cell">[4]–[5] Libraries and data</div>
+<pre># Libraries
+import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+import statsmodels.formula.api as smf
+from statsmodels.graphics.regressionplots import abline_plot
+
+plt.rcParams[&quot;figure.figsize&quot;] = (16, 9)  # Figure size and width
+
+# Import data
+data_set = pd.read_csv(&quot;M2. module_2_data.csv&quot;)</pre>
+<div class="cell">[26] Figure 4 — Huber M-estimation</div>
+<pre># Robust Regression model
+rr_huber = sm.RLM(
+    data_set[&quot;DXY&quot;], sm.add_constant(data_set[&quot;X10Y_TBY&quot;]), M=sm.robust.norms.HuberT()
+)
+rr_huber_results = rr_huber.fit()
+rr_huber_results.summary()</pre>
+<pre class="out">Robust linear Model Regression Results — Norm: HuberT, Scale Est.: mad, Cov Type: H1, Method: IRLS, No. Iterations: 19
+                 coef    std err          z      P&gt;|z|      [0.025      0.975]
+const       9.673e-05      0.000      0.367      0.714      -0.000       0.001
+X10Y_TBY       0.0446      0.011      4.152      0.000       0.024       0.066</pre>
+<div class="cell">[28] Figure 5 — bisquare (Tukey biweight) M-estimation</div>
+<pre># Bisquare Method model
+rr_bisquare = sm.RLM(
+    data_set[&quot;DXY&quot;],
+    sm.add_constant(data_set[&quot;X10Y_TBY&quot;]),
+    M=sm.robust.norms.TukeyBiweight(),
+)
+rr_bisquare_results = rr_bisquare.fit()
+rr_bisquare_results.summary()</pre>
+<pre class="out">Robust linear Model Regression Results — Norm: TukeyBiweight, Scale Est.: mad, Cov Type: H1, No. Iterations: 18
+                 coef    std err          z      P&gt;|z|      [0.025      0.975]
+const       6.698e-05      0.000      0.254      0.800      -0.000       0.001
+X10Y_TBY       0.0515      0.011      4.797      0.000       0.030       0.073</pre>
+<div class="cell">[30] Figure 6 — WLS again (same code as Lesson 1)</div>
+<pre>model_1 = smf.ols(&quot;DXY ~ X10Y_TBY&quot;, data=data_set).fit()
+data_set[&quot;abs_residuals&quot;] = np.abs(model_1.resid)
+data_set[&quot;fitted_values&quot;] = model_1.fittedvalues
+model_temp = smf.ols(&quot;abs_residuals ~ fitted_values&quot;, data=data_set).fit()
+weights = model_temp.fittedvalues
+weights = weights**-2
+data_set[&quot;weights&quot;] = weights
+Y = data_set[&quot;DXY&quot;].tolist()
+X = data_set[&quot;X10Y_TBY&quot;].tolist()
+X = sm.add_constant(X)
+model_WLS = sm.WLS(Y, X, data_set[&quot;weights&quot;]).fit()
+model_WLS.summary()</pre>
+<pre class="out">x1  0.0516  (SE 0.010, t 5.253)   R-squared (weighted): 0.100</pre>
+<div class="cell">[33] Figure 7 — the four regression lines</div>
+<pre># scatter-plot data
+scatt = data_set.plot(x=&quot;X10Y_TBY&quot;, y=&quot;DXY&quot;, kind=&quot;scatter&quot;)
+scatt.set(xlabel=&quot;10-Year Treasury Bond Yield&quot;, ylabel=&quot;Dollar Index&quot;)
+
+# plot regression lines
+abline_plot(model_results=model_1, ax=scatt, color=&quot;blue&quot;, label=&quot;OLS&quot;)
+abline_plot(model_results=model_WLS, ax=scatt, color=&quot;orange&quot;, label=&quot;WLS&quot;)
+abline_plot(model_results=rr_huber_results, ax=scatt, color=&quot;green&quot;, label=&quot;Huber&quot;)
+abline_plot(model_results=rr_bisquare_results, ax=scatt, color=&quot;red&quot;, label=&quot;Bisquare&quot;)
+plt.legend(loc=&quot;lower right&quot;)
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">My check (not in the notebook) — which days get the smallest robust weights?</div>
+<pre>w = pd.DataFrame({&quot;Date&quot;: data_set[&quot;Date&quot;], &quot;DXY&quot;: data_set[&quot;DXY&quot;], &quot;10Y&quot;: data_set[&quot;X10Y_TBY&quot;],
+                  &quot;w_bisq&quot;: rr_bisquare_results.weights.round(3),
+                  &quot;w_huber&quot;: rr_huber_results.weights.round(3)})
+print(w.sort_values(&quot;w_bisq&quot;).head(6).to_string())
+print(&quot;zero-weight days:&quot;, (rr_bisquare_results.weights == 0).sum(),
+      &quot; Huber-downweighted days:&quot;, (rr_huber_results.weights &lt; 1).sum())</pre>
+<pre class="out">          Date       DXY        10Y  w_bisq  w_huber
+120  6/24/2016  0.020528  -0.092007   0.000    0.210   &lt;- Brexit referendum result
+21    2/3/2016 -0.015981   0.009120   0.024    0.313
+121  6/27/2016  0.011420  -0.075364   0.079    0.351   &lt;- Brexit, next trading day
+105   6/3/2016 -0.016011  -0.059083   0.225    0.382
+18   1/29/2016  0.011166  -0.027204   0.267    0.419
+46   3/10/2016 -0.011320   0.019556   0.275    0.419
+zero-weight days: 1   Huber-downweighted days: 54</pre>
+</details>
 
 <div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
 
 <!-- ================= LESSON 3 ================= -->
 <div class="lesson-hd" id="l3">
   <h2>Lesson 3 — Penalized Regression</h2>
-  <div class="kw">🔑 Keywords: High-dimensional data • Overfitting • Training vs testing data • Penalty function • Shrinkage • Regularization parameter λ • Bias–variance trade-off • k-fold cross validation • Ridge (L2) • Lasso (L1)</div>
+  <div class="kw">⏱ 60 min • 🔑 High-dimensional data • Overfitting • Training vs testing data • Penalty (regularization) function • Shrinkage • Regularization parameter λ • Bias–variance trade-off • k-fold cross validation • Ridge (L2) • Lasso (L1)</div>
 </div>
 
-<h3>1. Too many variables</h3>
+<h3 id="l3-1">1. Too many variables and overfitting</h3>
 <ul>
-<li><b>High-dimensional data:</b> p variables &gt; n observations (e.g. 300–400 candidate variables in a bank stress test). Also called predictors / covariates / attributes / features.</li>
-<li>Many variables ⟹ the model fits the <b>noise</b> too ⟹ <b>overfitting</b>: perfect in-sample, poor out-of-sample. Overfitted models often have coefficients far from 0.</li>
-<li><b>Training set</b> = used to fit; <b>testing set</b> = used to judge (split 50:50, 70:30, 75:25, 80:20…). A model that can't predict the test set is useless.</li>
-<li>Many variables also ⟹ <b>multicollinearity</b> ⟹ big coefficient variances ⟹ unreliable inference.</li>
-<li>Module 1 answer: PCA / factor analysis first. This lesson: <b>penalize</b> the coefficients instead.</li>
+<li><b>High-dimensional data:</b> more variables p than observations n (a bank stress test may have 300–400 candidate variables). Also called predictors / covariates / attributes / features.</li>
+<li>With many variables the model fits the <b>noise</b> as well as the signal ⟹ <b>overfitting</b>: near-perfect in-sample, poor on new data. Overfitted models often have coefficients far from 0.</li>
+<li>Also: many variables ⟹ <b>multicollinearity</b> ⟹ large coefficient variances ⟹ unreliable inference.</li>
 </ul>
+<figure class="fig"><img src="img/m2/l3_simple_vs_complex.jpg" alt="simple vs complex"><figcaption>Lesson Figure 1 — a straight line (1 variable) vs a 4th-degree polynomial that passes through almost every point: it fits the noise.</figcaption></figure>
+<div class="box def"><span class="tag">📌 Training vs testing data</span>Split the data <b>before</b> modelling: the <b>training set</b> estimates the model; the <b>testing set</b> (never seen during fitting) judges it. Splits like 80:20, 75:25, 70:30, 50:50. A model that can't predict the test set is useless.</div>
 
-<h3>2. Penalized regression</h3>
+<h3 id="l3-2">2. Penalized regression</h3>
+<p>Module 1 used PCA / factor analysis to reduce the variables first. Penalized regression instead adds a <b>cost for large coefficients</b>:</p>
 <div class="formula"><span class="tag">🧮 Objective</span>
-<div class="eq">min Σ (Y<sub>i</sub> − β<sub>0</sub> − β<sub>1</sub>X<sub>1i</sub> − … − β<sub>p</sub>X<sub>pi</sub>)² + λ Σ<sub>j=1..p</sub> f(β<sub>j</sub>)</div>
-<div class="eq">Ridge: f = β<sub>j</sub>² (L2) &nbsp;|&nbsp; Lasso: f = |β<sub>j</sub>| (L1)</div></div>
+<div class="eq">min Σ<sub>i</sub>(Y<sub>i</sub> − β<sub>0</sub> − β<sub>1</sub>X<sub>1i</sub> − … − β<sub>p</sub>X<sub>pi</sub>)² + λ Σ<sub>j=1..p</sub> f(β<sub>j</sub>)</div>
+<div class="eq">Ridge: f = β<sub>j</sub>² (L2 penalty, ‖β‖²) &nbsp;|&nbsp; Lasso: f = |β<sub>j</sub>| (L1 penalty, ‖β‖<sub>1</sub>)</div></div>
 <ul>
-<li><b>f</b> = penalty / regularization function: pulls large coefficients toward 0 = <b>shrinkage</b>. Coefficient exactly 0 ⟹ variable removed.</li>
-<li><b>λ</b> = regularization parameter: controls the <b>bias–variance trade-off</b>. OLS is unbiased but high-variance with many x's; the penalty cuts variance at the cost of bias. λ → 0: variance error ↑, bias ↓; λ large: the reverse. Pick λ at the minimum of total error.</li>
-<li><b>Don't penalize β<sub>0</sub></b> (intercept).</li>
-<li><b>Standardize the X's</b> first — otherwise the penalty hits variables differently just because of their units.</li>
+<li><b>f</b> = penalty / regularization function: pulls large coefficients toward 0 = <b>shrinkage</b>. A coefficient of exactly 0 removes the variable.</li>
+<li><b>λ</b> = regularization parameter: controls the <b>bias–variance trade-off</b>. OLS is unbiased but high-variance with many X's; the penalty lowers variance at the cost of bias (the fit no longer fully minimises the squared residuals).</li>
+<li><b>Don't penalize β<sub>0</sub></b>.</li>
+<li><b>Standardize the X's</b> first — otherwise the penalty hits a variable harder just because of its units. (Some software does this automatically; check.)</li>
 </ul>
-<h4>k-fold cross validation for λ (k = 5 or 10 usual)</h4>
-<ol>
-<li>Choose a grid of λ (e.g. 0, 0.25, …, 20 ⟹ 80 values).</li>
-<li>Split the data into k equal groups (100 obs, k = 5 ⟹ groups A–E of 20).</li>
-<li>For one λ: train on 4 groups, compute SSR on the 5th; rotate so each group is the test set once; average the 5 SSRs.</li>
-<li>Repeat for every λ; pick the λ with the <b>smallest average SSR</b>; refit on all training data.</li>
-</ol>
+<div class="split">
+<figure class="fig"><img src="img/m2/l3_bias_variance.jpg" alt="bias variance"><figcaption>Lesson Figure 2 — as λ → 0 the variance error grows; as λ grows the bias error grows. Pick λ at the bottom of the total-error curve.</figcaption></figure>
+<div class="formula"><span class="tag">🧮 Why biased can be better</span>
+<div class="eq">MSE(β̂) = Bias² + Variance</div>
+<p>A little bias can buy a large fall in variance ⟹ lower total error. (Reading 3's toy example: shrinking β̂ ~ N(1, 1) by half cuts the expected loss from 1 to 0.5.)</p></div>
+</div>
 
-<h3>3. Ridge vs lasso</h3>
+<h3 id="l3-3">3. Choosing λ — k-fold cross validation</h3>
+<ol>
+<li>Choose a grid of λ values (e.g. 0, 0.25, 0.5, …, 20 ⟹ 80 values).</li>
+<li>Split the data into k equal groups (k = 5 or 10 usual; 100 obs and k = 5 ⟹ groups A–E of 20).</li>
+<li>For one λ: train on 4 groups, compute the SSR on the 5th; rotate so each group is the test set once; average the 5 SSRs.</li>
+<li>Repeat for every λ; pick the λ with the <b>smallest average SSR</b>; refit on all the training data.</li>
+</ol>
+<svg class="dg" viewBox="0 0 820 190" xmlns="http://www.w3.org/2000/svg">
+  <text x="410" y="22" text-anchor="middle" font-size="18" fill="#1a4b8c" font-weight="700">My diagram — 5-fold cross validation for one value of λ</text>
+  <g font-size="13" text-anchor="middle">
+  <g transform="translate(60,40)">
+  <text x="-30" y="18">run 1</text><rect x="0" y="5" width="120" height="20" fill="#f8bbd0"/><rect x="120" y="5" width="480" height="20" fill="#b3e5fc"/>
+  <text x="-30" y="45">run 2</text><rect x="0" y="32" width="120" height="20" fill="#b3e5fc"/><rect x="120" y="32" width="120" height="20" fill="#f8bbd0"/><rect x="240" y="32" width="360" height="20" fill="#b3e5fc"/>
+  <text x="-30" y="72">run 3</text><rect x="0" y="59" width="240" height="20" fill="#b3e5fc"/><rect x="240" y="59" width="120" height="20" fill="#f8bbd0"/><rect x="360" y="59" width="240" height="20" fill="#b3e5fc"/>
+  <text x="-30" y="99">run 4</text><rect x="0" y="86" width="360" height="20" fill="#b3e5fc"/><rect x="360" y="86" width="120" height="20" fill="#f8bbd0"/><rect x="480" y="86" width="120" height="20" fill="#b3e5fc"/>
+  <text x="-30" y="126">run 5</text><rect x="0" y="113" width="480" height="20" fill="#b3e5fc"/><rect x="480" y="113" width="120" height="20" fill="#f8bbd0"/>
+  <g stroke="#fff" stroke-width="2"><line x1="120" y1="5" x2="120" y2="133"/><line x1="240" y1="5" x2="240" y2="133"/><line x1="360" y1="5" x2="360" y2="133"/><line x1="480" y1="5" x2="480" y2="133"/></g>
+  <text x="60" y="148">A</text><text x="180" y="148">B</text><text x="300" y="148">C</text><text x="420" y="148">D</text><text x="540" y="148">E</text>
+  <text x="680" y="40" fill="#1976d2">blue = train</text><text x="680" y="60" fill="#c2185b">pink = test</text><text x="680" y="90">CV(λ) = average</text><text x="680" y="108">of the 5 test SSRs</text>
+  </g></g>
+</svg>
+
+<h3 id="l3-4">4. Ridge vs lasso</h3>
 <div class="split">
 <div class="box def"><span class="tag">🏔️ Ridge (L2)</span>
-<ul><li>Shrinks weak coefficients <b>close to 0, never exactly 0</b>.</li>
-<li>All variables stay in the model.</li>
-<li>Good when you want to keep everything but tame multicollinearity.</li>
-<li>λ = 0 ⟹ OLS.</li></ul></div>
+<ul><li>Shrinks weak coefficients <b>close to 0, never exactly 0</b> ⟹ all variables stay.</li>
+<li>Good when you want to keep everything but tame multicollinearity: it pulls correlated coefficients toward each other and toward 0.</li>
+<li>λ = 0 ⟹ OLS.</li><li>Closed form: β̂ = (XᵀX + λI)⁻¹XᵀY.</li></ul></div>
 <div class="box keypt"><span class="tag">🪢 Lasso (L1)</span>
 <ul><li>Least Absolute Shrinkage and Selection Operator.</li>
 <li>Can set coefficients <b>exactly to 0</b> ⟹ <b>variable selection</b>.</li>
 <li>From a group of highly correlated variables it tends to keep one and drop the rest.</li>
-<li>λ = 0 ⟹ OLS.</li></ul></div>
+<li>λ = 0 ⟹ OLS. No closed form (solved numerically; LARS gives the whole path).</li></ul></div>
 </div>
+<svg class="dg" viewBox="0 0 820 295" xmlns="http://www.w3.org/2000/svg">
+  <text x="410" y="22" text-anchor="middle" font-size="18" fill="#1a4b8c" font-weight="700">My diagram — why lasso gives exact zeros (constraint view, 2 coefficients)</text>
+  <g font-size="13" text-anchor="middle">
+  <g transform="translate(200,180)">
+   <line x1="-150" y1="0" x2="150" y2="0" stroke="#999"/><line x1="0" y1="105" x2="0" y2="-105" stroke="#999"/><text x="145" y="15">β1</text><text x="12" y="-95">β2</text>
+   <circle cx="0" cy="0" r="55" fill="#b3e5fc" stroke="#1976d2" stroke-width="2"/>
+   <ellipse cx="95" cy="-70" rx="70" ry="38" fill="none" stroke="#c62828" stroke-width="2" transform="rotate(-25 95 -70)"/>
+   <ellipse cx="95" cy="-70" rx="45" ry="22" fill="none" stroke="#c62828" stroke-width="1.5" transform="rotate(-25 95 -70)"/>
+   <circle cx="95" cy="-70" r="4" fill="#c62828"/><text x="118" y="-78" fill="#c62828">OLS β̂</text>
+   <circle cx="41" cy="-37" r="5" fill="#1a4b8c"/><text x="0" y="90" font-weight="700">Ridge: circle ⟹ touches at a point</text><text x="0" y="106">with both β's non-zero</text>
+  </g>
+  <g transform="translate(610,180)">
+   <line x1="-150" y1="0" x2="150" y2="0" stroke="#999"/><line x1="0" y1="105" x2="0" y2="-105" stroke="#999"/><text x="145" y="15">β1</text><text x="12" y="-95">β2</text>
+   <polygon points="0,-62 62,0 0,62 -62,0" fill="#f2e8f9" stroke="#7b1fa2" stroke-width="2"/>
+   <ellipse cx="80" cy="-85" rx="70" ry="38" fill="none" stroke="#c62828" stroke-width="2" transform="rotate(-25 80 -85)"/>
+   <ellipse cx="80" cy="-85" rx="45" ry="22" fill="none" stroke="#c62828" stroke-width="1.5" transform="rotate(-25 80 -85)"/>
+   <circle cx="80" cy="-85" r="4" fill="#c62828"/><text x="104" y="-92" fill="#c62828">OLS β̂</text>
+   <circle cx="0" cy="-62" r="6" fill="#7b1fa2"/><text x="-38" y="-66" fill="#7b1fa2">β1 = 0!</text>
+   <text x="0" y="90" font-weight="700">Lasso: diamond ⟹ the RSS ellipse</text><text x="0" y="106">usually first hits a <tspan font-weight="700">corner</tspan></text>
+  </g>
+  </g>
+</svg>
 
-<h3>4. Example — DXY on 5 regressors</h3>
-<p>Regressors: METALS, US_STK, X10Y_TBY, X13W_TB, EURUSD. 80% train / 20% test (seed 11111). Ridge: <code>RidgeCV(alphas=10^(4…−4), cv=10)</code>; lasso: <code>LassoCV(cv=10, alphas=10^(6…−6))</code>.</p>
+<h3 id="l3-5">5. Example — DXY on five regressors</h3>
+<p>Y = DXY; X = METALS, US_STK, X10Y_TBY, X13W_TB, EURUSD. Random <b>80% train / 20% test</b> (seed 11111 ⟹ 200 / 50 days). Ridge: <code>RidgeCV</code> over λ = 10<sup>4</sup> … 10<sup>−4</sup>, 10-fold CV. Lasso: <code>LassoCV</code> over 10<sup>6</sup> … 10<sup>−6</sup>, 10-fold.</p>
 <table>
 <tr><th></th><th>OLS</th><th>Ridge</th><th>Lasso</th></tr>
-<tr><td>METALS</td><td>−0.0703 (p ≈ 0)</td><td>−0.0614</td><td><b>−0.0597</b></td></tr>
-<tr><td>US_STK</td><td>−0.0583</td><td>−0.0164</td><td>0</td></tr>
-<tr><td>X10Y_TBY</td><td>0.0195</td><td>0.0154</td><td>0</td></tr>
-<tr><td>X13W_TB</td><td>0.0007</td><td>0.0013</td><td>0</td></tr>
-<tr><td>EURUSD</td><td>−0.0871</td><td>−0.0125</td><td>0</td></tr>
+<tr><td>METALS</td><td>−0.0703 (t −6.4, p ≈ 0)</td><td>−0.0614</td><td><b>−0.0597</b></td></tr>
+<tr><td>US_STK</td><td>−0.0583 (p 0.15)</td><td>−0.0164</td><td>0</td></tr>
+<tr><td>X10Y_TBY</td><td>0.0195 (p 0.16)</td><td>0.0154</td><td>0</td></tr>
+<tr><td>X13W_TB</td><td>0.0007 (p 0.86)</td><td>0.0013</td><td>0</td></tr>
+<tr><td>EURUSD</td><td>−0.0871 (p 0.15)</td><td>−0.0125</td><td>0</td></tr>
 <tr><td><b>Test R²</b></td><td>0.106</td><td>0.124</td><td><b>0.142</b></td></tr>
 <tr><td><b>Test RMSE</b></td><td>0.003818</td><td>0.003780</td><td><b>0.003742</b></td></tr>
 </table>
-<p>Only METALS was significant in OLS. Lasso keeps <b>only METALS</b> — the simplest model, yet the best out-of-sample fit.</p>
+<p>Only METALS is significant in OLS, and lasso keeps <b>only METALS</b> — the simplest model, yet the best test fit. Economics: a stronger dollar makes dollar-priced gold &amp; silver cheaper in other currencies ⟹ negative relationship.</p>
+<div class="sticky blue"><b>My checks.</b> (1) <b>Standardizing first</b> (StandardScaler + LassoCV) still keeps only METALS, test R² 0.142 — the result isn't just a units effect here. (2) <b>Time-ordered split</b> (first 200 days train, last 50 test — the honest way for time series): OLS test R² <b>0.230</b> vs scaled lasso <b>0.179</b> — the ranking <b>flips</b>. With 50 test days, differences of 0.02–0.05 are noise.</div>
+
 <div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
 <ul>
-<li>The lesson says "standardize the X's" but the code leaves <code>scale(train_x)</code> <b>commented out</b>. With raw returns, a variable with a small scale needs a big coefficient and gets punished more. I tested this: making one strong predictor 100× smaller in scale made lasso drop it completely. So "lasso picked METALS" is partly a <b>scale</b> effect (METALS has the largest variance here).</li>
-<li>sklearn's <code>alpha</code> isn't the lesson's λ: Lasso minimises (1/2n)·RSS + α‖β‖₁; Ridge minimises RSS + α‖β‖₂². Same idea, different scaling.</li>
-<li><code>RidgeCV(..., cv=10)</code> uses the given <code>scoring</code>; without <code>cv</code> it does efficient leave-one-out instead.</li>
-<li>The test set is only 50 days ⟹ R² differences of 0.02–0.04 are noisy; a different seed could reorder the models.</li>
-<li>For time series, a random split leaks future information; a time-ordered split (or <code>TimeSeriesSplit</code>) is more honest.</li>
-<li>Test R² here is 1 − SSR/SST on the test set; it can be negative for a bad model.</li>
+<li>The lesson says "standardize the X's" but the code leaves <code>scale(train_x)</code> <b>commented out</b>.</li>
+<li>sklearn's <code>alpha</code> isn't exactly the lesson's λ: Lasso minimises (1/2n)·RSS + α‖β‖₁; Ridge minimises RSS + α‖β‖₂².</li>
+<li>A random split of daily time-series data leaks future information into training; use a time-ordered split or <code>TimeSeriesSplit</code>.</li>
+<li>Test R² = 1 − SSR/SST on the test set; it can be negative for a bad model.</li>
+<li>"Lasso first groups correlated variables, then picks one" — lasso doesn't explicitly group; picking one of a correlated group is a side effect of the L1 geometry.</li>
+<li>Typo in code labels: "RSME" → RMSE.</li>
 </ul></div>
+
+<details class="code" id="code-l3"><summary>💻 Lesson 3 — full lab code &amp; outputs (+ scaled / time-ordered checks)</summary>
+<div class="cell">[4]–[5] Libraries and data</div>
+<pre># Libraries
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+from sklearn.linear_model import Lasso, LassoCV, Ridge, RidgeCV
+
+# Import data
+data_set_r_working = pd.read_csv(&quot;M2. module_2_data.csv&quot;)</pre>
+<div class="cell">[33] Train / test split (80 / 20, random)</div>
+<pre># Create Training Dataset and Testing Dataset
+np.random.seed(11111)  # Random seed
+nrow = data_set_r_working.shape[0]
+train_sequence = sorted(np.random.choice(nrow, int(nrow * 0.8), replace=False))
+test_sequence = sorted(set(list(range(0, nrow))) - set(train_sequence))
+
+train = data_set_r_working.filter(items=train_sequence, axis=0)
+test = data_set_r_working.filter(items=test_sequence, axis=0)
+
+# Make sure X matrix is in matrix form and Y is in vector form
+ind_var = [&quot;METALS&quot;, &quot;US_STK&quot;, &quot;X10Y_TBY&quot;, &quot;X13W_TB&quot;, &quot;EURUSD&quot;]
+
+train_x = train.loc[:, ind_var]
+train_y = train.DXY
+
+test_x = test.loc[:, ind_var]
+test_y = test.DXY
+
+test_tot = test.loc[:, [&quot;DXY&quot;, &quot;METALS&quot;, &quot;US_STK&quot;, &quot;X10Y_TBY&quot;, &quot;X13W_TB&quot;, &quot;EURUSD&quot;]]</pre>
+<div class="cell">[35] OLS on the training set, test R² and RMSE</div>
+<pre># OLS Regression
+ols_final = sm.OLS(train_y, sm.add_constant(train_x)).fit()
+print(ols_final.summary2().tables[1])  # print only coefficients
+
+# Compute test R^2 and test mean squared error
+ols_pred = ols_final.predict(sm.add_constant(test_x))
+ols_pred = pd.DataFrame(ols_pred, columns=[&quot;ols_p&quot;])
+ols_actual = test.DXY
+
+ols_rss = np.sum(np.power(ols_pred.ols_p - ols_actual, 2))
+ols_tss = np.sum(np.power(ols_actual - np.mean(ols_actual), 2))
+ols_rsq = 1 - (ols_rss / ols_tss)
+print(&quot;\n OLS_R^2&quot;, ols_rsq)
+
+ols_RMSE = np.sqrt(ols_rss / test.shape[0])
+print(&quot; OLS_RSME&quot;, ols_RMSE)</pre>
+<pre class="out">             Coef.  Std.Err.         t         P&gt;|t|    [0.025    0.975]
+const     0.000410  0.000310  1.321022  1.880502e-01 -0.000202  0.001022
+METALS   -0.070259  0.010999 -6.387663  1.219474e-09 -0.091952 -0.048566
+US_STK   -0.058324  0.040419 -1.442997  1.506340e-01 -0.138040  0.021392
+X10Y_TBY  0.019521  0.013955  1.398854  1.634535e-01 -0.008002  0.047045
+X13W_TB   0.000696  0.003924  0.177426  8.593591e-01 -0.007044  0.008436
+EURUSD   -0.087070  0.059863 -1.454492  1.474259e-01 -0.205135  0.030995
+
+ OLS_R^2 0.10633201319436236
+ OLS_RSME 0.00381807095301603</pre>
+<div class="cell">[37] Ridge with 10-fold CV</div>
+<pre># generate a sequence of lambdas to try
+lambdas = [np.power(10, i) for i in np.arange(4, -4, -0.1)]
+alphas = lambdas
+
+# Scale
+# train_x_scale = scale(train_x) #In case you want to scale the variables.
+
+# Use 10-fold Cross Validation to find optimal lambda
+ridge_cv = RidgeCV(alphas=alphas, cv=10, scoring=&quot;neg_mean_squared_error&quot;)
+ridge_cv.fit(train_x, train_y)
+
+# Build final ridge regression model
+ridge_final = Ridge(alpha=ridge_cv.alpha_, fit_intercept=True)
+ridge_final.fit(train_x, train_y)
+
+print(&quot;\n&quot;, pd.DataFrame((ridge_final.coef_),
+      index=[&quot;METALS&quot;, &quot;US_STK&quot;, &quot;X10Y_TBY&quot;, &quot;X13W_TB&quot;, &quot;EURUSD&quot;], columns=[&quot;Coef.&quot;]))
+
+# R squared formula and mean squared error
+ridge_pred = ridge_final.predict(test_x)
+ridge_actual = test.DXY
+ridge_rss = np.sum(np.power(ridge_pred - ridge_actual, 2))
+ridge_tss = np.sum(np.power(ridge_actual - np.mean(ridge_actual), 2))
+ridge_rsq = 1 - ridge_rss / ridge_tss
+print(&quot;\n Ridge_R^2&quot;, ridge_rsq)
+
+ridge_RMSE = np.sqrt(ridge_rss / test.shape[0])
+print(&quot;Ridge_RSME&quot;, ridge_RMSE)</pre>
+<pre class="out">             Coef.
+METALS   -0.061364
+US_STK   -0.016407
+X10Y_TBY  0.015374
+X13W_TB   0.001258
+EURUSD   -0.012517
+
+ Ridge_R^2 0.12384290357405447
+Ridge_RSME 0.0037804794866077144</pre>
+<div class="cell">[39] Lasso with 10-fold CV</div>
+<pre># generate a sequence of lambdas to try
+lambdas = [np.power(10, i) for i in np.arange(6, -6, -0.1)]
+
+# Compile model
+lasso_cv = LassoCV(cv=10, alphas=lambdas)
+lasso_cv.fit(train_x, train_y)  # Fit Model
+
+# Scale
+# train_x_scale = scale(train_x) #In case you want to scale the variables.
+
+# Build final LASSO regression model
+lasso_final = Lasso(alpha=lasso_cv.alpha_, fit_intercept=True)
+lasso_final.fit(train_x, train_y)
+
+print(&quot;\n&quot;, pd.DataFrame((lasso_final.coef_),
+      index=[&quot;METALS&quot;, &quot;US_STK&quot;, &quot;X10Y_TBY&quot;, &quot;X13W_TB&quot;, &quot;EURUSD&quot;], columns=[&quot;Coef.&quot;]))
+
+# R squared formula and mean squared error
+lasso_pred = lasso_final.predict(test_x)
+lasso_actual = test.DXY
+lasso_rss = np.sum(np.power(lasso_pred - lasso_actual, 2))
+lasso_tss = np.sum(np.power(lasso_actual - np.mean(lasso_actual), 2))
+lasso_rsq = 1 - lasso_rss / lasso_tss
+print(&quot;\n LASSO_R^2: &quot;, lasso_rsq)
+
+lasso_RMSE = np.sqrt(lasso_rss / test.shape[0])
+print(&quot;LASSO_RSME: &quot;, lasso_RMSE)</pre>
+<pre class="out">             Coef.
+METALS   -0.059688
+US_STK   -0.000000
+X10Y_TBY  0.000000
+X13W_TB   0.000000
+EURUSD   -0.000000
+
+ LASSO_R^2:  0.14151036558996777
+LASSO_RSME:  0.0037421692200670896</pre>
+<div class="cell">[41] Figure 3 — all results in one table</div>
+<pre>OLS_df = pd.DataFrame(ols_final.summary2().tables[1][&quot;Coef.&quot;]).rename(columns={&quot;Coef.&quot;: &quot;OLS&quot;})
+Ridge_df = pd.DataFrame(np.insert(ridge_final.coef_, 0, ridge_final.intercept_),
+    index=[&quot;Intercept&quot;, &quot;METALS&quot;, &quot;US_STK&quot;, &quot;X10Y_TBY&quot;, &quot;X13W_TB&quot;, &quot;EURUSD&quot;], columns=[&quot;Ridge&quot;])
+Lasso_df = pd.DataFrame(np.insert(lasso_final.coef_, 0, lasso_final.intercept_),
+    index=[&quot;Intercept&quot;, &quot;METALS&quot;, &quot;US_STK&quot;, &quot;X10Y_TBY&quot;, &quot;X13W_TB&quot;, &quot;EURUSD&quot;], columns=[&quot;Lasso&quot;])
+
+df = OLS_df.merge(Ridge_df, left_index=True, right_index=True)
+df = df.merge(Lasso_df, left_index=True, right_index=True)
+df = pd.concat([df, pd.DataFrame(
+        {&quot;OLS&quot;: [ols_rsq, ols_RMSE], &quot;Ridge&quot;: [ridge_rsq, ridge_RMSE], &quot;Lasso&quot;: [lasso_rsq, lasso_RMSE]},
+        index=[&quot;R sq&quot;, &quot;Root Mean Sq. Err&quot;])])
+display(df)</pre>
+<pre class="out">                        OLS     Ridge     Lasso
+METALS            -0.070259 -0.061364 -0.059688
+US_STK            -0.058324 -0.016407 -0.000000
+X10Y_TBY           0.019521  0.015374  0.000000
+X13W_TB            0.000696  0.001258  0.000000
+EURUSD            -0.087070 -0.012517 -0.000000
+R sq               0.106332  0.123843  0.141510
+Root Mean Sq. Err  0.003818  0.003780  0.003742</pre>
+<div class="cell">My check (not in the notebook) — standardized lasso and a time-ordered split</div>
+<pre>from sklearn.linear_model import LinearRegression
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import make_pipeline
+d = data_set_r_working; X, y = d[ind_var], d.DXY
+def r2(m, b):
+    p = m.predict(X.iloc[b]); return 1 - ((p - y.iloc[b])**2).sum() / ((y.iloc[b] - y.iloc[b].mean())**2).sum()
+print(&quot;SD of X:&quot;, X.std().round(4).to_dict())
+for name, (a, b) in {&quot;random 80/20&quot;: (train_sequence, test_sequence),
+                     &quot;time-ordered 80/20&quot;: (list(range(200)), list(range(200, 250)))}.items():
+    ls = make_pipeline(StandardScaler(), LassoCV(cv=10, alphas=np.logspace(-6, 0, 100))).fit(X.iloc[a], y.iloc[a])
+    ol = LinearRegression().fit(X.iloc[a], y.iloc[a])
+    print(name, &quot;OLS R2&quot;, round(r2(ol, b), 3), &quot;scaled-lasso R2&quot;, round(r2(ls, b), 3), &quot;coefs&quot;, ls[-1].coef_.round(5))</pre>
+<pre class="out">SD of X: {&#x27;METALS&#x27;: 0.0309, &#x27;US_STK&#x27;: 0.0082, &#x27;X10Y_TBY&#x27;: 0.0246, &#x27;X13W_TB&#x27;: 0.0817, &#x27;EURUSD&#x27;: 0.0054}
+random 80/20        OLS R2 0.106   scaled-lasso R2 0.142   coefs [-0.0018 -0. 0. 0. -0.]
+time-ordered 80/20  OLS R2 0.230   scaled-lasso R2 0.179   coefs [-0.00141 -0. 0. 0. -0.]</pre>
+</details>
 
 <div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
 
 <!-- ================= LESSON 4 ================= -->
 <div class="lesson-hd" id="l4">
   <h2>Lesson 4 — Non-parametric Regression</h2>
-  <div class="kw">🔑 Keywords: Non-parametric regression • Local averaging • Focal point • Span • Window • m-nearest neighbours • Local regression • Locally weighted regression • Kernel • Tricube • LOESS / LOWESS • Leave-one-out CV • GCV</div>
+  <div class="kw">⏱ 60 min • 🔑 Non-parametric regression • Local averaging • Focal point • Span • Window • m-nearest neighbours • Local regression • Locally weighted regression • Kernel • Tricube • LOESS / LOWESS • Leave-one-out CV • GCV</div>
 </div>
 
-<h3>1. Parametric vs non-parametric</h3>
-<ul>
-<li><b>Parametric</b> = a fixed formula with coefficients (linear model): easy to interpret, supports inference.</li>
-<li>Sometimes the x–y relation is non-linear and no transformation fixes it ⟹ <b>non-parametric</b>: split the data into small local groups, fit each, and join the results. <b>No assumed shape</b>.</li>
-</ul>
+<h3 id="l4-1">1. Parametric vs non-parametric</h3>
+<div class="split">
+<div><ul>
+<li><b>Parametric</b> = a fixed formula with coefficients (a linear model): easy to interpret, supports inference.</li>
+<li>Sometimes the relationship isn't linear and no transformation fixes it ⟹ <b>non-parametric regression</b>: break the data into small local groups, analyse each, and combine. <b>No shape assumed.</b></li>
+</ul></div>
+<figure class="fig"><img src="img/m2/l4_param_vs_nonparam.jpg" alt="parametric vs non-parametric"><figcaption>Lesson Figure 1 — a straight line (blue) misses the hump that the non-parametric curve (green) follows.</figcaption></figure>
+</div>
 
-<h3>2. Local averaging</h3>
+<h3 id="l4-2">2. Local averaging</h3>
 <ul>
-<li><b>Focal point</b> = the point we predict for. Pick its nearest neighbours <b>along the x-axis</b> (m-nearest neighbours) — the <b>window</b>.</li>
-<li><b>Span</b> = share of points used in each window: 4 of 16 points ⟹ span 0.25 (m = 4).</li>
-<li>Prediction at the focal x = <b>average y</b> of the window. Repeat for every point and connect ⟹ the local-average curve.</li>
+<li><b>Focal point</b> = the point we predict for. Choose its nearest neighbours <b>along the x-axis</b> (m-nearest neighbours). The frame around them = the <b>window</b>.</li>
+<li><b>Span</b> = share of the data used in each window: 4 of 16 points ⟹ span 0.25 (m = 4).</li>
+<li>Prediction at the focal x = <b>average y</b> of the window. Repeat for every point; join the predictions ⟹ the local-average curve.</li>
 </ul>
-<table>
+<div class="split">
+<figure class="fig"><img src="img/m2/l4_window.jpg" alt="window"><figcaption>Lesson Figure 2 — 16 numbered points; focal point 1 with its window (points 1–4). Point 14 is an outlier.</figcaption></figure>
+<figure class="fig"><img src="img/m2/l4_local_avg.jpg" alt="local averaging"><figcaption>Lesson Figure 4 — local averages (+): flat at both ends (circled) and dragged down from point 13 on by outlier 14.</figcaption></figure>
+</div>
+<table class="small">
 <tr><th>Focal point</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th></tr>
 <tr><td>Window points</td><td>1–4</td><td>1–4</td><td>2–5</td><td>3–6</td><td>4–7</td></tr>
 </table>
-<p><b>Two problems:</b> (1) <b>flat ends</b> — at the boundary the windows are one-sided and overlap (points 1 and 2 get the same average); (2) <b>outliers</b> distort it — outlier point 14 drags points 13–16 down.</p>
-<p><b>Choosing span:</b> eyeball several curves, or <b>leave-one-out CV</b>: drop one point, predict it, record the squared error; repeat for all points; average; pick the span with the lowest average.</p>
+<p><b>Two problems:</b> (1) <b>flat ends</b> — boundary windows are one-sided and overlap (points 1 and 2 use the same window ⟹ same average); (2) <b>outliers</b> distort it.</p>
+<p><b>Choosing the span:</b> plot several and pick the one that follows the shape but stays smooth, or use <b>leave-one-out CV</b>: hold out one point, predict it from the rest, record the squared error; repeat for every point; average; pick the span with the lowest average.</p>
 
-<h3>3. Locally weighted regression</h3>
+<h3 id="l4-3">3. Locally weighted regression (LOESS)</h3>
 <ul>
-<li><b>Local regression:</b> run a regression (not an average) in each window, take its prediction at the focal x.</li>
-<li><b>Locally weighted:</b> weight window points by distance from the focal point (closest = most weight) and run WLS.</li>
-<li>Same window, different focal point ⟹ <b>different weights</b> ⟹ different predictions — this is what fixes the flat-end problem of local averaging.</li>
+<li><b>Local regression</b>: run a <i>regression</i> (not an average) in each window and take its prediction at the focal x.</li>
+<li><b>Locally weighted</b>: weight window points by their distance from the focal point (closest = most weight) and run WLS.</li>
+<li>The same window with a different focal point ⟹ <b>different weights</b> ⟹ a different prediction. That fixes the flat-end problem of local averaging.</li>
 </ul>
-<div class="formula"><span class="tag">🧮 Tricube kernel</span>
-<div class="eq">K(z) = (1 − |z|³)³ if |z| &lt; 1; 0 otherwise, &nbsp; z<sub>i</sub> = (X<sub>i</sub> − X<sub>focal</sub>)/h</div>
+<div class="formula"><span class="tag">🧮 Tricube kernel and the local objective</span>
+<div class="eq">K(z) = (1 − |z|³)³ if |z| &lt; 1; 0 otherwise, &nbsp; z<sub>i</sub> = (X<sub>i</sub> − X<sub>focal</sub>)/h, h = window half-width</div>
 <div class="eq">min Σ<sub>window</sub> K(z<sub>i</sub>)(Y<sub>i</sub> − β<sub>0</sub> − β<sub>1</sub>X<sub>i</sub>)² &nbsp; (degree 2: add β<sub>2</sub>X<sub>i</sub>²)</div></div>
-<ul>
-<li><b>Outliers:</b> apply robust (bisquare) weighting and repeat a couple of times ⟹ a smoother, more stable curve.</li>
-<li><b>Local polynomial:</b> degree 2 is the usual LOESS choice. In R, <code>lowess()</code> (older) is local-linear only; <code>loess()</code> does degree 1 or 2, default 2.</li>
-<li><b>Span trade-off:</b> small span ⟹ wiggly, low bias, high variance; big span ⟹ smooth, more bias. Choose by eye, LOOCV or <b>generalized CV (GCV)</b>.</li>
-<li><b>Pros:</b> no shape assumption, easy to run. <b>Cons:</b> no coefficients ⟹ hard to interpret or do inference; needs lots of data; the tails are less accurate (fewer points nearby).</li>
-</ul>
+<svg class="dg" viewBox="0 0 860 240" xmlns="http://www.w3.org/2000/svg">
+<text x="430" y="22" text-anchor="middle" font-size="18" fill="#1a4b8c" font-weight="700">My plot — tricube kernel K(z) = (1 − |z|³)³, z = (x − x_focal)/h</text>
+<g font-size="13" text-anchor="middle">
+<line x1="110" y1="200" x2="750" y2="200" stroke="#333"/><line x1="430" y1="200" x2="430" y2="35" stroke="#bbb"/>
+<polyline points="130.0,200.0 132.5,200.0 135.0,200.0 137.5,200.0 140.0,200.0 142.5,200.0 145.0,200.0 147.5,200.0 150.0,200.0 152.5,200.0 155.0,200.0 157.5,200.0 160.0,200.0 162.5,200.0 165.0,200.0 167.5,200.0 170.0,200.0 172.5,200.0 175.0,200.0 177.5,200.0 180.0,200.0 182.5,200.0 185.0,200.0 187.5,199.9 190.0,199.8 192.5,199.6 195.0,199.3 197.5,198.9 200.0,198.4 202.5,197.8 205.0,197.0 207.5,196.1 210.0,195.2 212.5,194.0 215.0,192.8 217.5,191.4 220.0,189.9 222.5,188.2 225.0,186.5 227.5,184.6 230.0,182.6 232.5,180.5 235.0,178.2 237.5,175.9 240.0,173.5 242.5,171.0 245.0,168.4 247.5,165.8 250.0,163.1 252.5,160.3 255.0,157.5 257.5,154.6 260.0,151.7 262.5,148.7 265.0,145.7 267.5,142.7 270.0,139.7 272.5,136.7 275.0,133.7 277.5,130.7 280.0,127.7 282.5,124.7 285.0,121.8 287.5,118.9 290.0,116.0 292.5,113.1 295.0,110.3 297.5,107.5 300.0,104.8 302.5,102.1 305.0,99.5 307.5,97.0 310.0,94.5 312.5,92.0 315.0,89.7 317.5,87.4 320.0,85.2 322.5,83.0 325.0,80.9 327.5,78.9 330.0,77.0 332.5,75.1 335.0,73.4 337.5,71.7 340.0,70.0 342.5,68.5 345.0,67.0 347.5,65.6 350.0,64.3 352.5,63.0 355.0,61.8 357.5,60.7 360.0,59.7 362.5,58.7 365.0,57.8 367.5,56.9 370.0,56.1 372.5,55.4 375.0,54.7 377.5,54.1 380.0,53.6 382.5,53.1 385.0,52.6 387.5,52.2 390.0,51.8 392.5,51.5 395.0,51.2 397.5,51.0 400.0,50.8 402.5,50.6 405.0,50.4 407.5,50.3 410.0,50.2 412.5,50.2 415.0,50.1 417.5,50.1 420.0,50.0 422.5,50.0 425.0,50.0 427.5,50.0 430.0,50.0 432.5,50.0 435.0,50.0 437.5,50.0 440.0,50.0 442.5,50.1 445.0,50.1 447.5,50.2 450.0,50.2 452.5,50.3 455.0,50.4 457.5,50.6 460.0,50.8 462.5,51.0 465.0,51.2 467.5,51.5 470.0,51.8 472.5,52.2 475.0,52.6 477.5,53.1 480.0,53.6 482.5,54.1 485.0,54.7 487.5,55.4 490.0,56.1 492.5,56.9 495.0,57.8 497.5,58.7 500.0,59.7 502.5,60.7 505.0,61.8 507.5,63.0 510.0,64.3 512.5,65.6 515.0,67.0 517.5,68.5 520.0,70.0 522.5,71.7 525.0,73.4 527.5,75.1 530.0,77.0 532.5,78.9 535.0,80.9 537.5,83.0 540.0,85.2 542.5,87.4 545.0,89.7 547.5,92.0 550.0,94.5 552.5,97.0 555.0,99.5 557.5,102.1 560.0,104.8 562.5,107.5 565.0,110.3 567.5,113.1 570.0,116.0 572.5,118.9 575.0,121.8 577.5,124.7 580.0,127.7 582.5,130.7 585.0,133.7 587.5,136.7 590.0,139.7 592.5,142.7 595.0,145.7 597.5,148.7 600.0,151.7 602.5,154.6 605.0,157.5 607.5,160.3 610.0,163.1 612.5,165.8 615.0,168.4 617.5,171.0 620.0,173.5 622.5,175.9 625.0,178.2 627.5,180.5 630.0,182.6 632.5,184.6 635.0,186.5 637.5,188.2 640.0,189.9 642.5,191.4 645.0,192.8 647.5,194.0 650.0,195.2 652.5,196.1 655.0,197.0 657.5,197.8 660.0,198.4 662.5,198.9 665.0,199.3 667.5,199.6 670.0,199.8 672.5,199.9 675.0,200.0 677.5,200.0 680.0,200.0 682.5,200.0 685.0,200.0 687.5,200.0 690.0,200.0 692.5,200.0 695.0,200.0 697.5,200.0 700.0,200.0 702.5,200.0 705.0,200.0 707.5,200.0 710.0,200.0 712.5,200.0 715.0,200.0 717.5,200.0 720.0,200.0 722.5,200.0 725.0,200.0 727.5,200.0 730.0,200.0" fill="none" stroke="#7b1fa2" stroke-width="3"/>
+<text x="430" y="220">0 (focal point)</text><text x="180" y="220">−1 (window edge)</text><text x="680" y="220">+1 (window edge)</text>
+<text x="180" y="70" fill="#7b1fa2">weight 1 at the focal point,</text><text x="180" y="88" fill="#7b1fa2">0.67 at |z| = 0.5, 0 at the edge</text>
+<circle cx="555.0" cy="99.5" r="5" fill="#c62828"/><circle cx="305.0" cy="99.5" r="5" fill="#c62828"/>
+</g></svg>
+
+<div class="split">
+<figure class="fig"><img src="img/m2/l4_local_weighted_reg.jpg" alt="local weighted regression"><figcaption>Lesson Figure 5 — window of focal point 1: weighted fit (green) vs unweighted OLS (blue dashed). The green × is the prediction for point 1.</figcaption></figure>
+<figure class="fig"><img src="img/m2/l4_lwr_predicted.jpg" alt="lwr predictions"><figcaption>Lesson Figure 7 — LWR predictions (green ×): smoother than the data, but points 12–16 are still pulled down by outlier 14.</figcaption></figure>
+</div>
+<h4>Handling outliers — robust LOESS</h4>
+<figure class="fig"><img src="img/m2/l4_robust_lwr.jpg" alt="robust lwr"><figcaption>Lesson Figure 8 — robust iterations (orange ×) hardly react to point 14.</figcaption></figure>
+<p>Apply bisquare (Lesson 2) robustness weights and refit, a couple of times, until the curve is stable.</p>
+<h4>Locally weighted polynomial regression</h4>
+<p>Fit a polynomial in each window; degree 2 is the usual <b>LOESS</b> (locally estimated / weighted scatterplot smoothing). In R, <code>lowess()</code> (older) is local-linear only; <code>loess()</code> does degree 1 or 2 (default 2).</p>
+
+<h3 id="l4-4">4. Choosing the span — and LOESS pros/cons</h3>
+<table>
+<tr><th>Span</th><th>Points per window</th><th>Curve</th><th>Bias</th><th>Variance</th></tr>
+<tr><td>small</td><td>few</td><td>wiggly</td><td>low</td><td>high</td></tr>
+<tr><td>large</td><td>many</td><td>smooth</td><td>high</td><td>low</td></tr>
+</table>
+<p>Choose by eye, by <b>leave-one-out CV</b> or by <b>generalized CV (GCV)</b>.</p>
+<div class="split">
+<div class="box keypt"><span class="tag">👍 Pros</span>No shape assumption; easy to run.</div>
+<div class="box alert"><span class="tag">👎 Cons</span>No coefficients ⟹ hard to interpret or do inference; needs lots of data; the tails are less accurate (fewer points nearby).</div>
+</div>
+
+<h3 id="l4-5">5. Example — DXY vs the 10-year yield</h3>
+<figure class="fig"><img src="img/m2/l4_loess_spans.jpg" alt="loess spans"><figcaption>Lesson Figure 9 — LOWESS with span 0.20 (green, wiggly), 0.35 (red, stated optimum), 0.75 (blue, almost a line).</figcaption></figure>
+<figure class="fig"><img src="img/m2/l4_loess_vs_supersmoother.jpg" alt="loess vs supersmoother"><figcaption>Lesson Figure 10 — LOWESS 0.35 (red) vs Friedman's SuperSmoother (black, span 0.138): they agree except at the left end.</figcaption></figure>
+<div class="sticky blue"><b>My observation — the "V shape" comes from three days.</b> The steep left arm of the curve (yields down a lot ⟹ dollar up) rests on just three points: 24 and 27 June 2016 (Brexit) and one other. Over the middle 95% of the data the curve is a gentle upward line. A non-parametric fit at the edges is only as good as the handful of points there — exactly the "weak tails" caveat.</div>
+
 <div class="box alert"><span class="tag">⚠️ Corrections</span>
 <ul>
-<li><b>How robust LOESS really works</b> (Cleveland 1979): compute residuals of the <i>original</i> y from the fitted curve, turn them into bisquare <b>robustness weights</b> (using 6×median|res|), then <b>refit every local regression</b> with kernel weight × robustness weight. It isn't "a robust regression on the predicted points".</li>
-<li>h is the distance to the farthest point in the window, so that point gets z = 1 ⟹ <b>weight 0</b> with tricube. The point "with the lowest weight" in the 4-point example actually gets zero.</li>
-<li>"LOWESS is an old name for LOESS, same method" — related, but not identical: classic LOWESS is degree 1 (and robust by default); LOESS adds degree 2 and multiple x's.</li>
+<li><b>How robust LOESS really works</b> (Cleveland 1979): compute residuals of the <i>original</i> y from the fitted curve, turn them into bisquare robustness weights (using 6 × median|res|), then refit every local regression with kernel weight × robustness weight. It isn't "a robust regression on the predicted points".</li>
+<li>h is the distance to the farthest point in the window, so that point gets z = 1 ⟹ <b>weight 0</b> with tricube. In the 4-point example the farthest point gets zero, not "the lowest weight".</li>
+<li>"LOWESS is an old name for LOESS, same method" — related but not identical: classic LOWESS is degree 1 (and robust by default); LOESS adds degree 2 and several X's.</li>
+<li>statsmodels' <code>lowess</code> fits <b>local-linear</b> lines (LOWESS, not degree-2 LOESS); <code>it=4</code> = four robustness iterations.</li>
+<li>"0.35 is optimal by GCV" isn't computed in the notebook — it's given.</li>
+<li><b>Friedman's SuperSmoother isn't plain local averaging:</b> it fits running lines (local linear) at several spans and picks the span by cross validation (here forced to 0.138).</li>
+<li>In <code>temp_data</code> the column names are swapped (x labelled "fit_DXY", the fit "X10Y_TBY"); the plot still works because they're swapped back.</li>
+<li>Text slips: "Figure 3 below" should be Figure 6; "green cross in Figure 1" should be Figure 5.</li>
 </ul></div>
+<div class="sticky blue"><b>Module wrap-up.</b> Unequal variance → WLS (L1). Outliers → robust M-estimation (L2). Too many or correlated X's → ridge / lasso (L3). Non-linear shape → local averaging / LOESS (L4). A Shiny app in the module runs WLS and robust regression on any variable and year.</div>
 
-<h3>4. FX example — DXY vs the 10-year yield</h3>
-<pre><code>lowess_sm = sm.nonparametric.lowess
-smoothed35 = lowess_sm(endog=data.DXY, exog=data.X10Y_TBY, frac=0.35, it=4)
-model = SuperSmoother(alpha=None, period=None, final_span=0.138)</code></pre>
-<ul>
-<li>Spans 0.20 (too wiggly), <b>0.35</b> (stated optimum from GCV), 0.75 (too flat, misses movement).</li>
-<li>LOESS (span 0.35) vs Friedman's SuperSmoother (span 0.138 from LOOCV): they track each other except at the left end, where the smoother is flatter — matches the "flat ends" theory.</li>
-<li>A Shiny app in the module lets you run WLS and robust regression on any variable / years.</li>
-</ul>
-<div class="box alert"><span class="tag">⚠️ Careful with the code</span>
-<ul>
-<li>statsmodels' <code>lowess</code> fits <b>local-linear</b> (degree 1) lines, so it's LOWESS, not degree-2 LOESS. <code>it=4</code> = four robustness iterations.</li>
-<li>The "0.35 is optimal by GCV" claim isn't computed in the notebook — it's given.</li>
-<li><b>Friedman's SuperSmoother isn't plain local averaging:</b> it fits <b>running lines</b> (local linear) at several spans and picks the span by cross-validation (here forced to 0.138 by <code>final_span</code>).</li>
-<li>In <code>temp_data</code> the column names are swapped (x is labelled "fit_DXY" and the fit "X10Y_TBY"). The plot still works because it is swapped back when plotting, but it's confusing.</li>
-</ul></div>
-<div class="sticky blue"><b>Module wrap-up.</b> Unequal variance → WLS (L1). Outliers → robust / M-estimation (L2). Too many or correlated x's → ridge / lasso (L3). Non-linear shape → local averaging / LOESS (L4). Next module: distributions and their uses.</div>
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — full lab code &amp; outputs</summary>
+<div class="cell">[4]–[5] Libraries and data</div>
+<pre>import matplotlib.pyplot as plt
+import numpy as np
+import pandas as pd
+import statsmodels.api as sm
+
+lowess_sm = sm.nonparametric.lowess
+from supersmoother import SuperSmoother
+
+plt.rcParams[&quot;figure.figsize&quot;] = (16, 9)  # Figure size and width
+# Note that supersmoother was pre-installed from !pip install --index-url https://pypi.org/simple supersmoother
+
+# Import data
+data_set_r_working = pd.read_csv(&quot;M2. module_2_data.csv&quot;)</pre>
+<div class="cell">[46] Figure 9 — LOWESS with spans 0.20, 0.35, 0.75</div>
+<pre># Compute a lowess smoothing of the data at 0.20, 0.35 and 0.75 span values
+smoothed20 = lowess_sm(endog=data_set_r_working.DXY, exog=data_set_r_working.X10Y_TBY, frac=0.20, it=4)
+smoothed35 = lowess_sm(endog=data_set_r_working.DXY, exog=data_set_r_working.X10Y_TBY, frac=0.35, it=4)
+smoothed75 = lowess_sm(endog=data_set_r_working.DXY, exog=data_set_r_working.X10Y_TBY, frac=0.75, it=4)
+
+# Plot the fit lines
+plt.errorbar(data_set_r_working.X10Y_TBY, data_set_r_working.DXY, fmt=&quot;o&quot;, alpha=0.7)
+plt.plot(smoothed20[:, 0], smoothed20[:, 1], c=&quot;g&quot;, label=&quot;LOESS span level 0.20&quot;)
+plt.plot(smoothed35[:, 0], smoothed35[:, 1], c=&quot;r&quot;, label=&quot;LOESS span level 0.35&quot;)
+plt.plot(smoothed75[:, 0], smoothed75[:, 1], c=&quot;b&quot;, label=&quot;LOESS span level 0.75&quot;)
+plt.xlabel(&quot;US 10 Year Treasury Bond Yield Daily Return&quot;)
+plt.ylabel(&quot;US Dollar Index Daily Return&quot;)
+plt.legend()
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+<div class="cell">[49] Figure 10 — LOWESS(0.35) vs Friedman&#x27;s SuperSmoother</div>
+<pre># Find the smoothed fit using the Friedman&#x27;s SuperSmoother model
+model = SuperSmoother(alpha=None, period=None, final_span=0.138)
+model.fit(
+    data_set_r_working.X10Y_TBY,
+    data_set_r_working.DXY,
+    np.ones(len(data_set_r_working.DXY)),
+)  # t, y, dy
+fit_DXY = model.predict(data_set_r_working.X10Y_TBY)
+
+# The smoothed model of the data
+temp_data = pd.DataFrame([data_set_r_working.X10Y_TBY, fit_DXY]).T
+temp_data.columns = [&quot;fit_DXY&quot;, &quot;X10Y_TBY&quot;]          # (names swapped: column 1 is x, column 2 is the fit)
+temp_data = temp_data.sort_values(by=&quot;fit_DXY&quot;)
+
+# Plot scatter plot, optimal LOESS and Friedman&#x27;s smoothed model
+plt.errorbar(data_set_r_working.X10Y_TBY, data_set_r_working.DXY, fmt=&quot;o&quot;, alpha=0.7)
+plt.plot(smoothed35[:, 0], smoothed35[:, 1], c=&quot;r&quot;, label=&quot;Optimal LOESS&quot;)
+plt.plot(temp_data.fit_DXY, temp_data.X10Y_TBY, &quot;-k&quot;, label=&quot;Friedman&#x27;s SuperSmoother&quot;)
+
+plt.title(&quot;Optimal LOESS vs Friedman&#x27;s Local Averaging&quot;)
+plt.xlabel(&quot;US 10 Year Treasury Bond Yield Daily Return&quot;)
+plt.ylabel(&quot;US Dollar Index Daily Return&quot;)
+plt.legend()
+plt.show()</pre>
+<pre class="out">[figure]</pre>
+</details>
 
 <div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
-
 <!-- ================= READINGS L1 ================= -->
 <div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
   <h2>📖 Readings — Lesson 1: Weighted Least Squares</h2>
