@@ -103,6 +103,20 @@ tr:nth-child(even) td{background:#f4f8fb;}
   background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
 }
 .quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
 @media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
 @media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
 </style>
@@ -149,7 +163,7 @@ tr:nth-child(even) td{background:#f4f8fb;}
   <h2>Lesson 1 — Non-Negative Matrix Factorization</h2>
   <div class="kw">🔑 Keywords: V ≈ WH • Rank k • Frobenius Norm • Multiplicative Updates • Parts-based • Sparsity • Non-uniqueness • NNDSVD • Sparse / Constrained / Semi / Convex / Online NMF • PCA vs SVD vs ICA • Portfolio Diversification</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; the code cells are given un-run — data from yfinance, 2022.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Definition</h3>
 <div class="box def"><span class="tag">📘 NMF</span>
@@ -243,6 +257,89 @@ for f in range(5): print(W_df.iloc[:, f].nlargest(3))</code></pre>
 </ul>
 <div class="sticky blue"><b>My notes.</b> (1) The text says "five stocks" but the code downloads <b>eight</b>. (2) A correlation matrix is symmetric (assets × assets), so H here is factors × <i>assets</i>, not "importance over time". (3) 5 factors for 8 assets is a lot — almost no reduction; try 2–3 and compare reconstruction error.</div>
 
+
+<h3>📓 Notebook walkthrough (VM) — code and my runs</h3>
+<p>The VM notebook was saved without outputs (it downloads prices live), so I ran the two ideas that don't need a download: the toy factorisation and NMF on a correlation matrix with known structure.</p>
+<figure class="fig"><img src="img/m5/my_l1.png" alt="NMF convergence and sector loadings"><figcaption>My charts — left: the lesson's toy V (rank 2) with its W⁽⁰⁾, H⁽⁰⁾: the multiplicative updates need ~1,000 iterations to reach ≈ 0 error; right: NMF (k = 3) on a synthetic 3-sector correlation matrix recovers the sectors (tech, banks, energy) as separate non-negative factors.</figcaption></figure>
+<svg class="dg" viewBox="0 0 720 150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="13">
+<rect x="20" y="30" width="110" height="90" fill="#e3f2fd" stroke="#1565c0"/><text x="75" y="80" text-anchor="middle" font-weight="bold">V</text><text x="75" y="140" text-anchor="middle" font-size="11">m × n, all ≥ 0</text>
+<text x="160" y="82" font-size="22">≈</text>
+<rect x="200" y="30" width="45" height="90" fill="#e8f5e9" stroke="#2e7d32"/><text x="222" y="80" text-anchor="middle" font-weight="bold">W</text><text x="222" y="140" text-anchor="middle" font-size="11">m × k</text>
+<rect x="260" y="55" width="110" height="40" fill="#fff3e0" stroke="#e65100"/><text x="315" y="80" text-anchor="middle" font-weight="bold">H</text><text x="315" y="140" text-anchor="middle" font-size="11">k × n</text>
+<text x="400" y="48">W ≥ 0, H ≥ 0 ⟹ parts add, never cancel</text>
+<text x="400" y="70">H ← H ∘ (WᵀV) ⊘ (WᵀWH)</text>
+<text x="400" y="92">W ← W ∘ (VHᵀ) ⊘ (WHHᵀ)</text>
+<text x="400" y="114">not unique: WD and D⁻¹H fit equally well</text>
+</svg>
+<details class="code" id="code-l1"><summary>💻 Lesson 1 — notebook code + my runs (toy multiplicative updates, sector NMF)</summary>
+<div class="cell">Lesson code (no outputs saved in the VM): download 2022 closes, returns, correlation, NMF with 5 components</div>
+<pre>tickers = [&#x27;AAPL&#x27;, &#x27;MSFT&#x27;, &#x27;GOOG&#x27;, &#x27;AMZN&#x27;, &#x27;TSLA&#x27;, &#x27;NVDA&#x27;, &#x27;META&#x27;, &#x27;JPM&#x27;]      # 8 tickers (the text says five)
+data = yf.download(tickers, start=&#x27;2022-01-01&#x27;, end=&#x27;2023-01-01&#x27;)[&#x27;Close&#x27;]
+returns_df = data.pct_change().dropna()
+correlation_matrix = returns_df.corr()                     # all positive here; else shift (+1) or take |ρ|
+model = NMF(n_components=5, init=&#x27;random&#x27;, random_state=0)
+W = model.fit_transform(correlation_matrix)                 # 8 × 5 &quot;loadings&quot;
+H = model.components_                                       # 5 × 8 — indexed by ASSETS, not by time
+W_df = pd.DataFrame(W, index=returns_df.columns)
+for f in range(W_df.shape[1]):
+    print(f&quot;Factor {f + 1}:&quot;, W_df.iloc[:, f].nlargest(3).round(3).to_dict())</pre>
+<div class="cell">My run — the lesson&#x27;s toy example with Lee–Seung multiplicative updates (same V, W⁽⁰⁾, H⁽⁰⁾)</div>
+<pre>import numpy as np
+V = np.arange(1, 21, dtype=float).reshape(4, 5)
+print(&quot;rank(V) =&quot;, np.linalg.matrix_rank(V), &quot;→ an exact rank-2 non-negative factorisation exists&quot;)
+W = np.array([[.2, .5], [.8, .3], [.6, .9], [.4, .7]]); H = np.array([[.7, .1, .4, .6, .2], [.3, .6, .2, .4, .8]])
+err = []
+for t in range(5000):
+    H *= (W.T @ V) / (W.T @ W @ H + 1e-12)
+    W *= (V @ H.T) / (W @ H @ H.T + 1e-12)
+    err.append(np.linalg.norm(V - W @ H))
+for t in (0, 9, 99, 999, 4999):
+    print(f&quot;iteration {t + 1:5d}: ‖V − WH‖_F = {err[t]:.5f}&quot;)
+print(&quot;W =&quot;, W.round(3).tolist()); print(&quot;H =&quot;, H.round(3).tolist())</pre>
+<pre class="out">rank(V) = 2 → an exact rank-2 non-negative factorisation exists
+iteration     1: ‖V − WH‖_F = 5.99258
+iteration    10: ‖V − WH‖_F = 2.96524
+iteration   100: ‖V − WH‖_F = 1.90013
+iteration  1000: ‖V − WH‖_F = 0.00004
+iteration  5000: ‖V − WH‖_F = 0.00000
+W = [[0.0, 0.293], [0.284, 0.53], [0.568, 0.767], [0.852, 1.004]]
+H = [[14.776, 11.928, 9.081, 6.233, 3.386], [3.399, 6.809, 10.22, 13.63, 17.041]]</pre>
+<div class="cell">My run — NMF on a synthetic 9-stock correlation matrix with three &#x27;sectors&#x27;</div>
+<pre>import pandas as pd
+from sklearn.decomposition import NMF
+names = [&#x27;AAPL&#x27;, &#x27;MSFT&#x27;, &#x27;NVDA&#x27;, &#x27;JPM&#x27;, &#x27;BAC&#x27;, &#x27;GS&#x27;, &#x27;XOM&#x27;, &#x27;CVX&#x27;, &#x27;COP&#x27;]
+R = np.full((9, 9), 0.25)                                  # market-wide correlation
+for blk in ([0, 1, 2], [3, 4, 5], [6, 7, 8]):
+    R[np.ix_(blk, blk)] = 0.75                             # within-sector correlation
+np.fill_diagonal(R, 1)
+model = NMF(n_components=3, init=&#x27;nndsvd&#x27;, random_state=0, max_iter=2000)
+Wn = model.fit_transform(R); Hn = model.components_
+scale = np.linalg.norm(Hn, axis=1)                         # W and H are only defined up to a column scaling:
+Wn, Hn = Wn * scale, Hn / scale[:, None]                   # put the scale in W so rows of H have unit length
+print(pd.DataFrame(Wn, index=names, columns=[&#x27;F1&#x27;, &#x27;F2&#x27;, &#x27;F3&#x27;]).round(2))
+print(&quot;reconstruction error:&quot;, round(np.linalg.norm(R - Wn @ Hn), 4))</pre>
+<pre class="out">        F1    F2    F3
+AAPL  0.47  0.18  1.30
+MSFT  0.47  0.18  1.30
+NVDA  0.47  0.18  1.30
+JPM   0.47  1.30  0.18
+BAC   0.47  1.30  0.18
+GS    0.47  1.30  0.18
+XOM   1.57  0.00  0.00
+CVX   1.57  0.00  0.00
+COP   1.57  0.00  0.00
+reconstruction error: 0.6124</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections</span>
+<ul>
+<li>With a correlation matrix as V, H is k × <b>assets</b>, not "the importance of each factor over time" — no time dimension survives once returns are turned into correlations.</li>
+<li>"A simplified portfolio of five stocks" — the code downloads <b>eight</b>. The factor interpretations in the text come from one unseeded download; re-runs (new data, other k) change them.</li>
+<li><b>L2 regularisation does not create sparsity</b> (it shrinks values smoothly); L1 does.</li>
+<li>The toy V is rank 2 (every row = row 1 + 5(i − 1)), so an <i>exact</i> factorisation exists; "after a few iterations" is optimistic — about a thousand here.</li>
+<li>Scale non-uniqueness: W and H can trade a diagonal factor, so compare loadings only after normalising (my run puts the scale into W). Exact NMF is NP-hard in general, so "computationally efficient" means the heuristics are cheap, not that they find the optimum.</li>
+<li>Convex NMF (Ding, Li &amp; Jordan) constrains each basis vector to be a convex combination of the data columns (W = VG); the lesson's "factor matrices lie in a convex set" description is loose.</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
 
 <!-- ================= LESSON 2 ================= -->
@@ -250,7 +347,7 @@ for f in range(5): print(W_df.iloc[:, f].nlargest(3))</code></pre>
   <h2>Lesson 2 — News Data</h2>
   <div class="kw">🔑 Keywords: Refinitiv • Bloomberg • FactSet • Factiva • yfinance news • Google News RSS / feedparser • News API • FinBERT • Softmax • MinMaxScaler • Topic Modelling • TF-IDF + NMF</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; case study = Microsoft. Saved file WQU_FD_news_data.csv, Sep–Oct 2024.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Why news data matters</h3>
 <ul>
@@ -346,6 +443,79 @@ df['Dominant_Topic'] = W.argmax(axis=1) + 1</code></pre>
 <p>Average topic weight (W.mean(axis=0)): <b>AI industry competition</b> highest, then HoloLens &amp; AR/VR.</p>
 <div class="sticky"><b>Note:</b> the plan said "analyse sentiment for each topic", but the notebook stops before doing it. Easy next step: <code>df.groupby('Dominant_Topic')[['Sent_positive','Sent_negative']].mean()</code>.</div>
 
+
+<h3>📓 Notebook walkthrough (VM) — figures, code and outputs</h3>
+<div class="figrow">
+<figure class="fig"><img src="img/m5/l2_sentiment_bars.png" alt="FinBERT daily sentiment"><figcaption>FinBERT probabilities averaged per day (89 Microsoft article descriptions, mid-Sep – mid-Oct 2024): mostly neutral, with single-article days swinging to extremes (e.g. 23 Sep almost all positive, 25 Sep mostly negative).</figcaption></figure>
+<figure class="fig"><img src="img/m5/l2_sentiment_vs_price.png" alt="sentiment vs MSFT"><figcaption>The same bars with MSFT's close min–max-scaled over the month — the scaling turns a few-percent move into a 0→1 swing, so visual "matches" are weak evidence.</figcaption></figure>
+</div>
+<div class="figrow">
+<figure class="fig"><img src="img/m5/l2_nmf_topics.png" alt="NMF topics"><figcaption>Top 10 words of the five NMF topics (TF-IDF, 250 features): Copilot+ PCs, data-centre power/nuclear, HoloLens/VR, AI rivals/investment, Flight Simulator 2024.</figcaption></figure>
+<figure class="fig"><img src="img/m5/l2_topic_distribution.png" alt="average topic weight"><figcaption>Average W weight per topic — "AI industry competition" is the largest theme in this sample.</figcaption></figure>
+</div>
+<details class="code" id="code-l2"><summary>💻 Lesson 2 — notebook code &amp; outputs (yfinance / RSS / NewsAPI, FinBERT, TF-IDF + NMF topics)</summary>
+<div class="cell">Three free news sources: yfinance, Google News RSS, NewsAPI.org (outputs from the VM run, 2 Apr 2025)</div>
+<pre>msft = yf.Ticker(&quot;MSFT&quot;)
+for article in msft.news:                                   # ~8–10 recent items, schema changed in 2025 → fields under &#x27;content&#x27;
+    c = article.get(&#x27;content&#x27;)
+    if c: print(c.get(&#x27;pubDate&#x27;), c.get(&#x27;title&#x27;), c.get(&#x27;provider&#x27;).get(&#x27;displayName&#x27;), c.get(&#x27;canonicalUrl&#x27;).get(&#x27;url&#x27;))
+
+query = &quot;Microsoft&quot;
+rss_url = f&quot;https://news.google.com/rss/search?q={query}t&amp;hl=en-US&amp;gl=US&amp;ceid=US:en&quot;   # ⚠ stray &#x27;t&#x27; → searches &quot;Microsoftt&quot;
+feed = feedparser.parse(rss_url)
+
+url = f&quot;https://newsapi.org/v2/everything?q={query}&amp;apiKey={api_key}&amp;language=en&quot;     # free key: ~1 month of history
+response = requests.get(url)</pre>
+<pre class="out">2025-04-02T14:47:23Z  CoreWeave stock rips higher after muted IPO  (Yahoo Finance)   ← not about Microsoft
+2025-04-02T19:40:04Z  Microsoft Poised to Benefit From OpenAI Boom as Copilot Gets AI Boost, Jefferies Notes (GuruFocus.com)
+Google RSS: &quot;M4 Macbook Air Vs Microsoft Surface Laptop Is Embarrassing - Fstoppers&quot;, &quot;Maximize productivity and ROI with Windows 365 …&quot; …
+NewsAPI with the placeholder key:  Error fetching news: 401</pre>
+<div class="cell">FinBERT (ProsusAI/finbert): label order positive, negative, neutral</div>
+<pre>MODEL = &quot;ProsusAI/finbert&quot;
+tokenizer = AutoTokenizer.from_pretrained(MODEL)
+model = AutoModelForSequenceClassification.from_pretrained(MODEL)
+
+def preprocess(text):
+    if text is None: return &quot;&quot;
+    return &quot; &quot;.join(&#x27;&#x27; if (t.startswith(&#x27;#&#x27;) and len(t) &gt; 1) or (t.startswith(&#x27;@&#x27;) and len(t) &gt; 1) or t.startswith(&#x27;http&#x27;) else t
+                    for t in text.split(&quot; &quot;))
+
+def get_sentiment(text):
+    enc = tokenizer(preprocess(text), return_tensors=&#x27;pt&#x27;)          # add truncation=True for long texts (512-token limit)
+    scores = softmax(model(**enc)[0][0].detach().numpy())
+    return {&#x27;positive&#x27;: scores[0], &#x27;negative&#x27;: scores[1], &#x27;neutral&#x27;: scores[2]}</pre>
+<div class="cell">Score the saved Sep–Oct 2024 Microsoft articles (WQU_FD_news_data.csv), average by day</div>
+<pre>df = pd.read_csv(&#x27;WQU_FD_news_data.csv&#x27;)
+df = df[df[&#x27;Description&#x27;] != &#x27;[Removed]&#x27;].dropna(subset=[&#x27;Description&#x27;])       # 89 usable descriptions
+s = df[&#x27;Description&#x27;].apply(get_sentiment)                                       # one forward pass per row (the notebook runs three)
+df[&#x27;Sent_positive&#x27;], df[&#x27;Sent_negative&#x27;], df[&#x27;Sent_neutral&#x27;] = [s.map(lambda d: d[k]) for k in (&#x27;positive&#x27;, &#x27;negative&#x27;, &#x27;neutral&#x27;)]
+daily = df.groupby(&#x27;Date&#x27;)[[&#x27;Sent_positive&#x27;, &#x27;Sent_negative&#x27;, &#x27;Sent_neutral&#x27;]].mean()</pre>
+<div class="cell">Topic modelling: TF-IDF (250 features) → NMF with 5 topics</div>
+<pre>df[&#x27;Processed_Description&#x27;] = df[&#x27;Description&#x27;].apply(preprocess)
+vectorizer = TfidfVectorizer(max_features=250, stop_words=&#x27;english&#x27;)
+dtm = vectorizer.fit_transform(df[&#x27;Processed_Description&#x27;])
+nmf_model = NMF(n_components=5, random_state=42)
+W = nmf_model.fit_transform(dtm); H = nmf_model.components_
+feature_names = vectorizer.get_feature_names_out()
+for i, topic in enumerate(H):
+    print(f&quot;Topic {i + 1}:&quot;, &quot; &quot;.join(feature_names[j] for j in topic.argsort()[:-11:-1]))
+df[&#x27;Dominant_Topic&#x27;] = W.argmax(axis=1) + 1</pre>
+<pre class="out">(89, 250)
+Topic 1: copilot plus feature new pcs search features windows ai microsoft
+Topic 2: data energy centers power nuclear ai tech run microsoft carbon
+Topic 3: hololens microsoft windows headsets according update vr production uploadvr macos
+Topic 4: ai openai google microsoft investments stay date way financial best
+Topic 5: flight game simulator 2024 microsoft test based office 2020 reboot</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections / reading notes</span>
+<ul>
+<li>The Google News RSS URL has a stray "t": <code>q={query}t</code> searches for "Microsoftt" — remove it (and URL-encode multi-word queries).</li>
+<li><code>get_sentiment</code> is called three times per row (one per label) — three identical FinBERT passes; call it once and unpack. Add <code>truncation=True</code> so long texts don't exceed 512 tokens.</li>
+<li>yfinance's ticker news is not company-filtered (CoreWeave IPO, Nintendo Switch 2 appear under MSFT); NewsAPI with the placeholder key returns 401, hence the saved CSV.</li>
+<li>The price line is labelled "Adj Close" but yfinance now defaults to <code>auto_adjust=True</code> and the code plots "Close".</li>
+<li>One-article days dominate the daily averages; weight by article count or use a rolling window before comparing with returns. "News API's sentiment is a paid feature" — the standard newsapi.org responses have no sentiment fields at all; FinBERT does the scoring here.</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
 
 <!-- ================= LESSON 3 ================= -->
@@ -353,7 +523,7 @@ df['Dominant_Topic'] = W.argmax(axis=1) + 1</code></pre>
   <h2>Lesson 3 — Large-Scale News Data Collections</h2>
   <div class="kw">🔑 Keywords: Common Crawl • CC-NEWS • WARC / WAT / WET • warcio • Streaming • newspaper3k • tqdm • Regex • GDELT • GKG • Events • Mentions • V2Tone • 15-minute Files • Intraday Candlesticks</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; case study = Netflix, 23 Sep 2024.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Common Crawl &amp; News Crawl</h3>
 <ul>
@@ -484,6 +654,176 @@ Merge all files → analyse each article's tone with its themes, entities, quote
 <tr><td>real-time sentiment trading (thresholds → buy/sell), risk &amp; allocation, market microstructure, sentiment-spike event detection</td><td>event-driven trades on specific stories, fundamental analysis (earnings, launches), competitor analysis</td></tr>
 </table>
 
+
+<h3>📓 Notebook walkthrough (VM) — code, outputs and a re-plotted chart</h3>
+<figure class="fig"><img src="img/m5/my_l3_tone_price.png" alt="NFLX bars vs GDELT tone"><figcaption>My re-plot of the data saved in the notebook (the notebook's own plotly chart doesn't render outside Jupyter): NFLX 15-minute candles and the average GDELT Tone of the Netflix-tagged articles in each 15-minute GKG file, both in UTC. The Tone line is far noisier than the price. On 24 regular-session bars, Tone and the same-bar return have r ≈ 0.28, and Tone and the <em>next</em> bar's return have r ≈ 0.03. Both are inside the ±0.40 band you'd expect from noise, so this one day shows no lead–lag effect.</figcaption></figure>
+<div class="figrow">
+<div class="box"><span class="tag">🧩 Concept — the two pipelines</span>
+<pre class="flow">News Crawl (CC-NEWS)                          GDELT GKG 2.0
+warc.paths.gz  → list of ~1 GB .warc.gz       YYYYMMDDHHMMSS.gkg.csv.zip every 15 min (~15–25 MB)
+   ↓ requests(stream=True) + warcio             ↓ read_csv(sep='\t', header=None) + 27 codebook names
+records: request / response / metadata        one row per article: themes, locations, persons,
+   ↓ keep 'response' → raw HTML                 organizations, V2Tone, GCAM, quotations, amounts …
+   ↓ lang="en" regex → newspaper3k              ↓ filter Organizations ∋ "netflix"
+title + full text  (YOU do the NLP)           V2Tone → Tone, Pos, Neg, Polarity, Activity, Self/Group, WC
+                                                 (GDELT already did the NLP)</pre></div>
+<div class="box"><span class="tag">🔢 V2Tone, field by field</span>
+<ul>
+<li><b>Tone</b> = Positive − Negative (roughly −10…+10; most news falls between −5 and +5).</li>
+<li><b>Positive / Negative score</b>: the % of words in a positive or negative lexicon.</li>
+<li><b>Polarity</b> = Positive + Negative. It measures how emotionally charged the text is, whichever way.</li>
+<li><b>Activity reference density</b> and <b>self/group reference density</b> (pronoun use): % of words.</li>
+<li><b>WordCount</b>: the number of words scored.</li>
+</ul>
+The saved output confirms it: row 3 has 0.601 − 2.703 = −2.102 and 0.601 + 2.703 ≈ 3.303.</div>
+</div>
+<details class="code" id="code-l3"><summary>💻 Lesson 3 — notebook code &amp; outputs (CC-NEWS WARC streaming, GDELT GKG Tone, NFLX intraday) + my lead–lag check</summary>
+<div class="cell">Common Crawl News: list a month&#x27;s WARC files, check one file&#x27;s size</div>
+<pre>url = &quot;https://data.commoncrawl.org/crawl-data/CC-NEWS/2024/09/warc.paths.gz&quot;
+response = requests.get(url, stream=True); response.raise_for_status()
+with gzip.GzipFile(fileobj=io.BytesIO(response.content)) as gz:
+    for line in gz:
+        print(line.decode(&#x27;utf-8&#x27;).strip())
+
+warc_file_url = &quot;https://data.commoncrawl.org/crawl-data/CC-NEWS/2024/09/CC-NEWS-20240923074837-06216.warc.gz&quot;
+response = requests.head(warc_file_url)          # the notebook uses requests.get(..., stream=True) here — a HEAD request is enough
+file_size = int(response.headers.get(&#x27;content-length&#x27;, 0))
+print(f&quot;File size: {file_size / (1024 * 1024):.2f} MB&quot;)</pre>
+<pre class="out">crawl-data/CC-NEWS/2024/09/CC-NEWS-20240901011006-05863.warc.gz
+crawl-data/CC-NEWS/2024/09/CC-NEWS-20240901040313-05864.warc.gz
+… (one file every ~1–2 hours, serial numbers 05863 … for September 2024)
+File size: 1072759398 bytes
+File size: 1023.06 MB</pre>
+<div class="cell">Stream the WARC with warcio (headers only), then the Netflix filter with newspaper3k</div>
+<pre>def process_warc_file(warc_file_url):
+    data = []
+    with requests.get(warc_file_url, stream=True) as response:
+        response.raise_for_status()
+        for record in warcio.ArchiveIterator(response.raw):          # reads record by record from the stream
+            if record.rec_type == &#x27;response&#x27;:
+                data.append([record.rec_headers.get_header(&#x27;WARC-Target-URI&#x27;),
+                             record.rec_headers.get_header(&#x27;WARC-Date&#x27;),
+                             record.rec_headers.get_header(&#x27;Content-Length&#x27;)])
+    return pd.DataFrame(data, columns=[&#x27;URL&#x27;, &#x27;Date&#x27;, &#x27;Content-Length&#x27;])
+
+def process_warc_file(warc_file_url, limit=1000):                    # version 2: language + keyword filter
+    data, count = [], 0
+    with requests.get(warc_file_url, stream=True) as response:
+        response.raise_for_status()
+        for record in tqdm.tqdm(warcio.ArchiveIterator(response.raw), total=limit, desc=&quot;Processing records&quot;):
+            if record.rec_type == &#x27;response&#x27;:
+                url = record.rec_headers.get_header(&#x27;WARC-Target-URI&#x27;)
+                date = record.rec_headers.get_header(&#x27;WARC-Date&#x27;)
+                content_length = record.rec_headers.get_header(&#x27;Content-Length&#x27;)
+                try:
+                    html_content = record.content_stream().read().decode(&#x27;utf-8&#x27;, &#x27;ignore&#x27;)
+                    if re.search(r&#x27;lang\s*=\s*[\&#x27;&quot;]?en[\&#x27;&quot;]?[\s\S]*?&lt;head&gt;&#x27;, html_content, re.IGNORECASE):
+                        article = Article(url, language=&#x27;en&#x27;)
+                        article.download(input_html=html_content); article.parse()
+                        if article.text and re.search(r&#x27;netflix&#x27;, article.text, re.IGNORECASE):
+                            data.append([url, date, content_length, article.title, article.text])
+                except Exception as e:
+                    print(f&quot;Error extracting article from {url}: {e}&quot;)
+            count += 1                       # counts every record (request/response/metadata), not just responses
+            if count &gt; limit:
+                break
+    return pd.DataFrame(data, columns=[&#x27;URL&#x27;, &#x27;Date&#x27;, &#x27;Content-Length&#x27;, &#x27;Title&#x27;, &#x27;News_Article&#x27;])
+
+df = process_warc_file(warc_file_url, limit=5000)</pre>
+<pre class="out">version 1: 25498 rows × 3 columns  (07:48:37Z … 09:13:40Z)
+version 2: Processing records: 100%|██████████| 5000/5000 [00:49&lt;00:00, 100.43it/s]
+Total processing time: 49.84 seconds
+0  indiatvnews.com  &quot;iPhone, Mac and iPad must be updated soon, as …&quot;
+1  express.co.uk    &quot;Prince Harry and Meghan Markle &#x27;feeling wrath …&quot;      ← Netflix only mentioned in the body</pre>
+<div class="cell">GDELT GKG 2.0: one 15-minute file, filter Organizations for &quot;netflix&quot;, split V2Tone</div>
+<pre>url = &quot;http://data.gdeltproject.org/gdeltv2/20240930081500.gkg.csv.zip&quot;
+# … download, unzip, then:
+df = pd.read_csv(&quot;gdelt_data/20240930081500.gkg.csv&quot;, sep=&#x27;\t&#x27;, header=None)   # no header row — names from the GKG codebook
+df.columns = gkg_columns                                                         # 27 names, GKGRECORDID … Extras
+netflix_news = df[df[&#x27;Organizations&#x27;].str.contains(&quot;netflix&quot;, na=False)].copy()
+
+netflix_news[[&#x27;Tone&#x27;, &#x27;Positive Score&#x27;, &#x27;Negative Score&#x27;, &#x27;Polarity&#x27;, &#x27;Activity&#x27;, &#x27;Self Direction&#x27;, &#x27;WordCount&#x27;]] = \
+    netflix_news[&#x27;V2Tone&#x27;].str.split(&#x27;,&#x27;, expand=True)
+numeric_columns = [&#x27;Tone&#x27;, &#x27;Positive Score&#x27;, &#x27;Negative Score&#x27;, &#x27;Polarity&#x27;, &#x27;Activity&#x27;, &#x27;Self Direction&#x27;]
+netflix_news[numeric_columns] = netflix_news[numeric_columns].astype(float).round(3)</pre>
+<pre class="out">6 rows × 27 columns   (malverngazette, campaignasia, tomsguide ×2, thenorthernecho ×2)
+       Tone  Positive  Negative  Polarity  Activity  SelfDir  WordCount
+3    -2.102     0.601     2.703     3.303    28.228    3.303        304
+208   3.086     3.858     0.772     4.630    22.685    0.463        573
+280  -0.493     4.310     4.803     9.113    20.135    1.293       1455
+530  -2.102     0.601     2.703     3.303    28.228    3.303        304   ← same syndicated story as row 3
+552   0.682     4.502     3.820     8.322    23.602    0.955        654
+943  -3.460     2.076     5.536     7.612    26.644    1.730        264
+Check: Tone = Positive − Negative (0.601 − 2.703 = −2.102);  Polarity = Positive + Negative (0.601 + 2.703 ≈ 3.303)</pre>
+<div class="cell">Method 1: average Netflix Tone for every 15-minute GKG file on 23 Sep 2024 (08:00–23:45 UTC)</div>
+<pre>start_time = datetime(2024, 9, 23, 8, 0, 0); end_time = datetime(2024, 9, 23, 23, 45, 0)
+timestamps, current_time = [], start_time
+while current_time &lt;= end_time:
+    timestamps.append(current_time.strftime(&quot;%Y%m%d%H%M%S&quot;)); current_time += timedelta(minutes=15)
+
+avg_tones = {}
+for timestamp in timestamps:
+    response = requests.get(f&quot;http://data.gdeltproject.org/gdeltv2/{timestamp}.gkg.csv.zip&quot;, stream=True)
+    with zipfile.ZipFile(io.BytesIO(response.content)) as zip_ref:          # in memory, nothing written to disk
+        for file_name in zip_ref.namelist():
+            if file_name.endswith(&quot;.gkg.csv&quot;):
+                with zip_ref.open(file_name) as file:
+                    df = pd.read_csv(file, sep=&#x27;\t&#x27;, header=None, on_bad_lines=&#x27;skip&#x27;, engine=&#x27;python&#x27;, encoding=&#x27;latin-1&#x27;)
+                    df.columns = gkg_columns
+                    netflix_news = df[df[&#x27;Organizations&#x27;].str.contains(&quot;netflix&quot;, na=False)].copy()
+                    netflix_news[&#x27;Tone&#x27;] = netflix_news[&#x27;V2Tone&#x27;].str.split(&#x27;,&#x27;).str[0].astype(float)
+                    avg_tones[timestamp] = netflix_news[&#x27;Tone&#x27;].mean()
+
+tone_df = pd.DataFrame(list(avg_tones.items()), columns=[&#x27;Timestamp&#x27;, &#x27;AvgTone&#x27;])
+tone_df[&#x27;Timestamp&#x27;] = pd.to_datetime(tone_df[&#x27;Timestamp&#x27;], format=&#x27;%Y%m%d%H%M%S&#x27;)</pre>
+<pre class="out">             Timestamp    AvgTone
+0  2024-09-23 08:00:00  -0.531833
+1  2024-09-23 08:15:00  -3.236250
+2  2024-09-23 08:30:00  -0.025667
+…
+63 2024-09-23 23:45:00   0.226905
+[64 rows x 2 columns]</pre>
+<div class="cell">NFLX 15-minute bars (yfinance only keeps ~60 days of 15m data → the saved CSV), New York time → UTC, plotly candlestick + Tone</div>
+<pre>nflx_intraday = yf.download(tickers=&#x27;NFLX&#x27;, start=&#x27;2024-09-23&#x27;, end=&#x27;2024-09-24&#x27;, interval=&#x27;15m&#x27;, prepost=True, auto_adjust=False)</pre>
+<pre class="out">1 Failed download:
+[&#x27;NFLX&#x27;]: YFPricesMissingError(... &quot;15m data not available ... The requested range must be within the last 60 days.&quot;)</pre>
+<div class="cell">(continued)</div>
+<pre>nflx_intraday = pd.read_csv(&#x27;WQU netflix_intraday_20240923.csv&#x27;).set_index(&#x27;Datetime&#x27;)
+nflx_intraday.index = pd.to_datetime(nflx_intraday.index).tz_localize(&#x27;America/New_York&#x27;).tz_convert(&#x27;UTC&#x27;)
+
+candlestick_trace = go.Candlestick(x=nflx_intraday.index, open=nflx_intraday[&#x27;Open&#x27;], high=nflx_intraday[&#x27;High&#x27;],
+                                  low=nflx_intraday[&#x27;Low&#x27;], close=nflx_intraday[&#x27;Close&#x27;], name=&#x27;Netflix Price&#x27;)
+tone_trace = go.Scatter(x=tone_df[&#x27;Timestamp&#x27;], y=tone_df[&#x27;AvgTone&#x27;], mode=&#x27;lines&#x27;, name=&#x27;Average Tone&#x27;,
+                        line=dict(color=&#x27;blue&#x27;, width=1), yaxis=&#x27;y2&#x27;)
+fig = go.Figure(data=[candlestick_trace, tone_trace])
+fig.update_layout(title_text=&#x27;Netflix Price and Average Tone&#x27;, yaxis_title=&#x27;Price (USD)&#x27;,
+                  yaxis2=dict(title=&#x27;Average Tone&#x27;, overlaying=&#x27;y&#x27;, side=&#x27;right&#x27;))
+fig.show()</pre>
+<pre class="out">59 bars, 04:00–19:45 New York = 08:00–23:45 UTC; volume is 0 outside 09:30–16:00 ET
+first regular bar 13:30 UTC: close 703.80, volume 565,971; high of the day 712.18 in the 13:45 bar</pre>
+<div class="cell">My check (not in the lesson): does Tone lead the next 15-minute return? (regular session, my_l3.py)</div>
+<pre>reg = bars.between_time(&quot;13:30&quot;, &quot;19:45&quot;)
+ret = np.log(reg.Close).diff()
+df = pd.DataFrame({&quot;ret&quot;: ret, &quot;tone&quot;: tone.reindex(reg.index)}); df[&quot;ret_next&quot;] = df[&quot;ret&quot;].shift(-1)
+d = df.dropna()
+print(d.tone.corr(d.ret), d.tone.corr(d.ret_next), 1.96/np.sqrt(len(d)))</pre>
+<pre class="out">n = 24
+corr(tone_t, ret_t)      = 0.283
+corr(tone_t, ret_{t+1})  = 0.028
+approx 95% band for zero corr: ±0.400
+Tone std = 1.24, mean = 0.43 over 64 intervals</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections / reading notes</span>
+<ul>
+<li>The "file size" cell says it uses a HEAD request, but it actually calls <code>requests.get(..., stream=True)</code>. That opens a download of the 1 GB file just to read one header; use <code>requests.head</code>.</li>
+<li><code>limit</code> counts every WARC record, and a capture usually stores a request, a response and a metadata record. So <code>limit=5000</code> covers only a fraction of 5,000 pages. Also, the substring test "netflix" anywhere in the body pulls in stories that aren't about Netflix (iPhone updates, Harry &amp; Meghan).</li>
+<li>Duplicates: rows 3 and 530 (and two other pairs) are the same syndicated story on sister sites. Dedupe on the V2Tone/title before averaging, or one story gets counted twice.</li>
+<li>The dataset list says GKG has "hourly updates". GKG 2.0 is published every 15 minutes, which is the cadence the lesson's own loop relies on.</li>
+<li>The "observations" (negative tone prevails, shorter articles show more activity) rest on 6 rows that contain duplicates, so treat them as illustrations, not findings.</li>
+<li>Time alignment matters. The GKG stamp is UTC, and the CSV is New York time, hence <code>tz_localize('America/New_York').tz_convert('UTC')</code> (+4 h in September). Bars before 13:30 UTC and after 20:00 UTC are pre/post-market with zero recorded volume. Before you test whether tone leads price, check which end of its 15-minute window each GKG file's stamp marks.</li>
+<li>The text calls the 250 TiB figure the Common Crawl corpus. That is about the size of one monthly web crawl; the cumulative archive is far larger.</li>
+</ul></div>
+
 <div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
 
 <!-- ================= LESSON 4 ================= -->
@@ -530,6 +870,71 @@ Merge all files → analyse each article's tone with its themes, entities, quote
 <p>If some answers are "no": has it been <b>repeated and verified</b> by reliable sources? If doubt remains ⟹ keep it <b>out of the sentiment dataset</b>.</p>
 <div class="sticky"><b>Ethics:</b> never create or spread fake news; even if AI flags what's fake, <b>confirm yourself</b> before using it. Worse than GIGO is making key decisions on stories you assumed were true.</div>
 <p class="doodle">(The lesson text calls the review "Machete and Turpin", while the reference list says "Hattingh et al." — the paper's authors are Machete &amp; Turpin; Hattingh is an editor of the proceedings.)</p>
+
+
+<h3>🧭 Concept diagram + demo — vetting sources before they reach a model</h3>
+<figure class="fig"><svg viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="12">
+<defs><marker id="m5a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<rect x="10" y="95" width="120" height="50" rx="8" fill="#eef3fb" stroke="#4a6fa5"/><text x="70" y="116" text-anchor="middle">Headline /</text><text x="70" y="132" text-anchor="middle">article arrives</text>
+<line x1="130" y1="120" x2="165" y2="120" stroke="#555" marker-end="url(#m5a)"/>
+<rect x="168" y="20" width="160" height="200" rx="8" fill="#fff8e6" stroke="#c99a2e"/>
+<text x="248" y="40" text-anchor="middle" font-weight="bold">Four questions</text>
+<text x="180" y="66">• Who? expert, reputable,</text><text x="190" y="82">conflict of interest?</text>
+<text x="180" y="106">• When? outdated, superseded?</text>
+<text x="180" y="130">• Does it hold up? confirmed</text><text x="190" y="146">elsewhere, cited?</text>
+<text x="180" y="170">• Tone: objective, or selling</text><text x="190" y="186">/ persuading / clickbait?</text>
+<line x1="328" y1="120" x2="368" y2="120" stroke="#555" marker-end="url(#m5a)"/>
+<polygon points="440,70 512,120 440,170 368,120" fill="#f3f3f3" stroke="#777"/><text x="440" y="116" text-anchor="middle">all OK or</text><text x="440" y="132" text-anchor="middle">verified?</text>
+<line x1="512" y1="120" x2="560" y2="70" stroke="#2e7d32" marker-end="url(#m5a)"/><text x="520" y="84" fill="#2e7d32">yes</text>
+<rect x="562" y="40" width="160" height="50" rx="8" fill="#e8f5e9" stroke="#2e7d32"/><text x="642" y="61" text-anchor="middle">Into sentiment dataset</text><text x="642" y="77" text-anchor="middle">(dedupe, log the source)</text>
+<line x1="512" y1="120" x2="560" y2="170" stroke="#c62828" marker-end="url(#m5a)"/><text x="520" y="168" fill="#c62828">doubt</text>
+<rect x="562" y="150" width="160" height="50" rx="8" fill="#fdecea" stroke="#c62828"/><text x="642" y="171" text-anchor="middle">Leave it out —</text><text x="642" y="187" text-anchor="middle">re-check later if repeated</text>
+<line x1="722" y1="65" x2="760" y2="65" stroke="#555" marker-end="url(#m5a)"/><rect x="762" y="40" width="90" height="50" rx="8" fill="#eef3fb" stroke="#4a6fa5"/><text x="807" y="61" text-anchor="middle">Model /</text><text x="807" y="77" text-anchor="middle">decision</text>
+</svg><figcaption>The lesson's checklist as a filter in front of a sentiment pipeline. Verification happens before the data reaches the model; an AI flag alone doesn't count as verification.</figcaption></figure>
+<figure class="fig"><img src="img/m5/my_l4_gigo.png" alt="GIGO simulation"><figcaption>My simulation (not from the course). Each day has 10 headlines; genuine ones carry a latent mood that partly drives the return. As unverified items replace genuine ones, the sentiment–return correlation decays: slowly at first because averaging absorbs some noise, then sharply. A coordinated "pump" does more than dilute the signal: it moves the average sentiment level, so any rule built on a threshold ("buy when sentiment &gt; 0.5") fires on fake news.</figcaption></figure>
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — my GIGO simulation code &amp; output</summary>
+<div class="cell">Garbage in, garbage out: dilute a sentiment feed with unverified items (my simulation, my_l4.py)</div>
+<pre>import numpy as np, matplotlib
+rng = np.random.default_rng(600)
+days, per_day, reps = 250, 10, 200
+fracs = np.linspace(0, 0.9, 10); corr_rand, corr_bias, level = [], [], []
+for f in fracs:
+  cr, cb, lv = [], [], []
+  for _ in range(reps):
+    true_mood = rng.normal(0, 1, days); ret = 0.3 * true_mood + rng.normal(0, 1, days)
+    n_fake = rng.binomial(per_day, f, days)
+    genuine = true_mood[:, None] + rng.normal(0, 1, (days, per_day))      # genuine headline scores
+    noise = rng.normal(0, 1, (days, per_day))                            # irrelevant/fake: unrelated to mood
+    pump = rng.normal(1.5, 1, (days, per_day))                           # coordinated fake &#x27;pump&#x27; stories
+    mask = np.arange(per_day)[None, :] &lt; n_fake[:, None]
+    s_rand = np.where(mask, noise, genuine).mean(1)
+    s_bias = np.where(mask, pump, genuine).mean(1)
+    cr.append(np.corrcoef(s_rand, ret)[0, 1]); cb.append(np.corrcoef(s_bias, ret)[0, 1]); lv.append(s_bias.mean())
+  corr_rand.append(np.mean(cr)); corr_bias.append(np.mean(cb)); level.append(np.mean(lv))
+print(&#x27;avg pumped sentiment level&#x27;, [round(x,2) for x in level])
+for f, a, b in zip(fracs, corr_rand, corr_bias): print(f&quot;fake share {f:.1f}: corr noise {a:.3f} | corr pump {b:.3f}&quot;)
+fig, (ax, bx) = plt.subplots(1, 2, figsize=(10, 3.6))
+ax.plot(fracs * 100, corr_rand, &quot;o-&quot;, label=&quot;unverified items = pure noise&quot;)
+ax.plot(fracs * 100, corr_bias, &quot;s--&quot;, label=&quot;unverified items = coordinated &#x27;pump&#x27;&quot;)
+ax.set_xlabel(&quot;share of unverified items in the feed (%)&quot;); ax.set_ylabel(&quot;corr(daily sentiment, return)&quot;)
+ax.set_title(&quot;Signal is diluted …&quot;); ax.grid(alpha=.3); ax.legend(fontsize=8)
+bx.plot(fracs * 100, level, &quot;s--&quot;, color=&quot;tab:orange&quot;); bx.axhline(0, color=&quot;k&quot;, lw=.6)
+bx.set_xlabel(&quot;share of unverified items in the feed (%)&quot;); bx.set_ylabel(&quot;average daily sentiment score&quot;)
+bx.set_title(&quot;… and a pump shifts the level (true mean = 0)&quot;); bx.grid(alpha=.3)
+fig.suptitle(&quot;Garbage in, garbage out — simulated sentiment feed (200 runs × 250 days × 10 items/day)&quot;, fontsize=10)
+fig.tight_layout(); fig.savefig(&quot;img/my_l4_gigo.png&quot;, dpi=90)</pre>
+<pre class="out">avg pumped sentiment level [0.0, 0.15, 0.3, 0.45, 0.6, 0.75, 0.9, 1.06, 1.2, 1.35]
+fake share 0.0: corr noise 0.268 | corr pump 0.268
+fake share 0.1: corr noise 0.275 | corr pump 0.272
+fake share 0.2: corr noise 0.258 | corr pump 0.251
+fake share 0.3: corr noise 0.257 | corr pump 0.247
+fake share 0.4: corr noise 0.249 | corr pump 0.241
+fake share 0.5: corr noise 0.237 | corr pump 0.219
+fake share 0.6: corr noise 0.216 | corr pump 0.199
+fake share 0.7: corr noise 0.188 | corr pump 0.171
+fake share 0.8: corr noise 0.145 | corr pump 0.133
+fake share 0.9: corr noise 0.075 | corr pump 0.077</pre>
+</details>
 
 <div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
 
