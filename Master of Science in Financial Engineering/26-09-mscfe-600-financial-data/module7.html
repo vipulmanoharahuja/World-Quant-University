@@ -103,6 +103,20 @@ tr:nth-child(even) td{background:#f4f8fb;}
   background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
 }
 .quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
 @media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
 @media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
 </style>
@@ -146,7 +160,7 @@ tr:nth-child(even) td{background:#f4f8fb;}
   <h2>Lesson 1 — Climate Data</h2>
   <div class="kw">🔑 Keywords: Climate Data Categories • Point vs Gridded • Spatial &amp; Temporal Resolution • Direct Observation vs Reanalysis • GCM • RCP Scenarios • Ensembles • NOAA PSL • NetCDF4 • xarray</div>
 </div>
-<p class="doodle">(Jupyter VM lesson; data = NOAA CPC US daily precipitation, 2011–2014.)</p>
+<p class="doodle">(Jupyter VM lesson — prose summary first; the notebook's figures and full code with outputs follow at the end of the lesson.)</p>
 
 <h3>1. Climate data and finance</h3>
 <div class="box def"><span class="tag">📘 Definition</span>Information collected on Earth's land, seas and atmosphere. Five categories: <b>temperature, wind, hydrologic, precipitation, solar</b>.</div>
@@ -197,7 +211,81 @@ df = ds.to_dataframe().dropna()                                  # → pandas</c
 <ul>
 <li>Each day is a 120 × 300 grid = <b>36,000</b> cells; 2011–2014 = <b>1,461</b> days (2012 is a leap year).</li>
 </ul>
-<div class="sticky blue"><b>My note — the Boston longitude bug.</b> This dataset stores longitude as 0–360°. The notebook converts −71.057° with <code>71.057 + 180 = 251.06</code>. But the right conversion is <b>lon + 360</b>: <b>360 − 71.057 = 288.94</b>. 251.06° = −108.9°, which is in Colorado/Utah, so the "Boston" plot is really from the Rockies. Use <code>lon % 360</code> to be safe.</div>
+<div class="sticky blue"><b>My note — the Boston longitude bug.</b> This dataset stores longitude as 0–360°. The notebook converts −71.057° with <code>71.057 + 180 = 251.06</code>. But the right conversion is <b>lon + 360</b>: <b>360 − 71.057 = 288.94</b>. 251.06° = −108.9°, which at 42.4°N is in Wyoming (near the Wind River Range), so the "Boston" plot is really from the Rockies — confirmed by re-running it below. Use <code>lon % 360</code> to be safe.</div>
+
+
+<h3>📓 Notebook walkthrough (VM) — I re-ran the notebook's analysis in a scratch kernel (the saved notebook has no outputs)</h3>
+<figure class="fig"><img src="img/m7/l1_boston_vs_lesson.png" alt="Boston vs lesson slice"><figcaption>The lesson's "Boston" slice uses <code>lon = 71.057 + 180</code> and lands on the grid cell at 251.125°E = 108.9°W, in Wyoming (orange): a dry year with a big spring storm on 20 May. The real Boston cell at 288.875°E (blue) gets nearly twice the annual rain, 1,383 mm against 751 mm, and shows Hurricane Irene on 28–29 Aug.</figcaption></figure>
+<div class="figrow">
+<figure class="fig"><img src="img/m7/l1_annual_totals.png" alt="annual totals"><figcaption>Annual totals from <code>groupby("time.year").sum(min_count=1)</code> on the combined 2011–2014 cube. The wet Pacific Northwest, the dry Southwest and the 2012 Midwest drought (CONUS mean 683 mm, against 749–763 mm in the other years) all stand out.</figcaption></figure>
+<figure class="fig"><img src="img/m7/l1_jan_mincount.png" alt="January 2011 with min_count"><figcaption>January 2011 totals. A plain <code>.sum()</code> turns every all-NaN ocean or no-data cell into 0 mm (left: the Gulf and Atlantic look "dry"). <code>sum(min_count=1)</code> keeps them missing (right).</figcaption></figure>
+</div>
+<div class="box"><span class="tag">🧩 Concept — the NetCDF cube</span>
+<pre class="flow">precip[time, lat, lon]   float32, mm per 12z→12z day
+         │      │    └─ 300 cells, 230.125 … 304.875 °E   (0.25°; subtract 360 for −180…180)
+         │      └────── 120 cells, 20.125 … 49.875 °N
+         └───────────── 365/366 per file → 1,461 days for 2011–2014
+.sel(lat, lon, method='nearest')  → time series of one cell (point-like)
+.groupby('time.month' | 'time.year').sum(min_count=1) → maps
+.to_dataframe().dropna()           → long table: 52.6 M rows → 19.9 M land rows</pre></div>
+<details class="code" id="code-l1"><summary>💻 Lesson 1 — notebook code with the outputs I re-generated in the VM (and the fixes)</summary>
+<div class="cell">Download CPC US unified daily precipitation (0.25°), 2011–2014, open the NetCDF with xarray</div>
+<pre>for yr in range(2011, 2015):
+    url = f&#x27;https://downloads.psl.noaa.gov/Datasets/cpc_us_precip/RT/precip.V1.0.{yr}.nc&#x27;
+    urllib.request.urlretrieve(url, url.split(&#x27;/&#x27;)[-1])
+ds2011 = xr.open_dataset(&#x27;precip.V1.0.2011.nc&#x27;)
+ds2011
+ds2011[&quot;precip&quot;][&quot;lat&quot;].values[:4], ds2011[&quot;precip&quot;][&quot;lon&quot;].values[:4], ds2011[&quot;precip&quot;][&quot;time&quot;].values[:4]
+ds2011.attrs</pre>
+<pre class="out">files: precip.V1.0.2011.nc … 2014.nc  (17.5 MB, 8.6 MB, 9.3 MB, 9.1 MB)
+&lt;xarray.Dataset&gt; Size: 53MB
+Dimensions:  (lat: 120, lon: 300, time: 365)
+Coordinates:
+  * lat      (lat) float32 20.12 20.38 20.62 20.88 ... 49.38 49.62 49.88
+  * lon      (lon) float32 230.1 230.4 230.6 230.9 ... 304.4 304.6 304.9      ← degrees EAST, 0–360
+  * time     (time) datetime64[ns] 2011-01-01 … 2011-12-31
+Data variables:
+    precip   (time, lat, lon) float32
+Attributes:
+    title:     CPC Unified Gauge-Based Analysis of Daily Precipitation o…
+    Comments:  Preciptation is accumulated from 12z of previous day to 1…   ← a &quot;day&quot; = 12 UTC to 12 UTC</pre>
+<div class="cell">Slice one grid cell: the lesson&#x27;s longitude vs the correct one (re-run in the VM)</div>
+<pre>lat = 42.361145
+wrong = ds2011.precip.sel(lat=lat, lon=71.057083 + 180, method=&#x27;nearest&#x27;)     # lesson
+right = ds2011.precip.sel(lat=lat, lon=360 - 71.057083, method=&#x27;nearest&#x27;)     # −71.06 % 360
+print(float(wrong.lat), float(wrong.lon), float(wrong.sum()))
+print(float(right.lat), float(right.lon), float(right.sum()))
+print(right.sel(time=slice(&#x27;2011-08-26&#x27;, &#x27;2011-08-31&#x27;)).values)</pre>
+<pre class="out">lesson slice  -&gt; 42.375 251.125 (= −108.88°E, Wyoming)   2011 total 750.9 mm, wettest day 2011-05-20 88.1 mm
+correct slice -&gt; 42.375 288.875 (= −71.12°E, Boston)     2011 total 1383.2 mm, wettest day 2011-12-08 57.2 mm
+Boston 26–31 Aug 2011: [5.5, 0.0, 29.9, 34.4, 0.0, 0.0]   ← Hurricane Irene (Module 6 L1), split over two 12z–12z &quot;days&quot;</pre>
+<div class="cell">Monthly and yearly aggregation, combining files, NetCDF → pandas</div>
+<pre>ds2011_precip_mon = ds2011.groupby(&#x27;time.month&#x27;).sum()                     # lesson: all-NaN ocean cells become 0
+ds2011_precip_mon.precip[0].plot(cmap=&#x27;jet&#x27;, vmax=300)
+ds2011.groupby(&#x27;time.month&#x27;).sum(min_count=1)                               # keeps no-data cells as NaN
+
+ds2011_2014 = xr.open_mfdataset(&#x27;precip.V1.0.*.nc&#x27;, concat_dim=&#x27;time&#x27;, combine=&#x27;nested&#x27;)   # needs dask
+ds2011_2014 = xr.concat([xr.open_dataset(f) for f in sorted(glob.glob(&#x27;precip.V1.0.*.nc&#x27;))], dim=&#x27;time&#x27;)  # no-dask alternative
+data_temp = ds2011_2014.groupby(&quot;time.year&quot;).sum(min_count=1)
+ds2011_2014_df = ds2011_2014.to_dataframe().dropna()</pre>
+<pre class="out">Jan 2011 cells: sum() → 22,878 zeros and 0 NaN; sum(min_count=1) → 504 genuine zeros and 22,374 NaN
+open_mfdataset in this VM: ImportError: chunk manager &#x27;dask&#x27; is not available
+(1461, 120, 300)
+to_dataframe rows 52,596,000 → after dropna 19,907,586   (≈ 13,626 land cells/day, not 36,000)
+                           precip
+time       lat    lon
+2011-01-01 25.125 278.875     0.0
+                  279.125     0.0
+CONUS mean annual precipitation (mm): 2011 749 | 2012 683 | 2013 757 | 2014 763     ← 2012 drought year</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections / reading notes</span>
+<ul>
+<li>Longitude is stored as 0–360 °E. To convert, use <code>lon % 360</code> (−71.06 → 288.94), not <code>abs(lon) + 180</code>.</li>
+<li><code>open_mfdataset</code> needs <b>dask</b>, which isn't installed in this VM, so cell 24 fails as shipped. Either <code>pip install dask</code> or <code>xr.concat</code> the files.</li>
+<li>Monthly and annual <code>sum()</code> treats missing as 0; use <code>min_count=1</code>. The plot's colour-bar label still says "Daily Accumulated Precipitation", because the attribute is inherited even though the values are monthly sums.</li>
+<li>"36,000 data points for a day" is the full grid; only about 13.6 k cells are land with data. <code>to_dataframe()</code> on the whole cube creates 52.6 M rows (≈ 1 GB) before <code>dropna</code>, so subset first.</li>
+<li>A CPC "day" runs from 12 UTC to 12 UTC. When you join it to daily market data (Lesson 2), shift by the right amount.</li>
+</ul></div>
 
 <div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
 
@@ -268,6 +356,90 @@ csr_matrix((csr.data, csr.indices, csr.indptr)).toarray()   # rebuild</code></pr
 <li>Real data: NYC PRCP + SNOW 1985–2000 — mostly zero days ⟹ CSR stores only rain/snow days (~2,115 non-zeros).</li>
 </ul>
 <div class="sticky"><b>Careful — zeros vs missing.</b> CSR saves space for <b>zeros</b> (no rain), not for <b>missing</b> values. A NaN is not zero, so CSR stores it as a non-zero entry. Treat gaps (imputation) separately from true zeros.</div>
+
+
+<h3>🛰️ Colab notebook — saved outputs, code, and a few checks</h3>
+<div class="figrow">
+<figure class="fig"><img src="img/m7/l2_histograms.png" alt="raw histograms"><figcaption>Saved notebook output: raw distributions of the Central Park variables on SPY trading days. Wind, humidity and temperatures are spread out. PRCP and SNOW are "zero-inflated": most days are exactly 0, with a long right tail. No linear rescaling (z, min-max, robust) changes that shape.</figcaption></figure>
+<figure class="fig"><img src="img/m7/l2_original_ts.png" alt="original series"><figcaption>Saved output: the raw series on one axis. SPY's trend dominates, temperatures show the annual cycle, and the snow spikes (up to ≈ 370 on this scale) are millimetres, not centimetres.</figcaption></figure>
+</div>
+<div class="figrow">
+<figure class="fig"><img src="img/m7/l2_rolling_ts.png" alt="rolling z"><figcaption>Saved output: 30-day rolling z-scores. The flat ceiling of red SNOW spikes at ≈ 5.3 is an artefact, not weather. One non-zero day in a 30-day window always scores (n−1)/√n = 29/√30 = 5.29, and all-zero summer windows give 0/0 = NaN.</figcaption></figure>
+<div class="box"><span class="tag">🧩 Concept — CSR in one picture</span>
+<pre class="flow">row 0: [3 0 0 7 0]      data    = [3 7 | 2 10 9 6 | 5 8 13 | 4 7 | 15]
+row 1: [2 10 9 6 0]     indices = [0 3 | 0 1  2 3 | 0 3 4  | 2 3 | 4 ]   (column of each value)
+row 2: [5 0 0 8 13]     indptr  = [0, 2, 6, 9, 11, 12]
+row 3: [0 0 4 7 0]                 row r lives in data[indptr[r] : indptr[r+1]]
+row 4: [0 0 0 0 15]     (empty row ⇒ indptr[r] == indptr[r+1])
+storage ≈ nnz·(value + index bytes) + (rows+1)·4   vs  rows·cols·value bytes</pre></div>
+</div>
+<details class="code" id="code-l2"><summary>💻 Lesson 2 — notebook code &amp; saved outputs, plus my checks (rolling-z ceiling, CSR vs CSC storage, look-ahead)</summary>
+<div class="cell">Data: SPY adjusted close (yfinance) + NYC Central Park GHCN-Daily via the NCEI access API, inner-joined on date</div>
+<pre>stocks = yfin.download([&quot;SPY&quot;], &quot;2010-01-01&quot;, &quot;2023-12-31&quot;)[&quot;Adj Close&quot;]       # newer yfinance: auto_adjust=True → use [&quot;Close&quot;]
+stocks.index = pd.to_datetime(stocks.index).strftime(&quot;%Y-%m-%d&quot;)
+api_base = &quot;https://www.ncei.noaa.gov/access/services/data/v1?&quot;
+req_params = (&quot;dataset=daily-summaries&amp;dataTypes=PRCP,SNOW,TMIN,TMAX,AWND,RHAV&amp;stations=USW00094728&quot;
+              &quot;&amp;startDate=2010-01-01&amp;endDate=2023-12-31&amp;includeStationName=true&amp;units=metric&quot;)
+climate = pd.read_csv(StringIO(requests.get(api_base + req_params).text))
+climate_stock = climate.merge(stocks, left_on=&#x27;DATE&#x27;, right_on=&#x27;Date&#x27;, how=&#x27;inner&#x27;)   # trading days only (~3.5k rows)
+hist_graph(climate_stock, [&quot;AWND&quot;, &quot;PRCP&quot;, &quot;RHAV&quot;, &quot;SNOW&quot;, &quot;TMAX&quot;, &quot;TMIN&quot;, &quot;SPY&quot;], 3, 3)</pre>
+<pre class="out">histograms: AWND, RHAV, TMAX, TMIN roughly bell-shaped/bimodal; PRCP and SNOW piled at 0 with long right tails (SNOW up to ~350)</pre>
+<div class="cell">Four normalisations (scikit-learn) + rolling z-score; combine per feature</div>
+<pre>def standardization(data_x, var_list):
+    data_x_std = pd.DataFrame(StandardScaler().fit_transform(data_x[var_list])); data_x_std.columns = var_list; return data_x_std
+def min_max_scaling(data_x, var_list):
+    out = pd.DataFrame(MinMaxScaler().fit_transform(data_x[var_list])); out.columns = [var_list]; return out   # [var_list] → MultiIndex columns
+def robust_scaling(data_x, var_list):
+    out = pd.DataFrame(RobustScaler().fit_transform(data_x[var_list])); out.columns = [var_list]; return out
+def normalize_temporal_features(X, window_size):
+    return (X - X.rolling(window=window_size).mean()) / X.rolling(window=window_size).std()
+
+cols = [&quot;AWND&quot;, &quot;PRCP&quot;, &quot;RHAV&quot;, &quot;SNOW&quot;, &quot;TMAX&quot;, &quot;TMIN&quot;, &quot;SPY&quot;]
+climate_stock_std = standardization(climate_stock, cols); print(climate_stock_std.mean(), climate_stock_std.var())
+combined_data = pd.DataFrame(climate_stock[&quot;DATE&quot;])
+combined_data[[&quot;AWND&quot;, &quot;TMAX&quot;, &quot;TMIN&quot;]] = standardization(climate_stock, [&quot;AWND&quot;, &quot;TMAX&quot;, &quot;TMIN&quot;])
+combined_data[[&quot;RHAV&quot;]] = min_max_scaling(climate_stock, [&quot;RHAV&quot;])
+combined_data[[&quot;PRCP&quot;, &quot;SNOW&quot;]] = robust_scaling(climate_stock, [&quot;PRCP&quot;, &quot;SNOW&quot;])
+combined_data[[&quot;SPY&quot;]] = normalize_temporal_features(climate_stock[[&quot;SPY&quot;]], 30)</pre>
+<pre class="out">means  ≈ 0 (−1.4e-16 … 1.6e-16)
+var    = 1.000284 … 1.000297     ← StandardScaler divides by the population SD (ddof=0); pandas .var() uses ddof=1 → n/(n−1)
+min-max: all mins 0.0, all maxs 1.0</pre>
+<div class="cell">CSR: the lesson&#x27;s 5×5 example and the Central Park PRCP/SNOW 1985–2000 matrix</div>
+<pre>s_matrix = np.array([[3, 0, 0, 7, 0], [2, 10, 9, 6, 0], [5, 0, 0, 8, 13], [0, 0, 4, 7, 0], [0, 0, 0, 0, 15]])
+csr = csr_matrix(s_matrix)
+csr.data, csr.indices, csr.indptr
+csr_matrix((csr.data, csr.indices, csr.indptr)).toarray()           # round-trip
+climate_csr = csr_matrix(climate_2[[&quot;PRCP&quot;, &quot;SNOW&quot;]])</pre>
+<pre class="out">data    [ 3  7  2 10  9  6  5  8 13  4  7 15]
+indices [0 3 0 1 2 3 0 3 4 2 3 4]
+indptr  [ 0  2  6  9 11 12]
+climate_csr.data   [  0.8   5.1   2.  …  20.   23.4 305. ]
+climate_csr.indptr [   0    1    2 … 2113 2115 2115]          ← 2,115 non-zeros in 5,844 × 2 cells</pre>
+<div class="cell">My checks (my_l2.py): the rolling-z ceiling, when CSR pays off, and scaler look-ahead</div>
+<pre>x = np.zeros(30); x[-1] = 12.0
+print((x[-1] - x.mean()) / x.std(ddof=1), 29 / np.sqrt(30))
+def nbytes(m): return m.data.nbytes + m.indices.nbytes + m.indptr.nbytes
+for name, A in cases.items():
+    print(name, A.nbytes, nbytes(csr_matrix(A)), nbytes(csc_matrix(A)))
+train = spy.iloc[:2500]; mm_train = (spy - train.min()) / (train.max() - train.min())</pre>
+<pre class="out">rolling z of a lone non-zero in a 30-day window: 5.295  (theory (n-1)/sqrt(n) = 5.295)
+all-zero window (summer SNOW): rolling z = nan -&gt; NaN (0/0)
+5x5 lesson example                         density 48.0%  dense        0.2 kB  CSR        0.2 kB (  84%)  CSC        0.2 kB (  84%)
+5,844 days x 2 vars (≈18% non-zero)        density 18.5%  dense       93.5 kB  CSR       49.3 kB (  53%)  CSC       26.0 kB (  28%)
+1,461 days x 13,626 cells (8% non-zero)    density  8.0%  dense    79630.3 kB  CSR    12735.0 kB (  16%)  CSC    12783.7 kB (  16%)
+break-even density (ignoring indptr): float64 values + int32 indices -&gt; 8/12 = 67%; float32 values -&gt; 4/8 = 50%
+min-max fitted on ALL data: last-train-day value 0.408 | fitted on train only: 0.773, and test values reach 1.90 (&gt;1)</pre>
+</details>
+<div class="box alert"><span class="tag">⚠️ Notebook corrections / reading notes</span>
+<ul>
+<li><b>Units</b>: with <code>units=metric</code> the NCEI service returns SNOW (snowfall) in <b>millimetres</b>, not centimetres. The 305 in the CSR output is ≈ 30 cm, a big storm, not 3 m of snow.</li>
+<li><b>Is CSR worth it?</b> On the lesson's 5×5 example (48 % non-zero), CSR saves only 16 %. For the tall, two-column PRCP/SNOW matrix the row-pointer array dominates: CSR is 53 % of dense, CSC 28 %. For a day × land-cell grid like Lesson 1's at 8 % density, CSR is 16 %. As a rule, choose the layout that matches the access pattern; it pays off only well below ~50–67 % density.</li>
+<li>"A sparse row is a row where half of its values are zeros" isn't a definition. A matrix is called sparse when <em>most</em> entries are zero, so that storing only the non-zeros wins. Also, missing values (NaN) are <em>not</em> zeros: <code>csr_matrix</code> would store NaN as a non-zero, so treat "missing" and "zero" separately.</li>
+<li>The <b>inner join</b> keeps trading days only, so weekend and holiday weather disappears. For example, NYC's record blizzard of Saturday 23 Jan 2016 (≈ 27.5 in / 700 mm of snow in Central Park) isn't in the dataset. Aggregate weather to the next trading day if it matters.</li>
+<li>All scalers are fitted on 2010–2023 at once, which builds look-ahead into any backtest. For example, a min-max fitted only on the first 2,500 days pushes later SPY values up to 1.9. Fit on training data and transform the test data.</li>
+<li>The introduction promises "log transformation", but it never appears. The robust scaler is what the lesson uses instead; for zero-inflated PRCP and SNOW, <code>log1p</code> is the natural choice.</li>
+<li><code>yfin.download(...)["Adj Close"]</code> raises a KeyError in current yfinance (auto_adjust defaults to True); use <code>"Close"</code> or pass <code>auto_adjust=False</code>.</li>
+</ul></div>
 
 <div class="back-to-top"><a href="#l1">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
 
@@ -341,6 +513,84 @@ Teams valued <b>hits / home runs</b>; the more valuable factor was <b>on-base pe
 <li>Uses: backtesting, pricing &amp; hedging, optimising portfolios, stress tests; correlated random series.</li>
 </ul>
 
+
+<h3>🧭 The 12-method map as one pipeline, plus demos</h3>
+<p class="doodle">(Lessons 3 and 4 are prose-only notebooks. The diagram, figures and code here are my own illustrations of the lessons' methods.)</p>
+<figure class="fig"><svg viewBox="0 0 900 150" xmlns="http://www.w3.org/2000/svg" font-family="sans-serif" font-size="11">
+<defs><marker id="m7a" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 z" fill="#555"/></marker></defs>
+<g stroke-width="1.2"><rect x="5" y="30" width="130" height="80" rx="8" fill="#fdecea" stroke="#c62828"/><rect x="155" y="30" width="130" height="80" rx="8" fill="#fff8e6" stroke="#c99a2e"/><rect x="305" y="30" width="130" height="80" rx="8" fill="#e8f5e9" stroke="#2e7d32"/><rect x="455" y="30" width="130" height="80" rx="8" fill="#eef3fb" stroke="#4a6fa5"/><rect x="605" y="30" width="130" height="80" rx="8" fill="#f3e5f5" stroke="#7b1fa2"/><rect x="755" y="30" width="140" height="80" rx="8" fill="#e0f2f1" stroke="#00796b"/></g>
+<g text-anchor="middle"><text x="70" y="22" font-weight="bold">clean (L3)</text><text x="70" y="55">① impute</text><text x="70" y="75">② exclude</text>
+<text x="220" y="22" font-weight="bold">engineer (L3)</text><text x="220" y="55">③ transform / normalise</text><text x="220" y="75">④ factor / extract</text>
+<text x="370" y="22" font-weight="bold">analyse (L3)</text><text x="370" y="55">⑤ infer / estimate</text><text x="370" y="75">⑥ simulate</text>
+<text x="520" y="22" font-weight="bold">model (L4)</text><text x="520" y="55">⑦ regress / classify</text><text x="520" y="75">⑧ reduce / condition</text>
+<text x="670" y="22" font-weight="bold">refine (L4)</text><text x="670" y="55">⑨ filter</text><text x="670" y="75">⑩ detect change</text>
+<text x="825" y="22" font-weight="bold">optimise (L4)</text><text x="825" y="55">⑪ calibrate / optimise</text><text x="825" y="75">⑫ combine</text></g>
+<g stroke="#555" marker-end="url(#m7a)"><line x1="135" y1="70" x2="153" y2="70"/><line x1="285" y1="70" x2="303" y2="70"/><line x1="435" y1="70" x2="453" y2="70"/><line x1="585" y1="70" x2="603" y2="70"/><line x1="735" y1="70" x2="753" y2="70"/></g>
+<text x="450" y="140" text-anchor="middle" fill="#555">examples in this repo: ① Brownian bridge (below) • ③ M7 L2 scalers • ④ PCA/NMF (M1, M5) • ⑦ GWR (M6) • ⑨ Kalman, ⑩ CUSUM, ⑪ lasso (L4 below)</text>
+</svg><figcaption>Lessons 3–4 as one data-to-decision pipeline. In practice you loop back: a change found in ⑩ sends you back to ① or ③.</figcaption></figure>
+<figure class="fig"><img src="img/m7/my_l3_impute_outliers.png" alt="imputation and outliers"><figcaption><b>①</b> Filling a 15-day gap in a log-price. Linear interpolation has the lowest error (RMSE 1.7 log-%), but its daily changes have zero dispersion, so it erases volatility. The cubic spline overshoots, and forward-fill leaves one huge jump at the end. Brownian-bridge draws keep the true volatility (≈ 1.2 %/day) at the cost of higher pointwise error. Use the bridge for risk work and linear for a point estimate. <b>②</b> Two bad ticks push the SD from 1.5 % to 2.1 %, which raises the classic 4σ cut-off to 8.4 %. The MAD-based cut-off (4.3 %) is unaffected, but on fat-tailed data it also flags genuine extreme days, so review flagged points instead of deleting them automatically.</figcaption></figure>
+<details class="code" id="code-l3"><summary>💻 Lesson 3 — my demo code &amp; output (imputation, robust outlier screening, Monte Carlo vs exact)</summary>
+<div class="cell">My demos for methods ① ② ⑥ (my_l3.py) — the L3 notebook itself is prose only</div>
+<pre>import numpy as np, pandas as pd, matplotlib
+from scipy.interpolate import CubicSpline
+from scipy import stats
+rng = np.random.default_rng(3)
+
+# ① Imputing: a log-price random walk with a 15-day hole
+n = 120
+x = np.cumsum(rng.normal(0, 0.012, n)) + np.log(100)
+hole = np.arange(50, 65)
+obs = pd.Series(x.copy()); obs[hole] = np.nan
+t = np.arange(n); known = ~obs.isna()
+fill = {&quot;forward fill&quot;: obs.ffill().values,
+        &quot;linear&quot;: obs.interpolate(&quot;linear&quot;).values,
+        &quot;cubic spline&quot;: CubicSpline(t[known], obs[known].values)(t)}
+a, b = hole[0] - 1, hole[-1] + 1
+s = (t[hole] - a) / (b - a)
+bridge_mean = x[a] + s * (x[b] - x[a])                         # E[bridge] = linear interpolation
+sims = []
+for _ in range(200):                                            # simulate Brownian bridges with the same daily vol
+    w = np.cumsum(rng.normal(0, 0.012, b - a))
+    w = w - (np.arange(1, b - a + 1) / (b - a)) * w[-1]         # pin the end to 0
+    sims.append(x[a] + (np.arange(1, b - a + 1) / (b - a)) * (x[b] - x[a]) + w)
+sims = np.array(sims)[:, :-1]
+rmse = {k: np.sqrt(np.mean((v[hole] - x[hole]) ** 2)) for k, v in fill.items()}
+rmse[&quot;bridge (one random draw)&quot;] = np.sqrt(np.mean((sims[0] - x[hole]) ** 2))
+for k, v in rmse.items(): print(f&quot;① {k:26s} RMSE in the gap = {v*100:.2f} log-%&quot;)
+print(&quot;① vol of the filled stretch: true %.2f%%  ffill %.2f%%  linear %.2f%%  bridge draw %.2f%% (per day)&quot; % (
+    np.diff(x[a:b + 1]).std() * 100, np.diff(fill[&#x27;forward fill&#x27;][a:b + 1]).std() * 100,
+    np.diff(fill[&#x27;linear&#x27;][a:b + 1]).std() * 100, np.diff(np.r_[x[a], sims[0], x[b]]).std() * 100))
+
+# ② Excluding: outliers — classic z vs robust MAD z on fat-tailed returns with two data errors
+r = rng.standard_t(4, 1000) * 0.01
+r[[200, 700]] = [0.35, -0.30]                                   # fat-finger / bad ticks
+z = (r - r.mean()) / r.std()
+mad = np.median(np.abs(r - np.median(r))) * 1.4826
+zr = (r - np.median(r)) / mad
+clean = np.delete(r, [200, 700])
+print(f&quot;② sd with errors {r.std()*100:.2f}% vs without {clean.std()*100:.2f}% -&gt; classic 4-sigma cut-off {4*r.std()*100:.1f}% (would be {4*clean.std()*100:.1f}%); &quot;
+      f&quot;robust 4-MAD cut-off {4*mad*100:.1f}% (unchanged by the errors)&quot;)
+print(f&quot;② flagged: classic |z|&gt;4 -&gt; {np.sum(np.abs(z)&gt;4)} days, robust |z|&gt;4 -&gt; {np.sum(np.abs(zr)&gt;4)} days (both errors caught by both; &quot;
+      f&quot;the robust rule also flags {np.sum(np.abs(zr)&gt;4)-2} genuine fat-tail days -&gt; review, don&#x27;t auto-delete)&quot;)
+
+# ⑤/⑥ Inferring vs simulating: P(5-day loss &gt; 5%) for N(0.03%, 1.2%) daily returns
+mu, sd = 0.0003, 0.012
+exact = stats.norm.cdf(-0.05, 5 * mu, np.sqrt(5) * sd)
+for N in (1_000, 10_000, 100_000):
+    p = np.mean(rng.normal(mu, sd, (N, 5)).sum(1) &lt; -0.05)
+    print(f&quot;⑥ Monte Carlo N={N:&gt;7,}: {p:.4f}  (exact {exact:.4f}; MC std error ≈ {np.sqrt(exact*(1-exact)/N):.4f})&quot;)</pre>
+<pre class="out">① forward fill               RMSE in the gap = 3.41 log-%
+① linear                     RMSE in the gap = 1.69 log-%
+① cubic spline               RMSE in the gap = 1.93 log-%
+① bridge (one random draw)   RMSE in the gap = 2.86 log-%
+① vol of the filled stretch: true 1.18%  ffill 1.97%  linear 0.00%  bridge draw 1.16% (per day)
+② sd with errors 2.10% vs without 1.52% -&gt; classic 4-sigma cut-off 8.4% (would be 6.1%); robust 4-MAD cut-off 4.3% (unchanged by the errors)
+② flagged: classic |z|&gt;4 -&gt; 4 days, robust |z|&gt;4 -&gt; 19 days (both errors caught by both; the robust rule also flags 17 genuine fat-tail days -&gt; review, don&#x27;t auto-delete)
+⑥ Monte Carlo N=  1,000: 0.0270  (exact 0.0275; MC std error ≈ 0.0052)
+⑥ Monte Carlo N= 10,000: 0.0231  (exact 0.0275; MC std error ≈ 0.0016)
+⑥ Monte Carlo N=100,000: 0.0269  (exact 0.0275; MC std error ≈ 0.0005)</pre>
+</details>
+
 <div class="back-to-top"><a href="#l2">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
 
 <!-- ================= LESSON 4 ================= -->
@@ -412,6 +662,68 @@ Teams valued <b>hits / home runs</b>; the more valuable factor was <b>on-base pe
 </table>
 <p><b>Conclusion:</b> think like a mathematician <i>and</i> a programmer <i>and</i> a statistician — then connect the dots to the financial problem.</p>
 <p class="doodle">(Wording note: the lesson says Ridge "normalizes the distribution of coefficients"; more precisely, Ridge <b>shrinks</b> all coefficients towards zero without setting any exactly to zero.)</p>
+
+
+<h3>🧪 Demos — filtering, change detection, regularised regression</h3>
+<figure class="fig"><img src="img/m7/my_l4_filter_cusum.png" alt="Kalman and CUSUM"><figcaption><b>⑨</b> A local-level Kalman filter, with q and r set to the true noise levels, tracks the hidden level about as well as a 20-day moving average (RMSE 0.33 vs 0.32). Its steady-state gain of 0.061 makes it an exponential smoother whose weight comes from the noise ratio rather than a guess, and it also gives an uncertainty and copes with missing data. <b>⑩</b> A CUSUM on the filter's standardised forecast errors stays below 2.6 for 300 days, then raises an alarm 3 days after the +2 jump.</figcaption></figure>
+<div class="box"><span class="tag">🔢 ⑪/⑫ Regularisation in numbers (my simulation: 200 obs, 50 predictors, 3 real ones)</span>
+<table><tr><th>model</th><th>out-of-sample MSE (floor 1.00)</th><th>non-zero coefficients</th></tr>
+<tr><td>OLS</td><td>1.305</td><td>50</td></tr><tr><td>ridge (CV)</td><td>1.149</td><td>50 (all shrunk)</td></tr><tr><td>lasso (CV)</td><td>1.034</td><td><b>3</b>, exactly the true ones</td></tr></table>
+Lasso trades a little bias (it shrinks the true coefficients 0.5, −0.4, 0.3 to 0.41, −0.34, 0.14) for much less variance. Elastic net mixes the L1 and L2 penalties when predictors are correlated.</div>
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — my demo code &amp; output (Kalman filter, CUSUM, OLS vs ridge vs lasso)</summary>
+<div class="cell">My demos for methods ⑨ ⑩ ⑪ (my_l4.py) — the L4 notebook itself is prose only</div>
+<pre>import numpy as np, matplotlib
+from sklearn.linear_model import LinearRegression, RidgeCV, LassoCV
+rng = np.random.default_rng(10)
+
+# signal: slowly drifting level with a jump at t = 300, observed with noise
+T = 500
+level = np.cumsum(rng.normal(0, 0.05, T)); level[300:] += 2.0
+y = level + rng.normal(0, 0.8, T)
+
+# ⑨ local-level Kalman filter: x_t = x_{t-1} + w (q), y_t = x_t + v (r)
+def kalman(y, q, r):
+    m, P, out = y[0], 1.0, []
+    for obs in y:
+        P = P + q                      # predict
+        K = P / (P + r)                # gain
+        m = m + K * (obs - m); P = (1 - K) * P
+        out.append(m)
+    return np.array(out), K
+kf, K_ss = kalman(y, 0.05 ** 2, 0.8 ** 2)
+ma = np.convolve(y, np.ones(20) / 20, mode=&quot;full&quot;)[:T]; ma[:19] = np.nan          # trailing 20-day MA
+rm = lambda e: np.sqrt(np.nanmean((e - level) ** 2))
+print(f&quot;⑨ RMSE vs true level: raw {rm(y):.3f} | 20-day MA {rm(ma):.3f} | Kalman {rm(kf):.3f}  (steady-state gain {K_ss:.3f})&quot;)
+lag = lambda f: next(i for i in range(300, T) if f[i] &gt; level[299] + 1.0) - 300
+print(f&quot;⑨ days after the jump until the estimate has moved half-way: MA {lag(ma)}, Kalman {lag(kf)}&quot;)
+
+# ⑩ CUSUM on standardised one-step forecast errors of the filter
+e = (y[1:] - kf[:-1]) / np.sqrt(0.8 ** 2 + 0.05 ** 2)
+k, h = 0.5, 5.0
+Sp = np.zeros(T); alarm = None
+for t in range(1, T):
+    Sp[t] = max(0, Sp[t - 1] + e[t - 1] - k)
+    if alarm is None and Sp[t] &gt; h: alarm = t
+print(f&quot;⑩ CUSUM (k={k}, h={h}) first alarm at t={alarm} (true break at 300); max CUSUM before the break {Sp[:300].max():.2f}&quot;)
+
+# ⑪/⑫ 200 days, 50 candidate predictors, only 3 matter
+n, p = 200, 50
+X = rng.normal(size=(n, p)); beta = np.zeros(p); beta[:3] = [0.5, -0.4, 0.3]
+yy = X @ beta + rng.normal(0, 1, n)
+Xt = rng.normal(size=(5000, p)); yt = Xt @ beta + rng.normal(0, 1, 5000)
+for name, mdl in [(&quot;OLS&quot;, LinearRegression()), (&quot;ridge (CV)&quot;, RidgeCV(alphas=np.logspace(-2, 3, 30))), (&quot;lasso (CV)&quot;, LassoCV(cv=5, random_state=0))]:
+    mdl.fit(X, yy); mse = np.mean((mdl.predict(Xt) - yt) ** 2)
+    nz = np.sum(np.abs(mdl.coef_) &gt; 1e-8)
+    print(f&quot;⑪ {name:11s} out-of-sample MSE {mse:.3f}  non-zero coefs {nz:2d}  true-3 estimates {np.round(mdl.coef_[:3], 2)}&quot;)
+print(&quot;   (noise floor = 1.000)&quot;)</pre>
+<pre class="out">⑨ RMSE vs true level: raw 0.801 | 20-day MA 0.323 | Kalman 0.334  (steady-state gain 0.061)
+⑨ days after the jump until the estimate has moved half-way: MA 7, Kalman 8
+⑩ CUSUM (k=0.5, h=5.0) first alarm at t=303 (true break at 300); max CUSUM before the break 2.56
+⑪ OLS         out-of-sample MSE 1.305  non-zero coefs 50  true-3 estimates [ 0.54 -0.47  0.22]
+⑪ ridge (CV)  out-of-sample MSE 1.149  non-zero coefs 50  true-3 estimates [ 0.36 -0.32  0.15]
+⑪ lasso (CV)  out-of-sample MSE 1.034  non-zero coefs  3  true-3 estimates [ 0.41 -0.34  0.14]
+   (noise floor = 1.000)</pre>
+</details>
 
 <div class="back-to-top"><a href="#l3">← Back</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Reading →</a></div>
 
