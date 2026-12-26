@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MScFE 610 — Module 7: Network Theory and Machine Learning | Register Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Kalam:wght@300;400;700&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdfaf1; --line:#dce8f0; --margin:#e8a0a8; --ink:#2c3654; --pen-blue:#1a4b8c;
+  --def-bg:#e3f0fb; --def-bd:#1976d2;
+  --formula-bg:#fff8dc; --formula-bd:#e8a317;
+  --ex-bg:#e9f6ea; --ex-bd:#2e7d32;
+  --alert-bg:#fde7ee; --alert-bd:#c2185b;
+  --key-bg:#f2e8f9; --key-bd:#7b1fa2;
+  --read-bg:#e0f4f2; --read-bd:#00796b;
+  --hl-y:#fff176; --hl-p:#f8bbd0; --hl-g:#b9f6ca; --hl-b:#b3e5fc;
+}
+*{box-sizing:border-box;}
+body{
+  margin:0; background:#cfd8dc; font-family:'Kalam',cursive; color:var(--ink);
+  font-size:17px; line-height:1.65;
+}
+.notebook{
+  max-width:900px; margin:20px auto; background:var(--paper);
+  background-image:repeating-linear-gradient(transparent, transparent 31px, var(--line) 31px, var(--line) 32px);
+  box-shadow:0 4px 30px rgba(0,0,0,.35); border-radius:4px;
+  padding:40px 40px 60px 78px; position:relative;
+}
+.notebook::before{
+  content:''; position:absolute; top:0; bottom:0; left:58px; width:2px; background:var(--margin); opacity:.7;
+}
+h1,h2,h3,h4{font-family:'Caveat',cursive; color:var(--pen-blue); margin:1.2em 0 .4em;}
+h1{font-size:46px; line-height:1.1;}
+h2{font-size:36px; border-bottom:3px solid var(--pen-blue); display:inline-block; padding-bottom:2px; transform:rotate(-.4deg);}
+h3{font-size:29px; color:#8e2f5c;}
+h4{font-size:24px; color:#00695c;}
+p{margin:.5em 0;}
+mark{background:var(--hl-y); padding:0 4px; border-radius:3px;}
+mark.p{background:var(--hl-p);} mark.g{background:var(--hl-g);} mark.b{background:var(--hl-b);}
+strong{color:#b71c1c;}
+em{color:#4527a0;}
+ul,ol{margin:.4em 0 .8em; padding-left:26px;}
+li{margin:.35em 0;}
+.box{border-radius:10px; padding:14px 18px; margin:18px 0; border-left:7px solid; box-shadow:2px 3px 8px rgba(0,0,0,.08); position:relative;}
+.box .tag{font-family:'Caveat',cursive; font-size:22px; font-weight:700; display:block; margin-bottom:4px;}
+.def{background:var(--def-bg); border-color:var(--def-bd);} .def .tag{color:var(--def-bd);}
+.formula{background:var(--formula-bg); border-color:var(--formula-bd);} .formula .tag{color:#b8860b;}
+.example{background:var(--ex-bg); border-color:var(--ex-bd);} .example .tag{color:var(--ex-bd);}
+.alert{background:var(--alert-bg); border-color:var(--alert-bd);} .alert .tag{color:var(--alert-bd);}
+.keypt{background:var(--key-bg); border-color:var(--key-bd);} .keypt .tag{color:var(--key-bd);}
+.reading{background:var(--read-bg); border-color:var(--read-bd);} .reading .tag{color:var(--read-bd);}
+.eq{
+  font-family:'JetBrains Mono',monospace; font-size:16.5px; background:#fffdf5;
+  border:1.5px dashed var(--formula-bd); border-radius:8px; padding:10px 16px; margin:10px 0;
+  text-align:center; color:#5d4037; overflow-x:auto;
+}
+.frac{display:inline-block; vertical-align:middle; text-align:center; margin:0 4px;}
+.frac .top{display:block; border-bottom:1.6px solid #5d4037; padding:0 6px;}
+.frac .bot{display:block; padding:0 6px;}
+table{border-collapse:collapse; width:100%; margin:14px 0; background:#fffefa; font-size:15.5px;}
+th{background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:21px; padding:7px 10px;}
+td{border:1.5px solid #90a4ae; padding:7px 10px; vertical-align:top;}
+tr:nth-child(even) td{background:#f4f8fb;}
+.sticky{
+  background:#fff59d; padding:14px 16px; margin:20px auto; max-width:520px;
+  box-shadow:3px 4px 10px rgba(0,0,0,.25); transform:rotate(-1.3deg);
+  font-size:16px; border-radius:2px;
+}
+.sticky.blue{background:#b3e5fc; transform:rotate(1.1deg);}
+.sticky b{font-family:'Caveat',cursive; font-size:22px;}
+.cover{text-align:center; padding:30px 0 10px; border-bottom:4px double var(--pen-blue); margin-bottom:26px;}
+.cover h1{font-size:58px; margin:.1em 0; transform:rotate(-1deg);}
+.cover .sub{font-family:'Caveat',cursive; font-size:28px; color:#8e2f5c;}
+.badge{display:inline-block; background:#1a4b8c; color:#fff; font-family:'Caveat',cursive; font-size:20px; padding:2px 16px; border-radius:20px; margin:4px;}
+.toc{background:#fffde7; border:2px dashed #9e9d24; border-radius:12px; padding:16px 24px; margin:20px 0;}
+.toc h3{margin-top:0;}
+.toc a{color:#1a4b8c; text-decoration:none; font-weight:700;}
+.toc a:hover{background:var(--hl-y);}
+.lesson-hd{
+  background:linear-gradient(135deg,#1a4b8c,#3f7cc0); color:#fff; border-radius:14px;
+  padding:14px 22px; margin:44px 0 18px; box-shadow:3px 5px 12px rgba(0,0,0,.25); transform:rotate(-.3deg);
+}
+.lesson-hd h2{color:#fff; border:none; margin:0; font-size:38px;}
+.lesson-hd .kw{font-size:15px; font-family:'Kalam',cursive; opacity:.92;}
+.split{display:flex; gap:16px; flex-wrap:wrap;}
+.split > div{flex:1 1 300px;}
+.doodle{font-size:14px; color:#78909c; font-style:italic;}
+.chk li::marker{content:'✓ '; color:#2e7d32;}
+.cross li::marker{content:'✗ '; color:#c62828;}
+.back-to-top{text-align:center; margin:18px 0; font-size:16px;}
+.back-to-top a{font-family:'Caveat',cursive; font-size:20px; color:#1a4b8c; text-decoration:none; font-weight:700;}
+.back-to-top a:hover{text-decoration:underline;}
+.back-to-top .sep{color:#9aa5b1; margin:0 8px;}
+.quicknav{
+  position:sticky; top:0; z-index:100; margin:-40px -40px 24px -78px;
+  display:flex; gap:6px; overflow-x:auto; white-space:nowrap;
+  background:#1a4b8c; padding:10px 16px; box-shadow:0 3px 10px rgba(0,0,0,.35);
+}
+.quicknav a{
+  color:#fff; text-decoration:none; font-family:'Caveat',cursive; font-size:18px; font-weight:700;
+  background:rgba(255,255,255,.15); padding:3px 14px; border-radius:14px; flex-shrink:0;
+}
+.quicknav a:hover{background:rgba(255,255,255,.32);}
+figure.fig{margin:20px auto; text-align:center;}
+figure.fig img{max-width:100%; border:1.5px solid #b0bec5; border-radius:8px; background:#fff; box-shadow:2px 3px 8px rgba(0,0,0,.12);}
+figure.fig figcaption{font-size:15px; color:#5d4037; margin-top:6px; font-style:italic;}
+.figrow{display:flex; gap:14px; flex-wrap:wrap; justify-content:center;} .figrow figure{flex:1 1 300px;}
+svg.dg{display:block; margin:16px auto; max-width:100%; height:auto; background:#fffef8; border:1.5px dashed #90a4ae; border-radius:10px;}
+svg.dg text{font-family:"Kalam",cursive;}
+pre{font-family:"JetBrains Mono",monospace; font-size:13.5px; line-height:1.5; background:#263238; color:#eceff1; padding:12px 14px; border-radius:8px; overflow-x:auto; white-space:pre; margin:10px 0;}
+pre.out{background:#f5f5f0; color:#37474f; border:1.5px solid #cfd8dc;}
+details.code{margin:16px 0; border:2px solid #455a64; border-radius:10px; background:#eceff1; padding:0 10px;}
+details.code > summary{cursor:pointer; font-family:"Caveat",cursive; font-size:22px; font-weight:700; color:#263238; padding:6px 2px;}
+details.code .cell{font-family:"JetBrains Mono",monospace; font-size:12px; color:#607d8b; margin:10px 0 -4px;}
+.step{counter-increment:st;} 
+table.small td,table.small th{font-size:14px; padding:5px 7px;}
+@media print{pre{white-space:pre-wrap; word-break:break-word;} details.code{border-color:#90a4ae;} figure.fig{break-inside:avoid;} svg.dg{break-inside:avoid;}}
+@media(max-width:640px){.notebook{padding:24px 14px 40px 44px;} .notebook::before{left:30px;} h1{font-size:34px;} .cover h1{font-size:38px;} .quicknav{margin:-24px -14px 20px -44px;}}
+@media print{body{background:#fff;} .notebook{box-shadow:none; margin:0; max-width:100%;} .back-to-top,.quicknav{display:none;}}
+</style>
+</head>
+<body>
+<div class="notebook">
+
+<nav class="quicknav">
+  <a href="#top">🏠 Top</a>
+  <a href="#toc">📑 Index</a>
+  <a href="#l1">L1</a>
+  <a href="#l2">L2</a>
+  <a href="#l3">L3</a>
+  <a href="#l4">L4</a>
+  <a href="#r1">📖 Readings</a>
+  <a href="#cheat">⚡ Cheat Sheet</a>
+</nav>
+
+<div class="cover" id="top">
+  <div class="sub">MScFE 610 — Financial Econometrics ✦ Register Notes (full version)</div>
+  <h1>🕸️ MODULE 7 🤖</h1>
+  <div class="sub">Network Theory and Machine Learning</div>
+  <div><span class="badge">L1: Measurement Error &amp; Factor Analysis</span><span class="badge">L2: Network Theory</span><span class="badge">L3: Granger Networks</span><span class="badge">L4: Supervised &amp; Unsupervised</span><span class="badge">+ Readings 📚</span><span class="badge">+ My code 💻</span></div>
+  <p class="doodle">Last module of the course: from “how much does X move Y?” to “who is connected to whom?”</p>
+</div>
+
+<div class="toc" id="toc">
+  <h3>🗂️ Index</h3>
+  <ol>
+    <li><a href="#l1">Lesson 1 — Measurement Error &amp; Factor Analysis</a> — <a href="#l1-1">measurement error</a> · <a href="#l1-2">effect on OLS</a> · <a href="#l1-3">factor model</a> · <a href="#l1-4">KO example</a> · <a href="#l1-5">rotation</a> · <a href="#l1-6">FA vs PCA</a> · <a href="#code-l1">💻 code</a></li>
+    <li><a href="#l2">Lesson 2 — Network Theory</a> — <a href="#l2-1">nodes &amp; edges</a> · <a href="#l2-2">adjacency matrix</a> · <a href="#l2-3">regression networks</a> · <a href="#l2-4">confounder</a> · <a href="#l2-5">graphical LASSO</a> · <a href="#l2-6">vs correlation &amp; PCA</a> · <a href="#code-l2">💻 code</a></li>
+    <li><a href="#l3">Lesson 3 — Granger Causality &amp; Networks</a> — <a href="#l3-1">association vs causality</a> · <a href="#l3-2">Granger causality</a> · <a href="#l3-3">assumptions</a> · <a href="#l3-4">JPM vs Tech ETF</a> · <a href="#l3-5">12-series network</a> · <a href="#code-l3">💻 code</a></li>
+    <li><a href="#l4">Lesson 4 — Supervised &amp; Unsupervised Learning</a> — <a href="#l4-1">two families</a> · <a href="#l4-2">LDA</a> · <a href="#l4-3">trader example</a> · <a href="#l4-4">hierarchical clustering</a> · <a href="#l4-5">K-means</a> · <a href="#code-l4">💻 code</a></li>
+    <li><a href="#r1">📖 L1 — Nonparametric Regression &amp; Measurement Error (MIT 14.771)</a></li>
+    <li><a href="#r2">📖 L1 — Factor Analysis (SOGA, FU Berlin)</a></li>
+    <li><a href="#r3">📖 L2 — Multiple Comparisons (PennState STAT 503)</a></li>
+    <li><a href="#r4">📖 L2 — Conditional Distributions &amp; Partial Correlation (PennState STAT 505)</a></li>
+    <li><a href="#r5">📖 L4 — Discriminant Analysis (PennState STAT 505)</a></li>
+    <li><a href="#cheat">⚡ Quick Revision Sheet</a></li>
+  </ol>
+</div>
+
+<div class="box reading"><span class="tag">🗃️ The data</span>
+<table class="small">
+<tr><th>File</th><th>Use</th><th>Content</th></tr>
+<tr><td>fin_data_set.csv</td><td>L1</td><td>Quarterly excess returns and Coca-Cola revenue growth, 2016 Q2 – 2021 Q3: <b>only 22 rows</b></td></tr>
+<tr><td>M7L2_stock_prices.csv</td><td>L2, L3</td><td>Daily closes, 2 Jan 2018 – 30 Dec 2024 (<b>1,759 returns</b>). Stocks: Apple, Amazon, GE, Google, JPMorgan, Warner Bros, Walmart. Factors: S&amp;P 500, Financial ETF (XLF), Technology ETF (XLK), short Treasury ETF (SHY), US dollar index</td></tr>
+</table>
+<p>Text, code and figures on this page are my own. I re-computed the lesson results I quote from the same data.</p></div>
+
+<!-- ================= LESSON 1 ================= -->
+<div class="lesson-hd" id="l1">
+  <h2>Lesson 1 — Measurement Errors and Factor Analysis</h2>
+  <div class="kw">⏱ 60 min • 🔑 Measurement error • Latent variable • EFA vs CFA • Communality • Uniqueness • Loadings • Varimax • Promax</div>
+</div>
+
+<h3 id="l1-1">1. Measurement error</h3>
+<div class="box def"><span class="tag">📌 Definition</span>Measurement error = observed value − true value. It appears for two reasons: the <b>instrument</b> is imprecise (a bad weighing scale), or the thing we want is a <b>concept</b> we can only proxy (GDP as a stand-in for “economic strength”).</div>
+<table>
+<tr><th>Type</th><th>Meaning</th><th>What to do</th></tr>
+<tr><td>Systematic</td><td>has a cause we can name: a miscalibrated tool, an incomplete proxy</td><td>find it and correct it; averaging does <b>not</b> remove it</td></tr>
+<tr><td>Random</td><td>what is left after that; fluctuates around zero</td><td>repeat the measurement and average</td></tr>
+</table>
+
+<h3 id="l1-2">2. What it does to a regression</h3>
+<table>
+<tr><th>Error in …</th><th>Slope estimate</th><th>Precision</th></tr>
+<tr><td><b>Y</b> (unrelated to X)</td><td>still <b>unbiased</b></td><td>larger variance, wider confidence intervals</td></tr>
+<tr><td><b>X</b></td><td><b>biased and inconsistent</b>; for classical error, pulled towards 0</td><td>more data does not help</td></tr>
+</table>
+<div class="formula"><span class="tag">🧮 Why X is the dangerous one (attenuation)</span>
+<div class="eq">observe X = X* + ν &nbsp;⟹&nbsp; plim β̂ = β · <span class="frac"><span class="top">Var(X*)</span><span class="bot">Var(X*) + Var(ν)</span></span> = β · λ, &nbsp; 0 &lt; λ ≤ 1</div>
+<p>λ is the <b>reliability ratio</b>: the share of the observed variance that is real signal. The regressor X contains ν, and so does the regression error, so the two are correlated.</p></div>
+<figure class="fig"><img src="img/m7/l1_attenuation.jpg" alt="Distribution of the estimated slope with and without measurement error"><figcaption>My simulation, true slope 2. Error in Y more than doubles the spread. Error in X with λ = 2/3 moves the centre to 1.33. A second noisy measure used as an instrument brings it back to 2.</figcaption></figure>
+
+<h3 id="l1-3">3. The factor model</h3>
+<p>Turn the proxy problem round. If several observed variables are all driven by one hidden variable, that hidden variable can be <b>modelled</b>, and what it does not explain is the variable-specific error.</p>
+<svg class="dg" viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Path diagram: two latent factors point to four observed indicators, each with its own error">
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a4b8c"/></marker><marker id="ar2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#8e2f5c"/></marker></defs>
+<g stroke="#1a4b8c" stroke-width="2" marker-end="url(#ar)"><line x1="300" y1="72" x2="138" y2="128"/><line x1="310" y1="82" x2="272" y2="128"/><line x1="345" y1="76" x2="470" y2="128"/><line x1="355" y1="66" x2="660" y2="130"/><line x1="512" y1="66" x2="160" y2="130"/><line x1="522" y1="76" x2="318" y2="128"/><line x1="548" y1="84" x2="510" y2="128"/><line x1="566" y1="72" x2="700" y2="128"/></g>
+<ellipse cx="325" cy="52" rx="62" ry="32" fill="#f2e8f9" stroke="#7b1fa2" stroke-width="2"/><ellipse cx="545" cy="52" rx="62" ry="32" fill="#f2e8f9" stroke="#7b1fa2" stroke-width="2"/>
+<text x="325" y="58" text-anchor="middle" font-size="17" fill="#4a148c">Factor F₁</text><text x="545" y="58" text-anchor="middle" font-size="17" fill="#4a148c">Factor F₂</text>
+<g fill="#e3f0fb" stroke="#1976d2" stroke-width="2"><rect x="80" y="130" width="110" height="38" rx="6"/><rect x="240" y="130" width="110" height="38" rx="6"/><rect x="440" y="130" width="110" height="38" rx="6"/><rect x="640" y="130" width="110" height="38" rx="6"/></g>
+<g text-anchor="middle" font-size="16" fill="#0d47a1"><text x="135" y="155">Y₁</text><text x="295" y="155">Y₂</text><text x="495" y="155">Y₃</text><text x="695" y="155">Y₄</text></g>
+<g stroke="#8e2f5c" stroke-width="2" marker-end="url(#ar2)"><line x1="135" y1="205" x2="135" y2="171"/><line x1="295" y1="205" x2="295" y2="171"/><line x1="495" y1="205" x2="495" y2="171"/><line x1="695" y1="205" x2="695" y2="171"/></g>
+<g text-anchor="middle" font-size="16" fill="#8e2f5c"><text x="135" y="226">ε₁</text><text x="295" y="226">ε₂</text><text x="495" y="226">ε₃</text><text x="695" y="226">ε₄</text></g>
+<text x="16" y="58" font-size="14" fill="#7b1fa2">hidden (latent)</text><text x="775" y="155" font-size="14" fill="#1976d2">observed</text><text x="775" y="226" font-size="14" fill="#8e2f5c">unique</text>
+</svg>
+<div class="formula"><div class="eq">Y<sub>i</sub> = b<sub>i1</sub>F<sub>1</sub> + b<sub>i2</sub>F<sub>2</sub> + … + b<sub>im</sub>F<sub>m</sub> + ε<sub>i</sub>, &nbsp; i = 1 … n, &nbsp; m &lt; n</div>
+<div class="eq">standardised Y, uncorrelated factors: &nbsp; 1 = <b>communality</b> (Σ<sub>j</sub> b<sub>ij</sub>²) + <b>uniqueness</b> (Var ε<sub>i</sub>)</div></div>
+<table>
+<tr><th>Word</th><th>Meaning</th></tr>
+<tr><td>Factor = latent variable</td><td>unobserved; drives the co-movement of the indicators</td></tr>
+<tr><td>Indicator</td><td>an observed variable</td></tr>
+<tr><td>Loading b<sub>ij</sub></td><td>how strongly factor j drives indicator i. For standardised data with uncorrelated factors it is their correlation</td></tr>
+<tr><td>Communality / uniqueness</td><td>share of an indicator's variance the factors do / do not explain</td></tr>
+<tr><td><b>EFA</b> (exploratory)</td><td>no structure assumed; let the data show the factors. This lesson</td></tr>
+<tr><td><b>CFA</b> (confirmatory)</td><td>test a structure you wrote down beforehand</td></tr>
+</table>
+<div class="sticky"><b>Careful:</b> uniqueness is not pure measurement error. It mixes the error with whatever is genuinely specific to that variable (Starbucks news, say), and factor analysis cannot separate the two.</div>
+
+<h3 id="l1-4">4. Example — eight drivers of the Coca-Cola model</h3>
+<h4>Step 1: is the data suitable?</h4>
+<table>
+<tr><th>Check</th><th>Question</th><th>Result</th><th>Reading</th></tr>
+<tr><td>Correlation matrix</td><td>do the variables move together?</td><td>Dow–BofA 0.78, Dow–Google 0.74, Pepsi–Google 0.67</td><td>yes, some do</td></tr>
+<tr><td>Bartlett's sphericity</td><td>H₀: correlation matrix = identity</td><td>χ² = 81.69, p = 3.7 × 10⁻⁷</td><td>reject H₀, go on</td></tr>
+<tr><td>KMO (0 to 1)</td><td>how much of the variance could be common?</td><td>0.649 overall</td><td>above 0.5, but “mediocre”</td></tr>
+</table>
+<h4>Step 2: how many factors?</h4>
+<p>The usual <b>Kaiser rule</b> keeps eigenvalues above 1: here 3.34, 1.55 and 1.37, so three. The scree plot looks for the elbow.</p>
+<figure class="fig"><img src="img/m7/l1_scree.jpg" alt="Scree plot with parallel analysis line"><figcaption>My addition: parallel analysis. The orange line is what 8 unrelated variables produce with only 22 rows. Eigenvalues 2 and 3 are below it.</figcaption></figure>
+<div class="box keypt"><span class="tag">📝 My note — three factors is generous</span>With n = 22, pure noise gives a second eigenvalue up to 1.82 and a third up to 1.46, so “greater than 1” proves little. The likelihood-ratio test agrees that the case is weak: one factor is rejected (p = 0.022), <b>two factors are already enough</b> (p = 0.107). I follow the three-factor model below to learn the output, not because the data demand it.</div>
+<h4>Step 3: read the output</h4>
+<table class="small">
+<tr><th>Variable</th><th>Uniqueness</th><th>Communality</th><th>Comment</th></tr>
+<tr><td>Dow 30</td><td>0.079</td><td>0.921</td><td>almost fully explained</td></tr>
+<tr><td>Pepsi</td><td>0.264</td><td>0.736</td><td>good</td></tr>
+<tr><td>KO revenue growth</td><td>0.520</td><td>0.480</td><td>half</td></tr>
+<tr><td>Google</td><td>0.280</td><td>0.720</td><td>good</td></tr>
+<tr><td>Bank of America</td><td>0.128</td><td>0.872</td><td>good</td></tr>
+<tr><td>Walmart</td><td>0.541</td><td>0.459</td><td>half</td></tr>
+<tr><td>General Electric</td><td>0.004</td><td>0.996</td><td>suspiciously perfect: close to a Heywood case (uniqueness ≤ 0), a small-sample warning</td></tr>
+<tr><td>Starbucks</td><td>0.837</td><td>0.163</td><td>the model says almost nothing about it</td></tr>
+</table>
+<p>Variance explained by the three factors: 39.6% + 15.0% + 12.2% = <b>66.8%</b> of the total. (Each figure = sum of squared loadings of the factor ÷ 8 variables.)</p>
+
+<h3 id="l1-5">5. Rotation</h3>
+<p>Loadings are not unique: turn the factor axes and the fit is identical. So we choose the turn that is easiest to read, where each variable loads on one factor.</p>
+<table>
+<tr><th></th><th>Varimax</th><th>Promax</th></tr>
+<tr><td>Type</td><td>orthogonal: axes stay at 90°</td><td>oblique: axes may close up</td></tr>
+<tr><td>Factors</td><td>uncorrelated</td><td>allowed to correlate</td></tr>
+<tr><td>Changes the fit?</td><td colspan="2" style="text-align:center">no — same fitted correlations, same uniqueness</td></tr>
+</table>
+<figure class="fig"><img src="img/m7/l1_loadings.jpg" alt="Loadings without rotation, with varimax and with promax"><figcaption>Loadings (bold: 0.5 or more in size). After rotation the picture is cleaner: F1 = banks and the market (BofA, Dow), F2 = consumer staples (Walmart, Pepsi), F3 = GE and KO revenue.</figcaption></figure>
+<ul>
+<li>In the unrotated solution GE loads on two factors at once (0.76 and −0.58) and BofA on F1 and F3. Varimax removes the −0.51 on BofA completely.</li>
+<li>Promax factor correlations are 0.41, 0.23 and 0.27, so “uncorrelated factors” is a convenience here, not a finding.</li>
+<li>A promax loading can exceed 1 (BofA 1.05): with correlated factors a loading is a regression coefficient, no longer a correlation.</li>
+</ul>
+
+<h3 id="l1-6">6. Factor analysis vs PCA</h3>
+<table>
+<tr><th></th><th>PCA</th><th>Factor analysis</th></tr>
+<tr><td>What it is</td><td>a transformation of the data</td><td>a statistical model that can fit badly</td></tr>
+<tr><td>Direction</td><td>component = combination of variables</td><td>variable = combination of factors + error</td></tr>
+<tr><td>Goal</td><td>explain total <b>variance</b></td><td>explain <b>covariances</b></td></tr>
+<tr><td>Error term</td><td>none</td><td>one per variable</td></tr>
+<tr><td>Add one more</td><td>earlier components unchanged</td><td>all loadings can change</td></tr>
+</table>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li>The lesson compares an unrotated <b>MINRES</b> fit with rotated <b>maximum-likelihood</b> fits. The small change in explained variance (66.8% → 66.9%) comes from the change of method, not from rotation. With the same method the total is identical to four decimals (see code).</li>
+<li>The promax total of 66.2% is not comparable: summed squared loadings ignore the correlation between the factors.</li>
+<li>“We don't need rotation, the results are very close”: the totals are close, the <b>loadings</b> are not. Interpretation is the whole point of rotating, and it improves here.</li>
+<li>A loading of 0.92 on factor 1 means factor 1 explains 0.92² ≈ <b>85%</b> of the Dow's variance, not all of it.</li>
+<li>KMO is 0.65 overall, but Walmart (0.40), KO revenue (0.48) and Starbucks (0.49) are below 0.5 on their own.</li>
+<li>Communality ratio = 1 <b>minus</b> uniqueness (the text prints a comma there).</li>
+</ul></div>
+
+<details class="code" id="code-l1"><summary>💻 Lesson 1 — my code: attenuation, factor analysis, number of factors</summary>
+<div class="cell">Measurement error by simulation</div>
+<pre>import numpy as np
+
+rng = np.random.default_rng(1112324)
+beta, n, runs = 2.0, 200, 4000
+slope = lambda x, y: np.cov(x, y)[0, 1] / np.var(x, ddof=1)
+out = {"no error": [], "error in Y": [], "error in X": [], "IV": []}
+
+for _ in range(runs):
+    x_true = rng.standard_normal(n)
+    y = 1 + beta * x_true + rng.standard_normal(n)
+    x1 = x_true + np.sqrt(0.5) * rng.standard_normal(n)   # noisy measure 1
+    x2 = x_true + np.sqrt(0.5) * rng.standard_normal(n)   # noisy measure 2
+    y_bad = y + 2 * rng.standard_normal(n)
+    out["no error"].append(slope(x_true, y))
+    out["error in Y"].append(slope(x_true, y_bad))
+    out["error in X"].append(slope(x1, y))
+    out["IV"].append(np.cov(x2, y)[0, 1] / np.cov(x2, x1)[0, 1])
+
+for name, b in out.items():
+    print(f"{name:11s} mean {np.mean(b):.3f}   sd {np.std(b):.3f}")
+print("theory for error in X:", round(beta * 1 / (1 + 0.5), 3))</pre>
+<pre class="out">no error    mean 1.998   sd 0.072
+error in Y  mean 1.997   sd 0.160
+error in X  mean 1.332   sd 0.089
+IV          mean 2.006   sd 0.152
+theory for error in X: 1.333</pre>
+<div class="cell">Factor analysis of the eight KO drivers</div>
+<pre>import numpy as np, pandas as pd
+from scipy import stats
+from factor_analyzer import FactorAnalyzer
+from factor_analyzer.factor_analyzer import calculate_bartlett_sphericity, calculate_kmo
+
+cols = {"Dow_Q_EX_R": "Dow", "Pepsi_Q_EX_R": "Pepsi", "REV_Q_R": "KO rev", "GOOG_Q_EX_R": "Google",
+        "BAC_Q_EX_R": "BofA", "WMT_Q_EX_R": "Walmart", "GE_Q_EX_R": "GE", "SBUX_Q_EX_R": "Starbucks"}
+X = pd.read_csv("fin_data_set.csv")[list(cols)].rename(columns=cols)
+Z = (X - X.mean()) / X.std(ddof=0)
+n, p = Z.shape
+
+# 1. is the data suitable?
+chi2, pval = calculate_bartlett_sphericity(Z)
+kmo_each, kmo_all = calculate_kmo(Z)
+print(f"n = {n}, p = {p} | Bartlett chi2 {chi2:.2f}, p {pval:.1e} | KMO {kmo_all:.3f}")
+print("KMO by variable:", dict(zip(X.columns, kmo_each.round(2).tolist())))
+
+# 2. how many factors? Kaiser rule against parallel analysis
+ev = np.linalg.eigvalsh(np.corrcoef(Z.T))[::-1]
+rng = np.random.default_rng(1112324)
+noise = [np.linalg.eigvalsh(np.corrcoef(rng.standard_normal((p, n))))[::-1] for _ in range(20000)]
+print("eigenvalues ", ev.round(2))
+print("95% of noise", np.quantile(noise, 0.95, axis=0).round(2))
+
+# 3. likelihood-ratio test: are m factors enough?
+C = np.corrcoef(Z.T)
+for m in (1, 2, 3):
+    f = FactorAnalyzer(m, rotation=None, method="ml").fit(Z)
+    S = f.loadings_ @ f.loadings_.T + np.diag(f.get_uniquenesses())
+    fit = np.linalg.slogdet(S)[1] - np.linalg.slogdet(C)[1] + np.trace(C @ np.linalg.inv(S)) - p
+    stat = (n - 1 - (2 * p + 5) / 6 - 2 * m / 3) * fit
+    df = ((p - m) ** 2 - p - m) // 2
+    print(f"m = {m}: chi2({df}) = {stat:.2f}, p = {stats.chi2.sf(stat, df):.3f}")
+
+# 4. same method, different rotation: total explained variance must not move
+for method in ("minres", "ml"):
+    for rot in (None, "varimax"):
+        f = FactorAnalyzer(3, rotation=rot, method=method).fit(Z)
+        print(f"{method:6s} {str(rot):8s} cumulative variance {f.get_factor_variance()[2][-1]:.4f}")
+
+# 5. rotated loadings and factor correlations
+v = FactorAnalyzer(3, rotation="varimax", method="ml").fit(Z)
+print(pd.DataFrame(v.loadings_, X.columns, ["F1", "F2", "F3"]).round(2).assign(uniqueness=v.get_uniquenesses().round(2)))
+o = FactorAnalyzer(3, rotation="promax", method="ml").fit(Z)
+print("promax factor correlations:\n", o.phi_.round(2))</pre>
+<pre class="out">n = 22, p = 8 | Bartlett chi2 81.69, p 3.7e-07 | KMO 0.649
+KMO by variable: {'Dow': 0.65, 'Pepsi': 0.68, 'KO rev': 0.48, 'Google': 0.85, 'BofA': 0.62, 'Walmart': 0.4, 'GE': 0.68, 'Starbucks': 0.49}
+eigenvalues  [3.34 1.55 1.37 0.87 0.34 0.23 0.22 0.09]
+95% of noise [2.39 1.82 1.46 1.18 0.96 0.75 0.57 0.39]
+m = 1: chi2(20) = 34.67, p = 0.022
+m = 2: chi2(13) = 19.55, p = 0.107
+m = 3: chi2(7) = 5.79, p = 0.565
+minres None     cumulative variance 0.6682
+minres varimax  cumulative variance 0.6682
+ml     None     cumulative variance 0.6691
+ml     varimax  cumulative variance 0.6691
+             F1    F2    F3  uniqueness
+Dow        0.84  0.41  0.17        0.09
+Pepsi      0.27  0.73  0.27        0.32
+KO rev    -0.22  0.09  0.58        0.61
+Google     0.59  0.47  0.36        0.30
+BofA       0.95 -0.06 -0.01        0.09
+Walmart   -0.05  0.75 -0.17        0.40
+GE         0.56 -0.13  0.81        0.02
+Starbucks  0.17  0.02  0.40        0.81
+promax factor correlations:
+ [[1.   0.41 0.23]
+ [0.41 1.   0.27]
+ [0.23 0.27 1.  ]]</pre>
+</details>
+
+<div class="back-to-top"><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Readings for L1</a><span class="sep">|</span><a href="#l2">Next: Lesson 2 →</a></div>
+
+<!-- ================= LESSON 2 ================= -->
+<div class="lesson-hd" id="l2">
+  <h2>Lesson 2 — Network Theory</h2>
+  <div class="kw">⏱ 60 min • 🔑 Node • Edge • Directed / undirected • Adjacency matrix • Bonferroni • Confounder • Partial correlation • Precision matrix • Graphical LASSO</div>
+</div>
+
+<h3 id="l2-1">1. What a network is</h3>
+<p>A <b>network</b> (mathematicians say <b>graph</b>) describes a system by its parts and the links between them. It goes back to Euler and the seven bridges of Königsberg: can you cross every bridge exactly once? (No: each piece of land had an odd number of bridges.) In finance: who lends to whom, which assets move together, how a shock spreads, which institution is a hub.</p>
+<table>
+<tr><th>Term</th><th>Meaning</th></tr>
+<tr><td>Node = vertex</td><td>a component: a bank, a stock, a factor. N = number of nodes</td></tr>
+<tr><td>Edge = link</td><td>an interaction between two nodes. L = number of edges</td></tr>
+<tr><td>Undirected network</td><td>links have no arrows; the relation is mutual</td></tr>
+<tr><td>Directed network</td><td>links have arrows (then also called <b>arcs</b>); A → B does not imply B → A</td></tr>
+<tr><td>Complete graph</td><td>every node is linked to every other: N(N − 1)/2 undirected edges</td></tr>
+</table>
+
+<h3 id="l2-2">2. The adjacency matrix</h3>
+<div class="formula"><div class="eq">A<sub>ij</sub> = 1 if there is a link <b>from j to i</b> &nbsp; (read: column → row), &nbsp; 0 otherwise</div></div>
+<svg class="dg" viewBox="0 0 860 300" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="An undirected and a directed four-node network with their adjacency matrices">
+<defs><marker id="ar3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a4b8c"/></marker></defs>
+<text x="215" y="28" text-anchor="middle" font-size="18" fill="#1a4b8c">Undirected</text><text x="645" y="28" text-anchor="middle" font-size="18" fill="#1a4b8c">Directed</text>
+<g stroke="#1a4b8c" stroke-width="2.5"><line x1="60" y1="80" x2="60" y2="210"/><line x1="60" y1="210" x2="175" y2="210"/><line x1="175" y1="210" x2="175" y2="80"/><line x1="60" y1="210" x2="175" y2="80"/></g>
+<g stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#ar3)"><line x1="490" y1="102" x2="490" y2="186"/><line x1="512" y1="210" x2="581" y2="210"/><line x1="605" y1="102" x2="605" y2="186"/><line x1="505" y1="194" x2="589" y2="99"/></g>
+<g fill="#e3f0fb" stroke="#1976d2" stroke-width="2"><circle cx="60" cy="80" r="21"/><circle cx="60" cy="210" r="21"/><circle cx="175" cy="210" r="21"/><circle cx="175" cy="80" r="21"/><circle cx="490" cy="80" r="21"/><circle cx="490" cy="210" r="21"/><circle cx="605" cy="210" r="21"/><circle cx="605" cy="80" r="21"/></g>
+<g text-anchor="middle" font-size="18" fill="#0d47a1"><text x="60" y="86">P</text><text x="60" y="216">Q</text><text x="175" y="216">R</text><text x="175" y="86">S</text><text x="490" y="86">P</text><text x="490" y="216">Q</text><text x="605" y="216">R</text><text x="605" y="86">S</text></g>
+<g font-size="17" text-anchor="middle" fill="#8e2f5c"><text x="275" y="84">P</text><text x="310" y="84">Q</text><text x="345" y="84">R</text><text x="380" y="84">S</text><text x="240" y="116">P</text><text x="240" y="150">Q</text><text x="240" y="184">R</text><text x="240" y="218">S</text>
+<text x="705" y="84">P</text><text x="740" y="84">Q</text><text x="775" y="84">R</text><text x="810" y="84">S</text><text x="670" y="116">P</text><text x="670" y="150">Q</text><text x="670" y="184">R</text><text x="670" y="218">S</text></g>
+<g font-size="17" text-anchor="middle" fill="#2c3654"><text x="275" y="116">0</text><text x="310" y="116">1</text><text x="345" y="116">0</text><text x="380" y="116">0</text><text x="275" y="150">1</text><text x="310" y="150">0</text><text x="345" y="150">1</text><text x="380" y="150">1</text><text x="275" y="184">0</text><text x="310" y="184">1</text><text x="345" y="184">0</text><text x="380" y="184">1</text><text x="275" y="218">0</text><text x="310" y="218">1</text><text x="345" y="218">1</text><text x="380" y="218">0</text>
+<text x="705" y="116">0</text><text x="740" y="116">0</text><text x="775" y="116">0</text><text x="810" y="116">0</text><text x="705" y="150">1</text><text x="740" y="150">0</text><text x="775" y="150">0</text><text x="810" y="150">0</text><text x="705" y="184">0</text><text x="740" y="184">1</text><text x="775" y="184">0</text><text x="810" y="184">1</text><text x="705" y="218">0</text><text x="740" y="218">1</text><text x="775" y="218">0</text><text x="810" y="218">0</text></g>
+<text x="215" y="272" text-anchor="middle" font-size="15" fill="#5d4037">symmetric: A = Aᵀ</text><text x="645" y="272" text-anchor="middle" font-size="15" fill="#5d4037">column P: P → Q only. Column R: R sends nothing</text>
+</svg>
+<ul>
+<li>Undirected ⟹ A is <b>symmetric</b>. No self-links ⟹ zeros on the diagonal.</li>
+<li>Large networks are usually <b>sparse</b>: most entries are 0.</li>
+<li><b>Weighted</b> matrix: replace the 1s by link strengths (average transfer between two banks, a correlation, a coefficient). Weights can be negative.</li>
+<li>In financial networks the nodes are known; the <b>links must be estimated</b>. That is where regression comes in.</li>
+</ul>
+
+<h3 id="l2-3">3. Regression networks</h3>
+<div class="formula"><span class="tag">🧮 One regression per ordered pair</span>
+<div class="eq">R<sub>i</sub> = α<sub>ij</sub> + β<sub>ij</sub>R<sub>j</sub> + ε<sub>i</sub> &nbsp;⟹&nbsp; if β<sub>ij</sub> is significant, draw j → i and set A<sub>ij</sub> = 1</div>
+<div class="eq">Bonferroni: use α/m for m tests. &nbsp; 7 stocks ⟹ m = 7 × 6 = 42 ⟹ cut-off 0.05/42 = <b>0.00119</b></div></div>
+<p><b>Why correct?</b> With m independent tests at 5%, the chance of at least one false positive is 1 − 0.95<sup>m</sup>: 23% for m = 5, <b>88%</b> for m = 42.</p>
+<table>
+<tr><th>Model</th><th>Links found (of 21 pairs)</th><th>Verdict</th></tr>
+<tr><td>Simple regression</td><td>21: everything connects to everything</td><td>useless: all stocks share the market</td></tr>
+<tr><td>Add R<sub>j</sub>² (“non-linear”)</td><td>21</td><td>same network, since only β is tested</td></tr>
+<tr><td>Add the S&amp;P 500 as confounder</td><td><b>15</b></td><td>now there is structure</td></tr>
+</table>
+
+<h3 id="l2-4">4. Controlling for a confounder</h3>
+<div class="box def"><span class="tag">📌 Confounder</span>A third variable that drives both of the others. If it is left out, they look linked even when neither affects the other. Include it: R<sub>i</sub> = α + βR<sub>j</sub> + ρR<sub>C</sub> + ε. For stocks the obvious candidate is the market index.</div>
+<figure class="fig"><img src="img/m7/l2_confounder_net.jpg" alt="Network of seven stocks after controlling for the S&amp;P 500, positive links blue and negative links red dashed"><figcaption>Links that survive, drawn from my own run. Line width = size of the partial correlation, colour = its sign.</figcaption></figure>
+<ul>
+<li>JPMorgan and GE keep a link to every other stock: the two <b>hubs</b>.</li>
+<li>Apple, Amazon and Google stay linked to each other.</li>
+<li>No link: Warner Bros with Apple, Amazon, Google and Walmart; Walmart with Apple and Amazon. These pairs are <b>conditionally independent</b> given the market (more exactly: no significant partial correlation).</li>
+</ul>
+<div class="box keypt"><span class="tag">📝 My note — look at the signs</span>The lesson explains the two hubs by business ties: a bank and a company with a finance arm deal with everyone. But the signs do not fit that story. JPMorgan's links to Apple (−0.30), Amazon (−0.32) and Google (−0.24) are <b>negative</b>, and so are GE's. Once the market is taken out, banks and industrials move <b>against</b> big tech. The hubs show a value-versus-growth split, not a web of deals. A 0/1 adjacency matrix hides this; keep the weights.</div>
+<div class="formula"><span class="tag">🧮 My note — this “directed” network cannot be directed</span>
+<div class="eq">t<sub>ij</sub> = r<sub>ij·C</sub> √<span class="frac"><span class="top">T − 3</span><span class="bot">1 − r²<sub>ij·C</sub></span></span> = t<sub>ji</sub></div>
+<p>The t-statistic depends only on the partial correlation, which is symmetric. So i → j is significant exactly when j → i is. Check: JPM on GE gives t = 11.7301; GE on JPM gives t = 11.7301. The slopes differ (0.169 and 0.430), the decision never does. Same-day regressions can find links, not directions. For direction you need time: Lesson 3.</p></div>
+<p>The usual regression checks still apply: linearity, outliers, leverage, heteroskedasticity, collinearity with the confounder. With HC3 standard errors two links drop out (Google–Walmart, JPMorgan–Walmart) and 13 remain.</p>
+
+<h3 id="l2-5">5. Graphical LASSO — many confounders at once</h3>
+<p>With several possible factors, controlling for them one at a time is clumsy. Use the <b>partial correlation</b> of each pair given <b>all</b> the others, which sits in the inverse covariance matrix.</p>
+<div class="formula"><div class="eq">Θ = Σ⁻¹ (<b>precision matrix</b>), &nbsp; ρ<sub>ij·rest</sub> = − <span class="frac"><span class="top">θ<sub>ij</sub></span><span class="bot">√(θ<sub>ii</sub>θ<sub>jj</sub>)</span></span></div>
+<div class="eq">for normal data: θ<sub>ij</sub> = 0 ⟺ i and j are conditionally independent ⟺ no edge</div>
+<div class="eq">graphical LASSO: &nbsp; max<sub>Θ</sub> &nbsp; log det Θ − tr(SΘ) − ρ‖Θ‖₁</div></div>
+<ul>
+<li>S = sample covariance (here: correlation, after standardising). The L1 penalty sets small entries to <b>exactly zero</b>, as in the LASSO of Module 2.</li>
+<li>Large ρ: few edges, possibly none. Small ρ: everything connects. Choose by cross-validation.</li>
+</ul>
+<figure class="fig"><img src="img/m7/l2_glasso_net.jpg" alt="Graphical LASSO network of 12 series at penalty 0.3"><figcaption>The lesson's network: 12 series, ρ = 0.3, 21 of 66 possible edges.</figcaption></figure>
+<ul>
+<li>The S&amp;P 500 and the two sector ETFs sit in the centre.</li>
+<li>Apple–Amazon–Google form a tech cluster; JPMorgan–GE–Financial ETF a financial cluster.</li>
+<li>Walmart hangs on the S&amp;P 500 alone. The dollar and Treasuries form their own island.</li>
+<li>Use: three tech stocks in one portfolio are one bet, not three.</li>
+</ul>
+<div class="box keypt"><span class="tag">📝 My note — ρ = 0.3 was not really chosen by the data</span>
+<p>The lesson's grid runs from 0.3 to 1, and cross-validation picks 0.3: the edge of the grid. That means “go lower”. On a wide grid the choice is about 0.002, where almost everything is connected:</p>
+<table class="small">
+<tr><th>ρ</th><th>0.3 (lesson)</th><th>0.1</th><th>0.03</th><th>0.01</th><th>0.002 (CV choice)</th></tr>
+<tr><td>Edges of 66</td><td>21</td><td>25</td><td>38</td><td>53</td><td>61</td></tr>
+<tr><td>CV log-likelihood</td><td>−14.79</td><td></td><td>−12.89</td><td></td><td>−12.61</td></tr>
+</table>
+<p>Cross-validation rewards prediction, not a readable graph. If you want sparsity you need another reason for it: stability selection, or an economic prior.</p></div>
+<div class="box keypt"><span class="tag">📝 My note — what ρ = 0.3 hides</span>
+<table class="small">
+<tr><th>Pair</th><th>Correlation</th><th>Partial (no penalty)</th><th>Partial at ρ = 0.3</th></tr>
+<tr><td>JPMorgan – Financial ETF</td><td>0.92</td><td>0.77</td><td>0.50</td></tr>
+<tr><td>Apple – Technology ETF</td><td>0.85</td><td>0.43</td><td>0.32</td></tr>
+<tr><td>Dollar – Treasuries</td><td>−0.35</td><td>−0.36</td><td>−0.05</td></tr>
+<tr><td>Walmart – Technology ETF</td><td>0.38</td><td><b>−0.22</b></td><td><b>0</b></td></tr>
+</table>
+<p>The penalty shrinks what it keeps, so do not read the size of the surviving numbers. And the dollar–Treasury island is nearly automatic: the graphical LASSO splits off any group whose correlations with the rest are all below ρ in size, and those are at most 0.19 here.</p></div>
+
+<h3 id="l2-6">6. Compared with the correlation matrix and PCA</h3>
+<table>
+<tr><th>Tool</th><th>Answers</th><th>Here</th></tr>
+<tr><td>Correlation heatmap</td><td>who moves together, directly <b>or</b> through others?</td><td>Apple–Financial ETF 0.54, Google–Financial ETF 0.53, JPMorgan–Technology ETF 0.54: no edge in the network, so the link runs through the market</td></tr>
+<tr><td>Partial-correlation network</td><td>who is still linked after all others are held fixed?</td><td>21 edges at ρ = 0.3</td></tr>
+<tr><td>PCA</td><td>which common drivers explain the variance?</td><td>PC1 47% (the equity market), PC2 12% (dollar against Treasuries), PC3 10%; first three 70%</td></tr>
+</table>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li>The text says 6 stocks and 0.05/30 = 0.00167. The code uses <b>7</b> stocks, so 42 tests and 0.00119.</li>
+<li>The “non-linear” model is still linear in its coefficients. And “the square does not help” was never tested: only β was looked at. The squared term is itself significant for Apple–GE, Amazon–GE and several other pairs.</li>
+<li>The lesson defines A<sub>ij</sub> as a link from j to i, but <code>networkx</code> reads row → column. Pass <code>A.T</code> to get the arrows right. (No harm here, because this A is symmetric.)</li>
+<li>The graphical-LASSO likelihood is maximised over <b>Θ</b>, not over the mean μ. In scikit-learn the diagonal of Θ is not penalised.</li>
+<li>In the weighted example the weights are first described as average <b>amounts</b>, then read as number of transfers per day.</li>
+<li>“Treasuries and the dollar are not connected to stocks, so they diversify”: no edge at ρ = 0.3 is not zero correlation (dollar–S&amp;P 500 is −0.19). For diversification look at the correlations themselves.</li>
+</ul></div>
+
+<details class="code" id="code-l2"><summary>💻 Lesson 2 — my code: regression network, confounder, graphical LASSO</summary>
+<div class="cell">Networks from same-day returns</div>
+<pre>import itertools as it, numpy as np, pandas as pd, statsmodels.api as sm
+from sklearn.covariance import GraphicalLasso, GraphicalLassoCV
+
+prices = pd.read_csv("M7L2_stock_prices.csv", index_col="Date")
+R = prices.pct_change().dropna()
+R.columns = ["Apple", "Amazon", "USD", "GE", "Google", "JPM", "Treasury", "WBD", "Walmart", "FinETF", "TechETF", "SP500"]
+stocks = ["Apple", "Amazon", "GE", "Google", "JPM", "WBD", "Walmart"]
+cut = 0.05 / (7 * 6)                                   # Bonferroni: 42 regressions
+
+# 1. pairwise regressions, without and with the market as confounder
+raw = ctrl = robust = 0
+for a, b in it.combinations(stocks, 2):
+    raw += sm.OLS(R[a], sm.add_constant(R[[b]])).fit().pvalues[b] &lt; cut
+    X = sm.add_constant(R[[b, "SP500"]])
+    m, h = sm.OLS(R[a], X).fit(), sm.OLS(R[a], X).fit(cov_type="HC3")
+    robust += h.pvalues[b] &lt; cut
+    if m.pvalues[b] &lt; cut:
+        ctrl += 1
+        pc = m.tvalues[b] / np.sqrt(m.tvalues[b] ** 2 + m.df_resid)   # partial correlation from t
+        print(f"{a:7s}-{b:8s} corr {R[a].corr(R[b]):5.2f}   partial {pc:6.3f}")
+print("edges out of 21: no control", raw, "| S&amp;P 500 controlled", ctrl, "| controlled, HC3 errors", robust)
+
+# 2. direction check: the t-statistic is the same both ways round
+t = lambda y, x: sm.OLS(R[y], sm.add_constant(R[[x, "SP500"]])).fit().tvalues[x]
+print("JPM on GE t =", round(t("JPM", "GE"), 4), "| GE on JPM t =", round(t("GE", "JPM"), 4))
+
+# 3. graphical LASSO for a range of penalties
+Z = ((R - R.mean()) / R.std()).values
+def partial(rho):
+    K = GraphicalLasso(alpha=rho, max_iter=1000).fit(Z).precision_
+    d = np.sqrt(np.diag(K))
+    return pd.DataFrame(-K / np.outer(d, d), R.columns, R.columns)
+for rho in (0.3, 0.1, 0.03, 0.01, 0.002):
+    P = partial(rho).values
+    print("rho", rho, "edges", int((np.abs(np.triu(P, 1)) &gt; 1e-8).sum()), "of 66")
+wide = GraphicalLassoCV(alphas=np.geomspace(0.001, 1, 40), cv=5, max_iter=500).fit(Z)
+print("CV choice on a wide grid:", round(wide.alpha_, 4))
+A, B = partial(0.3), partial(1e-6)
+for a, b in (("JPM", "FinETF"), ("Apple", "TechETF"), ("USD", "Treasury"), ("Walmart", "TechETF")):
+    print(f"{a}-{b}: raw {R[a].corr(R[b]):.2f}, partial {B.loc[a, b]:.2f}, at rho 0.3 {A.loc[a, b]:.2f}")</pre>
+<pre class="out">Apple  -Amazon   corr  0.60   partial  0.181
+Apple  -GE       corr  0.34   partial -0.171
+Apple  -Google   corr  0.64   partial  0.148
+Apple  -JPM      corr  0.42   partial -0.302
+Amazon -GE       corr  0.26   partial -0.167
+Amazon -Google   corr  0.66   partial  0.327
+Amazon -JPM      corr  0.30   partial -0.324
+GE     -Google   corr  0.32   partial -0.173
+GE     -JPM      corr  0.55   partial  0.270
+GE     -WBD      corr  0.32   partial  0.122
+GE     -Walmart  corr  0.16   partial -0.115
+Google -JPM      corr  0.42   partial -0.240
+Google -Walmart  corr  0.28   partial -0.085
+JPM    -WBD      corr  0.36   partial  0.107
+JPM    -Walmart  corr  0.26   partial -0.097
+edges out of 21: no control 21 | S&amp;P 500 controlled 15 | controlled, HC3 errors 13
+JPM on GE t = 11.7301 | GE on JPM t = 11.7301
+rho 0.3 edges 21 of 66
+rho 0.1 edges 25 of 66
+rho 0.03 edges 38 of 66
+rho 0.01 edges 53 of 66
+rho 0.002 edges 61 of 66
+CV choice on a wide grid: 0.0024
+JPM-FinETF: raw 0.92, partial 0.77, at rho 0.3 0.50
+Apple-TechETF: raw 0.85, partial 0.43, at rho 0.3 0.32
+USD-Treasury: raw -0.35, partial -0.36, at rho 0.3 -0.05
+Walmart-TechETF: raw 0.38, partial -0.22, at rho 0.3 0.00</pre>
+</details>
+
+<div class="back-to-top"><a href="#l1">← Lesson 1</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l3">Next: Lesson 3 →</a></div>
+
+<!-- ================= LESSON 3 ================= -->
+<div class="lesson-hd" id="l3">
+  <h2>Lesson 3 — Granger Causality and Network Theory</h2>
+  <div class="kw">⏱ 60 min • 🔑 Association • Causality • Common response • Granger causality • Reduced vs full model • VAR(p) • Granger network</div>
+</div>
+
+<h3 id="l3-1">1. Association is not causality</h3>
+<table>
+<tr><th>Association (correlation)</th><th>Causality</th></tr>
+<tr><td>symmetric: X with Y = Y with X</td><td>asymmetric: X → Y does not give Y → X</td></tr>
+<tr><td>no direction</td><td>has a direction</td></tr>
+<tr><td>no time order needed</td><td>the cause comes first</td></tr>
+<tr><td>can exist without any direct link</td><td>needs a mechanism</td></tr>
+</table>
+<svg class="dg" viewBox="0 0 860 190" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Direct causation from A to B, and common response where C drives both A and B">
+<defs><marker id="ar4" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1a4b8c"/></marker></defs>
+<g stroke="#1a4b8c" stroke-width="2.5" marker-end="url(#ar4)"><line x1="142" y1="90" x2="276" y2="90"/><line x1="640" y1="62" x2="560" y2="118"/><line x1="676" y1="62" x2="756" y2="118"/></g>
+<line x1="566" y1="132" x2="750" y2="132" stroke="#c2185b" stroke-width="2.5" stroke-dasharray="7 5"/>
+<g fill="#e3f0fb" stroke="#1976d2" stroke-width="2"><circle cx="120" cy="90" r="22"/><circle cx="300" cy="90" r="22"/><circle cx="544" cy="132" r="22"/><circle cx="772" cy="132" r="22"/></g><circle cx="658" cy="48" r="22" fill="#fff8dc" stroke="#e8a317" stroke-width="2"/>
+<g text-anchor="middle" font-size="18" fill="#0d47a1"><text x="120" y="96">A</text><text x="300" y="96">B</text><text x="544" y="138">A</text><text x="772" y="138">B</text><text x="658" y="54" fill="#8a5a00">C</text></g>
+<text x="210" y="160" text-anchor="middle" font-size="16" fill="#5d4037">direct causation</text><text x="658" y="160" text-anchor="middle" font-size="14" fill="#c2185b">spurious link</text><text x="658" y="182" text-anchor="middle" font-size="16" fill="#5d4037">common response: C is the confounder</text>
+</svg>
+<div class="formula"><span class="tag">🧮 Causal effect (Hansen)</span><div class="eq">y = h(x₁, x₂, u) &nbsp;⟹&nbsp; C(x₁, x₂, u) = ∂h/∂x₁, &nbsp; holding x₂ <b>and the unobserved u</b> fixed</div></div>
+
+<h3 id="l3-2">2. Granger causality</h3>
+<div class="box def"><span class="tag">📌 Idea (Granger, 1969)</span>X <b>Granger-causes</b> Y if past values of X improve the forecast of Y beyond what Y's own past already gives. It is a statement about <b>prediction</b>, not about mechanism.</div>
+<div class="formula"><div class="eq">Var[y<sub>t</sub> − P(y<sub>t</sub> | past of y <b>and x</b>)] &lt; Var[y<sub>t</sub> − P(y<sub>t</sub> | past of y)]</div>
+<div class="eq">reduced: y<sub>t</sub> = α<sub>0</sub> + Σ<sub>i=1..p</sub> α<sub>i</sub>y<sub>t−i</sub> + e<sub>t</sub></div>
+<div class="eq">full: y<sub>t</sub> = α<sub>0</sub> + Σ<sub>i=1..p</sub> α<sub>i</sub>y<sub>t−i</sub> + Σ<sub>i=1..p</sub> β<sub>i</sub>x<sub>t−i</sub> + e<sub>t</sub></div>
+<div class="eq">H₀: β<sub>1</sub> = … = β<sub>p</sub> = 0 (no Granger causality) &nbsp; vs &nbsp; H₁: at least one β<sub>i</sub> ≠ 0</div>
+<div class="eq">F = <span class="frac"><span class="top">(RSS<sub>reduced</sub> − RSS<sub>full</sub>)/(r − s)</span><span class="bot">RSS<sub>full</sub>/(T − r)</span></span>, &nbsp; r, s = number of parameters in the full and reduced model</div></div>
+<p>Then swap x and y and test the other direction. Possible answers: neither, one way, or both (feedback). In a bivariate <b>VAR(p)</b> (Module 6) both tests come from one fitted model, and AIC/BIC choose p.</p>
+
+<h3 id="l3-3">3. Assumptions and limits</h3>
+<table>
+<tr><th>Assumption</th><th>What if it fails</th></tr>
+<tr><td>Both series stationary</td><td>test with ADF, difference if needed. Otherwise the F distribution is wrong</td></tr>
+<tr><td>Linear relation</td><td>non-linear effects are missed</td></tr>
+<tr><td>Continuous values</td><td>not meant for counts or categories</td></tr>
+<tr><td>No omitted confounder</td><td>unrealistic with two variables ⟹ spurious links</td></tr>
+<tr><td>Known lag order</td><td>choose by information criterion; results can depend on it</td></tr>
+<tr><td><em>My addition:</em> constant error variance</td><td>daily returns have volatility clusters, and the F-test then rejects far too often (section 5)</td></tr>
+</table>
+
+<h3 id="l3-4">4. Two series — JPMorgan and the Technology ETF</h3>
+<p>ADF p-values are ≈ 0 for both returns. AIC picks 9 lags (BIC only 1).</p>
+<table>
+<tr><th>H₀</th><th>F (9, 3462)</th><th>p (F-test)</th><th>p with HC3 errors (my check)</th></tr>
+<tr><td>JPMorgan does not Granger-cause Tech</td><td>2.35</td><td>0.012</td><td><b>0.43</b></td></tr>
+<tr><td>Tech does not Granger-cause JPMorgan</td><td>3.11</td><td>0.001</td><td><b>0.21</b></td></tr>
+</table>
+<p>The lesson concludes: each Granger-causes the other. With standard errors that allow for changing volatility, neither result survives.</p>
+<p class="doodle">Where 3462 comes from: 1759 − 9 = 1750 rows, 19 coefficients per equation, two equations: 2 × (1750 − 19).</p>
+
+<h3 id="l3-5">5. The network of 12 series</h3>
+<p>All 12 return series are stationary. Test every ordered pair: 12 × 11 = <b>132 tests</b>, Bonferroni cut-off 0.05/132 = 0.00038. If i Granger-causes j, draw i → j.</p>
+<figure class="fig"><img src="img/m7/l3_granger_nets.jpg" alt="Granger causality networks with all days and without March 2020"><figcaption>Left: the lesson's network (same F-tests, my code). Right: the same tests after leaving out the 22 trading days of March 2020.</figcaption></figure>
+<ul>
+<li>Most outgoing links: S&amp;P 500 (6), Financial ETF (5), JPMorgan (4). Most incoming: dollar index (6), Amazon (5).</li>
+<li><b>Spurious link at work:</b> Amazon → dollar is significant with two variables (p = 2 × 10⁻⁵). Put the S&amp;P 500 into the VAR and it goes away (p = 0.09), while S&amp;P 500 → dollar stays (p = 1 × 10⁻⁵). The market was the confounder.</li>
+<li>Without Bonferroni there would be 67 “links”.</li>
+</ul>
+<div class="box keypt"><span class="tag">📝 My note — is the S&amp;P 500 really a hub?</span>
+<table>
+<tr><th>Sample</th><th>Test</th><th>Links</th><th>From S&amp;P 500</th></tr>
+<tr><td>all days</td><td>F</td><td>21</td><td>6</td></tr>
+<tr><td>all days</td><td>HC3</td><td>5</td><td>2</td></tr>
+<tr><td>without March 2020</td><td>F</td><td>2</td><td>0</td></tr>
+<tr><td>without March 2020</td><td>HC3</td><td>1</td><td>0</td></tr>
+</table>
+<p>March 2020 is 22 of 1,759 days. Dropping any of 242 other 22-day windows leaves 20 to 26 links, so this month is special. I also simulated returns with <b>no</b> causality but the real volatility pattern (wild bootstrap): the F-test network then shows at least one false link in 88% of the samples instead of 5%; with HC3 it is 3.6%.</p>
+<p><b>Lesson:</b> Bonferroni repairs the number of tests, not a wrong test. For daily returns use robust errors, and check whether one crisis makes the whole network.</p></div>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li>“S&amp;P 500 and Financial ETF Granger-cause all stocks except GE and Warner Bros”: true for the S&amp;P 500, but there is <b>no</b> link Financial ETF → JPMorgan.</li>
+<li>H₀ in the VAR section is printed as β₁ = β₂ = … = β<sub>p</sub>; it must end with <b>= 0</b>.</li>
+<li>In this lesson the code fills A<sub>ij</sub> for i → j (row → column). In Lesson 2 it was j → i. Always check the convention before reading a matrix.</li>
+<li>The confounder check also moves from 2 lags to 9 lags, so two things change at once.</li>
+<li>The definition compares population variances. In a sample the full model never fits worse, which is why a test is needed.</li>
+<li>Granger causality can also be a timing effect: if one price is recorded earlier in the day than another, its “past” already contains news the other shows only tomorrow.</li>
+</ul></div>
+
+<details class="code" id="code-l3"><summary>💻 Lesson 3 — my code: Granger network, robust errors, March 2020</summary>
+<div class="cell">Pairwise Granger tests written out by hand</div>
+<pre>import numpy as np, pandas as pd
+from scipy import stats
+from statsmodels.tsa.api import VAR
+
+prices = pd.read_csv("M7L2_stock_prices.csv", index_col="Date", parse_dates=True)
+R = prices.pct_change().dropna()
+R.columns = ["Apple", "Amazon", "USD", "GE", "Google", "JPM", "Treasury", "WBD", "Walmart", "FinETF", "TechETF", "SP500"]
+N, X, T = list(R.columns), R.values, len(R)
+lag = {}
+for i in range(12):
+    for j in range(i):
+        lag[i, j] = lag[j, i] = max(int(VAR(X[:, [i, j]]).select_order(10).aic), 1)
+
+def granger(i, j, robust=False, drop=None):
+    """p-value for 'series i Granger-causes series j'"""
+    p = lag[i, j]
+    past = lambda k: [X[p - l:T - l, k] for l in range(1, p + 1)]
+    W, y = np.column_stack([np.ones(T - p)] + past(j) + past(i)), X[p:, j]
+    if drop is not None:                               # drop rows that touch the excluded days
+        ok = np.array([not drop[t - p:t + 1].any() for t in range(p, T)])
+        W, y = W[ok], y[ok]
+    n, k = W.shape
+    G = np.linalg.inv(W.T @ W)
+    b = G @ W.T @ y
+    e = y - W @ b
+    if robust:                                         # HC3 covariance
+        u = W * (e / (1 - np.einsum("ij,jk,ik-&gt;i", W, G, W)))[:, None]
+        V = G @ (u.T @ u) @ G
+    else:
+        V = G * (e @ e) / (n - k)
+    s = slice(p + 1, None)
+    F = b[s] @ np.linalg.solve(V[s, s], b[s]) / p
+    return stats.f.sf(F, p, n - k if robust else 2 * (n - k))
+
+cut = 0.05 / 132
+march = (R.index &gt;= "2020-03-01") &amp; (R.index &lt;= "2020-03-31")
+for label, kw in (("F-test, all days", {}), ("HC3, all days", dict(robust=True)),
+                  ("F-test, no March 2020", dict(drop=march)), ("HC3, no March 2020", dict(robust=True, drop=march))):
+    P = {(i, j): granger(i, j, **kw) for i in range(12) for j in range(12) if i != j}
+    E = [(N[i], N[j]) for (i, j), p in P.items() if p &lt; cut]
+    print(f"{label:22s} links {len(E):2d} | from SP500 {sum(a == 'SP500' for a, _ in E)} | unadjusted 5%: {sum(p &lt; .05 for p in P.values())}")
+    if len(E) &lt; 6: print("   ", ", ".join(f"{a}-&gt;{b}" for a, b in E))
+
+i, j = N.index("JPM"), N.index("TechETF")
+print("JPM-&gt;Tech  F p", round(granger(i, j), 3), "| HC3 p", round(granger(i, j, True), 3))
+print("Tech-&gt;JPM  F p", round(granger(j, i), 3), "| HC3 p", round(granger(j, i, True), 3))
+print("Amazon-&gt;USD, two variables: p", f"{granger(N.index('Amazon'), N.index('USD')):.1e}")
+m = VAR(R[["Amazon", "SP500", "USD"]].values).fit(9)
+print("Amazon-&gt;USD with SP500 in the VAR: p", round(m.test_causality(2, 0, kind="f").pvalue, 3))
+print("SP500-&gt;USD with Amazon in the VAR: p", f"{m.test_causality(2, 1, kind='f').pvalue:.1e}")</pre>
+<pre class="out">F-test, all days       links 21 | from SP500 6 | unadjusted 5%: 67
+HC3, all days          links  5 | from SP500 2 | unadjusted 5%: 28
+    GE-&gt;USD, JPM-&gt;Amazon, FinETF-&gt;Amazon, SP500-&gt;Amazon, SP500-&gt;USD
+F-test, no March 2020  links  2 | from SP500 0 | unadjusted 5%: 15
+    GE-&gt;USD, Treasury-&gt;USD
+HC3, no March 2020     links  1 | from SP500 0 | unadjusted 5%: 4
+    GE-&gt;USD
+JPM-&gt;Tech  F p 0.012 | HC3 p 0.434
+Tech-&gt;JPM  F p 0.001 | HC3 p 0.211
+Amazon-&gt;USD, two variables: p 2.2e-05
+Amazon-&gt;USD with SP500 in the VAR: p 0.09
+SP500-&gt;USD with Amazon in the VAR: p 1.2e-05</pre>
+</details>
+
+<div class="back-to-top"><a href="#l2">← Lesson 2</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#l4">Next: Lesson 4 →</a></div>
+
+<!-- ================= LESSON 4 ================= -->
+<div class="lesson-hd" id="l4">
+  <h2>Lesson 4 — Supervised and Unsupervised Learning</h2>
+  <div class="kw">⏱ 90 min • 🔑 Labels • Classification • Regression • Clustering • Linear discriminant analysis • Posterior • Dendrogram • K-means</div>
+</div>
+
+<h3 id="l4-1">1. Two families</h3>
+<svg class="dg" viewBox="0 0 860 250" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Tree: machine learning splits into supervised and unsupervised learning">
+<g stroke="#78909c" stroke-width="2" fill="none"><path d="M430,48 L230,82"/><path d="M430,48 L650,82"/><path d="M230,122 L120,152"/><path d="M230,122 L340,152"/><path d="M650,122 L560,152"/><path d="M650,122 L755,152"/></g>
+<rect x="340" y="12" width="180" height="36" rx="8" fill="#1a4b8c"/><text x="430" y="36" text-anchor="middle" font-size="17" fill="#fff">Machine learning</text>
+<g fill="#e3f0fb" stroke="#1976d2" stroke-width="2"><rect x="110" y="82" width="240" height="40" rx="8"/></g><g fill="#f2e8f9" stroke="#7b1fa2" stroke-width="2"><rect x="530" y="82" width="240" height="40" rx="8"/></g>
+<text x="230" y="107" text-anchor="middle" font-size="16" fill="#0d47a1">Supervised: data has labels</text><text x="650" y="107" text-anchor="middle" font-size="16" fill="#4a148c">Unsupervised: no labels</text>
+<g fill="#fffef8" stroke="#1976d2" stroke-width="1.6"><rect x="20" y="152" width="200" height="86" rx="8"/><rect x="240" y="152" width="200" height="86" rx="8"/></g><g fill="#fffef8" stroke="#7b1fa2" stroke-width="1.6"><rect x="460" y="152" width="190" height="86" rx="8"/><rect x="665" y="152" width="180" height="86" rx="8"/></g>
+<g text-anchor="middle" font-size="15" fill="#2c3654"><text x="120" y="174">Classification</text><text x="340" y="174">Regression</text><text x="555" y="174">Clustering</text><text x="755" y="174">Dimension reduction</text></g>
+<g text-anchor="middle" font-size="13" fill="#5d4037"><text x="120" y="196">output = category</text><text x="120" y="214">LDA, logistic, KNN, naïve</text><text x="120" y="231">Bayes, trees, SVM</text><text x="340" y="196">output = number</text><text x="340" y="214">linear regression,</text><text x="340" y="231">Ridge, Lasso</text><text x="555" y="200">hierarchical,</text><text x="555" y="218">K-means</text><text x="755" y="200">PCA,</text><text x="755" y="218">factor analysis</text></g>
+</svg>
+<table>
+<tr><th></th><th>Supervised</th><th>Unsupervised</th></tr>
+<tr><td>Question</td><td>what is the label of this new case?</td><td>are there groups in here?</td></tr>
+<tr><td>Can you score it?</td><td>yes: compare the prediction with the truth</td><td>not directly; judge whether the groups make sense</td></tr>
+<tr><td>Finance</td><td>value or growth stock? default or not? next month's return?</td><td>which traders behave alike? which stocks form a segment?</td></tr>
+</table>
+
+<h3 id="l4-2">2. Linear discriminant analysis (LDA)</h3>
+<p>LDA is a <b>classifier</b>: the output is a category, the inputs are numbers. Compute the probability of each class given x and pick the largest.</p>
+<div class="formula"><span class="tag">🧮 Bayes' theorem</span>
+<div class="eq">P(k | x) = <span class="frac"><span class="top">f(x | k) · P(k)</span><span class="bot">Σ<sub>j</sub> f(x | j) · P(j)</span></span> &nbsp; posterior = likelihood × prior ÷ total</div>
+<p>The denominator is the same for every class, so comparing f(x | k)P(k) is enough.</p></div>
+<table>
+<tr><th>Piece</th><th>Estimate</th></tr>
+<tr><td>Prior P(k)</td><td>share of class k in the training data (or outside knowledge). Priors sum to 1</td></tr>
+<tr><td>Likelihood f(x | k)</td><td>multivariate normal with the class mean x̄<sub>k</sub> and one <b>pooled</b> covariance matrix S<sub>p</sub></td></tr>
+</table>
+<div class="box def"><span class="tag">📌 Assumptions</span><ol><li>Within each class the inputs are (jointly) normal.</li><li>All classes have the <b>same</b> covariance matrix. If not, use quadratic discriminant analysis (QDA).</li><li>Observations are independent.</li></ol></div>
+<div class="formula"><span class="tag">🧮 Linear discriminant function</span>
+<div class="eq">L<sub>k</sub>(x) = −½ x̄<sub>k</sub>′S<sub>p</sub>⁻¹x̄<sub>k</sub> + x̄<sub>k</sub>′S<sub>p</sub>⁻¹x + ln P(k) = β<sub>k0</sub> + β<sub>k1</sub>x<sub>1</sub> + β<sub>k2</sub>x<sub>2</sub></div>
+<div class="eq">choose the class with the largest L<sub>k</sub>; &nbsp; P(k | x) = e<sup>L<sub>k</sub></sup> / Σ<sub>j</sub> e<sup>L<sub>j</sub></sup></div>
+<p>Why linear? The quadratic term x′S<sub>p</sub>⁻¹x is the same in every class (equal covariances), so it cancels.</p></div>
+
+<h3 id="l4-3">3. Example — active or passive trader?</h3>
+<p>Two inputs: average holding time and trades per year. Active traders hold briefly and trade often; passive traders do the opposite.</p>
+<figure class="fig"><img src="img/m7/l4_lda.jpg" alt="Simulated active and passive traders with the LDA boundary"><figcaption>My own simulated sample. The line is where both scores are equal.</figcaption></figure>
+<table>
+<tr><th>Trader with 25 days, 32 trades</th><th>L active</th><th>L passive</th><th>Decision</th></tr>
+<tr><td>Lesson's functions (constants 132 and 142)</td><td>132 − 1.42·25 + 1.35·32 = <b>139.70</b></td><td>142 + 0.52·25 − 2.02·32 = <b>90.36</b></td><td>active</td></tr>
+<tr><td>My sample, equal priors</td><td>26.00</td><td>24.53</td><td>active, posterior 81%</td></tr>
+<tr><td>My sample, prior 10% active / 90% passive</td><td>24.39</td><td>25.12</td><td><b>passive</b>, posterior 67%</td></tr>
+</table>
+<div class="sticky blue"><b>Take-away:</b> the same trader changes class when the prior changes. Equal priors are a choice, not a default truth. In my sample 6 of 140 traders are misclassified, and the same 6 under leave-one-out.</div>
+
+<h3 id="l4-4">4. Hierarchical clustering</h3>
+<ol>
+<li>Start with every point as its own cluster.</li>
+<li>Merge the two closest clusters. Closeness between clusters is set by the <b>linkage</b>: single (nearest points), complete (farthest), average, Ward (smallest increase in spread).</li>
+<li>Repeat until one cluster is left. The history is the <b>dendrogram</b>; the height of a join is the distance at which it happened.</li>
+<li>Cut the tree with a horizontal line: the number of vertical lines you cross = the number of clusters.</li>
+</ol>
+<figure class="fig"><img src="img/m7/l4_dendrogram.jpg" alt="Dendrogram of the 12 series from Lesson 2"><figcaption>My example: the 12 series of Lesson 2, with distance √(2(1 − correlation)). At six clusters we find tech + S&amp;P 500, then JPMorgan + Financial ETF + GE, and four singles.</figcaption></figure>
+<p>The result matches the graphical-LASSO picture, found by a different route. Where to cut is a judgement: check that the groups differ in a way you can explain.</p>
+
+<h3 id="l4-5">5. K-means</h3>
+<ol>
+<li>Choose K. Start from a random split (or K random centres).</li>
+<li>Compute each cluster's mean.</li>
+<li>Move every point to the nearest mean. Repeat 2–3 until nothing moves.</li>
+</ol>
+<div class="formula"><div class="eq">minimise &nbsp; Σ<sub>k=1..K</sub> Σ<sub>i ∈ C<sub>k</sub></sub> ‖x<sub>i</sub> − x̄<sub>k</sub>‖²</div></div>
+<table>
+<tr><th></th><th>Hierarchical</th><th>K-means</th></tr>
+<tr><td>K needed beforehand?</td><td>no, cut later</td><td>yes</td></tr>
+<tr><td>Same result every run?</td><td>yes</td><td>no: depends on the start, finds a local optimum ⟹ use many starts</td></tr>
+<tr><td>Large data</td><td>slow (all pairwise distances)</td><td>fast</td></tr>
+<tr><td>Can undo a step?</td><td>no, a merge is final</td><td>yes, points move</td></tr>
+</table>
+<ul>
+<li><b>Standardise first</b>, or the variable with the biggest numbers decides alone.</li>
+<li>Choosing K: the lesson compares the clusters by eye for several K. Two numbers help: the within-cluster sum of squares (look for the elbow) and the <b>silhouette</b> (higher is better). For my traders the silhouette is 0.60, 0.47, 0.38, 0.34 for K = 2, 3, 4, 5: two groups.</li>
+<li>Without ever seeing the labels, K-means with K = 2 puts 96% of my traders in the right group.</li>
+</ul>
+<p>The lesson closes with a small Shiny app for Monte Carlo simulation of an investment account: more simulations give a smoother histogram (Module 1).</p>
+
+<div class="box alert"><span class="tag">⚠️ Corrections / careful</span>
+<ul>
+<li><b>A typo that flips the answer.</b> The passive function is given with the constant <b>211</b>, but the calculation uses <b>142</b>. With 211 the score is 211 + 13 − 64.64 = 159.36, larger than 139.70, and the trader would be <b>passive</b>. The printed result (90.36, active) needs 142.</li>
+<li>The LDA rule compares classes at the <b>same</b> point x: P(a | x) against P(b | x) and P(c | x). The lesson writes a different (X, Y) for each class.</li>
+<li>The term that can be dropped is the whole denominator Σ f(x | j)P(j), not ΣP(j).</li>
+<li>Normality is needed jointly, not just for X and Y separately.</li>
+</ul></div>
+
+<details class="code" id="code-l4"><summary>💻 Lesson 4 — my code: LDA from scratch, K-means, Ward clustering</summary>
+<div class="cell">Simulated traders</div>
+<pre>import numpy as np
+from scipy.cluster.hierarchy import linkage, fcluster
+from sklearn.cluster import KMeans
+from sklearn.metrics import confusion_matrix, silhouette_score
+
+# simulated traders: holding time (days), trades per year
+rng = np.random.default_rng(7)
+S = np.array([[64, -20], [-20, 49]])
+X = np.vstack([rng.multivariate_normal([15, 42], S, 70), rng.multivariate_normal([38, 20], S, 70)])
+y = np.repeat([0, 1], 70)                       # 0 active, 1 passive
+
+def lda_fit(X, y, prior):
+    means = [X[y == k].mean(0) for k in (0, 1)]
+    pooled = sum((X[y == k] - means[k]).T @ (X[y == k] - means[k]) for k in (0, 1)) / (len(y) - 2)
+    P = np.linalg.inv(pooled)
+    return [(-0.5 * m @ P @ m + np.log(pr), P @ m) for m, pr in zip(means, prior)]
+
+def scores(rule, x):
+    return np.array([c + b @ x for c, b in rule])
+
+def posterior(s):
+    w = np.exp(s - s.max())
+    return w / w.sum()
+
+new = np.array([25, 32])
+for prior in ([0.5, 0.5], [0.1, 0.9]):
+    s = scores(lda_fit(X, y, prior), new)
+    print("prior", prior, "scores", s.round(2), "posterior", posterior(s).round(2))
+
+rule = lda_fit(X, y, [0.5, 0.5])
+fit = [scores(rule, x).argmax() for x in X]
+cv = [scores(lda_fit(np.delete(X, i, 0), np.delete(y, i), [0.5, 0.5]), X[i]).argmax() for i in range(len(y))]
+print("resubstitution\n", confusion_matrix(y, fit))
+print("leave-one-out\n", confusion_matrix(y, cv))
+
+# the same points without labels
+Z = (X - X.mean(0)) / X.std(0)
+for k in range(2, 6):
+    km = KMeans(k, n_init=20, random_state=0).fit(Z)
+    print(f"K = {k}: within SS {km.inertia_:.1f}, silhouette {silhouette_score(Z, km.labels_):.2f}")
+km = KMeans(2, n_init=20, random_state=0).fit(Z).labels_
+print("K-means 2 clusters v true type:", max((km == y).mean(), (km != y).mean()).round(3))
+hc = fcluster(linkage(Z, "ward"), 2, "maxclust") - 1
+print("Ward linkage, 2 clusters v true type:", max((hc == y).mean(), (hc != y).mean()).round(3))</pre>
+<pre class="out">prior [0.5, 0.5] scores [26.   24.53] posterior [0.81 0.19]
+prior [0.1, 0.9] scores [24.39 25.12] posterior [0.33 0.67]
+resubstitution
+ [[67  3]
+ [ 3 67]]
+leave-one-out
+ [[67  3]
+ [ 3 67]]
+K = 2: within SS 77.2, silhouette 0.60
+K = 3: within SS 51.1, silhouette 0.47
+K = 4: within SS 42.5, silhouette 0.38
+K = 5: within SS 34.9, silhouette 0.34
+K-means 2 clusters v true type: 0.964
+Ward linkage, 2 clusters v true type: 0.893</pre>
+</details>
+
+<div class="back-to-top"><a href="#l3">← Lesson 3</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#r1">Next: Readings →</a></div>
+
+<!-- ================= READINGS ================= -->
+<div class="lesson-hd" id="r1" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading L1 — Nonparametric Regression &amp; Measurement Error</h2>
+  <div class="kw">Olken et al., MIT 14.771 Development Economics, Fall 2008, Recitation Handout 1 (≈ 30 min)</div>
+</div>
+<div class="reading"><span class="tag">📘 Part 1 — fitting E(Y | X) = g(X) without choosing a formula</span>
+<table>
+<tr><th>Method</th><th>Idea</th><th>Watch out</th></tr>
+<tr><td>Series (power series, splines)</td><td>OLS on flexible functions of x. A spline adds bends at chosen knots</td><td>one global fit; polynomials do badly at jumps and kinks</td></tr>
+<tr><td>Kernel</td><td>weighted mean of the Y values near x; bandwidth h says how near</td><td>very biased at the edges</td></tr>
+<tr><td>Local linear</td><td>weighted <b>regression</b> near x; take its fitted value</td><td>less bias than the kernel; the local slope gives the derivative for free</td></tr>
+</table>
+<ul>
+<li>Tuning (number of terms or h) trades bias against variance. The handout's answer is <b>leave-one-out cross-validation</b>: predict each point without using it, average the squared errors, take the minimum.</li>
+<li>For series, no refitting is needed: the leave-one-out error is the ordinary residual divided by (1 − Q<sub>ii</sub>), Q being the hat matrix from Module 1.</li>
+<li><b>Curse of dimensionality:</b> with several regressors the data needed explode.</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Part 2 — measurement error</span>
+<ul>
+<li>Why surveys go wrong: people don't know, don't understand, say one thing and do another, or the question misses the concept (years of schooling for human capital).</li>
+<li>Without assumptions the bias can go either way. Under <b>classical</b> error (noise unrelated to the truth and to the other noise) it is attenuation: plim β̂ = λβ.</li>
+<li><b>Controls make it worse:</b> they remove signal from X but not its noise. My check: λ = 2/3 gives 1.33 instead of 2; add a control correlated 0.7 with the true X and the slope falls to 1.01.</li>
+<li><b>Differencing (panel data) usually makes it worse too:</b> slow-moving X loses most of its variance in first differences, while independent noise doubles (Var Δν = 2 Var ν).</li>
+<li><b>Division bias:</b> if hours are misreported and the wage is computed as earnings ÷ hours, the same error sits on both sides with opposite signs and drags the slope down further.</li>
+<li><b>Cures:</b> correct with a known λ; Griliches–Hausman for panels; most often an <b>instrument</b>, e.g. a second independent noisy measure Z: β̂<sub>IV</sub> = Cov(Z, Y)/Cov(Z, X) → β.</li>
+</ul></div>
+<div class="box alert"><span class="tag">⚠️ Two slips in the handout</span>Silverman's rule of thumb needs a negative exponent: h = 1.06 · n<sup>−1/5</sup> · σ (the bandwidth shrinks as n grows). And classical error means Cov(X<b>*</b>, ν) = 0; with the observed X it cannot be zero, since X contains ν.</div>
+
+<div class="lesson-hd" id="r2" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading L1 — Factor Analysis (SOGA)</h2>
+  <div class="kw">Hartmann, Krois &amp; Waske, E-Learning Project SOGA, Freie Universität Berlin (≈ 2 h)</div>
+</div>
+<div class="reading"><span class="tag">📘 The model in matrix form</span>
+<div class="formula"><div class="eq">x − μ = Λf + e, &nbsp; Cov(f) = I, &nbsp; Cov(e) = Ψ (diagonal), &nbsp; f and e uncorrelated</div>
+<div class="eq">⟹ &nbsp; Σ = <b>ΛΛ′</b> (common) + <b>Ψ</b> (unique)</div></div>
+<ul>
+<li>p observed (“manifest”) variables, m &lt; p latent factors, Λ is the p × m loadings matrix.</li>
+<li><b>Estimation:</b> maximum likelihood under normality, solved by iteration. A bonus is a likelihood-ratio χ² test of “m factors are enough” with [(p − m)² − p − m]/2 degrees of freedom.</li>
+<li><b>Not identified:</b> for any orthogonal T, ΛT gives the same Σ, because (ΛT)(ΛT)′ = ΛΛ′. That freedom is what rotation uses: first fit, then rotate to something readable.</li>
+<li>Orthogonal: varimax, quartimax. Oblique: promax.</li>
+<li><b>FA or PCA?</b> FA states a model that may or may not fit the data, and targets correlations. PCA just transforms the data and targets variance.</li>
+</ul></div>
+<div class="reading"><span class="tag">📘 Example — texture of 50 pastries</span>
+<p>Five measurements (oil, density, crispiness, fracture angle, hardness), two factors, varimax. The R version of the page prints:</p>
+<table class="small">
+<tr><th></th><th>Oil</th><th>Density</th><th>Crispy</th><th>Fracture</th><th>Hardness</th></tr>
+<tr><td>Factor 1</td><td>−0.82</td><td>0.92</td><td>−0.75</td><td>0.65</td><td></td></tr>
+<tr><td>Factor 2</td><td></td><td></td><td>0.64</td><td>−0.57</td><td>0.76</td></tr>
+<tr><td>Uniqueness</td><td>0.33</td><td>0.16</td><td>0.04</td><td>0.26</td><td>0.41</td></tr>
+</table>
+<ul>
+<li>The two factors explain about 76% of the variance. Blank = small loading, hidden by R.</li>
+<li>Factor 1: dense and low in oil, or the opposite. Factor 2: crisp, hard and breaking early, or the opposite.</li>
+<li>Check of the fit: the residual matrix, observed minus fitted correlations, should be close to zero.</li>
+</ul></div>
+
+<div class="lesson-hd" id="r3" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading L2 — Multiple Comparisons</h2>
+  <div class="kw">PennState STAT 503 Design of Experiments, Lesson 3 — Bonferroni method (≈ 15 min)</div>
+</div>
+<div class="reading"><span class="tag">📘 Which correction when?</span>
+<div class="formula"><div class="eq">Bonferroni: g comparisons, each tested at α/g &nbsp;⟹&nbsp; P(any false positive) ≤ α</div></div>
+<table>
+<tr><th>Method</th><th>Use it for</th><th>Protects the whole family?</th></tr>
+<tr><td>Fisher's LSD</td><td>F-test first, then ordinary t-tests</td><td>only through the first F-test</td></tr>
+<tr><td><b>Bonferroni</b></td><td>any list of tests fixed in advance</td><td>yes, slightly too strict</td></tr>
+<tr><td>Tukey</td><td>all pairs of means</td><td>yes, exact for equal group sizes</td></tr>
+<tr><td>Dunnett</td><td>several treatments against one control</td><td>yes, exact</td></tr>
+<tr><td>Scheffé</td><td>every possible contrast, even ones chosen after looking</td><td>yes, strictest</td></tr>
+</table>
+<ul>
+<li>How much stricter is Bonferroni? 5 groups, 30 df, all 10 pairs: 4.28 against Tukey's 4.11 on the same scale. 5 treatments against a control: 2.75 against Dunnett's 2.66. Not much.</li>
+<li>An equal way to say it: multiply each p-value by g and compare with α.</li>
+<li>With hundreds of tests, controlling the <b>false discovery rate</b> (the expected share of false links among those declared) keeps more power. Worth trying for a large asset network.</li>
+</ul></div>
+
+<div class="lesson-hd" id="r4" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading L2 — Conditional Distributions &amp; Partial Correlation</h2>
+  <div class="kw">PennState STAT 505 Applied Multivariate Statistical Analysis, Lesson 6 (≈ 60 min)</div>
+</div>
+<div class="reading"><span class="tag">📘 Conditioning a multivariate normal</span>
+<div class="formula"><div class="eq">Y | X = x is normal with mean μ<sub>Y</sub> + Σ<sub>YX</sub>Σ<sub>X</sub>⁻¹(x − μ<sub>X</sub>)</div>
+<div class="eq">and covariance A = Σ<sub>Y</sub> − Σ<sub>YX</sub>Σ<sub>X</sub>⁻¹Σ<sub>XY</sub> &nbsp; (does not depend on x)</div></div>
+<p><b>Example:</b> weight and height of college men, means 175 lb and 71 in, Var(weight) 550, Var(height) 8, covariance 40. Then E(weight | height) = −180 + 5 · height, with variance 550 − 40²/8 = 350. At 70 in: 170 lb, standard deviation 18.7. This is linear regression again.</p></div>
+<div class="reading"><span class="tag">📘 Partial correlation</span>
+<div class="formula"><div class="eq">ρ<sub>jk·x</sub> = a<sub>jk</sub>/√(a<sub>jj</sub>a<sub>kk</sub>); &nbsp; one control i: &nbsp; r<sub>jk·i</sub> = <span class="frac"><span class="top">r<sub>jk</sub> − r<sub>ij</sub>r<sub>ik</sub></span><span class="bot">√((1 − r<sub>ij</sub>²)(1 − r<sub>ik</sub>²))</span></span></div>
+<div class="eq">test: t = r √<span class="frac"><span class="top">n − 2 − c</span><span class="bot">1 − r²</span></span> with n − 2 − c df (c = number of controls)</div>
+<div class="eq">interval: z = ½ ln((1 + r)/(1 − r)) ± 1.96/√(n − 3 − c), then transform back</div></div>
+<ul>
+<li><b>Other view:</b> regress both variables on the controls and correlate the two sets of residuals.</li>
+<li><b>Wechsler test, 37 people:</b> Information–Similarities has r = 0.77. Controlling for Arithmetic and Picture Completion leaves 0.71: t = 5.82 on 33 df, 95% interval 0.50 to 0.84. So the two controls explain little of the link.</li>
+<li>Three patterns: about equal (as here); <b>closer to zero</b> (a shared cause, the usual case for stocks and the market); further from zero (rare, the control was masking the link).</li>
+<li>With c = 1 the test is exactly the t-statistic of Lesson 2's regression with one confounder: T − 3 df.</li>
+</ul></div>
+
+<div class="lesson-hd" id="r5" style="background:linear-gradient(135deg,#00695c,#26a69a);">
+  <h2>📖 Reading L4 — Discriminant Analysis</h2>
+  <div class="kw">PennState STAT 505, Lesson 10, sections 10.1–10.4 (≈ 90 min)</div>
+</div>
+<div class="reading"><span class="tag">📘 The procedure</span>
+<ol>
+<li>Training data with known groups.</li>
+<li>Priors: equal, estimated from group sizes (n<sub>i</sub>/N), or from outside knowledge.</li>
+<li><b>Bartlett's test</b> for equal covariance matrices. Not rejected → linear (LDA). Rejected → quadratic (QDA).</li>
+<li>Estimate the means and the pooled covariance S<sub>p</sub> = Σ(n<sub>i</sub> − 1)S<sub>i</sub> / Σ(n<sub>i</sub> − 1).</li>
+<li>Compute the discriminant functions.</li>
+<li>Estimate the error rates by cross-validation. Decide which mistake costs more.</li>
+<li>Classify new cases. A case from a group that is not in the list will always be put in a wrong one.</li>
+</ol></div>
+<div class="reading"><span class="tag">📘 Worked example — two beetle species, 10 + 10 insects, 3 widths</span>
+<ul>
+<li>Bartlett: L′ = 9.83, 6 df, p = 0.13 → LDA.</li>
+<li>New insect (194, 124, 49): scores 203.05 for species a, 205.91 for species b. With equal priors add ln 0.5 to both → <b>b</b>, posterior 0.95.</li>
+<li>If 90% of all insects were species a: 202.95 against 203.61. Still b, but only just.</li>
+</ul></div>
+<table>
+<tr><th>Error estimate</th><th>How</th><th>Beetles</th><th>Verdict</th></tr>
+<tr><td>Resubstitution</td><td>classify the training data itself</td><td>0 of 20 wrong</td><td>too optimistic</td></tr>
+<tr><td>Set aside</td><td>train on one half, test on the other</td><td>—</td><td>unbiased, but wastes data</td></tr>
+<tr><td>Cross-validation</td><td>leave one out, 20 times</td><td>2 of 20 wrong (both b called a)</td><td>use this one</td></tr>
+</table>
+<div class="sticky blue"><b>My check:</b> with the 90/10 prior the page reports posteriors 0.36 and 0.64. From its own scores I get 1/(1 + e<sup>0.66</sup>) = 0.34 and 0.66. Same decision.</div>
+
+<div class="back-to-top"><a href="#l4">← Lesson 4</a><span class="sep">|</span><a href="#toc">⬆ Index</a><span class="sep">|</span><a href="#cheat">Next: Cheat sheet →</a></div>
+
+<!-- ================= CHEAT SHEET ================= -->
+<div class="lesson-hd" id="cheat" style="background:linear-gradient(135deg,#e65100,#ffa726);">
+  <h2>⚡ Quick Revision Sheet — Module 7</h2>
+  <div class="kw">Everything on one page</div>
+</div>
+<div class="box keypt"><ol>
+<li><b>Measurement error</b> in Y: unbiased, wider intervals. In X: biased towards 0, plim β̂ = λβ, λ = Var(X*)/Var(X). Cure: an instrument.</li>
+<li><b>Factor model:</b> Y<sub>i</sub> = Σ b<sub>ij</sub>F<sub>j</sub> + ε<sub>i</sub>; Σ = ΛΛ′ + Ψ. Communality + uniqueness = 1. EFA explores, CFA tests.</li>
+<li><b>Suitable?</b> Bartlett (reject identity) and KMO &gt; 0.5. <b>How many?</b> Eigenvalue &gt; 1, scree plot; better: parallel analysis, likelihood-ratio test.</li>
+<li><b>Rotation</b> changes the loadings, never the fit. Varimax: uncorrelated factors. Promax: correlated.</li>
+<li><b>PCA</b> explains variance; <b>FA</b> explains covariance and has an error term.</li>
+<li><b>Network:</b> nodes + edges. Adjacency matrix A<sub>ij</sub> = 1 for j → i; undirected ⟹ symmetric; no self-links ⟹ zero diagonal; all linked = complete graph.</li>
+<li><b>Bonferroni:</b> α/m. For ordered pairs m = N(N − 1): 7 stocks 42, 12 series 132.</li>
+<li><b>Confounder:</b> drives both variables; leaving it out creates spurious links. Adding the S&amp;P 500: 21 → 15 links.</li>
+<li>Same-day pairwise regressions give symmetric t-statistics: links yes, direction no.</li>
+<li><b>Partial correlation</b> = −θ<sub>ij</sub>/√(θ<sub>ii</sub>θ<sub>jj</sub>), Θ = Σ⁻¹. Zero ⟺ conditionally independent (normal data).</li>
+<li><b>Graphical LASSO:</b> max log det Θ − tr(SΘ) − ρ‖Θ‖₁. Larger ρ = sparser. If CV picks the edge of the grid, widen the grid.</li>
+<li><b>Granger causality:</b> does the past of x improve the forecast of y? F-test of β<sub>1</sub> = … = β<sub>p</sub> = 0. Prediction, not mechanism.</li>
+<li>Assumes stationarity, linearity, continuous data, no confounder, known lag. For daily returns add robust errors.</li>
+<li>Lab: 21 Granger links; 5 with HC3; 2 without March 2020.</li>
+<li><b>Supervised</b> = labels (classification, regression). <b>Unsupervised</b> = no labels (clustering, PCA).</li>
+<li><b>LDA:</b> normal classes, equal covariance; largest linear score wins; priors matter. Unequal covariance → QDA. Judge by cross-validation, not resubstitution.</li>
+<li><b>Hierarchical:</b> merge upwards, cut the dendrogram; no K needed. <b>K-means:</b> choose K, assign to the nearest mean, repeat; standardise and use many starts.</li>
+</ol></div>
+
+<div class="box reading"><span class="tag">🧭 Which tool?</span>
+<table class="small">
+<tr><th>Question</th><th>Tool</th></tr>
+<tr><td>What hidden drivers sit behind these variables?</td><td>Factor analysis</td></tr>
+<tr><td>Compress many variables into a few</td><td>PCA</td></tr>
+<tr><td>Who is directly linked to whom, today?</td><td>Partial correlations / graphical LASSO</td></tr>
+<tr><td>Who leads whom?</td><td>Granger causality in a VAR (robust errors)</td></tr>
+<tr><td>Which known group does this case belong to?</td><td>LDA / QDA</td></tr>
+<tr><td>Are there groups at all?</td><td>Hierarchical clustering, K-means</td></tr>
+</table></div>
+
+<div class="back-to-top"><a href="#r5">← Readings</a><span class="sep">|</span><a href="#toc">⬆ Index</a></div>
+
+<p class="doodle" style="text-align:center; margin-top:40px;">— End of Module 7 register • MScFE 610 complete 🎓 —</p>
+</div>
+</body>
+</html>
